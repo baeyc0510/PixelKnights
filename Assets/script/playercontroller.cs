@@ -10,8 +10,6 @@ public class playercontroller : MonoBehaviour
     Animator anim;
     BoxCollider2D box;
     float xDir, jumpCollDown;
-    Quaternion orgRotation;
-    Vector3 orgPosition;
     public float jumpPower = 7f;
     int jumpCut;
 
@@ -21,8 +19,6 @@ public class playercontroller : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
         box = GetComponent<BoxCollider2D>();
-        orgRotation = transform.rotation;
-        orgPosition = transform.position;
     }
 
     private void FixedUpdate()
@@ -30,6 +26,7 @@ public class playercontroller : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftAlt) && jumpCut < 2)
         {
             anim.SetTrigger("IsJump");
+            body.velocity = Vector2.zero;
             body.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
             jumpCut++;
         }
@@ -39,7 +36,7 @@ public class playercontroller : MonoBehaviour
     {
         switch (collision.gameObject.name)
         {
-            case "ground":
+            case "imsiqkfvks":
                 jumpCut = 0;
                 break;
         }
