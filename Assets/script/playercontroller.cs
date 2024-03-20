@@ -2,69 +2,69 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class playercontroller : MonoBehaviour
+public class Playercontroller : MonoBehaviour
 {
+    public Rigidbody2D rb;
+    Rigidbody2D body;
     [SerializeField] float speed = 5.0f;
-    public Rigidbody2D body;
-    SpriteRenderer sprite;
-    Animator anim;
-    BoxCollider2D box;
-    float xDir, jumpCollDown;
-    public float jumpPower = 7f;
+    public float jumpPower = 3;
     int jumpCut;
+    SpriteRenderer sprite;
+    BoxCollider2D box;
+    float xDir;
+    Animator anim;
 
+    // Start is called before the first frame update
     void Start()
     {
-        if (!body) body = GetComponent<Rigidbody2D>();
+        if (!rb) rb = GetComponent<Rigidbody2D>();
+        body = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
-        anim = GetComponent<Animator>();
         box = GetComponent<BoxCollider2D>();
+        anim = GetComponent<Animator>();
     }
 
-    private void FixedUpdate()
-    {
-        if (Input.GetKeyDown(KeyCode.LeftAlt) && jumpCut < 2)
-        {
-            anim.SetTrigger("IsJump");
-            body.velocity = Vector2.zero;
-            body.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
-            jumpCut++;
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        switch (collision.gameObject.name)
-        {
-            case "imsiqkfvks":
-                jumpCut = 0;
-                break;
-        }
-    }
     // Update is called once per frame
     void Update()
     {
         xDir = Input.GetAxis("Horizontal");
         body.velocity = new Vector2(xDir * speed, body.velocity.y);
 
+        if (Input.GetKeyDown(KeyCode.LeftAlt) && jumpCut < 2)
+        {
+            Jump();
+        }
+
+        Walk();
+        Turn();
+
         if (Input.GetKeyDown(KeyCode.LeftControl))
-            {
+        {
             Attack();
         }
-        Turn();
-        Walk();
     }
 
-    void Attack()
+    void Jump()
     {
-        anim.SetTrigger("IsAttack");
+        rb.velocity = Vector2.zero;
+        rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+        jumpCut++;
+        anim.SetTrigger("IsJump");
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        switch (collision.gameObject.name)
+        {
+            case "Ground":
+                jumpCut = 0;
+                break;
+        }
     }
 
     void Walk()
     {
         anim.SetBool("IsWalk", xDir != 0);
     }
-
     void Turn()
     {
         if (xDir > 0f)
@@ -76,6 +76,8 @@ public class playercontroller : MonoBehaviour
             sprite.flipX = true;
         }
     }
-
-
+    void Attack()
+    {
+        anim.SetTrigger("IsAttack1");
+    }
 }
