@@ -42,6 +42,7 @@ public class Playercontroller : MonoBehaviour
         {
             Attack();
         }
+
     }
 
     void Jump()
