@@ -4,15 +4,15 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - ground
+  - Ground
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - ground
+  - Ground
   - Water
   - UI
-  - palyer
+  - Player
   - 
   - 
   - 
