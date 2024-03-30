@@ -22,7 +22,35 @@ namespace Character
         public float WalkSpeed = 200.0f;
         public float JumpForce = 10.0f;
         private bool _isGrounded = false;
+        private float _forwardDirection = 1f;
+        
+        public float ForwardDirection
+        {
+            get
+            {
+                return _forwardDirection;
+            }
+            set
+            {
+                // direction 값에 따른 캐릭터 방향 조정
 
+                if (!CanMove)
+                {
+                    return;
+                }
+
+                _forwardDirection = value;
+            
+                if (value > 0f)
+                {
+                    sprite.flipX = false;
+                }
+                else if (value < 0f)
+                {
+                    sprite.flipX = true;
+                }
+            }
+        }
         public bool IsGrounded
         {
             get
@@ -66,7 +94,7 @@ namespace Character
         // Meta
         private LayerMask _groundLayer;
         
-        private void Awake()
+        protected virtual void Awake()
         {
             sprite = GetComponent<SpriteRenderer>();
             animator = GetComponent<Animator>();
@@ -76,8 +104,14 @@ namespace Character
 
             int groundIndex = LayerMask.NameToLayer("Ground");
             _groundLayer = 1 << groundIndex;
+
+            ForwardDirection = sprite.flipX ? -1f : 1f;
         }
 
+        protected virtual void Start()
+        {
+            CanMove = true;
+        }
         protected virtual void FixedUpdate()
         {
             IsGrounded = CheckIsGround();
@@ -110,7 +144,7 @@ namespace Character
                     break;
             }
         }
-        // direction 값에 따른 캐릭터 위치 조정
+        // direction 값에 따른 캐릭터 이동
         public virtual void UpdateMove(float direction)
         {
             if (!CanMove)
@@ -121,30 +155,9 @@ namespace Character
             if (!Mathf.Approximately(direction, 0f))
             {
                 _rigidbody.velocity = new Vector2(direction * WalkSpeed * Time.deltaTime, _rigidbody.velocity.y);
-                CharacterState = ECharacterState.Walk;
-            }
-            else
-            {
-                CharacterState = ECharacterState.Idle;
             }
         }
-        // direction 값에 따른 캐릭터 방향 조정
-        public void UpdateForwardDirection(float direction)
-        {
-            if (!CanMove)
-            {
-                return;
-            }
-            
-            if (direction > 0f)
-            {
-                sprite.flipX = false;
-            }
-            else if (direction < 0f)
-            {
-                sprite.flipX = true;
-            }
-        }
+
         // 기본 점프 함수
         public void Jump()
         {

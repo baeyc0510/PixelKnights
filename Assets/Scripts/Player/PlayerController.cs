@@ -9,6 +9,7 @@ namespace Player
         private DefaultInputs _input = null;
         private CharacterBase _character = null;
         private float _moveDirection = 0f;
+        private bool _isMoving = false;
         private void Awake()
         {
             _input = new DefaultInputs();
@@ -34,18 +35,39 @@ namespace Player
         }
         private void FixedUpdate()
         {
+            if (_character.CanMove && _isMoving)
+            {
+                _character.CharacterState = ECharacterState.Walk;
+            }
+            if (_character.ForwardDirection * _moveDirection < 0)
+            {
+                _character.ForwardDirection = _moveDirection;
+            }
+            
             _character.UpdateMove(_moveDirection);
-            _character.UpdateForwardDirection(_moveDirection);
         }
         void OnMove(InputAction.CallbackContext value)
         {
+            _isMoving = true;
+            
             float direction = value.ReadValue<float>();
             _moveDirection = value.ReadValue<float>();
+
+            if (_character.CanMove)
+            {
+                _character.CharacterState = ECharacterState.Walk;
+                Debug.Log(_character.CharacterState.ToString());
+            }
         }
 
         void StopMove(InputAction.CallbackContext value)
         {
+            _isMoving = false;
             _moveDirection = 0f;
+            if (_character.CharacterState == ECharacterState.Walk)
+            {
+                _character.CharacterState = ECharacterState.Idle;
+            }
         }
 
         void OnAttack(InputAction.CallbackContext value)
@@ -59,6 +81,8 @@ namespace Player
             _character.CanMove = false;
             _character.CharacterState = ECharacterState.Attack;
             _character.WaitAndReturnToState(_character.GetAnimationLength("Attack1"),ECharacterState.Idle);
+            
+            // DoAttack();
         }
 
         void OnJump(InputAction.CallbackContext value)
