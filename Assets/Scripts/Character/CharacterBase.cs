@@ -278,7 +278,7 @@ namespace Character
                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(AttackPower);
                    
                    GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-                   floatingText.GetComponentInChildren<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
+                   floatingText.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
                }
            }
         }

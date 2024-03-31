@@ -5171,7 +5171,7 @@ PrefabInstance:
     - target: {fileID: 8980481254887374380, guid: 81156e8bd5112c240a9df43b887be5e4, type: 3}
       propertyPath: FloatingTextPrefab
       value: 
-      objectReference: {fileID: 8384473056202013463, guid: 24ff26c5aa210ff4fbdfab4460aa56ab, type: 3}
+      objectReference: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5208,7 +5208,7 @@ PrefabInstance:
     - target: {fileID: 7777893280179043390, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
       propertyPath: FloatingTextPrefab
       value: 
-      objectReference: {fileID: 8384473056202013463, guid: 24ff26c5aa210ff4fbdfab4460aa56ab, type: 3}
+      objectReference: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
     - target: {fileID: 8006713469265457931, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
       propertyPath: m_IsTrigger
       value: 1
