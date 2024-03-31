@@ -11,7 +11,9 @@ namespace Character
         Idle,
         Walk,
         Jump,
-        Attack
+        Attack,
+        Hurt,
+        Die
     }
     public class CharacterBase : MonoBehaviour
     {
@@ -21,7 +23,7 @@ namespace Character
         
         // Movement
         public bool CanMove = false;
-        public float WalkSpeed = 200.0f;
+        public float WalkSpeed = 50.0f;
         public float JumpForce = 10.0f;
         private bool _isJumping = false;
         private float _forwardDirection = 1f;
@@ -45,11 +47,11 @@ namespace Character
             
                 if (value > 0f)
                 {
-                    sprite.flipX = false;
+                    sprite.flipX = _flipped;
                 }
                 else if (value < 0f)
                 {
-                    sprite.flipX = true;
+                    sprite.flipX = !_flipped;
                 }
             }
         }
@@ -69,19 +71,19 @@ namespace Character
             }
             set
             {
-                if (_characterState != value)
+                if (_characterState != value && _characterState != ECharacterState.Die)
                 {
-                    _characterState = value;    
+                    _characterState = value;
                     UpdateState();
                 }
             }
         }
         
         // Meta
-        private LayerMask _groundLayer;
+        protected LayerMask _groundLayer;
         public bool IsGrounded = false;
-        private LayerMask _creatureLayer;
-        
+        protected LayerMask _creatureLayer;
+        private bool _flipped = false;
         protected virtual void Awake()
         {
             sprite = GetComponent<SpriteRenderer>();
@@ -97,6 +99,8 @@ namespace Character
             _creatureLayer = 1 << creatureIndex;
             
             ForwardDirection = sprite.flipX ? -1f : 1f;
+
+            _flipped = sprite.flipX;
         }
 
         protected virtual void Start()
@@ -157,6 +161,12 @@ namespace Character
                     break;
                 case ECharacterState.Jump :
                     animator.Play("Jump");
+                    break;
+                case ECharacterState.Hurt :
+                    animator.Play("Hurt");
+                    break;
+                case ECharacterState.Die :
+                    animator.Play("Die");
                     break;
             }
         }
@@ -265,7 +275,7 @@ namespace Character
             CharacterState = ECharacterState.Attack;
             WaitAndReturnToState(GetAnimationLength("Attack1")+AttackDelay,ECharacterState.Idle);
         }
-        public void Attack()
+        public virtual void Attack()
         {
            // 공격 판정
            string targetTag = gameObject.CompareTag("Player") ? "Enemy" : "Player";
@@ -275,7 +285,7 @@ namespace Character
            {
                if (enemy.gameObject.CompareTag(targetTag))
                {
-                   enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(AttackPower);
+                   enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(gameObject, AttackPower);
                    
                    GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
                    floatingText.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
@@ -303,16 +313,20 @@ namespace Character
             }
         }
         
-        public void TakeDamage(float incomingDamage)
+        public void TakeDamage(GameObject sourceObject, float incomingDamage)
         {
             CurrentHealth = CurrentHealth - incomingDamage;
-            _rigidbody.AddForce(new Vector2(-ForwardDirection,1f) *KnockbackForce * _rigidbody.mass,ForceMode2D.Impulse);
+
+            float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f; 
+            _rigidbody.AddForce(new Vector2(knockbackDirection,1f) *KnockbackForce * _rigidbody.mass,ForceMode2D.Impulse);
         }
 
         public void Die()
         {
             Debug.Log(this.name + "Is Dead");
-            Destroy(gameObject);
+            CharacterState = ECharacterState.Die;
+            CanMove = false;
+            Destroy(gameObject,3f);
         }
         
         #endregion Temp

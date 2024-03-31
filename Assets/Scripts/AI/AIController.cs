@@ -179,6 +179,7 @@ namespace AI
 
         protected virtual void DoAttack()
         {
+            FacingToTarget();
             _character.PlayAttack();
         }
         #endregion
@@ -186,6 +187,14 @@ namespace AI
         private bool IsCloseToAttack()
         {
             return _target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _character.AttackRange;
+        }
+
+        private void FacingToTarget()
+        {
+            if (_target != null)
+            {
+                _character.ForwardDirection = _target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
+            }
         }
     }
 }

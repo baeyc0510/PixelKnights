@@ -1,0 +1,26 @@
+using UI;
+using UnityEngine;
+
+namespace Character
+{
+    public class SlimeCharacter : CharacterBase
+    {
+        public override void Attack()
+        {
+            // 공격 판정
+            string targetTag = gameObject.CompareTag("Player") ? "Enemy" : "Player";
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(transform.position + ForwardDirection*new Vector3(0.5f, 0, 0), AttackRange / 2,_creatureLayer);
+
+            foreach (var enemy in hitEnemies)
+            {
+                if (enemy.gameObject.CompareTag(targetTag))
+                {
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(gameObject, AttackPower);
+                   
+                    GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                    floatingText.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
+                }
+            }
+        }
+    }
+}
