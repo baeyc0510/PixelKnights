@@ -115,17 +115,17 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70ae3004d8681b14299a1bb9176933cb
-      internalID: -505895891
+      spriteID: 4809d1896788c5f4aa0cff62ce3f3fc3
+      internalID: 106278492
       vertices: []
       indices: 
       edges: []
@@ -134,19 +134,19 @@ TextureImporter:
       name: Slime_Morning_Attack_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfcf1eec42a51a84f999c6c0e190b0f2
-      internalID: -761926155
+      spriteID: 2a6f2951d75e35a4d8ecc47f6827270c
+      internalID: -1735582184
       vertices: []
       indices: 
       edges: []
@@ -155,19 +155,19 @@ TextureImporter:
       name: Slime_Morning_Attack_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 256
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b09162f530c185499161c5e2ff74ad6
-      internalID: -1207141680
+      spriteID: d557630a61dc0b448ad9ded4e19cd560
+      internalID: 1431048273
       vertices: []
       indices: 
       edges: []
@@ -176,19 +176,19 @@ TextureImporter:
       name: Slime_Morning_Attack_3
       rect:
         serializedVersion: 2
-        x: 576
+        x: 384
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 405faf913a33b2744a78fac27eda9ef8
-      internalID: -665956572
+      spriteID: f777b8c6084cf864db1ca35567a57d97
+      internalID: 1244377236
       vertices: []
       indices: 
       edges: []
@@ -197,19 +197,19 @@ TextureImporter:
       name: Slime_Morning_Attack_4
       rect:
         serializedVersion: 2
-        x: 768
+        x: 512
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6126c92aac010a949ad3d26f5c39a809
-      internalID: 1686988
+      spriteID: 040473026efb8ee40af31af8d16a808a
+      internalID: 374853483
       vertices: []
       indices: 
       edges: []
@@ -218,19 +218,19 @@ TextureImporter:
       name: Slime_Morning_Attack_5
       rect:
         serializedVersion: 2
-        x: 960
+        x: 640
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5e100e3eef39ce4b93ac971204ed511
-      internalID: -1167933204
+      spriteID: 8eb9b469111630649afae5968633b5df
+      internalID: -683021484
       vertices: []
       indices: 
       edges: []
@@ -239,19 +239,19 @@ TextureImporter:
       name: Slime_Morning_Attack_6
       rect:
         serializedVersion: 2
-        x: 1152
+        x: 768
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bc4046de1c3c5494b9fee7f3f7158d9e
-      internalID: -1240034378
+      spriteID: bac84a10591e8f04e844365449d2529d
+      internalID: 2061286232
       vertices: []
       indices: 
       edges: []
@@ -260,19 +260,19 @@ TextureImporter:
       name: Slime_Morning_Attack_7
       rect:
         serializedVersion: 2
-        x: 1344
+        x: 896
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ed2e44f4099c044fab8156a4e39516c
-      internalID: -931551283
+      spriteID: 8d16abb9665ba674a85a4c6998c53e09
+      internalID: 1425593237
       vertices: []
       indices: 
       edges: []
@@ -281,19 +281,19 @@ TextureImporter:
       name: Slime_Morning_Attack_8
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1024
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8d478100cffe7e14c952255f66cf15c9
-      internalID: 1872767726
+      spriteID: a9346209882b0fe4c964d570f27556ce
+      internalID: -657309031
       vertices: []
       indices: 
       edges: []
@@ -302,19 +302,19 @@ TextureImporter:
       name: Slime_Morning_Attack_9
       rect:
         serializedVersion: 2
-        x: 1728
+        x: 1152
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 590da422b20dea94a8a2f4bab6545da7
-      internalID: 575169907
+      spriteID: d0ceddc045fb0e24abd7f18f74cf7d8e
+      internalID: 1316577984
       vertices: []
       indices: 
       edges: []
@@ -323,19 +323,19 @@ TextureImporter:
       name: Slime_Morning_Attack_10
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1280
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5d4518003629aa4a8c62994c88cbe34
-      internalID: -598864516
+      spriteID: 884f1daf090eba74c8ae94777865c751
+      internalID: -1716520701
       vertices: []
       indices: 
       edges: []
@@ -344,19 +344,19 @@ TextureImporter:
       name: Slime_Morning_Attack_11
       rect:
         serializedVersion: 2
-        x: 2112
+        x: 1408
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4d14aaee12c78254786aeaebbe3c2ffc
-      internalID: -1054161787
+      spriteID: df76a25ef6f3bd24fbd1f8e6b4ed0634
+      internalID: -1422637626
       vertices: []
       indices: 
       edges: []
@@ -365,19 +365,19 @@ TextureImporter:
       name: Slime_Morning_Attack_12
       rect:
         serializedVersion: 2
-        x: 2304
+        x: 1536
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 576007aed7c4ffd4fb6ca4753bacf6b3
-      internalID: 219293684
+      spriteID: 062036bd9a9870d40baad890ffa25fbc
+      internalID: 809531070
       vertices: []
       indices: 
       edges: []
@@ -386,19 +386,19 @@ TextureImporter:
       name: Slime_Morning_Attack_13
       rect:
         serializedVersion: 2
-        x: 2496
+        x: 1664
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1f93f0c0d60dcba4082e8232fea43cb8
-      internalID: -684700609
+      spriteID: 5f9f7f0e9d2e3394d955e2d4f00705d5
+      internalID: 1418436638
       vertices: []
       indices: 
       edges: []
@@ -407,19 +407,19 @@ TextureImporter:
       name: Slime_Morning_Attack_14
       rect:
         serializedVersion: 2
-        x: 2688
+        x: 1792
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 70261115f2ce00347b81831f9f21f0ef
-      internalID: -1769354290
+      spriteID: 5ac4d6c492d05e44482a14b22558afd9
+      internalID: 756796910
       vertices: []
       indices: 
       edges: []
@@ -435,21 +435,21 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Slime_Morning_Attack_0: -505895891
-      Slime_Morning_Attack_1: -761926155
-      Slime_Morning_Attack_10: -598864516
-      Slime_Morning_Attack_11: -1054161787
-      Slime_Morning_Attack_12: 219293684
-      Slime_Morning_Attack_13: -684700609
-      Slime_Morning_Attack_14: -1769354290
-      Slime_Morning_Attack_2: -1207141680
-      Slime_Morning_Attack_3: -665956572
-      Slime_Morning_Attack_4: 1686988
-      Slime_Morning_Attack_5: -1167933204
-      Slime_Morning_Attack_6: -1240034378
-      Slime_Morning_Attack_7: -931551283
-      Slime_Morning_Attack_8: 1872767726
-      Slime_Morning_Attack_9: 575169907
+      Slime_Morning_Attack_0: 106278492
+      Slime_Morning_Attack_1: -1735582184
+      Slime_Morning_Attack_10: -1716520701
+      Slime_Morning_Attack_11: -1422637626
+      Slime_Morning_Attack_12: 809531070
+      Slime_Morning_Attack_13: 1418436638
+      Slime_Morning_Attack_14: 756796910
+      Slime_Morning_Attack_2: 1431048273
+      Slime_Morning_Attack_3: 1244377236
+      Slime_Morning_Attack_4: 374853483
+      Slime_Morning_Attack_5: -683021484
+      Slime_Morning_Attack_6: 2061286232
+      Slime_Morning_Attack_7: 1425593237
+      Slime_Morning_Attack_8: -657309031
+      Slime_Morning_Attack_9: 1316577984
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
