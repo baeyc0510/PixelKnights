@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using UI;
 using UnityEngine;
 
 namespace Character
@@ -21,7 +23,7 @@ namespace Character
         public bool CanMove = false;
         public float WalkSpeed = 200.0f;
         public float JumpForce = 10.0f;
-        private bool _isGrounded = false;
+        private bool _isJumping = false;
         private float _forwardDirection = 1f;
         
         public float ForwardDirection
@@ -51,22 +53,7 @@ namespace Character
                 }
             }
         }
-        public bool IsGrounded
-        {
-            get
-            {
-                return _isGrounded;
-            }
-            set
-            {
-                if (value == true && CharacterState == ECharacterState.Jump)
-                {
-                    CharacterState = ECharacterState.Idle;
-                }
 
-                _isGrounded = value;
-            }
-        }
         
         // Physics
         private Rigidbody2D _rigidbody;
@@ -74,7 +61,6 @@ namespace Character
 
         // State
         private ECharacterState _characterState = ECharacterState.None;
-
         public ECharacterState CharacterState
         {
             get
@@ -85,7 +71,7 @@ namespace Character
             {
                 if (_characterState != value)
                 {
-                    _characterState = value;
+                    _characterState = value;    
                     UpdateState();
                 }
             }
@@ -93,6 +79,8 @@ namespace Character
         
         // Meta
         private LayerMask _groundLayer;
+        public bool IsGrounded = false;
+        private LayerMask _creatureLayer;
         
         protected virtual void Awake()
         {
@@ -105,6 +93,9 @@ namespace Character
             int groundIndex = LayerMask.NameToLayer("Ground");
             _groundLayer = 1 << groundIndex;
 
+            int creatureIndex = LayerMask.NameToLayer("Creature");
+            _creatureLayer = 1 << creatureIndex;
+            
             ForwardDirection = sprite.flipX ? -1f : 1f;
         }
 
@@ -115,6 +106,30 @@ namespace Character
         protected virtual void FixedUpdate()
         {
             IsGrounded = CheckIsGround();
+            if (IsGrounded && CharacterState == ECharacterState.Jump)
+            {
+                _isJumping = false;
+                CharacterState = ECharacterState.Idle;
+            }
+        }
+
+        private void OnCollisionEnter2D(Collision2D other)
+        {
+            if (_isJumping && other.gameObject.CompareTag("Ground"))
+            {
+                _isJumping = false;
+            }
+        }
+
+        private void OnCollisionExit2D(Collision2D other)
+        {
+            if (_isJumping && other.gameObject.CompareTag("Ground"))
+            {
+                if (CharacterState == ECharacterState.Idle || CharacterState == ECharacterState.Walk)
+                {
+                    CharacterState = ECharacterState.Jump;
+                }
+            }
         }
 
         // Raycast를 통한 Ground Check
@@ -125,6 +140,7 @@ namespace Character
             // OverlapCircle을 사용하여 지면 체크
             return Physics2D.OverlapCircle(colliderBottomCenter, 0.1f, _groundLayer);
         }
+        
         // 현재 CharacterState에 따른 애니메이션 재생
         protected virtual void UpdateState()
         {
@@ -144,6 +160,7 @@ namespace Character
                     break;
             }
         }
+        
         // direction 값에 따른 캐릭터 이동
         public virtual void UpdateMove(float direction)
         {
@@ -152,16 +169,28 @@ namespace Character
                 return;
             }
             
+            //rigidbody의 물리 계산이므로 FixedDeltaTime 사용
             if (!Mathf.Approximately(direction, 0f))
             {
-                _rigidbody.velocity = new Vector2(direction * WalkSpeed * Time.deltaTime, _rigidbody.velocity.y);
+                _rigidbody.velocity = new Vector2(direction * WalkSpeed * Time.fixedDeltaTime, _rigidbody.velocity.y);
             }
         }
 
         // 기본 점프 함수
-        public void Jump()
+        public virtual bool CanJump
         {
-            _rigidbody.AddForce(Vector2.up*JumpForce,ForceMode2D.Impulse);
+            get
+            {
+                return IsGrounded;
+            }
+        }
+        public virtual void Jump()
+        {
+            if (CanJump)
+            {
+                _rigidbody.AddForce(Vector2.up*JumpForce,ForceMode2D.Impulse);
+                _isJumping = true;
+            }
         }
         
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
@@ -189,13 +218,14 @@ namespace Character
                 else
                 {
                     CharacterState = ECharacterState.Jump;
-                }    
+                }
+
+                CanMove = true;
             }
             else
             {
                 CharacterState = returnState;
             }
-            CanMove = true;
         }
         
         // animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
@@ -212,5 +242,79 @@ namespace Character
             }
             return 0;
         }
+        
+        #region Temp
+        // AbilitySystem 추가시 삭제
+        
+        public float AttackDelay = 0f;
+        public float AttackRange = 1f;
+        public float AttackPower = 10f;
+        private float _currentHealth = 100f;
+        public float MaxHealth = 100f;
+        public float KnockbackForce = 1f;
+        public GameObject FloatingTextPrefab = null;
+
+        public void PlayAttack()
+        {
+            // 이미 공격중인 상태면 바로 종료
+            if (CharacterState == ECharacterState.Attack)
+            {
+                return;
+            }
+            CanMove = false;
+            CharacterState = ECharacterState.Attack;
+            WaitAndReturnToState(GetAnimationLength("Attack1")+AttackDelay,ECharacterState.Idle);
+        }
+        public void Attack()
+        {
+           // 공격 판정
+           string targetTag = gameObject.CompareTag("Player") ? "Enemy" : "Player";
+           Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(transform.position + ForwardDirection*new Vector3(0.5f, 0, 0), AttackRange / 2,_creatureLayer);
+
+           foreach (var enemy in hitEnemies)
+           {
+               if (enemy.gameObject.CompareTag(targetTag))
+               {
+                   enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(AttackPower);
+                   
+                   GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                   floatingText.GetComponentInChildren<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
+               }
+           }
+        }
+
+        public delegate void OnHealthChangedSignature(float value);
+        public OnHealthChangedSignature OnHealthChanged;
+
+        public float CurrentHealth
+        {
+            get
+            {
+                return _currentHealth;
+            }
+            set
+            {
+                _currentHealth = Mathf.Clamp(value, 0f, MaxHealth);
+                OnHealthChanged?.Invoke(_currentHealth);
+                if (value <= 0.000001f)
+                {
+                    Die();
+                }
+            }
+        }
+        
+        public void TakeDamage(float incomingDamage)
+        {
+            CurrentHealth = CurrentHealth - incomingDamage;
+            _rigidbody.AddForce(new Vector2(-ForwardDirection,1f) *KnockbackForce * _rigidbody.mass,ForceMode2D.Impulse);
+        }
+
+        public void Die()
+        {
+            Debug.Log(this.name + "Is Dead");
+            Destroy(gameObject);
+        }
+        
+        #endregion Temp
     }
 }

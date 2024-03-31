@@ -1,4 +1,6 @@
+using System;
 using Character;
+using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,13 +19,11 @@ namespace Player
         }
         private void OnEnable()
         {
+            // Inputs
             _input.Enable();
             _input.DefaultContext.Move.performed += OnMove;
             _input.DefaultContext.Move.canceled += StopMove;
-            _character.CanMove = true;
-
             _input.DefaultContext.Attack.performed += OnAttack;
-
             _input.DefaultContext.Jump.performed += OnJump;
         }
 
@@ -33,9 +33,10 @@ namespace Player
             _input.DefaultContext.Move.performed -= OnMove;
             _character.CanMove = false;
         }
-        private void FixedUpdate()
+        
+        private void Update()
         {
-            if (_character.CanMove && _isMoving)
+            if (_character.CanMove && _isMoving && _character.IsGrounded)
             {
                 _character.CharacterState = ECharacterState.Walk;
             }
@@ -46,18 +47,11 @@ namespace Player
             
             _character.UpdateMove(_moveDirection);
         }
+        
         void OnMove(InputAction.CallbackContext value)
         {
             _isMoving = true;
-            
-            float direction = value.ReadValue<float>();
             _moveDirection = value.ReadValue<float>();
-
-            if (_character.CanMove)
-            {
-                _character.CharacterState = ECharacterState.Walk;
-                Debug.Log(_character.CharacterState.ToString());
-            }
         }
 
         void StopMove(InputAction.CallbackContext value)
@@ -72,25 +66,28 @@ namespace Player
 
         void OnAttack(InputAction.CallbackContext value)
         {
-            // 이미 공격중인 상태면 바로 종료
-            if (_character.CharacterState == ECharacterState.Attack)
-            {
-                return;
-            }
-        
-            _character.CanMove = false;
-            _character.CharacterState = ECharacterState.Attack;
-            _character.WaitAndReturnToState(_character.GetAnimationLength("Attack1"),ECharacterState.Idle);
-            
-            // DoAttack();
+            _character.PlayAttack();
         }
 
         void OnJump(InputAction.CallbackContext value)
         {
-            if (_character.IsGrounded)
+            _character.Jump();
+        }
+        
+        // Temp
+        private void Start()
+        {
+            GameObject hud = GameObject.Find("HUD");
+            Transform healthBarTransform = hud.transform.Find("Vital/HealthBar");
+            UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
+
+            _character.OnHealthChanged += (value) =>
             {
-                _character.Jump();
-            }
+                healthBar.currentValue = value;
+            };
+
+            healthBar.currentValue = _character.CurrentHealth;
+            healthBar.maxValue = _character.MaxHealth;
         }
     }
 }
