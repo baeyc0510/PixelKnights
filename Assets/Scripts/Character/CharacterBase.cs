@@ -24,7 +24,7 @@ namespace Character
         // Movement
         public bool CanMove = false;
         public float WalkSpeed = 50.0f;
-        public float JumpForce = 10.0f;
+        public float JumpForce = 5.0f;
         private bool _isJumping = false;
         private float _forwardDirection = 1f;
         

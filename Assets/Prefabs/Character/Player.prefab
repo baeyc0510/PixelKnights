@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 3176390679089956731}
   - component: {fileID: 5753825878015445945}
   - component: {fileID: 860820797759579945}
-  - component: {fileID: 7777893280179043390}
   - component: {fileID: 3129923033890164993}
   - component: {fileID: 5561757070749885981}
+  - component: {fileID: 2357973070709972804}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -137,28 +137,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7777893280179043390
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1085254465156067176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fdb7030644e4a21b691c55212af2bdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CanMove: 0
-  WalkSpeed: 75
-  JumpForce: 6
-  IsGrounded: 0
-  AttackDelay: 0
-  AttackRange: 1
-  AttackPower: 10
-  MaxHealth: 100
-  KnockbackForce: 1
-  FloatingTextPrefab: {fileID: 0}
 --- !u!114 &3129923033890164993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,3 +194,25 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.65292454, y: 0.9494748}
   m_EdgeRadius: 0
+--- !u!114 &2357973070709972804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085254465156067176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 487274fe7677c8c4395ca80b7ce20a36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CanMove: 0
+  WalkSpeed: 100
+  JumpForce: 5
+  IsGrounded: 0
+  AttackDelay: 0
+  AttackRange: 1
+  AttackPower: 10
+  MaxHealth: 100
+  KnockbackForce: 1
+  FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
