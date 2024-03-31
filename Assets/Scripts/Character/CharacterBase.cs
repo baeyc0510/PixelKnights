@@ -25,8 +25,8 @@ namespace Character
         public bool CanMove = false;
         public float WalkSpeed = 50.0f;
         public float JumpForce = 5.0f;
-        private bool _isJumping = false;
-        private float _forwardDirection = 1f;
+        protected bool _isJumping = false;
+        protected float _forwardDirection = 1f;
         
         public float ForwardDirection
         {
@@ -58,8 +58,8 @@ namespace Character
 
         
         // Physics
-        private Rigidbody2D _rigidbody;
-        private BoxCollider2D _collider;
+        protected Rigidbody2D _rigidbody;
+        protected BoxCollider2D _collider;
 
         // State
         private ECharacterState _characterState = ECharacterState.None;
@@ -83,7 +83,7 @@ namespace Character
         protected LayerMask _groundLayer;
         public bool IsGrounded = false;
         protected LayerMask _creatureLayer;
-        private bool _flipped = false;
+        protected bool _flipped = false;
         protected virtual void Awake()
         {
             sprite = GetComponent<SpriteRenderer>();
@@ -117,7 +117,7 @@ namespace Character
             }
         }
 
-        private void OnCollisionEnter2D(Collision2D other)
+        protected virtual void OnCollisionEnter2D(Collision2D other)
         {
             if (_isJumping && other.gameObject.CompareTag("Ground"))
             {
@@ -125,7 +125,7 @@ namespace Character
             }
         }
 
-        private void OnCollisionExit2D(Collision2D other)
+        protected virtual void OnCollisionExit2D(Collision2D other)
         {
             if (_isJumping && other.gameObject.CompareTag("Ground"))
             {
@@ -198,7 +198,7 @@ namespace Character
         {
             if (CanJump)
             {
-                _rigidbody.AddForce(Vector2.up*JumpForce,ForceMode2D.Impulse);
+                _rigidbody.AddForce(Vector2.up*JumpForce*_rigidbody.mass,ForceMode2D.Impulse);
                 _isJumping = true;
             }
         }
@@ -323,6 +323,10 @@ namespace Character
 
         public void Die()
         {
+            if (CharacterState == ECharacterState.Die)
+            {
+                return;
+            }
             Debug.Log(this.name + "Is Dead");
             CharacterState = ECharacterState.Die;
             CanMove = false;

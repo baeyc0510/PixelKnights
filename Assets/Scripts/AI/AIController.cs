@@ -15,6 +15,18 @@ namespace AI
         private float _destX;
         private float _moveDirection = 0f;
         private GameObject _target;
+
+        private GameObject target
+        {
+            get
+            {
+                if (_target != null && _target.GetComponent<CharacterBase>()?.CharacterState == ECharacterState.Die)
+                {
+                    return null;
+                }
+                return _target;
+            }
+        }
         private float _searchRagne = 2f;
         private Coroutine _updateAICoroutine;
         public float TickRate = 0.1f;
@@ -116,7 +128,7 @@ namespace AI
             {
                 DoAttack();
                 return;
-            }         
+            }
             
             // 일정 확률로 정찰 수행 
             int patrolChance = 10;
@@ -186,12 +198,12 @@ namespace AI
 
         private bool IsCloseToAttack()
         {
-            return _target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            return target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _character.AttackRange;
         }
 
         private void FacingToTarget()
         {
-            if (_target != null)
+            if (target != null)
             {
                 _character.ForwardDirection = _target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
             }

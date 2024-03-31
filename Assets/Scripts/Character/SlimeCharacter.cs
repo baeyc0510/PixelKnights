@@ -22,5 +22,19 @@ namespace Character
                 }
             }
         }
+
+        public override void Jump()
+        {
+            if (CanJump)
+            {
+                _rigidbody.AddForce(Vector2.up*JumpForce*_rigidbody.mass,ForceMode2D.Impulse);
+                _isJumping = true;
+            }
+        }
+
+        protected override void OnCollisionExit2D(Collision2D other)
+        {
+            
+        }
     }
 }
