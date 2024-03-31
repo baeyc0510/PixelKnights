@@ -115,17 +115,17 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16df7c5d8d143a84fa7de92eb405f147
-      internalID: 1429717965
+      spriteID: 9170a6328be44c84db02f398db1c48a9
+      internalID: 427454121
       vertices: []
       indices: 
       edges: []
@@ -134,19 +134,19 @@ TextureImporter:
       name: Slime_Morning_Walk_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 16a8191f8cc99514daeee208556f8872
-      internalID: 1769658505
+      spriteID: 092d700c2933c5f448b07b08068847c6
+      internalID: 556018342
       vertices: []
       indices: 
       edges: []
@@ -155,19 +155,19 @@ TextureImporter:
       name: Slime_Morning_Walk_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 256
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dad0676c26194ed4f8d80cb48be2abc3
-      internalID: 1113931288
+      spriteID: 8b591eab277b5a74d9a29185da32d101
+      internalID: 1403176862
       vertices: []
       indices: 
       edges: []
@@ -176,19 +176,19 @@ TextureImporter:
       name: Slime_Morning_Walk_3
       rect:
         serializedVersion: 2
-        x: 576
+        x: 384
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc3e099e2deeb5644a8b22c52ee6b15d
-      internalID: -335163897
+      spriteID: b13acc084b9fe6848853b462f509577d
+      internalID: 454988516
       vertices: []
       indices: 
       edges: []
@@ -197,19 +197,19 @@ TextureImporter:
       name: Slime_Morning_Walk_4
       rect:
         serializedVersion: 2
-        x: 768
+        x: 512
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d049169f13c1a96489e0450a6f2ec43c
-      internalID: 1646428630
+      spriteID: 1e7dc38b57449744bbf1dd17ccaedee8
+      internalID: -513292437
       vertices: []
       indices: 
       edges: []
@@ -218,19 +218,19 @@ TextureImporter:
       name: Slime_Morning_Walk_5
       rect:
         serializedVersion: 2
-        x: 960
+        x: 640
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0d1541bf78122484ca468621761b9baf
-      internalID: -1361403204
+      spriteID: c0c027099e947ed47aee54c5bb949270
+      internalID: 979802213
       vertices: []
       indices: 
       edges: []
@@ -239,19 +239,19 @@ TextureImporter:
       name: Slime_Morning_Walk_6
       rect:
         serializedVersion: 2
-        x: 1152
+        x: 768
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7e3936bb2da1db546b3d0437ae47c053
-      internalID: -689422355
+      spriteID: da03fb7059e85fd4aa9bd1ad79ef722b
+      internalID: 195707737
       vertices: []
       indices: 
       edges: []
@@ -260,19 +260,19 @@ TextureImporter:
       name: Slime_Morning_Walk_7
       rect:
         serializedVersion: 2
-        x: 1344
+        x: 896
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ea768f1876292de428e141e86de5073d
-      internalID: 1277404069
+      spriteID: 408b29b0ff6da1c4f82eab18e33c88b4
+      internalID: 347988094
       vertices: []
       indices: 
       edges: []
@@ -281,19 +281,19 @@ TextureImporter:
       name: Slime_Morning_Walk_8
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 1024
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 38ab9386e96a227419c9f163dc7b1ac0
-      internalID: -414312663
+      spriteID: da2bd4bc16e303842b9716812b69fc5e
+      internalID: 1039943104
       vertices: []
       indices: 
       edges: []
@@ -302,19 +302,19 @@ TextureImporter:
       name: Slime_Morning_Walk_9
       rect:
         serializedVersion: 2
-        x: 1728
+        x: 1152
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c5cf92e94cb56f44b997b5c082701df3
-      internalID: 510276895
+      spriteID: d26aa0a65888c5248961db1116950e1f
+      internalID: 1974843925
       vertices: []
       indices: 
       edges: []
@@ -323,19 +323,19 @@ TextureImporter:
       name: Slime_Morning_Walk_10
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 1280
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e9da54e762763645a314e548ac9abc7
-      internalID: 672190306
+      spriteID: f3926b809e078b844b9649232baf1513
+      internalID: -1902489508
       vertices: []
       indices: 
       edges: []
@@ -344,19 +344,19 @@ TextureImporter:
       name: Slime_Morning_Walk_11
       rect:
         serializedVersion: 2
-        x: 2112
+        x: 1408
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cfbbaaa6eb59b2f4e9f111daf62538ff
-      internalID: -1415690453
+      spriteID: 06e75a8527e11084693f95c8ae5d37e3
+      internalID: -1135472090
       vertices: []
       indices: 
       edges: []
@@ -372,18 +372,18 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Slime_Morning_Walk_0: 1429717965
-      Slime_Morning_Walk_1: 1769658505
-      Slime_Morning_Walk_10: 672190306
-      Slime_Morning_Walk_11: -1415690453
-      Slime_Morning_Walk_2: 1113931288
-      Slime_Morning_Walk_3: -335163897
-      Slime_Morning_Walk_4: 1646428630
-      Slime_Morning_Walk_5: -1361403204
-      Slime_Morning_Walk_6: -689422355
-      Slime_Morning_Walk_7: 1277404069
-      Slime_Morning_Walk_8: -414312663
-      Slime_Morning_Walk_9: 510276895
+      Slime_Morning_Walk_0: 427454121
+      Slime_Morning_Walk_1: 556018342
+      Slime_Morning_Walk_10: -1902489508
+      Slime_Morning_Walk_11: -1135472090
+      Slime_Morning_Walk_2: 1403176862
+      Slime_Morning_Walk_3: 454988516
+      Slime_Morning_Walk_4: -513292437
+      Slime_Morning_Walk_5: 979802213
+      Slime_Morning_Walk_6: 195707737
+      Slime_Morning_Walk_7: 347988094
+      Slime_Morning_Walk_8: 1039943104
+      Slime_Morning_Walk_9: 1974843925
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

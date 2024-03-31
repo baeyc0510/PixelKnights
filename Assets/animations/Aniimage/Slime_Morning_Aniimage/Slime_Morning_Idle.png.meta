@@ -115,17 +115,17 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bfba0cf179f9ba740bdbc4dfd884c4e0
-      internalID: -1179761579
+      spriteID: 89d817b684a4f68468f113f237a0e285
+      internalID: 41939277
       vertices: []
       indices: 
       edges: []
@@ -134,19 +134,19 @@ TextureImporter:
       name: Slime_Morning_Idle_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 128
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e62e06344c5a0e146a987538e25b0b5d
-      internalID: -1999360206
+      spriteID: b71a78a998a4b4944b0722418e9ed2f7
+      internalID: -939600278
       vertices: []
       indices: 
       edges: []
@@ -155,19 +155,19 @@ TextureImporter:
       name: Slime_Morning_Idle_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 256
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6815e25cf8c0fe64b990f2cba18626c6
-      internalID: -577468860
+      spriteID: 94a6761a3b696e449b9d0909c1b8c5ef
+      internalID: 596780695
       vertices: []
       indices: 
       edges: []
@@ -176,19 +176,19 @@ TextureImporter:
       name: Slime_Morning_Idle_3
       rect:
         serializedVersion: 2
-        x: 576
+        x: 384
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0155400df96ecf847ae57bb6a0d93074
-      internalID: 629056478
+      spriteID: 8ca0808ef75b04e4696042dfe9c13e58
+      internalID: 231590471
       vertices: []
       indices: 
       edges: []
@@ -197,19 +197,19 @@ TextureImporter:
       name: Slime_Morning_Idle_4
       rect:
         serializedVersion: 2
-        x: 768
+        x: 512
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 014ce051d748fa44ba872f59ed4b1814
-      internalID: -1056059740
+      spriteID: deab64d9d5784b0468a379113c88d180
+      internalID: -690566503
       vertices: []
       indices: 
       edges: []
@@ -218,19 +218,19 @@ TextureImporter:
       name: Slime_Morning_Idle_5
       rect:
         serializedVersion: 2
-        x: 960
+        x: 640
         y: 0
-        width: 192
-        height: 192
-      alignment: 2
-      pivot: {x: 0.5, y: 1}
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 49a42722c598ee5478bae9668ed732e8
-      internalID: 304511515
+      spriteID: 65e1a28609710bf43a11ecd6176df097
+      internalID: -444372448
       vertices: []
       indices: 
       edges: []
@@ -246,12 +246,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Slime_Morning_Idle_0: -1179761579
-      Slime_Morning_Idle_1: -1999360206
-      Slime_Morning_Idle_2: -577468860
-      Slime_Morning_Idle_3: 629056478
-      Slime_Morning_Idle_4: -1056059740
-      Slime_Morning_Idle_5: 304511515
+      Slime_Morning_Idle_0: 41939277
+      Slime_Morning_Idle_1: -939600278
+      Slime_Morning_Idle_2: 596780695
+      Slime_Morning_Idle_3: 231590471
+      Slime_Morning_Idle_4: -690566503
+      Slime_Morning_Idle_5: -444372448
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
