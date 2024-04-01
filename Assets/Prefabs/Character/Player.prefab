@@ -206,10 +206,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 487274fe7677c8c4395ca80b7ce20a36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CanMove: 0
+  CanMove: 1
   WalkSpeed: 100
   JumpForce: 5
-  IsGrounded: 0
   AttackDelay: 0
   AttackRange: 1
   AttackPower: 10

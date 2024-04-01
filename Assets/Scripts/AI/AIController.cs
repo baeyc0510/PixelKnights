@@ -22,12 +22,12 @@ namespace AI
             {
                 if (_target != null && _target.GetComponent<CharacterBase>()?.CharacterState == ECharacterState.Die)
                 {
-                    return null;
+                    _target = null;
                 }
                 return _target;
             }
         }
-        private float _searchRagne = 2f;
+        public float SearchRange = 2f;
         private Coroutine _updateAICoroutine;
         public float TickRate = 0.1f;
         private bool _canTick = false;
@@ -123,6 +123,14 @@ namespace AI
         #region Behavior
         protected virtual void DoIdle()
         {
+            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
+            if (target != null && Mathf.Abs(target.transform.position.x - transform.position.x) <= SearchRange)
+            {
+                _destX = target.transform.position.x;
+                _character.CharacterState = ECharacterState.Walk;
+                return;
+            }
+
             // 플레이어가 공격 범위 안에 있을 경우 공격 수행
             if (IsCloseToAttack())
             {
@@ -144,15 +152,7 @@ namespace AI
                 _destX = randPos;
                 _character.CharacterState = ECharacterState.Walk;
                 return;
-            }
-            
-            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
-            if (_target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _searchRagne)
-            {
-                _destX = _target.transform.position.x;
-                _character.CharacterState = ECharacterState.Walk;
-                return;
-            }
+            }     
         }
 
         protected virtual void DoMove()
@@ -163,12 +163,12 @@ namespace AI
             {
                 _moveDirection = 1f;
             }
-            else if (destRange < 0)  // 타겟이 왼쪽에 있을 경우
+            else if(destRange < 0) // 타겟이 왼쪽에 있을 경우
             {
                 _moveDirection = -1f;
             }
             
-            // 타겟을 바라보도록 방향 조정
+            // 이동 방향을 바라보도록 방향 조정
             if (_moveDirection * _character.ForwardDirection < 0)
             {
                 _character.ForwardDirection = _moveDirection;
@@ -181,7 +181,6 @@ namespace AI
                 return;
             }
             
-            // 
             if (Mathf.Abs(_destX - transform.position.x) < 0.1)
             {
                 _moveDirection = 0f;
@@ -196,12 +195,12 @@ namespace AI
         }
         #endregion
 
-        private bool IsCloseToAttack()
+        protected bool IsCloseToAttack()
         {
             return target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _character.AttackRange;
         }
 
-        private void FacingToTarget()
+        protected void FacingToTarget()
         {
             if (target != null)
             {
