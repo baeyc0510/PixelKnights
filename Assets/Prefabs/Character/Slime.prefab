@@ -153,6 +153,7 @@ MonoBehaviour:
   SearchRange: 3.5
   TickRate: 0.1
   AttackDelay: 1
+  _goldUIPrefab: {fileID: 5013997552930973314, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!114 &2961251752944162056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,8 +173,9 @@ MonoBehaviour:
   AttackRange: 0.5
   AttackPower: 10
   MaxHealth: 100
-  KnockbackForce: 1
+  KnockbackForce: 2
   FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
+  DropGoldAmount: 50
 --- !u!61 &2033776356032609832
 BoxCollider2D:
   m_ObjectHideFlags: 0

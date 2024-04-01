@@ -8,7 +8,7 @@ namespace UI
         private TMP_Text _floatingText = null;
         private Animator _textAnimator = null;
         private MeshRenderer _meshRenderer = null;
-        private float animLength = 0f;
+        private RectTransform _rectTransform = null;
         private void Awake()
         {
             _floatingText = GetComponent<TMP_Text>();
@@ -18,15 +18,20 @@ namespace UI
         
             _textAnimator = GetComponent<Animator>();
             _textAnimator.enabled = false;
+            
 
-            animLength = GameplayLibrary.GetAnimLength(_textAnimator, "FloatingTextAnim");
+            _rectTransform = GetComponent<RectTransform>();
+            
         }
         
-        public void SetTextAndPlay(string text)
+        public void SetTextAndPlay(string text, string animationName = "FloatingTextAnim")
         {
             SetText(text);
             _meshRenderer.enabled = true;
             _textAnimator.enabled = true;
+            
+            _textAnimator.Play(animationName);
+            float animLength = GameplayLibrary.GetAnimLength(_textAnimator, animationName);
             Destroy(gameObject,animLength);
         }
     
@@ -35,5 +40,9 @@ namespace UI
             _floatingText.text = text;
         }
         
+        public void SetColor(Color newColor)
+        {
+            _floatingText.faceColor = newColor;
+        }
     }
 }

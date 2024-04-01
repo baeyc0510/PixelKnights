@@ -212,7 +212,7 @@ MonoBehaviour:
   JumpForce: 5
   AttackDelay: 0
   AttackRange: 1
-  AttackPower: 10
+  AttackPower: 30
   MaxHealth: 100
   KnockbackForce: 1
   FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}

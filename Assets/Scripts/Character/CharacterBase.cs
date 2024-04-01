@@ -57,7 +57,6 @@ namespace Character
                 }
             }
         }
-
         
         // Physics
         protected Rigidbody2D characterRigidbody;
@@ -65,7 +64,7 @@ namespace Character
 
         // State
         private ECharacterState _characterState = ECharacterState.None;
-        public ECharacterState CharacterState
+        public virtual ECharacterState CharacterState
         {
             get
             {
@@ -80,6 +79,31 @@ namespace Character
                 }
             }
         }
+        // 현재 CharacterState에 따른 애니메이션 재생
+        protected virtual void UpdateState()
+        {
+            switch (CharacterState)
+            {
+                case ECharacterState.Idle :
+                    CharacterAnimator.Play("Idle");
+                    break;
+                case ECharacterState.Attack :
+                    CharacterAnimator.Play("Attack1");
+                    break;
+                case ECharacterState.Walk :
+                    CharacterAnimator.Play("Walk");
+                    break;
+                case ECharacterState.Jump :
+                    CharacterAnimator.Play("Jump");
+                    break;
+                case ECharacterState.Hurt :
+                    CharacterAnimator.Play("Hurt");
+                    break;
+                case ECharacterState.Die :
+                    CharacterAnimator.Play("Die");
+                    break;
+            }
+        }
         
         // Meta
         protected LayerMask _groundLayer;
@@ -87,6 +111,7 @@ namespace Character
         protected LayerMask _creatureLayer;
         protected bool _flipped = false;
 
+        
         protected virtual void Awake()
         {
             CharacterSprite = GetComponent<SpriteRenderer>();
@@ -147,31 +172,7 @@ namespace Character
             return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, _groundLayer);
         }
         
-        // 현재 CharacterState에 따른 애니메이션 재생
-        protected virtual void UpdateState()
-        {
-            switch (CharacterState)
-            {
-                case ECharacterState.Idle :
-                    CharacterAnimator.Play("Idle");
-                    break;
-                case ECharacterState.Attack :
-                    CharacterAnimator.Play("Attack1");
-                    break;
-                case ECharacterState.Walk :
-                    CharacterAnimator.Play("Walk");
-                    break;
-                case ECharacterState.Jump :
-                    CharacterAnimator.Play("Jump");
-                    break;
-                case ECharacterState.Hurt :
-                    CharacterAnimator.Play("Hurt");
-                    break;
-                case ECharacterState.Die :
-                    CharacterAnimator.Play("Die");
-                    break;
-            }
-        }
+     
         
         // direction 값에 따른 캐릭터 이동
         public virtual void UpdateMove(float direction)
@@ -289,8 +290,8 @@ namespace Character
                {
                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(gameObject, AttackPower);
                    
-                   GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-                   floatingText.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
+                   GameObject go = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                   go.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());
                }
            }
         }
@@ -315,21 +316,24 @@ namespace Character
             }
         }
         
+        // 데미지를 "입는" 함수
         public virtual void TakeDamage(GameObject sourceObject, float incomingDamage)
         {
             CurrentHealth = CurrentHealth - incomingDamage;
 
-            float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f; 
+            float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+            characterRigidbody.velocity = Vector2.zero;
             characterRigidbody.AddForce(new Vector2(knockbackDirection,1f) *KnockbackForce * characterRigidbody.mass,ForceMode2D.Impulse);
 
             if(CurrentHealth > 0)
             {
                 // Hurt 애니메이션 재생
+                CharacterState = ECharacterState.Hurt;
                 WaitAndReturnToState(GetAnimationLength("Hurt"), ECharacterState.Idle);
             }
         }
 
-        public void Die()
+        public virtual void Die()
         {
             if (CharacterState == ECharacterState.Die)
             {

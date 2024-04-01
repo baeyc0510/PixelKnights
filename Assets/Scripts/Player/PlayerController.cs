@@ -1,5 +1,7 @@
 using System;
 using Character;
+using Inventory;
+using TMPro;
 using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,7 +11,7 @@ namespace Player
     public class PlayerController : MonoBehaviour
     {
         private DefaultInputs _input = null;
-        private CharacterBase _character = null;
+        private PlayerBase _character = null;
         private float _moveDirection = 0f;
         private bool _isMoving = false;
                 
@@ -19,7 +21,7 @@ namespace Player
         private void Awake()
         {
             _input = new DefaultInputs();
-            _character = GetComponent<CharacterBase>();
+            _character = GetComponent<PlayerBase>();
         }
         private void OnEnable()
         {
@@ -110,6 +112,8 @@ namespace Player
         private void Start()
         {
             GameObject hud = GameObject.Find("HUD");
+            
+            // 체력 UI 바인딩
             Transform healthBarTransform = hud.transform.Find("Vital/HealthBar");
             UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
 
@@ -120,6 +124,18 @@ namespace Player
 
             healthBar.currentValue = _character.CurrentHealth;
             healthBar.maxValue = _character.MaxHealth;
+
+            // 골드 UI 바인딩
+            Transform goldTransform = hud.transform.Find("Gold");
+            TMP_Text goldText = goldTransform.GetComponent<TMP_Text>();
+            
+            InventoryComponent inventory = _character.GetInventory();
+            
+            goldText.SetText("GOLD : "+ inventory.Gold);
+            inventory.OnGoldChanged += (oldValue, newValue) =>
+            {
+                goldText.SetText("GOLD : " + newValue);
+            };
         }
     }
 }

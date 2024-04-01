@@ -1,8 +1,10 @@
+using Inventory;
 using UnityEngine;
 
 namespace Character
 {
-    public class Knight : CharacterBase
+    public class Knight : PlayerBase
     {
+
     }
 }

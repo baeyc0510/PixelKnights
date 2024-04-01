@@ -1,6 +1,9 @@
 using System;
 using System.Collections;
 using Character;
+using Interaction;
+using Inventory;
+using UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -105,6 +108,9 @@ namespace AI
                     case ECharacterState.Attack :
                         DoAttack();
                         break;
+                    case ECharacterState.Die :
+                        DoDie();
+                        break;
                     default:
                         break;
                 }
@@ -193,6 +199,38 @@ namespace AI
             FacingToTarget();
             _character.PlayAttack();
         }
+
+        [SerializeField]
+        private GameObject _goldUIPrefab = null;
+        protected virtual void DoDie()
+        {
+            // 캐릭터 사망시 플레이어에게 골드 지급
+            if (target != null)
+            {
+                CharacterBase targetCharacter = target.GetComponent<CharacterBase>();
+                
+                if (targetCharacter is IInventoryInterface inventoryInterface)
+                {
+                    InventoryComponent inventory = inventoryInterface.GetInventory();
+
+                    if (_character is IEnemyInterface enemyInterface)
+                    {
+                        int droppedGold = enemyInterface.GetDropGold();
+                        inventory.Gold += droppedGold;
+                        if (_goldUIPrefab != null)
+                        {
+                            GameObject go = GameObject.Instantiate(_goldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
+                            UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
+                            floatingText.SetTextAndPlay("+"+droppedGold.ToString().ToString(),"DropGoldAnim");
+
+                        }
+                    }
+                }
+            }
+
+            CanTick = false;
+        }
+        
         #endregion
 
         protected bool IsCloseToAttack()

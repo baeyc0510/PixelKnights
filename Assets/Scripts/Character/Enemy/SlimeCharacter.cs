@@ -1,10 +1,38 @@
+using Interaction;
 using UI;
 using UnityEngine;
 
 namespace Character
 {
-    public class SlimeCharacter : CharacterBase
+    public class SlimeCharacter : EnemyBase
     {
+        public override ECharacterState CharacterState 
+        {  
+            get
+            {
+                return base.CharacterState;
+            }
+            set
+            {
+                if (value == ECharacterState.Jump)
+                {
+                    return;
+                }
+                // 피격 애니메이션 중에는 움직임 비활성화
+                if (value == ECharacterState.Hurt)
+                {
+                    CanMove = false;
+                }
+                else
+                {
+                    CanMove = true;
+                }
+
+                base.CharacterState = value;
+            }
+            
+        }
+
         public override void Attack()
         {
             // 공격 판정
@@ -34,7 +62,7 @@ namespace Character
 
         protected override void OnCollisionExit2D(Collision2D other)
         {
-            
+            return;
         }
     }
 }
