@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 310f8bfb25a9b82488ce97737c475254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UIInputConfig: {fileID: 11400000, guid: 8e2502f76a7b46c47bed5f3396cd976f, type: 2}
 --- !u!61 &5561757070749885981
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -4,19 +4,35 @@ using UnityEngine;
 
 public static class GameplayLibrary
 {
-    public static float GetAnimLength(GameObject inObject, string animationName)
+    // 애니메이션 이름에 해당하는 클립의 길이를 관한
+    public static float GetAnimLength(Animator animator, string animationName)
     {
-        Animator animator = inObject.GetComponentInChildren<Animator>();
-        
-        // 애니메이션 클립 길이를 반환
-        RuntimeAnimatorController ac = animator.runtimeAnimatorController;
-        foreach (AnimationClip clip in ac.animationClips)
+        if (animator != null)
         {
-            if (clip.name == animationName)
+            // 애니메이션 클립 길이를 반환
+            RuntimeAnimatorController ac = animator.runtimeAnimatorController;
+            foreach (AnimationClip clip in ac.animationClips)
             {
-                return clip.length;
-            }
+                if (clip.name == animationName)
+                {
+                    return clip.length;
+                }
+            }    
         }
         return 0;
+    }
+    
+    // 애니메이션이 재생중인지를 애니메이션 이름을 통해 확인하여 반환
+    public static bool IsAnimPlaying(Animator animator, string animationName)
+    {
+        if (animator != null)
+        {
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            return stateInfo.IsName(animationName);    
+        }
+        
+        return false;
+        //int animationHash = Animator.StringToHash("Base Layer." + animationName);
+        //return stateInfo.shortNameHash == animationHash;
     }
 }

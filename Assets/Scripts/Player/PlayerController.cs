@@ -12,6 +12,10 @@ namespace Player
         private CharacterBase _character = null;
         private float _moveDirection = 0f;
         private bool _isMoving = false;
+                
+        // UI
+        public UI_InputConfig UIInputConfig = null;
+
         private void Awake()
         {
             _input = new DefaultInputs();
@@ -25,12 +29,40 @@ namespace Player
             _input.DefaultContext.Move.canceled += StopMove;
             _input.DefaultContext.Attack.performed += OnAttack;
             _input.DefaultContext.Jump.performed += OnJump;
-        }
 
+            BindUIInputs();
+        }
+        private void BindUIInputs()
+        {
+            // Bind UI Inputs
+            if (UIInputConfig != null)
+            {
+                foreach (var uiInputInfo in UIInputConfig.InputUIMap)
+                {
+                    InputAction action = _input.FindAction(uiInputInfo.ActionName);
+                    if (action != null && uiInputInfo.UIPrefab != null)
+                    {
+                        string uiName = uiInputInfo.UIPrefab.name;
+                        
+                        action.performed += (context) =>
+                        {
+                            if(!Managers.UI.IsInScene(uiName))
+                            {
+                                Managers.UI.ShowUI(uiInputInfo.UIPrefab);
+                            }
+                            else
+                            {
+                                Managers.UI.CloseUI(uiName);
+                            }
+                        };
+                    }
+                }
+            }
+        }
         private void OnDisable()
         {
             _input.Disable();
-            _input.DefaultContext.Move.performed -= OnMove;
+            //_input.DefaultContext.Move.performed -= OnMove;
             _character.CanMove = false;
         }
         

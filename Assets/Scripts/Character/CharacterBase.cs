@@ -18,22 +18,23 @@ namespace Character
     public class CharacterBase : MonoBehaviour
     {
         // Appearance
-        protected SpriteRenderer sprite { get; private set; }
-        protected Animator animator{ get; private set; }
+        public SpriteRenderer CharacterSprite { get; private set; }
+        public Animator CharacterAnimator{ get; private set; }
         
         // Movement
         [HideInInspector]
         public bool CanMove = true;
         public float WalkSpeed = 50.0f;
         public float JumpForce = 5.0f;
-        protected bool _isJumping = false;
-        protected float _forwardDirection = 1f;
+        
+        protected bool isJumping = false;
+        protected float forwardDirection = 1f;
         
         public float ForwardDirection
         {
             get
             {
-                return _forwardDirection;
+                return forwardDirection;
             }
             set
             {
@@ -44,23 +45,23 @@ namespace Character
                     return;
                 }
 
-                _forwardDirection = value;
+                forwardDirection = value;
             
                 if (value > 0f)
                 {
-                    sprite.flipX = _flipped;
+                    CharacterSprite.flipX = _flipped;
                 }
                 else if (value < 0f)
                 {
-                    sprite.flipX = !_flipped;
+                    CharacterSprite.flipX = !_flipped;
                 }
             }
         }
 
         
         // Physics
-        protected Rigidbody2D _rigidbody;
-        protected BoxCollider2D _collider;
+        protected Rigidbody2D characterRigidbody;
+        protected BoxCollider2D characterCollider;
 
         // State
         private ECharacterState _characterState = ECharacterState.None;
@@ -85,13 +86,14 @@ namespace Character
         public bool IsGrounded { get; private set; } = false;
         protected LayerMask _creatureLayer;
         protected bool _flipped = false;
+
         protected virtual void Awake()
         {
-            sprite = GetComponent<SpriteRenderer>();
-            animator = GetComponent<Animator>();
+            CharacterSprite = GetComponent<SpriteRenderer>();
+            CharacterAnimator = GetComponent<Animator>();
 
-            _rigidbody = GetComponent<Rigidbody2D>();
-            _collider = GetComponent<BoxCollider2D>();
+            characterRigidbody = GetComponent<Rigidbody2D>();
+            characterCollider = GetComponent<BoxCollider2D>();
 
             int groundIndex = LayerMask.NameToLayer("Ground");
             _groundLayer = 1 << groundIndex;
@@ -99,7 +101,9 @@ namespace Character
             int creatureIndex = LayerMask.NameToLayer("Creature");
             _creatureLayer = 1 << creatureIndex;
 
-            _flipped = sprite.flipX;
+            _flipped = CharacterSprite.flipX;
+            
+
         }
 
         protected virtual void Start()
@@ -115,11 +119,11 @@ namespace Character
         {
             if (other.gameObject.CompareTag("Ground"))
             {
-                if (_isJumping)
+                if (isJumping)
                 {
-                    _isJumping = false;
+                    isJumping = false;
                 }
-                if (IsAnimPlaying("Jump"))
+                if (GameplayLibrary.IsAnimPlaying(CharacterAnimator, "Jump"))
                 {
                     CharacterState = ECharacterState.Idle;
                 }
@@ -128,7 +132,7 @@ namespace Character
 
         protected virtual void OnCollisionExit2D(Collision2D other)
         {
-            if (_isJumping && other.gameObject.CompareTag("Ground"))
+            if (isJumping && other.gameObject.CompareTag("Ground"))
             {
                 CharacterState = ECharacterState.Jump;
             }
@@ -138,9 +142,9 @@ namespace Character
         protected bool CheckIsGround()
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
-            Vector2 colliderBottomCenter = new Vector2(_collider.bounds.center.x, _collider.bounds.min.y);
+            Vector2 characterColliderBottomCenter = new Vector2(characterCollider.bounds.center.x, characterCollider.bounds.min.y);
             // OverlapCircle을 사용하여 지면 체크
-            return Physics2D.OverlapCircle(colliderBottomCenter, 0.1f, _groundLayer);
+            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, _groundLayer);
         }
         
         // 현재 CharacterState에 따른 애니메이션 재생
@@ -149,22 +153,22 @@ namespace Character
             switch (CharacterState)
             {
                 case ECharacterState.Idle :
-                    animator.Play("Idle");
+                    CharacterAnimator.Play("Idle");
                     break;
                 case ECharacterState.Attack :
-                    animator.Play("Attack1");
+                    CharacterAnimator.Play("Attack1");
                     break;
                 case ECharacterState.Walk :
-                    animator.Play("Walk");
+                    CharacterAnimator.Play("Walk");
                     break;
                 case ECharacterState.Jump :
-                    animator.Play("Jump");
+                    CharacterAnimator.Play("Jump");
                     break;
                 case ECharacterState.Hurt :
-                    animator.Play("Hurt");
+                    CharacterAnimator.Play("Hurt");
                     break;
                 case ECharacterState.Die :
-                    animator.Play("Die");
+                    CharacterAnimator.Play("Die");
                     break;
             }
         }
@@ -180,7 +184,7 @@ namespace Character
             //rigidbody의 물리 계산이므로 FixedDeltaTime 사용
             if (!Mathf.Approximately(direction, 0f))
             {
-                _rigidbody.velocity = new Vector2(direction * WalkSpeed * Time.fixedDeltaTime, _rigidbody.velocity.y);
+                characterRigidbody.velocity = new Vector2(direction * WalkSpeed * Time.fixedDeltaTime, characterRigidbody.velocity.y);
             }
         }
 
@@ -196,8 +200,8 @@ namespace Character
         {
             if (CanJump)
             {
-                _rigidbody.AddForce(Vector2.up * JumpForce * _rigidbody.mass, ForceMode2D.Impulse);
-                _isJumping = true;
+                characterRigidbody.AddForce(Vector2.up * JumpForce * characterRigidbody.mass, ForceMode2D.Impulse);
+                isJumping = true;
             }
         }
 
@@ -248,25 +252,9 @@ namespace Character
         // animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
         public float GetAnimationLength(string animationName)
         {
-            // 애니메이션 클립 길이를 반환
-            RuntimeAnimatorController ac = animator.runtimeAnimatorController;
-            foreach (AnimationClip clip in ac.animationClips)
-            {
-                if (clip.name == animationName)
-                {
-                    return clip.length;
-                }
-            }
-            return 0;
+            return GameplayLibrary.GetAnimLength(CharacterAnimator, animationName);
         }
-
-        public bool IsAnimPlaying(string animationName)
-        {
-            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            return stateInfo.IsName(animationName);
-            //int animationHash = Animator.StringToHash("Base Layer." + animationName);
-            //return stateInfo.shortNameHash == animationHash;
-        }
+     
         #region Temp
         // AbilitySystem 추가시 삭제
         
@@ -332,7 +320,7 @@ namespace Character
             CurrentHealth = CurrentHealth - incomingDamage;
 
             float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f; 
-            _rigidbody.AddForce(new Vector2(knockbackDirection,1f) *KnockbackForce * _rigidbody.mass,ForceMode2D.Impulse);
+            characterRigidbody.AddForce(new Vector2(knockbackDirection,1f) *KnockbackForce * characterRigidbody.mass,ForceMode2D.Impulse);
 
             if(CurrentHealth > 0)
             {

@@ -27,8 +27,8 @@ namespace Character
         {
             if (CanJump)
             {
-                _rigidbody.AddForce(Vector2.up*JumpForce*_rigidbody.mass,ForceMode2D.Impulse);
-                _isJumping = true;
+                characterRigidbody.AddForce(Vector2.up*JumpForce*characterRigidbody.mass,ForceMode2D.Impulse);
+                isJumping = true;
             }
         }
 

@@ -19,7 +19,7 @@ namespace UI
             _textAnimator = GetComponent<Animator>();
             _textAnimator.enabled = false;
 
-            animLength = GameplayLibrary.GetAnimLength(gameObject, "FloatingTextAnim");
+            animLength = GameplayLibrary.GetAnimLength(_textAnimator, "FloatingTextAnim");
         }
         
         public void SetTextAndPlay(string text)
