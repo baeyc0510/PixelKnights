@@ -124,8 +124,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9170a6328be44c84db02f398db1c48a9
-      internalID: 427454121
+      spriteID: e5f909f660ac73349aba1a5bd1454de7
+      internalID: 551121608
       vertices: []
       indices: 
       edges: []
@@ -145,8 +145,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 092d700c2933c5f448b07b08068847c6
-      internalID: 556018342
+      spriteID: 314250322f462384db3d2bd5fc9ed8c0
+      internalID: 1308543747
       vertices: []
       indices: 
       edges: []
@@ -166,8 +166,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b591eab277b5a74d9a29185da32d101
-      internalID: 1403176862
+      spriteID: eca21a7456f7d77478d085f505c5976d
+      internalID: -290056608
       vertices: []
       indices: 
       edges: []
@@ -187,8 +187,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b13acc084b9fe6848853b462f509577d
-      internalID: 454988516
+      spriteID: 477801abd1b0e2542b6a00ef6e4478fd
+      internalID: 1749176269
       vertices: []
       indices: 
       edges: []
@@ -208,8 +208,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e7dc38b57449744bbf1dd17ccaedee8
-      internalID: -513292437
+      spriteID: 82b3e1839cc14d348bcdf7c5d3e3429f
+      internalID: 326078924
       vertices: []
       indices: 
       edges: []
@@ -229,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c0c027099e947ed47aee54c5bb949270
-      internalID: 979802213
+      spriteID: 0133449d4440c83408fb2ee4655cf699
+      internalID: 2021224546
       vertices: []
       indices: 
       edges: []
@@ -250,8 +250,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da03fb7059e85fd4aa9bd1ad79ef722b
-      internalID: 195707737
+      spriteID: c428c71c97a80d841bc124a038db7d42
+      internalID: -487221869
       vertices: []
       indices: 
       edges: []
@@ -271,8 +271,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 408b29b0ff6da1c4f82eab18e33c88b4
-      internalID: 347988094
+      spriteID: a17cbb92e7dac324d9c51c2dc38f60e9
+      internalID: -1173733487
       vertices: []
       indices: 
       edges: []
@@ -292,8 +292,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da2bd4bc16e303842b9716812b69fc5e
-      internalID: 1039943104
+      spriteID: cd11e7528f1aac54199b2eea221c2982
+      internalID: 1214124275
       vertices: []
       indices: 
       edges: []
@@ -313,50 +313,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d26aa0a65888c5248961db1116950e1f
-      internalID: 1974843925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Slime_Morning_Walk_10
-      rect:
-        serializedVersion: 2
-        x: 1280
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f3926b809e078b844b9649232baf1513
-      internalID: -1902489508
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Slime_Morning_Walk_11
-      rect:
-        serializedVersion: 2
-        x: 1408
-        y: 0
-        width: 128
-        height: 128
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 06e75a8527e11084693f95c8ae5d37e3
-      internalID: -1135472090
+      spriteID: 6cadd818caea4fe42b4abd167cf7346f
+      internalID: -1632291025
       vertices: []
       indices: 
       edges: []
@@ -372,18 +330,16 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Slime_Morning_Walk_0: 427454121
-      Slime_Morning_Walk_1: 556018342
-      Slime_Morning_Walk_10: -1902489508
-      Slime_Morning_Walk_11: -1135472090
-      Slime_Morning_Walk_2: 1403176862
-      Slime_Morning_Walk_3: 454988516
-      Slime_Morning_Walk_4: -513292437
-      Slime_Morning_Walk_5: 979802213
-      Slime_Morning_Walk_6: 195707737
-      Slime_Morning_Walk_7: 347988094
-      Slime_Morning_Walk_8: 1039943104
-      Slime_Morning_Walk_9: 1974843925
+      Slime_Morning_Walk_0: 551121608
+      Slime_Morning_Walk_1: 1308543747
+      Slime_Morning_Walk_2: -290056608
+      Slime_Morning_Walk_3: 1749176269
+      Slime_Morning_Walk_4: 326078924
+      Slime_Morning_Walk_5: 2021224546
+      Slime_Morning_Walk_6: -487221869
+      Slime_Morning_Walk_7: -1173733487
+      Slime_Morning_Walk_8: 1214124275
+      Slime_Morning_Walk_9: -1632291025
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
