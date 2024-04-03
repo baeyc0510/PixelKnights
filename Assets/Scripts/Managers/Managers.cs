@@ -1,3 +1,9 @@
+/*
+ * Class: Managers
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: 여러 매니저 인스턴스를 소유하는 전역 매니저 클래스
+ */
 using UnityEngine;
 
 public class Managers : MonoBehaviour
@@ -6,13 +12,17 @@ public class Managers : MonoBehaviour
     private static Managers _instance;
     public static Managers Instance
     {
-        get { Init();
+        get 
+        { 
+            Init();
             return _instance;
         }
     }
 
     private Manager_UI _uiManager = new Manager_UI();
     private Manager_Object _objManager = new Manager_Object();
+    private GameplayTags _gameplayTagDefs = new GameplayTags();
+    
     
     public static Manager_UI UIManager
     {
@@ -22,6 +32,11 @@ public class Managers : MonoBehaviour
     public static Manager_Object ObjectManager
     {
         get { return Instance?._objManager; }
+    }
+
+    public static GameplayTags GameplayTagDefs
+    {
+        get { return Instance?._gameplayTagDefs; }
     }
     
     public static void Init()

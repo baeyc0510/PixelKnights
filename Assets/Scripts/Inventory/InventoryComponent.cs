@@ -1,4 +1,9 @@
-using UnityEngine;
+/*
+ * Class: InventoryComponent
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: 캐릭터가 소유하는 인벤토리 컴포넌트
+ */
 
 namespace Inventory
 {

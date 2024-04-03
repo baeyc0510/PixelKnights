@@ -1,3 +1,9 @@
+/*
+ * Class: Manager_UI
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: UI 매니저 클래스
+ */
 using System.Collections.Generic;
 using UnityEngine;
 public class Manager_UI

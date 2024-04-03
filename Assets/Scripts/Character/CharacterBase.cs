@@ -1,3 +1,9 @@
+/*
+ * Class: CharacterBase
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 29일 금요일
+ * Description: 모든 캐릭터의 Base 클래스
+ */
 using System;
 using System.Collections;
 using UI;

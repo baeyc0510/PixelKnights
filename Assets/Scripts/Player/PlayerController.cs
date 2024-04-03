@@ -1,3 +1,9 @@
+/*
+ * Class: PlayerController
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 28일 금요일
+ * Description: 플레이어 캐릭터의 조작을 담당하는 클래스
+ */
 using System;
 using Character;
 using Inventory;

@@ -1,4 +1,10 @@
-﻿using System.Collections.Generic;
+﻿/*
+ * Class: Manager_Object
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: 오브젝트의 Spawn과 Despawn, 오브젝트풀을 관리하는 매니저 클래스
+ */
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 

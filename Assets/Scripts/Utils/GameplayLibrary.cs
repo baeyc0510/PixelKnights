@@ -1,3 +1,9 @@
+/*
+ * Class: GameplayLibrary
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 30일 토요일
+ * Description: Gameplay 관련 유틸 함수 라이브러리
+ */
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

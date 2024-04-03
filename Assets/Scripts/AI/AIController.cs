@@ -1,3 +1,9 @@
+/*
+ * Class: AIController
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 29일 금요일
+ * Description: 적대 캐릭터의 기본 AI 컨트롤러
+ */
 using System;
 using System.Collections;
 using Character;

@@ -1,3 +1,9 @@
+/*
+ * Class: EnemyBase
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 29일 금요일
+ * Description: 모든 적대 캐릭터의 Base 클래스
+ */
 using Interaction;
 
 namespace Character

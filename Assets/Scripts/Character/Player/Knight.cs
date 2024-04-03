@@ -1,3 +1,9 @@
+/*
+ * Class: Knight
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 29일 금요일
+ * Description: 기사(Knight) 캐릭터 클래스
+ */
 using Inventory;
 using UnityEngine;
 

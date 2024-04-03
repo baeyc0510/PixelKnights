@@ -1,3 +1,9 @@
+/*
+ * Class: UI_FloatingText
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 30일 일요일
+ * Description: 데미지 표시 등 플로팅 애니메이션이 적용된 UI 클래스
+ */
 using TMPro;
 using UnityEngine;
 
