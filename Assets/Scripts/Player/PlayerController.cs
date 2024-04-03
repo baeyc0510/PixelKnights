@@ -48,13 +48,13 @@ namespace Player
                         
                         action.performed += (context) =>
                         {
-                            if(!Managers.UI.IsInScene(uiName))
+                            if(!Managers.UIManager.IsInScene(uiName))
                             {
-                                Managers.UI.ShowUI(uiInputInfo.UIPrefab);
+                                Managers.UIManager.ShowUI(uiInputInfo.UIPrefab);
                             }
                             else
                             {
-                                Managers.UI.CloseUI(uiName);
+                                Managers.UIManager.CloseUI(uiName);
                             }
                         };
                     }

@@ -11,11 +11,17 @@ public class Managers : MonoBehaviour
         }
     }
 
-    private UIManager _uiManager = new UIManager();
-
-    public static UIManager UI
+    private Manager_UI _uiManager = new Manager_UI();
+    private Manager_Object _objManager = new Manager_Object();
+    
+    public static Manager_UI UIManager
     {
         get { return Instance?._uiManager; }
+    }
+
+    public static Manager_Object ObjectManager
+    {
+        get { return Instance?._objManager; }
     }
     
     public static void Init()

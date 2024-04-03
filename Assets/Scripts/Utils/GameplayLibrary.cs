@@ -35,4 +35,32 @@ public static class GameplayLibrary
         //int animationHash = Animator.StringToHash("Base Layer." + animationName);
         //return stateInfo.shortNameHash == animationHash;
     }
+
+    // ~ Begin Object Manager Interface
+    public static void Destroy(GameObject go)
+    {
+        Managers.ObjectManager.DestroyObject(go);
+    }
+
+    public static T Spawn<T>(Vector3 position) where T : ObjectBase
+    {
+        return Managers.ObjectManager.Spawn<T>(position);
+    }
+
+    public static GameObject Spawn(GameObject prefab, Vector3 position)
+    {
+        return Managers.ObjectManager.Spawn(prefab, position);
+    }
+
+    public static List<GameObject> GetObjectsByTag(string tagToFind)
+    {
+        return Managers.ObjectManager.GetObjectsByTag(tagToFind);
+    }
+
+    public static List<T> GetObjectsByTag<T>(string tagToFind)
+    {
+        return Managers.ObjectManager.GetObjectsByTag<T>(tagToFind);
+    }
+    
+    // ~ End Object Manager Interface
 }
