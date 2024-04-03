@@ -23,7 +23,7 @@ namespace Character
         {
             get
             {
-                if (IsGrounded || !IsGrounded && _jumpStack < 2)
+                if (_jumpStack < 2 && CharacterState != ECharacterState.Die)
                 {
                     return true;
                 }
@@ -32,7 +32,7 @@ namespace Character
         }
         public override void Jump()
         {
-            if (_jumpStack < 2)
+            if (CanJump)
             {
                 if (!IsGrounded)
                 {
