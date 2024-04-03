@@ -97,6 +97,7 @@ namespace AI
         {
             while (true)
             {
+                Debug.Log(_character.CharacterState.ToString());
                 switch (_character.CharacterState)
                 {
                     case ECharacterState.Idle :

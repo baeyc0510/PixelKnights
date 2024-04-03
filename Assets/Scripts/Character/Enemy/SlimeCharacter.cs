@@ -16,6 +16,7 @@ namespace Character
             {
                 if (value == ECharacterState.Jump)
                 {
+                    base.CharacterState = ECharacterState.Idle;
                     return;
                 }
                 // 피격 애니메이션 중에는 움직임 비활성화
@@ -32,7 +33,10 @@ namespace Character
             }
             
         }
-
+        public override void PlayAttack()
+        {
+            base.PlayAttack();
+        }
         public override void Attack()
         {
             // 공격 판정

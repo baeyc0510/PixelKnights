@@ -256,7 +256,6 @@ namespace Character
             return GameplayLibrary.GetAnimLength(CharacterAnimator, animationName);
         }
      
-        #region Temp
         // AbilitySystem 추가시 삭제
         
         public float AttackDelay = 0f;
@@ -267,7 +266,7 @@ namespace Character
         public float KnockbackForce = 1f;
         public GameObject FloatingTextPrefab = null;
 
-        public void PlayAttack()
+        public virtual void PlayAttack()
         {
             // 이미 공격중인 상태이거나 Hurt 재생 중에는 실행하지 않음
             if (CharacterState == ECharacterState.Attack || CharacterState == ECharacterState.Hurt)
@@ -339,7 +338,7 @@ namespace Character
             {
                 return;
             }
-            Debug.Log(this.name + "Is Dead");
+            Debug.Log(this.name + " Is Dead");
 
             if(CachedWaitCoroutine != null)
             { 
@@ -350,6 +349,5 @@ namespace Character
             Destroy(gameObject,3f);
         }
         
-        #endregion Temp
     }
 }

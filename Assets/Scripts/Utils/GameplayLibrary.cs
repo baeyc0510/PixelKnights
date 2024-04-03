@@ -42,7 +42,7 @@ public static class GameplayLibrary
         Managers.ObjectManager.DestroyObject(go);
     }
 
-    public static T Spawn<T>(Vector3 position) where T : ObjectBase
+    public static T Spawn<T>(Vector3 position)
     {
         return Managers.ObjectManager.Spawn<T>(position);
     }

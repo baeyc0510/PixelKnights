@@ -7,7 +7,7 @@ public class Manager_Object
 {
     private Dictionary<string, HashSet<GameObject>> _objects = new Dictionary<string, HashSet<GameObject>>();
 
-    public T Spawn<T>(Vector3 position) where T : ObjectBase
+    public T Spawn<T>(Vector3 position)
     {
         GameObject go = new GameObject(); // TODO: 리소스 매니저를 통해 T로부터 얻은 Key에 해당하는 프리펩을 instanciate
         T instance =  go.GetComponent<T>();

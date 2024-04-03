@@ -1,10 +1,13 @@
 using Inventory;
+using UnityEngine;
 
 namespace Character
 {
     public class PlayerBase : CharacterBase, IInventoryInterface
     {
         private InventoryComponent _inventory = null;
+
+        private int _jumpStack = 0;
         protected override void Awake()
         {
             base.Awake();
@@ -14,6 +17,36 @@ namespace Character
         public InventoryComponent GetInventory()
         {
             return _inventory;
+        }
+
+        public override bool CanJump
+        {
+            get
+            {
+                if (IsGrounded || !IsGrounded && _jumpStack < 2)
+                {
+                    return true;
+                }
+                return false;
+            }
+        }
+        public override void Jump()
+        {
+            if (_jumpStack < 2)
+            {
+                if (!IsGrounded)
+                {
+                    characterRigidbody.velocity = Vector3.zero;
+                }
+                base.Jump();
+                _jumpStack++;
+            } 
+        }
+
+        protected override void OnCollisionEnter2D(Collision2D other)
+        {
+            base.OnCollisionEnter2D(other);
+            _jumpStack = 0;
         }
     }
 }
