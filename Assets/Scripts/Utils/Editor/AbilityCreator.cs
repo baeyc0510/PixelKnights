@@ -1,3 +1,9 @@
+/*
+ * Class: AbilityCreator
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 4일 목요일
+ * Description: 어빌리티 프리팹 생성을 위한 커스텀 에디터 클래스
+ */
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -5,9 +5,11 @@
  * Description: 캐릭터가 소유하는 인벤토리 컴포넌트
  */
 
+using UnityEngine;
+
 namespace Inventory
 {
-    public class InventoryComponent
+    public class InventoryComponent : MonoBehaviour
     {
         private long _gold = 0;
         

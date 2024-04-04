@@ -89,4 +89,22 @@ public class Manager_Object
         
         GameObject.Destroy(go);
     }
+    
+    public GameObject Instantiate(string key, Transform parent = null, bool pooling = false)
+    {
+        GameObject prefab = Managers.AssetManager.Load<GameObject>(key);
+        if (prefab == null)
+        {
+            Debug.LogError($"Failed to load prefab : {key}");
+            return null;
+        }
+
+        // if (pooling)
+        //     return Managers.Pool.Pop(prefab);
+
+        GameObject go = Object.Instantiate(prefab, parent);
+        go.name = prefab.name;
+
+        return go;
+    }
 }

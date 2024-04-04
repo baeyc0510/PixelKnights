@@ -67,6 +67,13 @@ public static class GameplayLibrary
     {
         return Managers.ObjectManager.GetObjectsByTag<T>(tagToFind);
     }
+
+    public static GameObject Instantiate(string key, Transform parent = null, bool pooling = false)
+    {
+        return Managers.ObjectManager.Instantiate(key, parent, pooling);
+    }
     
     // ~ End Object Manager Interface
+    
+  
 }

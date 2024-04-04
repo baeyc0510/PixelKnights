@@ -6,6 +6,7 @@
  */
 using Inventory;
 using UnityEngine;
+using Utils;
 
 namespace Character
 {
@@ -17,7 +18,8 @@ namespace Character
         protected override void Awake()
         {
             base.Awake();
-            _inventory = new InventoryComponent();
+            _inventory = gameObject.AddOrGetComponent<InventoryComponent>();
+            
         }
 
         public InventoryComponent GetInventory()
@@ -25,6 +27,7 @@ namespace Character
             return _inventory;
         }
 
+        // 플레이어 캐릭터는 2단 점프 가능
         public override bool CanJump
         {
             get
@@ -36,6 +39,7 @@ namespace Character
                 return false;
             }
         }
+        
         public override void Jump()
         {
             if (CanJump)

@@ -22,6 +22,7 @@ public class Managers : MonoBehaviour
 
     private Manager_UI _uiManager = new Manager_UI();
     private Manager_Object _objManager = new Manager_Object();
+    private Manager_Asset _assetManager = new Manager_Asset();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
     
@@ -35,11 +36,10 @@ public class Managers : MonoBehaviour
         get { return Instance?._objManager; }
     }
 
-    public static GameplayTags GameplayTagDefs
+    public static Manager_Asset AssetManager
     {
-        get { return Instance?._gameplayTagDefs; }
+        get { return Instance?._assetManager; }
     }
-    
     public static void Init()
     {
         if (_instance == null)

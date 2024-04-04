@@ -11,6 +11,7 @@ namespace AbilitySystem
 {
     public struct AbilitySpec
     {
-        public GameObject AbilityPrefab;
+        public string AbilityName;
+        
     }
 }

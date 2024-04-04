@@ -1,3 +1,11 @@
+/*
+ * Class: AbilityBase
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 4일 목요일
+ * Description: 모든 어빌리티의 Base 클래스
+ */
+
+using System;
 using AbilitySystem;
 using Character;
 using UnityEngine;
@@ -12,6 +20,10 @@ public enum EAbilityInstancingPolicy
 
 public class AbilityBase : MonoBehaviour
 {
+    private static int s_idGenerator = 0;
+    public int InstanceId { get; private set; }
+    public string AbilityName = String.Empty;
+    
     public Sprite icon;
 
     private AbilitySystemComponent _ownerASC;
@@ -40,7 +52,12 @@ public class AbilityBase : MonoBehaviour
     public GameplayTagContainer AbilityTags = new GameplayTagContainer();
     
     public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
-    
+
+    private void Awake()
+    {
+        InstanceId = ++s_idGenerator;
+    }
+
     // ASC와 캐릭터 정보를 저장
     private void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
     {
@@ -110,5 +127,21 @@ public class AbilityBase : MonoBehaviour
     protected virtual void OnCanceledAbility(SceneObject instigator)
     {
         
+    }
+    
+    // Id를 기반으로 GetHashCode 오버라이드
+    public override int GetHashCode()
+    {
+        return InstanceId;
+    }
+
+    // Id를 기반으로 Equals 오버라이드
+    public override bool Equals(object obj)
+    {
+        if (obj is AbilityBase other)
+        {
+            return this.InstanceId == other.InstanceId;
+        }
+        return false;
     }
 }

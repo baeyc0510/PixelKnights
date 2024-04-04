@@ -127,7 +127,7 @@ namespace Utils.GameplayTags
 
         string enumContent = enumInitialContent + enumNames + "}\n";
         string classContent = classInitialContent + tagDefs + @"
-        public GameplayTags()
+        static GameplayTags()
         {
 " + tagsInitializer + enumMapper + @"
         }
