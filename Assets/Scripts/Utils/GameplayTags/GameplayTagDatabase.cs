@@ -9,7 +9,7 @@ using UnityEngine;
 
 
 [CreateAssetMenu(fileName = "GameplayTags", menuName = "AbilitySystem/GameplayTags", order = 0)]
-public class GameplayTagGeneratorBase : ScriptableObject
+public class GameplayTagDatabase : ScriptableObject
 {
     public List<string> Tags = new List<string>();
 }

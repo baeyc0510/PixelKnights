@@ -5,6 +5,7 @@
  * Description: 여러 매니저 인스턴스를 소유하는 전역 매니저 클래스
  */
 using UnityEngine;
+using Utils.GameplayTags;
 
 public class Managers : MonoBehaviour
 {

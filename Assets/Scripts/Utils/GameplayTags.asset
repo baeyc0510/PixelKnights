@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: GameplayTags
   m_EditorClassIdentifier: 
   Tags:
-  - Abc.Def.Ghi
-  - Ability.Active
+  - Ability.Active.Attack.Melee
+  - Ability.Active.Hurt
   - Ability.Active.Jump
-  - StatusEffect.Poison
+  - Ability.Active.Move
+  - Ability.Active.Skill

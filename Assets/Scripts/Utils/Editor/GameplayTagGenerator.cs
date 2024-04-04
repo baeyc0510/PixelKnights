@@ -12,7 +12,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-[CustomEditor(typeof(GameplayTagGeneratorBase))]
+[CustomEditor(typeof(GameplayTagDatabase))]
 public class GameplayTagGenerator : Editor
 {
     private SerializedProperty _prop;
@@ -28,7 +28,7 @@ public class GameplayTagGenerator : Editor
         if (GUILayout.Button("Apply"))
         {
             // 태그 재정렬
-            GameplayTagGeneratorBase tagGeneratorBase = (GameplayTagGeneratorBase)target;
+            GameplayTagDatabase tagGeneratorBase = (GameplayTagDatabase)target;
             tagGeneratorBase.Tags.Sort();
             
             // serializedObject 최신화
@@ -43,7 +43,12 @@ public class GameplayTagGenerator : Editor
                 for (int i = 0; i < _prop.arraySize; ++i)
                 {
                     SerializedProperty element = _prop.GetArrayElementAtIndex(i);
-                    tags.Add(element.stringValue);
+                    
+                    if (!String.IsNullOrEmpty(element.stringValue))
+                    {
+                        tags.Add(element.stringValue);
+                    }
+                    
                 }
             }
             
@@ -56,23 +61,22 @@ public class GameplayTagGenerator : Editor
         string scriptPath = "Assets/Scripts/Utils/GameplayTags/GameplayTags.cs";
         
         // 고정 텍스트
-        string scriptInitialContent = @"
-public class GameplayTags
+        string enumInitialContent = @"
+public enum EGameplayTag
 {
-    private static GameplayTags _instance;
-
-    public static GameplayTags Instance
+";
+        string classInitialContent = @"
+namespace Utils.GameplayTags
+{
+    using System.Collections.Generic;
+    public class GameplayTags
     {
-        get
+        private static Dictionary<EGameplayTag, GameplayTag> _enumToTagMap = new Dictionary<EGameplayTag, GameplayTag>();
+    
+        public static GameplayTag FromEnum(EGameplayTag enumValue)
         {
-            if (_instance == null)
-            {
-                _instance = Managers.GameplayTagDefs;
-            }
-
-            return _instance;
+            return _enumToTagMap[enumValue];
         }
-    }
 ";
 
 
@@ -88,7 +92,7 @@ public class GameplayTags
             // 최상위 부모부터 정렬을 위한 리스트
             List<string> parentTags = new List<string>();
   
-            while (parentTagName != "null")
+            while (parentTagName != "EmptyTag")
             {
                 parentTags.Add(parentTagName);
                 parentTagName = DetachLast(parentTagName);
@@ -102,31 +106,35 @@ public class GameplayTags
             
             tagNames.Add(tagName);
         }
-        
-        string tagDefs = String.Empty;
-        string tagsInitializer = String.Empty;
-        
+
+        string enumNames = "    None,\n";
+        string tagDefs = $"        private static GameplayTag _EmptyTag = new GameplayTag();\n        public static GameplayTag EmptyTag => _EmptyTag;\n\n";
+        string tagsInitializer = "            EmptyTag.Init(EGameplayTag.None,null);\n";
+        string enumMapper = "            _enumToTagMap.Add(EGameplayTag.None, EmptyTag);\n";
         foreach (string tagName in tagNames)
         {
-            string def = $"    private GameplayTagBase _{tagName} = new GameplayTagBase();\n    public GameplayTagBase {tagName} => _{tagName};\n";
-            
+            string def = $"        private static GameplayTag _{tagName} = new GameplayTag();\n        public static GameplayTag {tagName} => _{tagName};\n\n";
             // 부모 태그 이름
             string parentName = DetachLast(tagName);
             // 생성자에서 ParentTag를 초기화
-            string initializer = $"        {tagName}.ParentTag = {parentName};\n";
-            
+            string initializer = $"            {tagName}.Init(EGameplayTag.{tagName},{parentName});\n";
+
+            enumNames += $"    {tagName},\n";
             tagDefs += def;
             tagsInitializer += initializer;
+            enumMapper += $"            _enumToTagMap.Add(EGameplayTag.{tagName}, {tagName});\n";
         }
-        
-        
-        // 문자열 조합
-        string scriptContent = scriptInitialContent + tagDefs + @"
-    public GameplayTags()
-    {
-" + tagsInitializer + @"
+
+        string enumContent = enumInitialContent + enumNames + "}\n";
+        string classContent = classInitialContent + tagDefs + @"
+        public GameplayTags()
+        {
+" + tagsInitializer + enumMapper + @"
+        }
     }
 }";
+        // 문자열 조합
+        string scriptContent =  classContent + enumContent; 
         
         
         StreamWriter writer = new StreamWriter(scriptPath, false);
@@ -136,7 +144,7 @@ public class GameplayTags
         AssetDatabase.ImportAsset(scriptPath); 
     }
 
-    static string ParseAndFormatString(string input)
+    public static string ParseAndFormatString(string input)
     {
         // '.'을 '_'로 변환
         string replaced = input.Replace('.', '_');
@@ -160,8 +168,8 @@ public class GameplayTags
 
         if (parts.Length == 1)
         {
-            // 최상위 태그라면 부모 태그를 null로 설정
-            return "null";
+            // 최상위 태그라면 부모 태그를 EmptyTag로 설정
+            return "EmptyTag";
         }
         else
         {

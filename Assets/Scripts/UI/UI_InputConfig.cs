@@ -17,7 +17,7 @@ namespace UI
         public string ActionName;
         public GameObject UIPrefab;
     }
-    [CreateAssetMenu(fileName = "UIInputConfig", menuName = "UI", order = 0)]
+    [CreateAssetMenu(fileName = "UIInputConfig", menuName = "UI/InputConfig", order = 0)]
     public class UI_InputConfig : ScriptableObject
     {
         public List<UIInputInfo> InputUIMap;
