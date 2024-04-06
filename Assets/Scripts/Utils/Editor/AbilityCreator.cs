@@ -8,7 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using AbilitySystem.Ability;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEngine;
 
 namespace Utils.Editor
@@ -61,7 +65,7 @@ namespace Utils.Editor
                 CreateAbilityPrefab(script.ParentClass,abilityName,abilityIcon);
             }
         }
-        private void CreateAbilityPrefab(string abilityTypeName, string assetName, Sprite icon)
+        private void CreateAbilityPrefab(string abilityTypeName, string abilityName, Sprite icon)
         {
             Type abilityType = Type.GetType(abilityTypeName+", Assembly-CSharp");
             
@@ -76,14 +80,37 @@ namespace Utils.Editor
             gameObject.AddComponent(abilityType);
             // 컴포넌트 필드 수정
             AbilityBase abilityBase = gameObject.GetComponent<AbilityBase>();
-            abilityBase.icon = icon;
-            
+            abilityBase.Icon = icon;
+            abilityBase.AbilityName = abilityName;
             // 태그 지정
             gameObject.tag = "Ability";
             
-            string path = Path.GetDirectoryName(AssetDatabase.GetAssetPath(Selection.activeObject))+$"/{assetName}.prefab";
+            string path = Path.GetDirectoryName(AssetDatabase.GetAssetPath(Selection.activeObject))+$"/Ability_{abilityName}.prefab";
             PrefabUtility.SaveAsPrefabAsset(gameObject, path);
-        
+
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            if (settings != null)
+            {
+                AddressableAssetGroup targetGroup = settings.FindGroup("Ability");
+                if (targetGroup == null)
+                {
+                    targetGroup = settings.CreateGroup("Ability", false, false, false, null, typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
+                }
+                
+                AddressableAssetEntry entry =
+                    settings.CreateOrMoveEntry(AssetDatabase.AssetPathToGUID(path), targetGroup);
+                entry.address = $"Ability_{abilityName}";
+                
+                settings.AddLabel("PreLoad",true);
+                settings.AddLabel("Ability",true);
+
+                entry.labels.Add("PreLoad");
+                entry.labels.Add("Ability");
+                
+                settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryMoved, entry, true);
+                AssetDatabase.SaveAssets();
+            }
+            
             // 원본 게임 오브젝트 삭제
             DestroyImmediate(gameObject);
         }

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Ability
+  m_EditorClassIdentifier: 
+  m_GroupName: Ability
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 53375962459c22748a7a8fbf5328c2eb
+  m_SerializeEntries:
+  - m_GUID: d451c7852cf0169478b626fea3de55b9
+    m_Address: Ability_PlayerMove
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b7f619ac3df0bf4c97165abb8d093fc
+    m_Address: Ability_Jump
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12439d2195d1d9144ad8fec9ed45560b
+    m_Address: Ability_PlayerAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e91e151f2793814ca03a73878390602
+    m_Address: Ability_Hurt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 36c4710b6c1a9f044b3bc8ad4f500169, type: 2}
+    - {fileID: 11400000, guid: 2b594fdaeeee8bf43ad5561b5b659626, type: 2}

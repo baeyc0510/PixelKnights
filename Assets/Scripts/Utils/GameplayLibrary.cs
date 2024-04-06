@@ -4,6 +4,8 @@
  * Created: 2024년 3월 30일 토요일
  * Description: Gameplay 관련 유틸 함수 라이브러리
  */
+
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -41,36 +43,36 @@ public static class GameplayLibrary
         //int animationHash = Animator.StringToHash("Base Layer." + animationName);
         //return stateInfo.shortNameHash == animationHash;
     }
-
+    
     // ~ Begin Object Manager Interface
     public static void Destroy(GameObject go)
     {
         Managers.ObjectManager.DestroyObject(go);
     }
 
-    public static T Spawn<T>(Vector3 position)
+    public static T Spawn<T>(Vector3 position) where T : UnityEngine.Object
     {
         return Managers.ObjectManager.Spawn<T>(position);
     }
 
-    public static GameObject Spawn(GameObject prefab, Vector3 position)
+    public static GameObject Spawn(string prefabName, Vector3 position)
     {
-        return Managers.ObjectManager.Spawn(prefab, position);
+        return Managers.ObjectManager.Spawn(prefabName, position);
     }
 
-    public static List<GameObject> GetObjectsByTag(string tagToFind)
+    public static void GetObjectsByTag(string nameToFind, List<GameObject> objects)
     {
-        return Managers.ObjectManager.GetObjectsByTag(tagToFind);
+        Managers.ObjectManager.GetObjectsByName(nameToFind,objects);
     }
 
-    public static List<T> GetObjectsByTag<T>(string tagToFind)
+    public static void GetObjectsByTag<T>(string nameToFind,List<T> objects)
     {
-        return Managers.ObjectManager.GetObjectsByTag<T>(tagToFind);
+        Managers.ObjectManager.GetObjectsByName<T>(nameToFind,objects);
     }
 
-    public static GameObject Instantiate(string key, Transform parent = null, bool pooling = false)
+    public static GameObject InstantiatePrefab(string key, Transform parent = null, bool keepInMemory = false)
     {
-        return Managers.ObjectManager.Instantiate(key, parent, pooling);
+        return Managers.ObjectManager.InstantiatePrefab(key, parent, keepInMemory);
     }
     
     // ~ End Object Manager Interface

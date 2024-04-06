@@ -6,9 +6,11 @@
  */
 using System;
 using System.Collections;
+using AbilitySystem;
+using Controller;
 using UI;
 using UnityEngine;
-
+using Utils;
 namespace Character
 {
     public enum ECharacterState
@@ -21,20 +23,26 @@ namespace Character
         Hurt,
         Die
     }
-    public class CharacterBase : MonoBehaviour
+    public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
         // Appearance
         public SpriteRenderer CharacterSprite { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
+        
+        // Controller
+        public ControllerBase CharacterController { get; private set; }
         
         // Movement
         [HideInInspector]
         public bool CanMove = true;
         public float WalkSpeed = 50.0f;
         public float JumpForce = 5.0f;
-        
-        protected bool isJumping = false;
         protected float forwardDirection = 1f;
+        
+        //Temp
+        protected bool isJumping = false;
+        public bool IsJumping => isJumping;
+        
         
         public float ForwardDirection
         {
@@ -118,6 +126,10 @@ namespace Character
         protected bool _flipped = false;
 
         
+        //Ability System
+        protected AbilitySystemComponent ASC;
+        [SerializeField] protected AbilitySet DefaultAbilities;
+        
         protected virtual void Awake()
         {
             CharacterSprite = GetComponent<SpriteRenderer>();
@@ -133,13 +145,23 @@ namespace Character
             _creatureLayer = 1 << creatureIndex;
 
             _flipped = CharacterSprite.flipX;
-            
 
+            ASC = gameObject.AddOrGetComponent<AbilitySystemComponent>();
+            InitAbilitySystemComponent(this);
         }
 
         protected virtual void Start()
         {
             CanMove = true;
+            
+            // 기본 어빌리티셋 등록
+            if (DefaultAbilities != null)
+            {
+                foreach (var spec in DefaultAbilities.Abilities)
+                {
+                    ASC.GiveAbility(spec);
+                }
+            }
         }
         protected virtual void FixedUpdate()
         {
@@ -255,6 +277,11 @@ namespace Character
                 CharacterState = returnState;
             }
         }
+
+        public void PlayAnimation(string animationName)
+        {
+            CharacterAnimator.Play(animationName);
+        }
         
         // animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
         public float GetAnimationLength(string animationName)
@@ -324,6 +351,11 @@ namespace Character
         // 데미지를 "입는" 함수
         public virtual void TakeDamage(GameObject sourceObject, float incomingDamage)
         {
+            if (incomingDamage <= 0)
+            {
+                return;
+            }
+            
             CurrentHealth = CurrentHealth - incomingDamage;
 
             float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
@@ -332,9 +364,7 @@ namespace Character
 
             if(CurrentHealth > 0)
             {
-                // Hurt 애니메이션 재생
-                CharacterState = ECharacterState.Hurt;
-                WaitAndReturnToState(GetAnimationLength("Hurt"), ECharacterState.Idle);
+                ASC.ActivateAbility(new AbilitySpec("Hurt"));
             }
         }
 
@@ -354,6 +384,54 @@ namespace Character
             CanMove = false;
             Destroy(gameObject,3f);
         }
+
+        public AbilitySystemComponent GetAbilitySystemComponent()
+        {
+            return ASC;
+        }
+
+        public void InitAbilitySystemComponent(CharacterBase ownerCharacter)
+        {
+            ASC.Init(this);
+        }
+
+        public void SetController(ControllerBase controller)
+        {
+            CharacterController = controller;
+        }
         
+        public T GetController<T>() where T : ControllerBase
+        {
+            if (CharacterController is T)
+            {
+                return (T)CharacterController;
+            }
+
+            return null;
+        }
+
+        public void RouteAnimEventToASC(AnimationEvent animEvent)
+        {
+            if (ASC == null)
+            {
+                return;
+            }
+            
+            string eventName = String.Empty;
+            CustomEvent customEvent = null;
+
+            if (animEvent.objectReferenceParameter != null)
+            {
+                customEvent = animEvent.objectReferenceParameter as CustomEvent;
+                eventName = customEvent?.EventName;
+            }
+            
+            if (animEvent.stringParameter != null)
+            {
+                eventName = animEvent.stringParameter;
+            }
+            
+            ASC.BroadcastWaitEvents(eventName,customEvent);
+        }
     }
 }

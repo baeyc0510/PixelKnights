@@ -5,6 +5,8 @@
  * Description: (Write DESCRIPTION)
  */
 
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Utils
@@ -19,6 +21,17 @@ namespace Utils
                 component = gameObject.AddComponent<T>();
             }
             return component;
+        }
+
+        public static Coroutine WaitSeconds(this MonoBehaviour monoBehaviour, float delaySeconds, Action callback)
+        {
+            return monoBehaviour.StartCoroutine(CoWaitSeconds(delaySeconds, callback));
+        }
+        
+        public static IEnumerator CoWaitSeconds(float delaySeconds, Action callback)
+        {
+            yield return new WaitForSeconds(delaySeconds);
+            callback();
         }
     }
 }

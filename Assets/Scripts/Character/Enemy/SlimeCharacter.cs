@@ -50,9 +50,21 @@ namespace Character
 
             foreach (var enemy in hitEnemies)
             {
+                if (enemy == null)
+                {
+                    return;
+                }
+                
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(gameObject, AttackPower);
+                    CharacterBase enemyCharacter = enemy.gameObject.GetComponent<CharacterBase>();
+                    
+                    if (enemyCharacter == null)
+                    {
+                        continue;
+                    }
+                    
+                    enemyCharacter.TakeDamage(gameObject, AttackPower);
                    
                     GameObject floatingText = Instantiate(FloatingTextPrefab,  enemy.gameObject.transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
                     floatingText.GetComponent<UI_FloatingText>().SetTextAndPlay(AttackPower.ToString());

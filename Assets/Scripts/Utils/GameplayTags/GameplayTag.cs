@@ -37,23 +37,14 @@ public class GameplayTag : UnityEngine.Object
         {
             return false; 
         }
-        
-        if (other == this)
+
+        HashSet<EGameplayTag> familySet = new HashSet<EGameplayTag>();
+        GetFamily(familySet);
+
+        if (familySet.Contains(other.EnumType))
         {
             return true;
         }
-        
-        GameplayTag parent = ParentTag;
-        do
-        {
-            // 내가 other의 자손 Tag인 경우 true 반환
-            if (other == parent)
-            {
-                return true;
-            }
-            parent = parent.ParentTag;
-        } while (parent != GameplayTags.EmptyTag);
-        
         
         return false;
     }
@@ -61,6 +52,19 @@ public class GameplayTag : UnityEngine.Object
     // other 태그와 정확히 일치할 경우 true 반환
     public bool MatchesExact(GameplayTag other)
     {
-        return this == other;
+        return EnumType == other.EnumType;
+    }
+
+    public void GetFamily(ICollection<EGameplayTag> container)
+    {
+        EGameplayTag memberTag = EnumType;
+        GameplayTag parentTag = ParentTag;
+        
+        while (memberTag != EGameplayTag.None)
+        {
+            container.Add(memberTag);
+            memberTag = parentTag.EnumType;
+            parentTag = parentTag.ParentTag;
+        }
     }
 }

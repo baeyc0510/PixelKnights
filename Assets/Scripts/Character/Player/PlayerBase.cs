@@ -4,11 +4,12 @@
  * Created: 2024년 3월 29일 금요일
  * Description: 모든 플레이어블 캐릭터의 Base 클래스
  */
+
 using Inventory;
 using UnityEngine;
 using Utils;
 
-namespace Character
+namespace Character.Player
 {
     public class PlayerBase : CharacterBase, IInventoryInterface
     {
@@ -19,7 +20,6 @@ namespace Character
         {
             base.Awake();
             _inventory = gameObject.AddOrGetComponent<InventoryComponent>();
-            
         }
 
         public InventoryComponent GetInventory()
@@ -58,5 +58,6 @@ namespace Character
             base.OnCollisionEnter2D(other);
             _jumpStack = 0;
         }
+        
     }
 }

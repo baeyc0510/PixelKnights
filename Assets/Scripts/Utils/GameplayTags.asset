@@ -14,3 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Tags:
   - Ability.Active.Attack.Melee
+  - Ability.Active.Hurt
+  - Ability.Movement.Jump
+  - Ability.Movement.Move

@@ -5,6 +5,8 @@
  * Description: (Write DESCRIPTION)
  */
 
+using AbilitySystem.Ability;
+
 namespace AbilitySystem
 {
     public class Ability_Attack : AbilityBase
