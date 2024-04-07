@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 34a92facf3830c549abbf9ff8396b81f
+guid: bbc3f35ffd87f8d44acaad77ad138d58
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Knight_Hurt_0
+      name: Knight_Die_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +124,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 46b6395e8c06520418d1d34cd15e90d0
-      internalID: 745458516
+      spriteID: 7100f2f3c6e6c184ead2f00e853f4bf6
+      internalID: 1393668457
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Hurt_1
+      name: Knight_Die_1
       rect:
         serializedVersion: 2
         x: 192
@@ -145,14 +145,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5274305b929374d4d8a81793b24aed49
-      internalID: -1016125622
+      spriteID: 025e8218ad1f1b04989c926a7569e253
+      internalID: 1162353832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Hurt_2
+      name: Knight_Die_2
       rect:
         serializedVersion: 2
         x: 384
@@ -166,14 +166,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b00c76a2b5cb182438f8a717ec253dcc
-      internalID: 178534997
+      spriteID: 98dd3806ed966734095337692f0df273
+      internalID: 986013889
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Hurt_3
+      name: Knight_Die_3
       rect:
         serializedVersion: 2
         x: 576
@@ -187,14 +187,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d49a24d3869aba940ba5cc47d62f9bb0
-      internalID: 1878181108
+      spriteID: 96407fca522a8ed458b2d40d6f25214f
+      internalID: 248266055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Hurt_4
+      name: Knight_Die_4
       rect:
         serializedVersion: 2
         x: 768
@@ -208,14 +208,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fc37eb78e13d25f46a393a9d3aa684a4
-      internalID: 809513456
+      spriteID: bb92028bbf774aa4e8e609c54a48ed75
+      internalID: -1753465386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Hurt_5
+      name: Knight_Die_5
       rect:
         serializedVersion: 2
         x: 960
@@ -229,8 +229,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8b0398f35a7a6a64c807fd1992db2dd8
-      internalID: -815472264
+      spriteID: e624d44f59a290a46865c1780caac765
+      internalID: -1294047763
       vertices: []
       indices: 
       edges: []
@@ -246,12 +246,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Knight_Hurt_0: 745458516
-      Knight_Hurt_1: -1016125622
-      Knight_Hurt_2: 178534997
-      Knight_Hurt_3: 1878181108
-      Knight_Hurt_4: 809513456
-      Knight_Hurt_5: -815472264
+      Knight_Die_0: 1393668457
+      Knight_Die_1: 1162353832
+      Knight_Die_2: 986013889
+      Knight_Die_3: 248266055
+      Knight_Die_4: -1753465386
+      Knight_Die_5: -1294047763
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
