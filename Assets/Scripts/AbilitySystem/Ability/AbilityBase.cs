@@ -9,6 +9,7 @@ using System;
 using System.Collections;
 using Character;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
 
@@ -58,6 +59,12 @@ namespace AbilitySystem.Ability
 
         public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
 
+        public delegate void OnInputActionSignature(InputAction.CallbackContext obj);
+
+        public OnInputActionSignature OnAbilityInputPerformed = null;
+        public OnInputActionSignature OnAbilityInputCanceled = null;
+        
+        
         protected virtual void Awake()
         {
             InstanceId = ++s_idGenerator;
@@ -99,8 +106,15 @@ namespace AbilitySystem.Ability
 
             _isActived = true;
 
-            OwnerASC.CancelAbilityByTag(CancelAbilityTags,OwnerCharacter);
-            OwnerASC.BlockAbilityTag(BlockAbilityTags);
+            if (CancelAbilityTags.Tags.Count > 0)
+            {
+                OwnerASC.CancelAbilityByTag(CancelAbilityTags,OwnerCharacter);    
+            }
+
+            if (BlockAbilityTags.Tags.Count > 0)
+            {
+                OwnerASC.BlockAbilityTag(BlockAbilityTags);    
+            }
             
             if (ShouldGrantAbilityTags)
             {
@@ -119,8 +133,11 @@ namespace AbilitySystem.Ability
         // 어빌리티를 종료, 명시적으로 호출되어야 함
         public void EndAbility()
         {
-            OnEndAbility();
-            Internal_EndAbility();
+            if (_isActived)
+            {
+                OnEndAbility();
+                Internal_EndAbility();    
+            }
         }
 
         // 어빌리티 종료 동작의 구현
@@ -228,6 +245,13 @@ namespace AbilitySystem.Ability
                 _unregisterOps = null;
             }
         }
-        
+
+        protected void EndAbilityOnAnimationEnded(string animationName)
+        {
+            if (OwnerCharacter != null)
+            {
+                this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
+            }
+        }
     }
 }

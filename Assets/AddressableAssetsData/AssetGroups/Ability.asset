@@ -45,6 +45,27 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2bf9573183dafa548ace3cd9be4f78f9
+    m_Address: Ability_Die
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab8a10f99c41f8f409dc2c53791cd1b3
+    m_Address: Ability_EnemyAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8adf7c7b199063a4f9ac02e5aa4566a4
+    m_Address: Ability_EnemyMove
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

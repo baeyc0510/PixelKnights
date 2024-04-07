@@ -29,3 +29,7 @@ MonoBehaviour:
     AbilityLevel: 0
     _abilityTags:
       gameplayTags: 
+  - _abilityName: Die
+    AbilityLevel: 0
+    _abilityTags:
+      gameplayTags: 

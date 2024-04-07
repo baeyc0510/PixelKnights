@@ -23,18 +23,16 @@ namespace Controller
         {
             get { return _input; }
         }
-        private PlayerBase _character = null;
-        
         
         // UI
         public UI_InputConfig UIInputConfig = null;
 
         protected AbilitySystemComponent CharacterASC = null;
         
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _input = new DefaultInputs();
-            _character = GetComponent<PlayerBase>();
         }
         private void OnEnable()
         {
@@ -43,9 +41,25 @@ namespace Controller
 
             _input.DefaultContext.Attack.performed += OnAttack;
             _input.DefaultContext.Jump.performed += OnJump;
-
+            _input.DefaultContext.Move.performed += OnMove;
+            _input.DefaultContext.Move.canceled += OnCancelMove;
+            
             BindUIInputs();
         }
+
+
+        private AbilitySpec _moveSpec = new AbilitySpec("PlayerMove");
+        
+        private void OnMove(InputAction.CallbackContext context)
+        {
+            CharacterASC.AbilityInputPerformed(_moveSpec, context);
+        }
+        private void OnCancelMove(InputAction.CallbackContext context)
+        {
+            CharacterASC.AbilityInputCanceled(_moveSpec,context);
+        }
+
+
         private void BindUIInputs()
         {
             // Bind UI Inputs
@@ -76,13 +90,14 @@ namespace Controller
         private void OnDisable()
         {
             _input.Disable();
-            //_input.DefaultContext.Move.performed -= OnMove;
-            _character.CanMove = false;
         }
 
         void OnAttack(InputAction.CallbackContext value)
         {
-            _character.PlayAttack();
+            if (CharacterASC != null)
+            {
+                CharacterASC.ActivateAbility(new AbilitySpec("PlayerAttack"));
+            }
         }
 
         void OnJump(InputAction.CallbackContext value)
@@ -101,38 +116,40 @@ namespace Controller
             }
         }
         // Temp
-        private void Start()
+        protected override void Start()
         {
-            _character.SetController(this);
+            base.Start();
             
             // 체력 UI 바인딩
             Transform healthBarTransform = UIRoot.transform.Find("HUD/Vital/HealthBar");
             UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
 
-            _character.OnHealthChanged += (value) =>
+            Character.OnHealthChanged += (value) =>
             {
                 healthBar.currentValue = value;
             };
 
-            healthBar.currentValue = _character.CurrentHealth;
-            healthBar.maxValue = _character.MaxHealth;
+            healthBar.currentValue = Character.CurrentHealth;
+            healthBar.maxValue = Character.MaxHealth;
 
             // 골드 UI 바인딩
             Transform goldTransform = UIRoot.transform.Find("HUD/Gold");
             TMP_Text goldText = goldTransform.GetComponent<TMP_Text>();
-            
-            InventoryComponent inventory = _character.GetInventory();
-            
-            goldText.SetText("GOLD : "+ inventory.Gold);
-            inventory.OnGoldChanged += (oldValue, newValue) =>
-            {
-                goldText.SetText("GOLD : " + newValue);
-            };
 
-            CharacterASC = _character.GetAbilitySystemComponent();
+            IInventoryInterface inventoryInterface = Character as IInventoryInterface;
+            InventoryComponent inventory = inventoryInterface?.GetInventory();
+
+            if (inventory != null)
+            {
+                goldText.SetText("GOLD : "+ inventory.Gold);
+                inventory.OnGoldChanged += (oldValue, newValue) =>
+                {
+                    goldText.SetText("GOLD : " + newValue);
+                };    
+            }
             
-            //Temp
-            CharacterASC.ActivateAbility(CharacterASC.MakeAbilitySpec("PlayerMove"));
+            CharacterASC = Character.GetAbilitySystemComponent();
+            CharacterASC?.ActivateAbility(_moveSpec);
         }
     }
 }

@@ -45,7 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: PlayerMove
-  icon: {fileID: 0}
+  Icon: {fileID: 0}
+  ShouldGrantAbilityTags: 1
   AbilityTags:
-    gameplayTags: 07000000
-  InstancingPolicy: 1
+    gameplayTags: 09000000
+  BlockAbilityTags:
+    gameplayTags: 
+  CancelAbilityTags:
+    gameplayTags: 
+  InstancingPolicy: 0

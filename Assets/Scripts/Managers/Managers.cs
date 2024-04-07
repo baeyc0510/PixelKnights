@@ -25,6 +25,8 @@ public class Managers : MonoBehaviour
     private Manager_Asset _assetManager = new Manager_Asset();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
+    public static LayerMask GroundLayer;
+    public static LayerMask CreatureLayer;
     
     public static Manager_UI UIManager
     {
@@ -52,6 +54,12 @@ public class Managers : MonoBehaviour
             }
             DontDestroyOnLoad(go);
             _instance = go.GetComponent<Managers>();
+            
+            int groundIndex = LayerMask.NameToLayer("Ground");
+            GroundLayer = 1 << groundIndex;
+
+            int creatureIndex = LayerMask.NameToLayer("Creature");
+            CreatureLayer = 1 << creatureIndex;
         }
     }
 }

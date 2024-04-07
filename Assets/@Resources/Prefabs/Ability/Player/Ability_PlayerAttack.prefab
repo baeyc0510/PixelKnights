@@ -50,7 +50,7 @@ MonoBehaviour:
   AbilityTags:
     gameplayTags: 04000000
   BlockAbilityTags:
-    gameplayTags: 
+    gameplayTags: 09000000
   CancelAbilityTags:
     gameplayTags: 
-  InstancingPolicy: 1
+  InstancingPolicy: 0

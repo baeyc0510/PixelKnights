@@ -15,7 +15,6 @@ namespace AbilitySystem.Ability
 {
     public class Ability_PlayerMove : AbilityBase
     {
-        private bool _isMoving = false;
         private float _moveDirection = 0f;
         
         protected override void Awake()
@@ -26,59 +25,67 @@ namespace AbilitySystem.Ability
 
         private PlayerController _playerController;
         private DefaultInputs _playerInput;
+
+        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+            base.OnGrantedAbility(ownerASC,spec);
+
+            OnAbilityInputPerformed += OnMove;
+            OnAbilityInputCanceled += OnCancelMove;
+        }
+
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
-            
-            _playerController = OwnerCharacter.GetController<PlayerController>();
-            _playerInput = _playerController.PlayerInput;
-            
-            _playerInput.DefaultContext.Move.performed += OnMove;
-            _playerInput.DefaultContext.Move.canceled += StopMove;
         }
 
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
+            StopMove();
+        }
 
-            if (_playerController != null)
-            {
-                StopMove(new InputAction.CallbackContext());
-                _playerInput.DefaultContext.Move.performed -= OnMove;
-                _playerInput.DefaultContext.Move.canceled -= StopMove;    
-            }
+        protected override void OnCanceledAbility(SceneObject instigator)
+        {
+            base.OnCanceledAbility(instigator);
+            StopMove();
         }
 
         void OnMove(InputAction.CallbackContext value)
         {
-            _isMoving = true;
             _moveDirection = value.ReadValue<float>();
         }
 
-        void StopMove(InputAction.CallbackContext value)
+        void OnCancelMove(InputAction.CallbackContext value)
         {
-            _isMoving = false;
-            _moveDirection = 0f;
-            if ( OwnerCharacter.CharacterState == ECharacterState.Walk && !OwnerCharacter.IsJumping)
-            {
-                OwnerCharacter.CharacterState = ECharacterState.Idle;
-            }
+            StopMove();
         }
-
-        private void Update()
+        void StopMove()
         {
-            if (IsActived)
+            _moveDirection = 0f;
+            OwnerCharacter.UpdateMove(_moveDirection);
+        }
+        protected override void UpdateAbility()
+        {
+            base.UpdateAbility();
+            
+            if (OwnerASC.IsActivatable(Spec))
             {
-                if (OwnerCharacter.CanMove && _isMoving && OwnerCharacter.IsGrounded)
-                {
-                    OwnerCharacter.CharacterState = ECharacterState.Walk;
-                }
                 if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
                 {
                     OwnerCharacter.ForwardDirection = _moveDirection;
                 }
-            
+        
                 OwnerCharacter.UpdateMove(_moveDirection);    
+            }
+            
+        }
+        private void OnDestroy()
+        {
+            if (_playerController != null)
+            {
+                _playerInput.DefaultContext.Move.performed -= OnMove;
+                _playerInput.DefaultContext.Move.canceled -= OnCancelMove;    
             }
         }
     }

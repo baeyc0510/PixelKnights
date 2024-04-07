@@ -15,5 +15,6 @@ MonoBehaviour:
   Tags:
   - Ability.Active.Attack.Melee
   - Ability.Active.Hurt
+  - Ability.Die
   - Ability.Movement.Jump
   - Ability.Movement.Move

@@ -53,4 +53,4 @@ MonoBehaviour:
     gameplayTags: 02000000
   CancelAbilityTags:
     gameplayTags: 03000000
-  InstancingPolicy: 1
+  InstancingPolicy: 0

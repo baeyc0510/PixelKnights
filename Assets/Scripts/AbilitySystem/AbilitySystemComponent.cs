@@ -11,6 +11,7 @@ using System.Linq;
 using AbilitySystem.Ability;
 using Character;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
 
@@ -193,6 +194,16 @@ namespace AbilitySystem
             
         }
 
+        public void ActivateAbilityByTag(EGameplayTag gameplayTag)
+        {
+            foreach (var specAbilityPair in _grantedAbilities)
+            {
+                if (specAbilityPair.Key.AbilityTags.ContainsExact(gameplayTag))
+                {
+                    ActivateAbility(specAbilityPair.Key);
+                }
+            }
+        }
         public void CancelAbility(AbilitySpec abilitySpec, SceneObject instigator = null)
         {
             if (_activedAbilities.TryGetValue(abilitySpec,out HashSet<AbilityBase> outSet))
@@ -241,7 +252,30 @@ namespace AbilitySystem
                 }
             }
         }
+
+        public void AbilityInputPerformed(AbilitySpec spec, InputAction.CallbackContext context)
+        {
+            if (_activedAbilities.TryGetValue(spec, out var abilities))
+            {
+                List<AbilityBase> instances = abilities.ToList();
+                for (int i = instances.Count-1; i >= 0; i--)
+                {
+                    instances[i].OnAbilityInputPerformed?.Invoke(context);
+                }
+            }
+        }
         
+        public void AbilityInputCanceled(AbilitySpec spec, InputAction.CallbackContext context)
+        {
+            if (_activedAbilities.TryGetValue(spec, out var abilities))
+            {
+                List<AbilityBase> instances = abilities.ToList();
+                for (int i = instances.Count-1; i >= 0; i--)
+                {
+                    instances[i].OnAbilityInputCanceled?.Invoke(context);
+                }
+            }
+        }
 
         // abilityName과 레벨로부터 AbiiltySpec을 만들어 반환
         public AbilitySpec MakeAbilitySpec(string abilityName, int level = 0)

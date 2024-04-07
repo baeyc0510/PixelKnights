@@ -15,14 +15,25 @@ namespace AbilitySystem
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
-            OwnerCharacter.Jump();
+            Jump();
             EndAbility();
         }
-
-        protected override void OnEndAbility()
+        
+        // 기본 점프 함수
+        public virtual bool CanJump
         {
-            base.OnEndAbility();
-            Debug.Log("End Jump");
+            get
+            {
+                return OwnerCharacter.IsGrounded;
+            }
+        }
+        public virtual void Jump()
+        {
+            if (CanJump)
+            {
+                Rigidbody2D rb = OwnerCharacter.CharacterRigidbody;
+                rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
+            }
         }
     }
 }

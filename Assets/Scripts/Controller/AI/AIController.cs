@@ -6,6 +6,7 @@
  */
 
 using System.Collections;
+using AbilitySystem;
 using Character;
 using Interaction;
 using Inventory;
@@ -21,15 +22,15 @@ namespace Controller.AI
         public CharacterBase ControlledCharacter { get { return _character; } }
 
         private float _initX;
-        private float _destX;
-        private float _moveDirection = 0f;
+        public float DestX;
+        public float MoveDirection = 0f;
         private GameObject _target;
 
-        private GameObject target
+        public GameObject Target
         {
             get
             {
-                if (_target != null && _target.GetComponent<CharacterBase>()?.CharacterState == ECharacterState.Die)
+                if (_target != null && _target.GetComponent<CharacterBase>()?.IsDead == true)
                 {
                     _target = null;
                 }
@@ -65,18 +66,43 @@ namespace Controller.AI
             }
         }
         
-        protected virtual void Awake()
+        // State
+        private ECharacterState _characterState = ECharacterState.None;
+        public virtual ECharacterState CharacterState
         {
+            get
+            {
+                return _characterState;
+            }
+            set
+            {
+                if (_characterState != value && _characterState != ECharacterState.Die)
+                {
+                    _characterState = value;
+                }
+            }
+        }
+        
+        private AbilitySystemComponent _characterASC;
+        
+        public GameObject GoldUIPrefab = null;
+        
+        protected override void Awake()
+        {
+            base.Awake();
             _character = GetComponent<CharacterBase>();
             _initX = transform.position.x;
             
         }
 
-        protected virtual void Start()
+        protected override void Start()
         {
+            base.Start();
             _target = GameObject.FindGameObjectWithTag("Player");
             CanTick = true;
-            _character.CharacterState = ECharacterState.Idle;
+            CharacterState = ECharacterState.Idle;
+            
+            _characterASC = _character.GetAbilitySystemComponent();
             
             // Temp
             Transform healthBarTransform = transform.Find("HealthBar/Image_HealthBar");
@@ -92,18 +118,14 @@ namespace Controller.AI
 
             healthBar.currentHealth = _character.CurrentHealth;
             healthBar.maxHealth = _character.MaxHealth;
-        }
-        
-        protected virtual void FixedUpdate()
-        {
-            _character.UpdateMove(_moveDirection);
+            
         }
 
         protected IEnumerator CoUpdateAI()
         {
             while (true)
             {
-                switch (_character.CharacterState)
+                switch (CharacterState)
                 {
                     case ECharacterState.Idle :
                         DoIdle();
@@ -131,124 +153,126 @@ namespace Controller.AI
                 }
             }
         }
+        protected Coroutine CachedWaitCoroutine = null;
+        // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
+        public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)
+        {
+            if (stopPreviousCoroutine && CachedWaitCoroutine != null)
+            {
+                StopCoroutine(CachedWaitCoroutine);
+            }
+
+            if (returnState == ECharacterState.None)
+            {
+                returnState = ECharacterState.Idle;
+            }
+
+            CachedWaitCoroutine = StartCoroutine(CoWaitAndReturnToState(waitTime, returnState));
+            return CachedWaitCoroutine;
+        }
+        
+        IEnumerator CoWaitAndReturnToState(float waitTime, ECharacterState returnState)
+        {
+            // 지정된 시간만큼 대기
+            yield return new WaitForSeconds(waitTime);
+
+            // 대기 시간 후 상태 변경
+            CharacterState = returnState;
+        }
         
         #region Behavior
         protected virtual void DoIdle()
         {
-            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
-            if (target != null && Mathf.Abs(target.transform.position.x - transform.position.x) <= SearchRange)
+            if (!_characterASC.HasTag(EGameplayTag.Ability_Die) && _character.IsGrounded)
             {
-                _destX = target.transform.position.x;
-                _character.CharacterState = ECharacterState.Walk;
-                return;
+                _character.PlayAnimation("Idle");
             }
-
+            
             // 플레이어가 공격 범위 안에 있을 경우 공격 수행
             if (IsCloseToAttack())
             {
-                DoAttack();
+                CharacterState = ECharacterState.Attack;
+                return;
+            }
+            
+            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
+            if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
+            {
+                DestX = Target.transform.position.x;
+                CharacterState = ECharacterState.Walk;
                 return;
             }
             
             // 일정 확률로 정찰 수행 
-            int patrolChance = 10;
+            int patrolChance = 5;
             int rand = Random.Range(0, 100);
             if (rand <= patrolChance)
             {
                 float randPos =_initX + Random.Range(-2f, 2f);
-                if (Mathf.Abs(_destX - randPos) < 0.5)
+                if (Mathf.Abs(DestX - randPos) < 0.5)
                 {
                     return;
                 }
 
-                _destX = randPos;
-                _character.CharacterState = ECharacterState.Walk;
+                DestX = randPos;
+                CharacterState = ECharacterState.Walk;
                 return;
-            }     
+            }
+            
+            
         }
 
         protected virtual void DoMove()
         {
-            float destRange = _destX - transform.position.x;
-            
-            if (destRange > 0) // 타겟이 오른쪽에 있을 경우
+            if (_characterASC.HasTag(EGameplayTag.Ability_Movement))
             {
-                _moveDirection = 1f;
-            }
-            else if(destRange < 0) // 타겟이 왼쪽에 있을 경우
-            {
-                _moveDirection = -1f;
-            }
-            
-            // 이동 방향을 바라보도록 방향 조정
-            if (_moveDirection * _character.ForwardDirection < 0)
-            {
-                _character.ForwardDirection = _moveDirection;
-            }
-            
-            // 플레이어가 공격 범위 안에 있을 경우 공격 수행
-            if (IsCloseToAttack())
-            {
-                DoAttack();
                 return;
             }
-            
-            if (Mathf.Abs(_destX - transform.position.x) < 0.1)
-            {
-                _moveDirection = 0f;
-                _character.CharacterState = ECharacterState.Idle;
-            }
+            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
         }
 
         protected virtual void DoAttack()
         {
-            FacingToTarget();
-            _character.PlayAttack();
+            if (_characterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            {
+                return;
+            }
+            
+            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack);
         }
-
-        [SerializeField]
-        private GameObject _goldUIPrefab = null;
+        
         protected virtual void DoDie()
         {
-            // 캐릭터 사망시 플레이어에게 골드 지급
-            if (target != null)
-            {
-                CharacterBase targetCharacter = target.GetComponent<CharacterBase>();
-                
-                if (targetCharacter is IInventoryInterface inventoryInterface)
-                {
-                    InventoryComponent inventory = inventoryInterface.GetInventory();
-
-                    if (_character is IEnemyInterface enemyInterface)
-                    {
-                        int droppedGold = enemyInterface.GetDropGold();
-                        inventory.Gold += droppedGold;
-                        if (_goldUIPrefab != null)
-                        {
-                            GameObject go = GameObject.Instantiate(_goldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
-                            UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
-                            floatingText.SetTextAndPlay("+"+droppedGold.ToString().ToString(),"DropGoldAnim");
-
-                        }
-                    }
-                }
-            }
-
+            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Die);
             CanTick = false;
         }
         
         #endregion
-
-        protected bool IsCloseToAttack()
+        
+        public bool IsCloseToAttack()
         {
-            return target != null && Mathf.Abs(_target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            return Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
         }
 
-        protected void FacingToTarget()
+        public void FacingToTarget()
         {
-            if (target != null)
+            if (Target != null)
             {
-                _character.ForwardDirection = _target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
+                _character.ForwardDirection = Target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
+            }
+        }
+
+        public void ShowDropGoldAnimation()
+        {
+            if (GoldUIPrefab != null)
+            {
+                if (_character is IEnemyInterface enemyInterface)
+                {
+                    int droppedGold = enemyInterface.GetDropGold();
+                    GameObject go = GameObject.Instantiate(GoldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
+                    UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
+                    floatingText.SetTextAndPlay("+"+droppedGold.ToString().ToString(),"DropGoldAnim");
+                }
             }
         }
     }
