@@ -22,7 +22,7 @@ namespace AbilitySystem
         // AbilitySystemComponent가 비활성화 될 때는 활성화된 어빌리티 인스턴스도 삭제
         private void OnDisable()
         {
-            foreach (var specSetPair in _activedAbilities)
+            foreach (var specSetPair in _activatedAbilities)
             {
                 List<AbilityBase> abilities = new List<AbilityBase>();
                 foreach (AbilityBase ability in  specSetPair.Value)
@@ -63,9 +63,9 @@ namespace AbilitySystem
         }
         
         // 부여된 어빌리티 스펙 목록
-        private Dictionary<AbilitySpec, AbilityBase> _grantedAbilities = new Dictionary<AbilitySpec, AbilityBase>();
+        private Dictionary<AbilitySpec, AbilityActivationInfo> _grantedAbilities = new Dictionary<AbilitySpec, AbilityActivationInfo>();
         // 어빌리티 인스턴스 집합
-        private Dictionary<AbilitySpec, HashSet<AbilityBase>> _activedAbilities = new Dictionary<AbilitySpec, HashSet<AbilityBase>>();
+        private Dictionary<AbilitySpec, HashSet<AbilityBase>> _activatedAbilities = new Dictionary<AbilitySpec, HashSet<AbilityBase>>();
         // ASC에 부여된 태그 스택
         private Dictionary<EGameplayTag, int> _grantedTagStacks = new Dictionary<EGameplayTag, int>();
         // 차단된 어빌리티 태그 스택
@@ -128,22 +128,18 @@ namespace AbilitySystem
                 {
                     return;
                 }
+
+                AbilityActivationInfo activationInfo = new AbilityActivationInfo();
                 
-                GameObject go = GameplayLibrary.InstantiatePrefab($"Ability_{abilitySpec.AbilityName}", AbilityRoot.transform, true);
-                if (go == null)
+                if (!activationInfo.Init(this, abilitySpec))
                 {
                     return;
                 }
                 
-                AbilityBase instance = go.GetComponent<AbilityBase>();
+                activationInfo.Ability.OnGrantedAbility(this, abilitySpec);
+                _grantedAbilities.Add(abilitySpec,activationInfo);
                 
-                if (instance != null)
-                {
-                    abilitySpec.Init(instance);
-                    instance.OnGrantedAbility(this,abilitySpec);
-                    _grantedAbilities.Add(abilitySpec, instance);
-                    AddAbilitySpec(abilitySpec);
-                }
+                AddAbilitySpec(abilitySpec);
             }
         }
         // 활성 가능한 어빌리티 스펙일 경우 어빌리티를 활성화
@@ -155,17 +151,16 @@ namespace AbilitySystem
             }
             
             //Activate Ability
-            AbilityBase abilityToActive = _grantedAbilities[abilitySpec];
-            abilitySpec.Init(abilityToActive);
+            AbilityBase abilityToActive = _grantedAbilities[abilitySpec].Ability;
 
-            if (!_activedAbilities.ContainsKey(abilitySpec))
+            if (!_activatedAbilities.ContainsKey(abilitySpec))
             {
-                _activedAbilities.Add(abilitySpec,new HashSet<AbilityBase>());
+                _activatedAbilities.Add(abilitySpec,new HashSet<AbilityBase>());
             }
             
             if (abilityToActive.InstancingPolicy == EAbilityInstancingPolicy.InstancePerCharacter)
             {
-                if (_activedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
+                if (_activatedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
                 {
                     outSet.Add(abilityToActive);
                     // 어빌리티 활성화
@@ -182,7 +177,7 @@ namespace AbilitySystem
                 {
                     instance.Init(this,abilitySpec);
                     
-                    if (_activedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
+                    if (_activatedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
                     {
                         // 새로운 어빌리티 오브젝트 인스턴스 등록
                         outSet.Add(instance);
@@ -191,22 +186,23 @@ namespace AbilitySystem
                     }
                 }
             }
-            
         }
 
         public void ActivateAbilityByTag(EGameplayTag gameplayTag)
         {
             foreach (var specAbilityPair in _grantedAbilities)
             {
-                if (specAbilityPair.Key.AbilityTags.ContainsExact(gameplayTag))
+                if (specAbilityPair.Value.AbilityTags.ContainsExact(gameplayTag))
                 {
                     ActivateAbility(specAbilityPair.Key);
                 }
             }
         }
+        
+        
         public void CancelAbility(AbilitySpec abilitySpec, SceneObject instigator = null)
         {
-            if (_activedAbilities.TryGetValue(abilitySpec,out HashSet<AbilityBase> outSet))
+            if (_activatedAbilities.TryGetValue(abilitySpec,out HashSet<AbilityBase> outSet))
             {
                 List<AbilityBase> abilitiesToCancel = new List<AbilityBase>();
                 
@@ -226,13 +222,13 @@ namespace AbilitySystem
         {
             List<AbilitySpec> specsToCancel = new List<AbilitySpec>();
             
-            foreach (var specSetPair in _activedAbilities)
+            foreach (var specAbilityPair in _grantedAbilities)
             {
-                GameplayTagContainer abilityTags = specSetPair.Key.AbilityTags;
+                GameplayTagContainer abilityTags = specAbilityPair.Value.AbilityTags;
                 
                 if (abilityTags != null && abilityTags.MatchesAny(tags))
                 {
-                    specsToCancel.Add(specSetPair.Key);
+                    specsToCancel.Add(specAbilityPair.Key);
                 }
             }
 
@@ -255,7 +251,7 @@ namespace AbilitySystem
 
         public void AbilityInputPerformed(AbilitySpec spec, InputAction.CallbackContext context)
         {
-            if (_activedAbilities.TryGetValue(spec, out var abilities))
+            if (_activatedAbilities.TryGetValue(spec, out var abilities))
             {
                 List<AbilityBase> instances = abilities.ToList();
                 for (int i = instances.Count-1; i >= 0; i--)
@@ -267,7 +263,7 @@ namespace AbilitySystem
         
         public void AbilityInputCanceled(AbilitySpec spec, InputAction.CallbackContext context)
         {
-            if (_activedAbilities.TryGetValue(spec, out var abilities))
+            if (_activatedAbilities.TryGetValue(spec, out var abilities))
             {
                 List<AbilityBase> instances = abilities.ToList();
                 for (int i = instances.Count-1; i >= 0; i--)
@@ -276,6 +272,8 @@ namespace AbilitySystem
                 }
             }
         }
+        
+        
 
         // abilityName과 레벨로부터 AbiiltySpec을 만들어 반환
         public AbilitySpec MakeAbilitySpec(string abilityName, int level = 0)
@@ -305,16 +303,21 @@ namespace AbilitySystem
             return true;
         }
 
-
-        // AbilitySpec에 해당하는 어빌리티 오브젝트를 삭제
+        // AbilitySpec에 해당하는 어빌리티 객체를 목록에서 제거
         public void RemoveActivedAbilityGameObject(AbilityBase abilityToRemove)
         {
-            if (_activedAbilities.TryGetValue(abilityToRemove.Spec,out HashSet<AbilityBase> outSet))
+            if (_activatedAbilities.TryGetValue(abilityToRemove.Spec,out HashSet<AbilityBase> outSet))
             {
                 outSet.Remove(abilityToRemove);
             }
         }
-
+        
+        // 특정태그가 부여되어 있는지 확인하여 반환
+        public bool HasTag(EGameplayTag gameplayTag)
+        {
+            return _grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0;
+        }
+        
         // Block할 어빌리티 태그 스택을 증가
         public void BlockAbilityTag(EGameplayTag gameplayTag)
         {
@@ -380,11 +383,6 @@ namespace AbilitySystem
             }
         }
 
-        // 특정태그가 부여되어 있는지 확인하여 반환
-        public bool HasTag(EGameplayTag gameplayTag)
-        {
-            return _grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0;
-        }
 
         private void IncreaseTagStack(Dictionary<EGameplayTag, int> stacks, EGameplayTag gameplayTag)
         {

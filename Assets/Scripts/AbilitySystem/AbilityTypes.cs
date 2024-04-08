@@ -18,6 +18,12 @@ namespace AbilitySystem
         InstancePerCharacter,
         InstancePerActivation
     }
+
+    public enum EAbilityActivationType
+    {
+        Active,
+        Passive
+    }
     
     [Serializable]
     public struct AbilitySpec
@@ -35,47 +41,13 @@ namespace AbilitySystem
         
         public int AbilityLevel;
         
-        public GameplayTagContainer _abilityTags;
-        public GameplayTagContainer AbilityTags
-        {
-            get
-            {
-                if (!_initialized)
-                {
-                    Init();
-                }
-
-                return _abilityTags;
-            }
-        }
-
-        private bool _initialized;
         
         public AbilitySpec(string abilityName, int level = 0)
         {
             _abilityName = abilityName;
             AbilityLevel = level;
-            _abilityTags = null;
-            _initialized = false;
         }
         
-        public void Init(AbilityBase ability = null)
-        {
-            if (ability != null)
-            {
-                _abilityTags = ability.AbilityTags;    
-            }
-            else
-            {
-                List<AbilityBase> abilities = new List<AbilityBase>();
-                Managers.ObjectManager.GetObjectsByName<AbilityBase>(AbilityName,abilities );
-                if (abilities.Count > 0)
-                {
-                    _abilityTags = abilities[0].AbilityTags;
-                }
-            }
-            _initialized = true;
-        }
         public override int GetHashCode()
         {
             return HashCode.Combine(AbilityName);
@@ -88,6 +60,65 @@ namespace AbilitySystem
             }
 
             return false;
+        }
+    }
+
+    public struct AbilityActivationInfo
+    {
+        public AbilitySystemComponent Owner { get; private set; }
+        public AbilitySpec Spec
+        {
+            get;
+            private set;
+        }
+        public AbilityBase Ability
+        {
+            get;
+            private set;
+        }
+        public GameplayTagContainer AbilityTags
+        {
+            get;
+            private set;
+        }
+        
+        public GameplayTagContainer AbilityBlockTags
+        {
+            get;
+            private set;
+        }
+        public GameplayTagContainer AbilityCancelTags
+        {
+            get;
+            private set;
+        }
+
+        public bool Init(AbilitySystemComponent owner, AbilitySpec spec)
+        {
+            Owner = owner;
+            Spec = spec;
+            
+            GameObject go = GameplayLibrary.InstantiatePrefab($"Ability_{Spec.AbilityName}", Owner.AbilityRoot.transform);
+            
+            if (go == null)
+            {
+                return false;
+            }
+            
+            AbilityBase instance = go.GetComponent<AbilityBase>();
+
+            if (instance == null)
+            {
+                GameplayLibrary.Destroy(go);
+                return false;
+            }
+            
+            Ability = instance;
+            AbilityTags = Ability.AbilityTags;
+            AbilityBlockTags = Ability.BlockAbilityTags;
+            AbilityCancelTags = Ability.CancelAbilityTags;
+
+            return true;
         }
     }
 }

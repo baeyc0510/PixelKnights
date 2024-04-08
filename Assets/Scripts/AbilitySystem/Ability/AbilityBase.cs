@@ -17,10 +17,14 @@ namespace AbilitySystem.Ability
 {
     public class AbilityBase : SceneObject
     {
-        private static int s_idGenerator = 0;
-        public int InstanceId { get; private set; }
+        private static long s_idGenerator = 0;
+        
+        public long InstanceId { get; private set; }
+        
         public string AbilityName = String.Empty;
 
+        public EAbilityActivationType AbilityType = EAbilityActivationType.Active;
+        
         public Sprite Icon;
 
         public bool ShouldGrantAbilityTags = true;
@@ -48,19 +52,25 @@ namespace AbilitySystem.Ability
 
         private bool _isActived = false;
 
+        // Activate시 true가 되며, EndAbility에서 false가 된다.
         public bool IsActived
         {
             get { return _isActived; }
         }
 
+        // 이 어빌리티를 나타내는 태그
         public GameplayTagContainer AbilityTags = new GameplayTagContainer();
+        // 다른 어빌리티의 AbilityTags에 BlockAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 활성을 차단함
         public GameplayTagContainer BlockAbilityTags = new GameplayTagContainer();
+        // 이미 활성중인 다른 어빌리티의 AbilityTags에 CancelAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 캔슬함
         public GameplayTagContainer CancelAbilityTags = new GameplayTagContainer();
 
+        // 인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.
         public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
 
+        // 인풋이벤트와 결합을 위한 델리게이트
         public delegate void OnInputActionSignature(InputAction.CallbackContext obj);
-
+        
         public OnInputActionSignature OnAbilityInputPerformed = null;
         public OnInputActionSignature OnAbilityInputCanceled = null;
         
@@ -195,6 +205,12 @@ namespace AbilitySystem.Ability
         {
             if (_isActived)
             {
+                // Passive 어빌리티일 경우 Block되었으면 Update를 실행하지 않음
+                if (AbilityType == EAbilityActivationType.Passive && !OwnerASC.IsActivatable(Spec))
+                {
+                    return;
+                }
+                
                 UpdateAbility();
             }
         }
@@ -208,7 +224,7 @@ namespace AbilitySystem.Ability
         // Id를 기반으로 GetHashCode 오버라이드
         public override int GetHashCode()
         {
-            return InstanceId;
+            return InstanceId.GetHashCode();
         }
 
         // Id를 기반으로 Equals 오버라이드
@@ -229,6 +245,7 @@ namespace AbilitySystem.Ability
 
         private AbilitySystemComponent.UnregisterOp _unregisterOps = null;
 
+        // ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 발생시키면 콜백함수 실행 
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
         {
             if (OwnerASC != null)
@@ -237,6 +254,7 @@ namespace AbilitySystem.Ability
             }
         }
 
+        // 이벤트에 대해 등록한 콜백을 제거
         protected void UnregisterWaitEvents()
         {
             if (_unregisterOps != null)
@@ -246,6 +264,7 @@ namespace AbilitySystem.Ability
             }
         }
 
+        // 애니메이션 재생시간이 지나면 어빌리티 종료
         protected void EndAbilityOnAnimationEnded(string animationName)
         {
             if (OwnerCharacter != null)

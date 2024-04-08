@@ -44,7 +44,6 @@ namespace AbilitySystem.Ability
         {
             base.UpdateAbility();
             Move();
-            OwnerCharacter.UpdateMove(_moveDirection);    
         }
         protected void Move()
         {
@@ -72,6 +71,9 @@ namespace AbilitySystem.Ability
                 EndAbility();
                 return;
             }
+            
+            // 캐릭터 이동을 업데이트
+            OwnerCharacter.UpdateMove(_moveDirection);
             
             if (Mathf.Abs(_controller.DestX - OwnerCharacter.transform.position.x) < 0.01)
             {

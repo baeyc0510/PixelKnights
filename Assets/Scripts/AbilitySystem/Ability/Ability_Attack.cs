@@ -5,13 +5,11 @@
  * Description: (Write DESCRIPTION)
  */
 
-using AbilitySystem.Ability;
 using Character;
-using UI;
 using UnityEngine;
 using Utils;
 
-namespace AbilitySystem
+namespace AbilitySystem.Ability
 {
     public class Ability_Attack : AbilityBase
     {

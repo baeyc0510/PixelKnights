@@ -7,22 +7,14 @@
 using System;
 using System.Collections;
 using AbilitySystem;
+using AbilitySystem.Ability;
 using Controller;
 using UI;
 using UnityEngine;
 using Utils;
 namespace Character
 {
-    public enum ECharacterState
-    {
-        None,
-        Idle,
-        Walk,
-        Jump,
-        Attack,
-        Hurt,
-        Die
-    }
+    
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
         // Appearance
@@ -127,22 +119,22 @@ namespace Character
             IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.01;
         }
 
-        private bool _isEnteredGround = false;
-        protected virtual void OnCollisionEnter2D(Collision2D other)
-        {
-            if (other.gameObject.CompareTag("Ground"))
-            {
-                _isEnteredGround = true;
-            }
-        }
+        //private bool _isEnteredGround = false;
+        //protected virtual void OnCollisionEnter2D(Collision2D other)
+        //{
+        //    if (other.gameObject.CompareTag("Ground"))
+        //    {
+        //        _isEnteredGround = true;
+        //    }
+        //}
 
-        protected virtual void OnCollisionExit2D(Collision2D other)
-        {
-            if (other.gameObject.CompareTag("Ground"))
-            {
-                _isEnteredGround = false;
-            }
-        }
+        //protected virtual void OnCollisionExit2D(Collision2D other)
+        //{
+        //    if (other.gameObject.CompareTag("Ground"))
+        //    {
+        //        _isEnteredGround = false;
+        //    }
+        //}
 
         // Raycast를 통한 Ground Check
         protected bool CheckIsGround()

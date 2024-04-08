@@ -21,6 +21,7 @@ namespace AbilitySystem.Ability
         {
             base.Awake();
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
+            AbilityType = EAbilityActivationType.Passive;
         }
 
         private PlayerController _playerController;
@@ -69,15 +70,12 @@ namespace AbilitySystem.Ability
         {
             base.UpdateAbility();
             
-            if (OwnerASC.IsActivatable(Spec))
+            if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
             {
-                if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
-                {
-                    OwnerCharacter.ForwardDirection = _moveDirection;
-                }
-        
-                OwnerCharacter.UpdateMove(_moveDirection);    
+                OwnerCharacter.ForwardDirection = _moveDirection;
             }
+        
+            OwnerCharacter.UpdateMove(_moveDirection);   
             
         }
         private void OnDestroy()
