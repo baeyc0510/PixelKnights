@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Item;
 using UnityEngine;
 
 public static class GameplayLibrary
@@ -50,22 +51,22 @@ public static class GameplayLibrary
         Managers.ObjectManager.DestroyObject(go);
     }
 
-    public static T Spawn<T>(Vector3 position) where T : UnityEngine.Object
+    public static T SpawnFromTypeName<T>(Vector3 position) where T : UnityEngine.Object
     {
-        return Managers.ObjectManager.Spawn<T>(position);
+        return Managers.ObjectManager.SpawnPrefabFromTypeName<T>(position);
     }
 
-    public static GameObject Spawn(string prefabName, Vector3 position)
+    public static GameObject SpawnPrefab(string prefabName, Vector3 position)
     {
-        return Managers.ObjectManager.Spawn(prefabName, position);
+        return Managers.ObjectManager.SpawnPrefab(prefabName, position);
     }
 
-    public static void GetObjectsByTag(string nameToFind, List<GameObject> objects)
+    public static void GetObjectsByName(string nameToFind, List<GameObject> objects)
     {
         Managers.ObjectManager.GetObjectsByName(nameToFind,objects);
     }
 
-    public static void GetObjectsByTag<T>(string nameToFind,List<T> objects)
+    public static void GetObjectsByName<T>(string nameToFind,List<T> objects)
     {
         Managers.ObjectManager.GetObjectsByName<T>(nameToFind,objects);
     }
@@ -74,7 +75,18 @@ public static class GameplayLibrary
     {
         return Managers.ObjectManager.InstantiatePrefab(key, parent, keepInMemory);
     }
-    
+
+    public static SceneItemObject SpawnItem(int itemId,Vector3 position)
+    {
+        ItemData itemData = Managers.AssetManager.GetItemData(itemId);
+        
+        if (itemData != null)
+        {
+            return Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
+        }
+
+        return null;
+    }
     // ~ End Object Manager Interface
     
   

@@ -5,15 +5,18 @@
  * Description: (Write DESCRIPTION)
  */
 
+using Inventory;
+using UnityEngine;
+
 namespace Item
 {
     public class ItemInstance
     {
         private ItemData _data;
-        public ItemData Data { get { return _data; } }
+        public ItemData data { get { return _data; } }
         public ItemSaveData SaveData = new ItemSaveData();
-
-        #region ItemInfo
+        public SceneObject Owner;
+        
         public int ItemId
         {
             get
@@ -44,10 +47,16 @@ namespace Item
             }
             set
             {
+                if (value <= 0 && Owner != null)
+                {
+                    if (Owner is IInventoryInterface inventoryInterface)
+                    {
+                        inventoryInterface.GetInventory().SetSlotEmpty(SlotIndex);
+                    }
+                }
                 SaveData.StackCount = value;
             }
         }
-
         public int SlotIndex
         {
             get
@@ -59,15 +68,24 @@ namespace Item
                 SaveData.SlotIndex = value;
             }
         }
-        #endregion ItemInfo
         
         public void Init(ItemData itemData)
         {
             _data = itemData;
             ItemId = itemData.ItemId;
         }
+        
+        public void UseItem()
+        {
+            if (StackCount <= 0)
+            {
+                Debug.Log($"Owner {Owner?.name} is trying to use item_{ItemId} out of count");
+                return;
+            }
+            UseItem_Implement();
+        }
 
-        public virtual void UseItem()
+        protected virtual void UseItem_Implement()
         {
             
         }

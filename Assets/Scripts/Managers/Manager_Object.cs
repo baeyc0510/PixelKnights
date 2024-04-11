@@ -16,7 +16,26 @@ using Object = UnityEngine.Object;
 public class Manager_Object
 {
     private Dictionary<string, HashSet<GameObject>> _objects = new Dictionary<string, HashSet<GameObject>>();
-    public T Spawn<T>(Vector3 position) where T : UnityEngine.Object
+
+    public T Spawn<T>(Vector3 position,string name = null, bool keepInMemory = false) where T : MonoBehaviour
+    {
+        if (name == null)
+        {
+            name = typeof(T).Name;
+        }
+
+        GameObject go = new GameObject(name);
+        go.transform.position = position;
+        go.AddComponent<T>();
+
+        if (keepInMemory)
+        {
+            RegisterGameObject(name,go);
+        }
+
+        return go.GetComponent<T>();
+    }
+    public T SpawnPrefabFromTypeName<T>(Vector3 position) where T : UnityEngine.Object
     {
         string prefabName = typeof(T).Name;
         GameObject go = InstantiatePrefab(prefabName,null,true);
@@ -27,7 +46,7 @@ public class Manager_Object
         return instance;
     }
 
-    public GameObject Spawn(string prefabName, Vector3 position)
+    public GameObject SpawnPrefab(string prefabName, Vector3 position)
     {
         GameObject go = InstantiatePrefab(prefabName,null,true);
         go.transform.position = position;
@@ -62,7 +81,7 @@ public class Manager_Object
 
     public void DestroyObject(GameObject go)
     {
-        if (_objects.TryGetValue(go.tag, out var outSet))
+        if (_objects.TryGetValue(go.name, out var outSet))
         {
             outSet.Remove(go);
         }

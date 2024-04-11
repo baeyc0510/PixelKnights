@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Item;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -71,5 +72,10 @@ public class Manager_Asset
             Addressables.Release(handle);
 
         _handles.Clear();
+    }
+
+    public ItemData GetItemData(int itemId)
+    {
+        return null;
     }
 }
