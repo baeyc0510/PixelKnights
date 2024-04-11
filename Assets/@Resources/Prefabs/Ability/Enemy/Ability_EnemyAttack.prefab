@@ -45,12 +45,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: EnemyAttack
+  AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
   AbilityTags:
     gameplayTags: 03000000
   BlockAbilityTags:
-    gameplayTags: 
+    gameplayTags: 08000000
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
+  AttackAnimName: Attack1
+  AttackCoeff: 1
+  AttackRange: 1
+  AttackOffset: {x: 0.5, y: 0, z: 0}

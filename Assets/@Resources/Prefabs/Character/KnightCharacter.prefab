@@ -86,7 +86,7 @@ SpriteRenderer:
   m_Size: {x: 1.92, y: 1.92}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!50 &5753825878015445945
@@ -149,7 +149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 310f8bfb25a9b82488ce97737c475254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  UIInputConfig: {fileID: 11400000, guid: 8e2502f76a7b46c47bed5f3396cd976f, type: 2}
+  UI_InputConfig: {fileID: 11400000, guid: 8e2502f76a7b46c47bed5f3396cd976f, type: 2}
+  Ability_InputConfig: {fileID: 11400000, guid: b0883fee15fd6b14d9ae6769fac9db00, type: 2}
 --- !u!61 &5561757070749885981
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -211,9 +212,10 @@ MonoBehaviour:
   WalkSpeed: 100
   JumpForce: 5
   DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
+  IsMoving: 0
   AttackDelay: 0
   AttackRange: 1
-  AttackPower: 30
+  AttackPower: 10
   MaxHealth: 100
   KnockbackForce: 1
   FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}

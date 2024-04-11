@@ -45,12 +45,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: Die
+  AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
   AbilityTags:
-    gameplayTags: 06000000
+    gameplayTags: 07000000
   BlockAbilityTags:
-    gameplayTags: 0700000002000000
+    gameplayTags: 0800000002000000
   CancelAbilityTags:
-    gameplayTags: 0200000007000000
+    gameplayTags: 0800000002000000
   InstancingPolicy: 0

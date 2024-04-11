@@ -18,13 +18,9 @@ namespace AbilitySystem.Ability
             AIController _controller =  OwnerCharacter.GetController<AIController>();
            _controller?.FacingToTarget();
             
-            OwnerCharacter.PlayAnimation("Attack1");
-            WaitEvent("Attack",(@event =>
-            {
-                Attack();
-            }));
+            PlayAttackAndWaitEvent(AttackAnimName);
 
-            this.WaitSeconds(OwnerCharacter.GetAnimationLength("Attack1"), (() =>
+            this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
                 if (_controller != null)
                 {

@@ -11,5 +11,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GameplayTags", menuName = "AbilitySystem/GameplayTags", order = 0)]
 public class GameplayTagDatabase : ScriptableObject
 {
+    [HideInInspector] public int LastTagIndex;
     public List<string> Tags = new List<string>();
 }

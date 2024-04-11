@@ -22,8 +22,11 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Active_Attack = new GameplayTag();
         public static GameplayTag Ability_Active_Attack => _Ability_Active_Attack;
 
-        private static GameplayTag _Ability_Active_Attack_Melee = new GameplayTag();
-        public static GameplayTag Ability_Active_Attack_Melee => _Ability_Active_Attack_Melee;
+        private static GameplayTag _Ability_Active_Attack_Strong = new GameplayTag();
+        public static GameplayTag Ability_Active_Attack_Strong => _Ability_Active_Attack_Strong;
+
+        private static GameplayTag _Ability_Active_Attack_Weak = new GameplayTag();
+        public static GameplayTag Ability_Active_Attack_Weak => _Ability_Active_Attack_Weak;
 
         private static GameplayTag _Ability_Active_Hurt = new GameplayTag();
         public static GameplayTag Ability_Active_Hurt => _Ability_Active_Hurt;
@@ -47,7 +50,8 @@ namespace Utils.GameplayTags
             Ability.Init(EGameplayTag.Ability,EmptyTag);
             Ability_Active.Init(EGameplayTag.Ability_Active,Ability);
             Ability_Active_Attack.Init(EGameplayTag.Ability_Active_Attack,Ability_Active);
-            Ability_Active_Attack_Melee.Init(EGameplayTag.Ability_Active_Attack_Melee,Ability_Active_Attack);
+            Ability_Active_Attack_Strong.Init(EGameplayTag.Ability_Active_Attack_Strong,Ability_Active_Attack);
+            Ability_Active_Attack_Weak.Init(EGameplayTag.Ability_Active_Attack_Weak,Ability_Active_Attack);
             Ability_Active_Hurt.Init(EGameplayTag.Ability_Active_Hurt,Ability_Active);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
@@ -57,7 +61,8 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability, Ability);
             _enumToTagMap.Add(EGameplayTag.Ability_Active, Ability_Active);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack, Ability_Active_Attack);
-            _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Melee, Ability_Active_Attack_Melee);
+            _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Strong, Ability_Active_Attack_Strong);
+            _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Weak, Ability_Active_Attack_Weak);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Hurt, Ability_Active_Hurt);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
@@ -70,14 +75,15 @@ namespace Utils.GameplayTags
 public enum EGameplayTag
 {
     None,
-    Ability,
-    Ability_Active,
-    Ability_Active_Attack,
-    Ability_Active_Attack_Melee,
-    Ability_Active_Hurt,
-    Ability_Die,
-    Ability_Movement,
-    Ability_Movement_Jump,
-    Ability_Movement_Move,
+    Ability = 1,
+    Ability_Active = 2,
+    Ability_Active_Attack = 3,
+    Ability_Active_Attack_Strong = 4,
+    Ability_Active_Attack_Weak = 5,
+    Ability_Active_Hurt = 6,
+    Ability_Die = 7,
+    Ability_Movement = 8,
+    Ability_Movement_Jump = 9,
+    Ability_Movement_Move = 10,
 }
 

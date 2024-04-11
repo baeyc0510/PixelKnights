@@ -27,7 +27,9 @@ public class ParallaxScrollingBackground : MonoBehaviour
 
     void SetPosition()
     {
-        float background_xPos = camera_object.transform.position.x + ((camera_object.transform.position.x - ground_leftPoint.position.x) / ground_sideSpace - 0.5f) * background_sideSpace;
+        float background_xPos = camera_object.transform.position.x +
+                                ( (camera_object.transform.position.x - ground_leftPoint.position.x) / ground_sideSpace -
+                                 0.5f) * background_sideSpace;
 
         transform.position = new Vector2(background_xPos, transform.position.y);
     }

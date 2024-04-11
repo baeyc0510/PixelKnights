@@ -243,7 +243,7 @@ namespace AbilitySystem.Ability
             EndAbility();
         }
 
-        private AbilitySystemComponent.UnregisterOp _unregisterOps = null;
+        private Action _unregisterOps = null;
 
         // ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 발생시키면 콜백함수 실행 
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)

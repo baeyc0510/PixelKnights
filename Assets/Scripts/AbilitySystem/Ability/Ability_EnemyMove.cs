@@ -37,6 +37,7 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
+            _controller.CharacterState = ECharacterState.Idle;
             _moveDirection = 0;
             OwnerCharacter.UpdateMove(_moveDirection);
         }

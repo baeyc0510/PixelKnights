@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace UI
+namespace Inputs
 {
     [System.Serializable]
     public struct UIInputInfo
@@ -17,9 +17,9 @@ namespace UI
         public string ActionName;
         public GameObject UIPrefab;
     }
-    [CreateAssetMenu(fileName = "UIInputConfig", menuName = "UI/InputConfig", order = 0)]
-    public class UI_InputConfig : ScriptableObject
+    [CreateAssetMenu(fileName = "UIInputConfig", menuName = "Inputs/InputConfig", order = 0)]
+    public class UIInputConfig : ScriptableObject
     {
-        public List<UIInputInfo> InputUIMap;
+        public List<UIInputInfo> UIInputInfos;
     }
 }

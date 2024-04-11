@@ -46,9 +46,18 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Attack"",
+                    ""name"": ""Attack1"",
                     ""type"": ""Button"",
                     ""id"": ""92687b7f-9350-4281-a2bd-892db29b596c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Attack2"",
+                    ""type"": ""Button"",
+                    ""id"": ""330c117d-2881-45a9-aec4-49eca3dc4275"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -77,7 +86,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""aedd9653-821c-40a7-aa16-580602ee87ab"",
-                    ""path"": ""<Keyboard>/space"",
+                    ""path"": ""<Keyboard>/c"",
                     ""interactions"": ""Press"",
                     ""processors"": """",
                     ""groups"": """",
@@ -99,57 +108,13 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""37a4bd8c-ee8b-49e7-b80c-7df531404a5d"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": ""Press"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Attack"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""c1fdc240-a5ab-4650-9377-e326c9b43116"",
-                    ""path"": ""<Keyboard>/leftCtrl"",
-                    ""interactions"": ""Press"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Attack"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""1D Axis"",
-                    ""id"": ""c6a06dbb-292d-4726-b138-af64f2741f73"",
-                    ""path"": ""1DAxis"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": true,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": ""negative"",
-                    ""id"": ""e7e69e79-0bfa-4b57-afb5-536b051cd2f7"",
                     ""path"": ""<Keyboard>/a"",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Move"",
+                    ""action"": ""Attack1"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": true
-                },
-                {
-                    ""name"": ""positive"",
-                    ""id"": ""d0dbaa40-69bf-4781-a6b2-b310a246ea5b"",
-                    ""path"": ""<Keyboard>/d"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": true
+                    ""isPartOfComposite"": false
                 },
                 {
                     ""name"": ""1D Axis"",
@@ -205,6 +170,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Status"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ecfa018e-ebab-492a-af8d-aa9349cefffb"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Attack2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -215,7 +191,8 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext = asset.FindActionMap("DefaultContext", throwIfNotFound: true);
         m_DefaultContext_Move = m_DefaultContext.FindAction("Move", throwIfNotFound: true);
         m_DefaultContext_Jump = m_DefaultContext.FindAction("Jump", throwIfNotFound: true);
-        m_DefaultContext_Attack = m_DefaultContext.FindAction("Attack", throwIfNotFound: true);
+        m_DefaultContext_Attack1 = m_DefaultContext.FindAction("Attack1", throwIfNotFound: true);
+        m_DefaultContext_Attack2 = m_DefaultContext.FindAction("Attack2", throwIfNotFound: true);
         m_DefaultContext_Inventory = m_DefaultContext.FindAction("Inventory", throwIfNotFound: true);
         m_DefaultContext_Status = m_DefaultContext.FindAction("Status", throwIfNotFound: true);
     }
@@ -281,7 +258,8 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private List<IDefaultContextActions> m_DefaultContextActionsCallbackInterfaces = new List<IDefaultContextActions>();
     private readonly InputAction m_DefaultContext_Move;
     private readonly InputAction m_DefaultContext_Jump;
-    private readonly InputAction m_DefaultContext_Attack;
+    private readonly InputAction m_DefaultContext_Attack1;
+    private readonly InputAction m_DefaultContext_Attack2;
     private readonly InputAction m_DefaultContext_Inventory;
     private readonly InputAction m_DefaultContext_Status;
     public struct DefaultContextActions
@@ -290,7 +268,8 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public DefaultContextActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_DefaultContext_Move;
         public InputAction @Jump => m_Wrapper.m_DefaultContext_Jump;
-        public InputAction @Attack => m_Wrapper.m_DefaultContext_Attack;
+        public InputAction @Attack1 => m_Wrapper.m_DefaultContext_Attack1;
+        public InputAction @Attack2 => m_Wrapper.m_DefaultContext_Attack2;
         public InputAction @Inventory => m_Wrapper.m_DefaultContext_Inventory;
         public InputAction @Status => m_Wrapper.m_DefaultContext_Status;
         public InputActionMap Get() { return m_Wrapper.m_DefaultContext; }
@@ -308,9 +287,12 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
-            @Attack.started += instance.OnAttack;
-            @Attack.performed += instance.OnAttack;
-            @Attack.canceled += instance.OnAttack;
+            @Attack1.started += instance.OnAttack1;
+            @Attack1.performed += instance.OnAttack1;
+            @Attack1.canceled += instance.OnAttack1;
+            @Attack2.started += instance.OnAttack2;
+            @Attack2.performed += instance.OnAttack2;
+            @Attack2.canceled += instance.OnAttack2;
             @Inventory.started += instance.OnInventory;
             @Inventory.performed += instance.OnInventory;
             @Inventory.canceled += instance.OnInventory;
@@ -327,9 +309,12 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
-            @Attack.started -= instance.OnAttack;
-            @Attack.performed -= instance.OnAttack;
-            @Attack.canceled -= instance.OnAttack;
+            @Attack1.started -= instance.OnAttack1;
+            @Attack1.performed -= instance.OnAttack1;
+            @Attack1.canceled -= instance.OnAttack1;
+            @Attack2.started -= instance.OnAttack2;
+            @Attack2.performed -= instance.OnAttack2;
+            @Attack2.canceled -= instance.OnAttack2;
             @Inventory.started -= instance.OnInventory;
             @Inventory.performed -= instance.OnInventory;
             @Inventory.canceled -= instance.OnInventory;
@@ -357,7 +342,8 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     {
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
-        void OnAttack(InputAction.CallbackContext context);
+        void OnAttack1(InputAction.CallbackContext context);
+        void OnAttack2(InputAction.CallbackContext context);
         void OnInventory(InputAction.CallbackContext context);
         void OnStatus(InputAction.CallbackContext context);
     }

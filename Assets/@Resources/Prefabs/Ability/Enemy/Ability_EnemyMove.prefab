@@ -45,10 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: EnemyMove
+  AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
   AbilityTags:
-    gameplayTags: 09000000
+    gameplayTags: 0a000000
   BlockAbilityTags:
     gameplayTags: 
   CancelAbilityTags:

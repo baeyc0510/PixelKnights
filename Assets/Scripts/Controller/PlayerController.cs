@@ -10,7 +10,7 @@ using Character;
 using Character.Player;
 using Inventory;
 using TMPro;
-using UI;
+using Inputs;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,10 +25,12 @@ namespace Controller
         }
         
         // UI
-        public UI_InputConfig UIInputConfig = null;
+        public UIInputConfig UI_InputConfig = null;
 
+        // Ability
         protected AbilitySystemComponent CharacterASC = null;
-        
+
+        public AbilityInputConfig Ability_InputConfig = null;
         protected override void Awake()
         {
             base.Awake();
@@ -38,13 +40,12 @@ namespace Controller
         {
             // Inputs
             _input.Enable();
-
-            _input.DefaultContext.Attack.performed += OnAttack;
-            _input.DefaultContext.Jump.performed += OnJump;
+            
             _input.DefaultContext.Move.performed += OnMove;
             _input.DefaultContext.Move.canceled += OnCancelMove;
             
             BindUIInputs();
+            BindAbilityInputs();
         }
 
 
@@ -63,9 +64,9 @@ namespace Controller
         private void BindUIInputs()
         {
             // Bind UI Inputs
-            if (UIInputConfig != null)
+            if (UI_InputConfig != null)
             {
-                foreach (var uiInputInfo in UIInputConfig.InputUIMap)
+                foreach (var uiInputInfo in UI_InputConfig.UIInputInfos)
                 {
                     InputAction action = _input.FindAction(uiInputInfo.ActionName);
                     if (action != null && uiInputInfo.UIPrefab != null)
@@ -87,6 +88,36 @@ namespace Controller
                 }
             }
         }
+
+        private void BindAbilityInputs()
+        {
+            if (Ability_InputConfig != null)
+            {
+                foreach (var abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
+                {
+                    InputAction action = _input.FindAction(abilityInputInfo.ActionName);
+                    if (action != null)
+                    {
+                        EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
+                        
+                        action.performed += (context) =>
+                        {
+                            if (CharacterASC != null)
+                            {
+                                CharacterASC.AbilityInputTagPressed(abilityTag,context);
+                            }
+                        };
+                        action.canceled += (context) =>
+                        {
+                            if (CharacterASC != null)
+                            {
+                                CharacterASC.AbilityInputTagReleased(abilityTag, context);
+                            }
+                        };
+                    }
+                }
+            }
+        }
         private void OnDisable()
         {
             _input.Disable();
@@ -96,13 +127,13 @@ namespace Controller
         {
             if (CharacterASC != null)
             {
-                CharacterASC.ActivateAbility(new AbilitySpec("PlayerAttack"));
+                CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Weak);
             }
         }
 
         void OnJump(InputAction.CallbackContext value)
         {
-            CharacterASC.ActivateAbility(CharacterASC.MakeAbilitySpec("Jump"));
+            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Jump);
         }
         
         public GameObject UIRoot

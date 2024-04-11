@@ -31,13 +31,6 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 12439d2195d1d9144ad8fec9ed45560b
-    m_Address: Ability_PlayerAttack
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    - Ability
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0e91e151f2793814ca03a73878390602
     m_Address: Ability_Hurt
     m_ReadOnly: 0
@@ -61,6 +54,20 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8adf7c7b199063a4f9ac02e5aa4566a4
     m_Address: Ability_EnemyMove
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4a01b5a02a1776d49ac0cf995f2b1020
+    m_Address: Ability_KnightWeakAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6bfcc3413a5c8d44fa0589e911f629b2
+    m_Address: Ability_KnightStrongAttack
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

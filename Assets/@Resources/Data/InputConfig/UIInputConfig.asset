@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f78353b0c02498f8248884792fc515f, type: 3}
   m_Name: UIInputConfig
   m_EditorClassIdentifier: 
-  InputUIMap:
+  UIInputInfos:
   - ActionName: Inventory
     UIPrefab: {fileID: 1071637795187950106, guid: 905efa18ffa7fd5429cb6c3eade35d3f, type: 3}
   - ActionName: Status

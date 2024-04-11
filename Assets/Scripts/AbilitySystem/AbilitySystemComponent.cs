@@ -90,8 +90,7 @@ namespace AbilitySystem
             }
         }
         
-        public delegate void UnregisterOp();
-        public UnregisterOp RegisterWaitEvent(string eventName, Action<CustomEvent> callback)
+        public Action RegisterWaitEvent(string eventName, Action<CustomEvent> callback)
         {
             if (!_customEventHandles.ContainsKey(eventName))
             {
@@ -104,9 +103,17 @@ namespace AbilitySystem
 
             return () =>
             {
-                if (_customEventHandles.TryGetValue(eventName,out var value) && value != null)
+                if (_customEventHandles.TryGetValue(eventName,out var existingCallback) && existingCallback != null)
                 {
-                    value -= callback;
+                    existingCallback -= callback;
+                    if (existingCallback == null)
+                    {
+                        _customEventHandles.Remove(eventName);
+                    }
+                    else
+                    {
+                        _customEventHandles[eventName] = existingCallback;
+                    }
                 }
             };
         }
@@ -249,6 +256,27 @@ namespace AbilitySystem
             }
         }
 
+        public void AbilityInputTagPressed(EGameplayTag abilityTag, InputAction.CallbackContext context)
+        {
+            foreach (var specAbilityPair in _grantedAbilities)
+            {
+                if (specAbilityPair.Value.AbilityTags.ContainsExact(abilityTag))
+                {
+                    ActivateAbility(specAbilityPair.Key);
+                    AbilityInputPerformed(specAbilityPair.Key,context);
+                }
+            }
+        }
+        public void AbilityInputTagReleased(EGameplayTag abilityTag, InputAction.CallbackContext context)
+        {
+            foreach (var specAbilityPair in _grantedAbilities)
+            {
+                if (specAbilityPair.Value.AbilityTags.ContainsExact(abilityTag))
+                {
+                    AbilityInputCanceled(specAbilityPair.Key,context);
+                }
+            }
+        }
         public void AbilityInputPerformed(AbilitySpec spec, InputAction.CallbackContext context)
         {
             if (_activatedAbilities.TryGetValue(spec, out var abilities))

@@ -45,12 +45,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: Hurt
+  AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
   AbilityTags:
-    gameplayTags: 05000000
+    gameplayTags: 06000000
   BlockAbilityTags:
-    gameplayTags: 02000000
+    gameplayTags: 03000000
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0

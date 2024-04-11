@@ -15,21 +15,13 @@ MonoBehaviour:
   Abilities:
   - _abilityName: Jump
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
-  - _abilityName: PlayerAttack
-    AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
-  - _abilityName: PlayerMove
-    AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
-  - _abilityName: Hurt
-    AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
   - _abilityName: Die
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
+  - _abilityName: PlayerMove
+    AbilityLevel: 0
+  - _abilityName: Hurt
+    AbilityLevel: 0
+  - _abilityName: KnightWeakAttack
+    AbilityLevel: 0
+  - _abilityName: KnightStrongAttack
+    AbilityLevel: 0

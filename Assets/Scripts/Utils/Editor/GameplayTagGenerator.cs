@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,6 +17,7 @@ using UnityEngine.UIElements;
 public class GameplayTagGenerator : Editor
 {
     private SerializedProperty _prop;
+    private GameplayTagDatabase _tagGeneratorBase;
     private void OnEnable()
     {
         _prop = serializedObject.FindProperty("Tags");
@@ -28,11 +30,11 @@ public class GameplayTagGenerator : Editor
         if (GUILayout.Button("Apply"))
         {
             // 태그 재정렬
-            GameplayTagDatabase tagGeneratorBase = (GameplayTagDatabase)target;
-            tagGeneratorBase.Tags.Sort();
+            _tagGeneratorBase = (GameplayTagDatabase)target;
+            _tagGeneratorBase.Tags.Sort();
             
             // serializedObject 최신화
-            EditorUtility.SetDirty(tagGeneratorBase);
+            EditorUtility.SetDirty(_tagGeneratorBase);
             serializedObject.Update();
             
             
@@ -106,7 +108,7 @@ namespace Utils.GameplayTags
             
             tagNames.Add(tagName);
         }
-
+        
         string enumNames = "    None,\n";
         string tagDefs = $"        private static GameplayTag _EmptyTag = new GameplayTag();\n        public static GameplayTag EmptyTag => _EmptyTag;\n\n";
         string tagsInitializer = "            EmptyTag.Init(EGameplayTag.None,null);\n";
@@ -119,7 +121,18 @@ namespace Utils.GameplayTags
             // 생성자에서 ParentTag를 초기화
             string initializer = $"            {tagName}.Init(EGameplayTag.{tagName},{parentName});\n";
 
-            enumNames += $"    {tagName},\n";
+            int enumIndex = -1;
+            
+            if (Enum.TryParse(tagName, out EGameplayTag enumValue))
+            {
+                enumIndex = (int)enumValue;
+            }
+            else
+            {
+                enumIndex = ++_tagGeneratorBase.LastTagIndex;
+            }
+            
+            enumNames += $"    {tagName} = {enumIndex},\n";
             tagDefs += def;
             tagsInitializer += initializer;
             enumMapper += $"            _enumToTagMap.Add(EGameplayTag.{tagName}, {tagName});\n";
