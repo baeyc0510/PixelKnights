@@ -1,4 +1,11 @@
+/*
+ * Class: Managers
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: 여러 매니저 인스턴스를 소유하는 전역 매니저 클래스
+ */
 using UnityEngine;
+using Utils.GameplayTags;
 
 public class Managers : MonoBehaviour
 {
@@ -6,18 +13,35 @@ public class Managers : MonoBehaviour
     private static Managers _instance;
     public static Managers Instance
     {
-        get { Init();
+        get 
+        { 
+            Init();
             return _instance;
         }
     }
 
-    private UIManager _uiManager = new UIManager();
-
-    public static UIManager UI
+    private Manager_UI _uiManager = new Manager_UI();
+    private Manager_Object _objManager = new Manager_Object();
+    private Manager_Asset _assetManager = new Manager_Asset();
+    private GameplayTags _gameplayTagDefs = new GameplayTags();
+    
+    public static LayerMask GroundLayer;
+    public static LayerMask CreatureLayer;
+    
+    public static Manager_UI UIManager
     {
         get { return Instance?._uiManager; }
     }
-    
+
+    public static Manager_Object ObjectManager
+    {
+        get { return Instance?._objManager; }
+    }
+
+    public static Manager_Asset AssetManager
+    {
+        get { return Instance?._assetManager; }
+    }
     public static void Init()
     {
         if (_instance == null)
@@ -30,6 +54,12 @@ public class Managers : MonoBehaviour
             }
             DontDestroyOnLoad(go);
             _instance = go.GetComponent<Managers>();
+            
+            int groundIndex = LayerMask.NameToLayer("Ground");
+            GroundLayer = 1 << groundIndex;
+
+            int creatureIndex = LayerMask.NameToLayer("Creature");
+            CreatureLayer = 1 << creatureIndex;
         }
     }
 }

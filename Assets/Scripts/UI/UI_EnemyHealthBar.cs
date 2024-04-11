@@ -1,8 +1,11 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
+/*
+ * Class: UI_EnemyHealthBar
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 30일 일요일
+ * Description: 몬스터의 데미지 표시를 위한 UI
+ */
 using UnityEngine;
-using UnityEngine.UI;
+
 
 public class UI_EnemyHealthBar : UIBase
 {

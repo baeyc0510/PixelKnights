@@ -1,7 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+/*
+ * Class: UI_SlideBar
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 1일 월요일
+ * Description: 체력바 등의 UI를 위한 SlideBar 클래스
+ */
 using UnityEngine.UI;
 
 public class UI_SlideBar : UIBase

@@ -1,0 +1,87 @@
+/*
+ * Class: Ability_EnemyMove
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 6일 토요일
+ * Description: (Write DESCRIPTION)
+ */
+
+using Character;
+using Controller.AI;
+using UnityEngine;
+
+namespace AbilitySystem.Ability
+{
+    public class Ability_EnemyMove : AbilityBase
+    {
+        private AIController _controller;
+        private float _moveDirection = 0;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
+        }
+
+        protected override void OnActivateAbility()
+        {
+            base.OnActivateAbility();
+            
+            _controller = OwnerCharacter.GetController<AIController>();
+            
+            if (_controller == null)
+            {
+                EndAbility();
+            }
+        }
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+            _moveDirection = 0;
+            OwnerCharacter.UpdateMove(_moveDirection);
+        }
+        protected override void UpdateAbility()
+        {
+            base.UpdateAbility();
+            Move();
+            OwnerCharacter.UpdateMove(_moveDirection);    
+        }
+        protected void Move()
+        {
+            float destRange = _controller.DestX - OwnerCharacter.transform.position.x;
+            
+            if (destRange > 0) // 타겟이 오른쪽에 있을 경우
+            {
+                _moveDirection = 1f;
+            }
+            else if(destRange < 0) // 타겟이 왼쪽에 있을 경우
+            {
+                _moveDirection = -1f;
+            }
+            
+            // 이동 방향을 바라보도록 방향 조정
+            if (_moveDirection * OwnerCharacter.ForwardDirection < 0)
+            {
+                OwnerCharacter.ForwardDirection = _moveDirection;
+            }
+            
+            // 플레이어가 공격 범위 안에 있을 경우 공격 수행
+            if (_controller.IsCloseToAttack())
+            {
+                _controller.CharacterState = ECharacterState.Attack;
+                EndAbility();
+                return;
+            }
+            
+            if (Mathf.Abs(_controller.DestX - OwnerCharacter.transform.position.x) < 0.01)
+            {
+                _controller.CharacterState = ECharacterState.Idle;
+                EndAbility();
+            }
+            else
+            {
+                OwnerCharacter.PlayAnimation("Walk");
+            }
+        }
+    }
+}

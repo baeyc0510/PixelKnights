@@ -1,0 +1,92 @@
+/*
+ * Class: Ability_PlayerMove
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 5일 금요일
+ * Description: 플레이어 이동 어빌리티
+ */
+
+
+using System;
+using Character;
+using Controller;
+using UnityEngine.InputSystem;
+
+namespace AbilitySystem.Ability
+{
+    public class Ability_PlayerMove : AbilityBase
+    {
+        private float _moveDirection = 0f;
+        
+        protected override void Awake()
+        {
+            base.Awake();
+            InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
+        }
+
+        private PlayerController _playerController;
+        private DefaultInputs _playerInput;
+
+        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+            base.OnGrantedAbility(ownerASC,spec);
+
+            OnAbilityInputPerformed += OnMove;
+            OnAbilityInputCanceled += OnCancelMove;
+        }
+
+        protected override void OnActivateAbility()
+        {
+            base.OnActivateAbility();
+        }
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+            StopMove();
+        }
+
+        protected override void OnCanceledAbility(SceneObject instigator)
+        {
+            base.OnCanceledAbility(instigator);
+            StopMove();
+        }
+
+        void OnMove(InputAction.CallbackContext value)
+        {
+            _moveDirection = value.ReadValue<float>();
+        }
+
+        void OnCancelMove(InputAction.CallbackContext value)
+        {
+            StopMove();
+        }
+        void StopMove()
+        {
+            _moveDirection = 0f;
+            OwnerCharacter.UpdateMove(_moveDirection);
+        }
+        protected override void UpdateAbility()
+        {
+            base.UpdateAbility();
+            
+            if (OwnerASC.IsActivatable(Spec))
+            {
+                if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
+                {
+                    OwnerCharacter.ForwardDirection = _moveDirection;
+                }
+        
+                OwnerCharacter.UpdateMove(_moveDirection);    
+            }
+            
+        }
+        private void OnDestroy()
+        {
+            if (_playerController != null)
+            {
+                _playerInput.DefaultContext.Move.performed -= OnMove;
+                _playerInput.DefaultContext.Move.canceled -= OnCancelMove;    
+            }
+        }
+    }
+}

@@ -1,14 +1,24 @@
-using Inventory;
+/*
+ * Class: PlayerBase
+ * Author: Yuchan Bae
+ * Created: 2024년 3월 29일 금요일
+ * Description: 모든 플레이어블 캐릭터의 Base 클래스
+ */
 
-namespace Character
+using Inventory;
+using UnityEngine;
+using Utils;
+
+namespace Character.Player
 {
     public class PlayerBase : CharacterBase, IInventoryInterface
     {
         private InventoryComponent _inventory = null;
+        
         protected override void Awake()
         {
             base.Awake();
-            _inventory = new InventoryComponent();
+            _inventory = gameObject.AddOrGetComponent<InventoryComponent>();
         }
 
         public InventoryComponent GetInventory()
