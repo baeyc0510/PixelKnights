@@ -10,6 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Item;
 using UnityEngine;
+using VFX;
 
 public static class GameplayLibrary
 {
@@ -88,6 +89,32 @@ public static class GameplayLibrary
         return null;
     }
     // ~ End Object Manager Interface
-    
+
+    public static VFXComponent SpawnVFX(GameObject vfxPrefab, Vector3 position)
+    {
+        GameObject root = GameObject.Find("VFX_Root"); 
+        if (root == null)
+        {
+            root = new GameObject { name ="VFX_Root"};
+        }
+        
+        if (vfxPrefab != null)
+        {
+            GameObject go = GameObject.Instantiate(vfxPrefab);
+            go.transform.position = position;
+
+            VFXComponent vfxComponent = go.GetComponent<VFXComponent>();
+            
+            if (vfxComponent == null)
+            {
+                Destroy(go);
+                return null;
+            }
+
+            return vfxComponent;
+        }
+
+        return null;
+    }
   
 }

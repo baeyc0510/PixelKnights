@@ -52,6 +52,8 @@ namespace AbilitySystem.Ability
 
         private bool _isActived = false;
 
+        public float CoolDownDuration = 0.0f;
+        
         // Activate시 true가 되며, EndAbility에서 false가 된다.
         public bool IsActived
         {
@@ -115,7 +117,7 @@ namespace AbilitySystem.Ability
             }
 
             _isActived = true;
-
+            
             if (CancelAbilityTags.Tags.Count > 0)
             {
                 OwnerASC.CancelAbilityByTag(CancelAbilityTags,OwnerCharacter);    

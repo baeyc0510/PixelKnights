@@ -159,7 +159,8 @@ namespace AbilitySystem
             
             //Activate Ability
             AbilityBase abilityToActive = _grantedAbilities[abilitySpec].Ability;
-
+            _grantedAbilities[abilitySpec].UpdateActivateTime();
+            
             if (!_activatedAbilities.ContainsKey(abilitySpec))
             {
                 _activatedAbilities.Add(abilitySpec,new HashSet<AbilityBase>());
@@ -300,8 +301,20 @@ namespace AbilitySystem
                 }
             }
         }
-        
-        
+
+        public AbilityCoolTimeInfo GetCoolTimeInfo(AbilitySpec spec)
+        {
+            AbilityCoolTimeInfo ret = new AbilityCoolTimeInfo();
+            
+            if (_grantedAbilities.TryGetValue(spec, out var activationInfo))
+            {
+                ret.AbilityInfo = activationInfo;
+                ret.CoolDownDuration = activationInfo.Ability.CoolDownDuration;
+                ret.CoolTimeRemaining = activationInfo.CoolTimeRemaining;
+            }
+
+            return ret;
+        }
 
         // abilityName과 레벨로부터 AbiiltySpec을 만들어 반환
         public AbilitySpec MakeAbilitySpec(string abilityName, int level = 0)
@@ -328,6 +341,11 @@ namespace AbilitySystem
                 }
             }
 
+            if (_grantedAbilities[abilitySpec].CoolTimeRemaining > 0.000001f)
+            {
+                return false;
+            }
+            
             return true;
         }
 

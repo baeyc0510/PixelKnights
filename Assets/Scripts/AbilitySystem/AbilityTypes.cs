@@ -63,7 +63,7 @@ namespace AbilitySystem
         }
     }
 
-    public struct AbilityActivationInfo
+    public class AbilityActivationInfo
     {
         public AbilitySystemComponent Owner { get; private set; }
         public AbilitySpec Spec
@@ -76,6 +76,7 @@ namespace AbilitySystem
             get;
             private set;
         }
+        
         public GameplayTagContainer AbilityTags
         {
             get;
@@ -93,6 +94,28 @@ namespace AbilitySystem
             private set;
         }
 
+        
+        private float _lastActivateTime = 0.0f;
+        private float _coolDownFactor = 0.0f;
+        public float CoolTimeRemaining
+        {
+            get
+            {
+                float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + _coolDownFactor - (Time.time - _lastActivateTime));
+                return remain;
+            }
+            set
+            {
+                _coolDownFactor = Mathf.Max(-Ability.CoolDownDuration, value);
+            }
+        }
+
+        public void UpdateActivateTime()
+        {
+            _lastActivateTime = Time.time;
+        }
+        
+        
         public bool Init(AbilitySystemComponent owner, AbilitySpec spec)
         {
             Owner = owner;
@@ -120,5 +143,12 @@ namespace AbilitySystem
 
             return true;
         }
+    }
+
+    public struct AbilityCoolTimeInfo
+    {
+        public AbilityActivationInfo AbilityInfo;
+        public float CoolDownDuration;
+        public float CoolTimeRemaining;
     }
 }
