@@ -1,4 +1,4 @@
-﻿namespace Camera
+﻿namespace Controller.Camera
 {
     public enum EBackgroundOrders
     {

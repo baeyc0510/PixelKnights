@@ -122,20 +122,6 @@ namespace Controller
         {
             _input.Disable();
         }
-
-        void OnAttack(InputAction.CallbackContext value)
-        {
-            if (CharacterASC != null)
-            {
-                CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Weak);
-            }
-        }
-
-        void OnJump(InputAction.CallbackContext value)
-        {
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Jump);
-        }
-        
         public GameObject UIRoot
         {
             get
