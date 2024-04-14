@@ -29,7 +29,7 @@ namespace Utils.Editor
         {
             abilityNameProp = serializedObject.FindProperty("AbilityName");
             abilityIconProp  =  serializedObject.FindProperty("AbilityIcon");
-            // MonoBehaviour를 상속받는 모든 클래스를 찾습니다.
+            
             types = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany(assembly => assembly.GetTypes())
                 .Where(t => t.IsSubclassOf(typeof(AbilityBase)) && !t.IsAbstract)

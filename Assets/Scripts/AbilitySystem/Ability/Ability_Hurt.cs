@@ -18,14 +18,14 @@ namespace AbilitySystem.Ability
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
         }
 
-        private Coroutine waitTask = null; 
+        private Coroutine _waitTask = null; 
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
-                waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
+                _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
                 {
                     EndAbility();
                 });
@@ -35,10 +35,10 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
-            if (waitTask != null)
+            if (_waitTask != null)
             {
-                StopCoroutine(waitTask);
-                waitTask = null;
+                StopCoroutine(_waitTask);
+                _waitTask = null;
             }
         }
     }

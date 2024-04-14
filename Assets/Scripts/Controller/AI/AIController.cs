@@ -218,8 +218,6 @@ namespace Controller.AI
                 CharacterState = ECharacterState.Walk;
                 return;
             }
-            
-            
         }
 
         protected virtual void DoMove()

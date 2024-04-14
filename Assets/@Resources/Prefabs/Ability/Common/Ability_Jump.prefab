@@ -48,6 +48,7 @@ MonoBehaviour:
   AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
+  CoolDownDuration: 0
   AbilityTags:
     gameplayTags: 09000000
   BlockAbilityTags:

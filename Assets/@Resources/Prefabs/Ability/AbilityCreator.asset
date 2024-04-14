@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fe13b2e14f44252bd1ade765f4c7ad7, type: 3}
   m_Name: AbilityCreator
   m_EditorClassIdentifier: 
-  ParentClass: AbilitySystem.Ability.Ability_Attack
+  ParentClass: AbilitySystem.Ability.Ability_Guard
   AbilityName: 
   AbilityIcon: {fileID: 0}
