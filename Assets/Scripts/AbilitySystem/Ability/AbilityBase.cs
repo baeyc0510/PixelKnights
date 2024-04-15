@@ -190,10 +190,10 @@ namespace AbilitySystem.Ability
                 OwnerASC.EnableAbilityTag(BlockAbilityTags);
                 
                 // 실행 당 인스턴스인 경우 어빌리티가 종료되면 어빌리티 오브젝트 삭제
-                if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || OwnerASC == null)
-                {
-                    GameplayLibrary.Destroy(gameObject); 
-                }
+                // if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
+                // {
+                //     GameplayLibrary.Destroy(gameObject); 
+                // }
             }
         }
 

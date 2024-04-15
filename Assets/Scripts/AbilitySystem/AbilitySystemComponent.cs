@@ -19,12 +19,6 @@ namespace AbilitySystem
 {
     public class AbilitySystemComponent : MonoBehaviour
     {
-        // AbilitySystemComponent가 비활성화 될 때는 활성화된 어빌리티 인스턴스도 삭제
-        private void OnDestroy()
-        {
-            GameObject.Destroy(AbilityRoot);
-        }
-
         private CharacterBase _owner;
         public CharacterBase OwnerCharacter
         {
@@ -36,6 +30,7 @@ namespace AbilitySystem
             _owner = ownerCharacter;
         }
         
+        // 어빌리티들의 Root, 게임오브젝트 파괴 시 함께 파괴
         public GameObject AbilityRoot
         {
             get

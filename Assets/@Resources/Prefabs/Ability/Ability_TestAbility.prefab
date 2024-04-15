@@ -46,9 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityName: TestAbility
   AbilityType: 0
-  Icon: {fileID: -475934929, guid: 5dfdf75e11ef67644a3be09e9aad5f05, type: 3}
+  Icon: {fileID: -922430010, guid: 2e0382b1bc35c944b85f540c3b0c11dc, type: 3}
   ShouldGrantAbilityTags: 1
-  CoolDownDuration: 10
+  CoolDownDuration: 3
   AbilityTags:
     gameplayTags: 10000000
   BlockAbilityTags:
@@ -56,3 +56,4 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 1
+  TestVFX: {fileID: 954414952856423410, guid: b5d7a0f394fc9be42997aa7be6802bb7, type: 3}

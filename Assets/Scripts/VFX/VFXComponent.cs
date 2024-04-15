@@ -1,7 +1,7 @@
 ﻿using System;
 using Unity.VisualScripting;
 using UnityEngine;
-
+using Utils;
 namespace VFX
 {
     public class VFXComponent : MonoBehaviour
@@ -22,7 +22,7 @@ namespace VFX
             gameObject.SetActive(false);
         }
 
-        public void Init(Vector2 scale, int orderInLayer)
+        public void Init(Vector3 scale, int orderInLayer)
         {
             
         }
@@ -32,9 +32,17 @@ namespace VFX
             gameObject.SetActive(true);
             
             // destoryOnFinished true 애니메이션 재생후 게임오브젝트 삭제
+
+            if (destoryOnFinished)
+            {
+                AnimatorStateInfo stateInfo = VFXAnimator.GetCurrentAnimatorStateInfo(0);
+                float animationLength = stateInfo.length;
+                this.WaitSeconds(animationLength, (() =>
+                {
+                    GameplayLibrary.Destroy(gameObject);
+                }));
+            }
             
-            AnimatorStateInfo stateInfo = VFXAnimator.GetCurrentAnimatorStateInfo(0);
-            float animationLength = stateInfo.length;
             
         }
     }
