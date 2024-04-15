@@ -20,23 +20,11 @@ namespace AbilitySystem
     public class AbilitySystemComponent : MonoBehaviour
     {
         // AbilitySystemComponent가 비활성화 될 때는 활성화된 어빌리티 인스턴스도 삭제
-        private void OnDisable()
+        private void OnDestroy()
         {
-            foreach (var specSetPair in _activatedAbilities)
-            {
-                List<AbilityBase> abilities = new List<AbilityBase>();
-                foreach (AbilityBase ability in  specSetPair.Value)
-                {
-                    abilities.Add(ability);
-                }
-
-                for (int i = abilities.Count - 1; i >= 0; i--)
-                {
-                    abilities[i].EndAbility();
-                }
-            }
+            GameObject.Destroy(AbilityRoot);
         }
-        
+
         private CharacterBase _owner;
         public CharacterBase OwnerCharacter
         {
@@ -143,12 +131,23 @@ namespace AbilitySystem
                     return;
                 }
                 
-                activationInfo.Ability.OnGrantedAbility(this, abilitySpec);
-                _grantedAbilities.Add(abilitySpec,activationInfo);
-                
                 AddAbilitySpec(abilitySpec);
+                _grantedAbilities.Add(abilitySpec,activationInfo);
+                activationInfo.Ability.OnGrantedAbility(this, abilitySpec);
             }
         }
+        
+        // Spec에 해당하는 어빌리티가 부여되어 있다면 ActivationInfo를 반환
+        public AbilityActivationInfo GetActivationInfo(AbilitySpec spec)
+        {
+            if (_grantedAbilities.TryGetValue(spec, out var activationInfo))
+            {
+                return activationInfo;
+            }
+
+            return null;
+        }
+        
         // 활성 가능한 어빌리티 스펙일 경우 어빌리티를 활성화
         public void ActivateAbility(AbilitySpec abilitySpec)
         {
@@ -308,7 +307,7 @@ namespace AbilitySystem
             
             if (_grantedAbilities.TryGetValue(spec, out var activationInfo))
             {
-                ret.AbilityInfo = activationInfo;
+                ret.ActivationInfo = activationInfo;
                 ret.CoolDownDuration = activationInfo.Ability.CoolDownDuration;
                 ret.CoolTimeRemaining = activationInfo.CoolTimeRemaining;
             }
@@ -321,6 +320,18 @@ namespace AbilitySystem
         {
             AbilitySpec ret = new AbilitySpec(abilityName,level);
             return ret;
+        }
+        
+        // 어빌리티 이름을 통해 grantedAbilities의 첫 번째로 발견되는 spec을 반환
+        public AbilitySpec GetFirstSpecByName(string abilityName)
+        {
+            var found = _grantedAbilities.FirstOrDefault((ability => ability.Key.AbilityName == abilityName));
+            if (!found.Equals(default(KeyValuePair<AbilitySpec,AbilityActivationInfo>)))
+            {
+                return found.Key;
+            }
+
+            return new AbilitySpec("None");
         }
 
         // AbilitySpec이 사용가능한 상태인지 확인

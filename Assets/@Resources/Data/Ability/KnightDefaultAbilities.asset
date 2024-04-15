@@ -25,3 +25,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: KnightStrongAttack
     AbilityLevel: 0
+  - _abilityName: TestAbility
+    AbilityLevel: 0
