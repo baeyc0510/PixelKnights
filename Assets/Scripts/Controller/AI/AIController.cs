@@ -83,7 +83,7 @@ namespace Controller.AI
             }
         }
         
-        private AbilitySystemComponent _characterASC;
+        protected AbilitySystemComponent CharacterASC;
         
         public GameObject GoldUIPrefab = null;
         
@@ -102,7 +102,7 @@ namespace Controller.AI
             CanTick = true;
             CharacterState = ECharacterState.Idle;
             
-            _characterASC = _character.GetAbilitySystemComponent();
+            CharacterASC = _character.GetAbilitySystemComponent();
             
             // Temp
             Transform healthBarTransform = transform.Find("HealthBar/Image_HealthBar");
@@ -183,7 +183,7 @@ namespace Controller.AI
         #region Behavior
         protected virtual void DoIdle()
         {
-            if (!_characterASC.HasTag(EGameplayTag.Ability_Die) && _character.IsGrounded)
+            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");
             }
@@ -222,26 +222,26 @@ namespace Controller.AI
 
         protected virtual void DoMove()
         {
-            if (_characterASC.HasTag(EGameplayTag.Ability_Movement))
+            if (CharacterASC.HasTag(EGameplayTag.Ability_Movement))
             {
                 return;
             }
-            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
+            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
         }
 
         protected virtual void DoAttack()
         {
-            if (_characterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack))
             {
                 return;
             }
             
-            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack);
+            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack);
         }
         
         protected virtual void DoDie()
         {
-            _characterASC.ActivateAbilityByTag(EGameplayTag.Ability_Die);
+            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Die);
             CanTick = false;
         }
         

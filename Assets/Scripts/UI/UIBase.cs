@@ -11,15 +11,20 @@ using UnityEngine.UI;
 
 public class UIBase : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    protected T GetChildComponent<T>(string child) where T : MonoBehaviour
     {
+        Transform childTransform = transform.Find(child);
         
-    }
+        if (childTransform != null)
+        {
+            T comp = childTransform.GetComponent<T>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+            if (comp != null)
+            {
+                return comp;
+            }
+        }
+
+        return null;
     }
 }

@@ -8,10 +8,12 @@
 using System;
 using System.Collections;
 using Character;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
+using CustomEvent = Utils.CustomEvent;
 
 namespace AbilitySystem.Ability
 {
@@ -101,6 +103,12 @@ namespace AbilitySystem.Ability
             {
                 Init(ownerASC, spec);
             }
+
+            // Passive 어빌리티인 경우 부여 즉시 활성화
+            if (AbilityType == EAbilityActivationType.Passive)
+            {
+                ownerASC.ActivateAbility(Spec);
+            }
         }
 
         public void ActivateAbility()
@@ -182,10 +190,10 @@ namespace AbilitySystem.Ability
                 OwnerASC.EnableAbilityTag(BlockAbilityTags);
                 
                 // 실행 당 인스턴스인 경우 어빌리티가 종료되면 어빌리티 오브젝트 삭제
-                if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || OwnerASC == null)
-                {
-                    GameplayLibrary.Destroy(gameObject);
-                }
+                // if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
+                // {
+                //     GameplayLibrary.Destroy(gameObject); 
+                // }
             }
         }
 

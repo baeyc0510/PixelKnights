@@ -42,6 +42,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Test",
+                    "type": "Button",
+                    "id": "d2182e0e-8323-485f-bd58-77c75bec4b9c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Inventory",
                     "type": "Button",
                     "id": "08b3068d-b0da-4858-b6a0-5a1d76f7c345",
@@ -75,7 +84,7 @@
                 {
                     "name": "",
                     "id": "1763939b-feaf-44b6-9667-c400c79581b9",
-                    "path": "<Keyboard>/alt",
+                    "path": "<Keyboard>/space",
                     "interactions": "Press",
                     "processors": "",
                     "groups": "",
@@ -157,6 +166,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Attack2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4d59f41f-d092-4a90-962d-b5e959cb5b65",
+                    "path": "<Keyboard>/t",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Test",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2869087169649492776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8857457887007470591}
+  - component: {fileID: 6317928782715739295}
+  m_Layer: 0
+  m_Name: Ability_TestAbility
+  m_TagString: Ability
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8857457887007470591
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2869087169649492776}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6317928782715739295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2869087169649492776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3a1d2739e14afd96d332c3b410c0d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AbilityName: TestAbility
+  AbilityType: 0
+  Icon: {fileID: -922430010, guid: 2e0382b1bc35c944b85f540c3b0c11dc, type: 3}
+  ShouldGrantAbilityTags: 1
+  CoolDownDuration: 3
+  AbilityTags:
+    gameplayTags: 10000000
+  BlockAbilityTags:
+    gameplayTags: 
+  CancelAbilityTags:
+    gameplayTags: 
+  InstancingPolicy: 1
+  TestVFX: {fileID: 954414952856423410, guid: b5d7a0f394fc9be42997aa7be6802bb7, type: 3}

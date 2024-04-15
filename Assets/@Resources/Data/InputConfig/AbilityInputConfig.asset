@@ -19,3 +19,5 @@ MonoBehaviour:
     AbilityTag: 5
   - ActionName: Attack2
     AbilityTag: 4
+  - ActionName: Test
+    AbilityTag: 16
