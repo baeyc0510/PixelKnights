@@ -23,6 +23,8 @@ public class Managers : MonoBehaviour
     private Manager_UI _uiManager = new Manager_UI();
     private Manager_Object _objManager = new Manager_Object();
     private Manager_Asset _assetManager = new Manager_Asset();
+    private Manager_File _fileManager = new Manager_File();
+    private Manager_Quest _questManager = new Manager_Quest();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
     public static LayerMask GroundLayer;
@@ -43,6 +45,17 @@ public class Managers : MonoBehaviour
     {
         get { return Instance?._assetManager; }
     }
+
+    public static Manager_File FileManager
+    {
+        get { return Instance?._fileManager; }
+    }
+
+    public static Manager_Quest QuestManager
+    {
+        get { return Instance?._questManager; }
+    }
+
     public static void Init()
     {
         if (_instance == null)
@@ -60,4 +73,13 @@ public class Managers : MonoBehaviour
             CreatureLayer = 1 << LayerMask.NameToLayer("Creature");
         }
     }
+
+    //2024-4-16 : 최대원
+    private void OnDestroy()
+    {
+        
+        QuestManager.Dispose();
+
+    }
+
 }
