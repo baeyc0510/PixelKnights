@@ -16,7 +16,13 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 2531ef3a3a230f3459573c32d81c4ed6
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: f8c4b6c8716c4974e8f909a1ce93d708
+    m_Address: Test
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:
