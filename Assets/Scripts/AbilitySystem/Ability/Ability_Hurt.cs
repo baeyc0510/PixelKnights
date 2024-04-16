@@ -2,7 +2,7 @@
  * Class: Ability_Hurt
  * Author: Yuchan Bae
  * Created: 2024년 4월 6일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: 캐릭터 피격 이벤트를 처리하는 어빌리티
  */
 
 using UnityEngine;

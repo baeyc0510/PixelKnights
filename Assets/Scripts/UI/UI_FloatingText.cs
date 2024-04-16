@@ -6,7 +6,7 @@
  */
 using TMPro;
 using UnityEngine;
-
+using Utils;
 namespace UI
 {
     public class UI_FloatingText : MonoBehaviour
@@ -37,7 +37,7 @@ namespace UI
             _textAnimator.enabled = true;
             
             _textAnimator.Play(animationName);
-            float animLength = GameplayLibrary.GetAnimLength(_textAnimator, animationName);
+            float animLength = _textAnimator.GetAnimLength(animationName);
             Destroy(gameObject,animLength);
         }
     

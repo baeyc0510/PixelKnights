@@ -13,6 +13,11 @@ namespace Utils
 {
     public static class Extensions
     {
+        /// <summary>
+        /// 컴포넌트 T가 있을경우 해당 컴포넌트 반환, 없을 경우 T 컴포넌트 추가 후 반환 
+        /// </summary>
+        /// <typeparam name="T">추가 혹은 찾을 컴포넌트</typeparam>
+        /// <returns>컴포넌트</returns>
         public static T AddOrGetComponent<T>(this GameObject gameObject) where T : Component
         {
             T component = gameObject.GetComponent<T>();
@@ -22,16 +27,50 @@ namespace Utils
             }
             return component;
         }
-
+        /// <summary>
+        /// 지정한 시간만큼 기다린 후 콜백 함수 실행
+        /// </summary>
+        /// <param name="delaySeconds">기다릴 시간</param>
+        /// <param name="callback">콜백 함수</param>
+        /// <returns></returns>
         public static Coroutine WaitSeconds(this MonoBehaviour monoBehaviour, float delaySeconds, Action callback)
         {
             return monoBehaviour.StartCoroutine(CoWaitSeconds(delaySeconds, callback));
         }
-        
+        // WaitSeconds에 사용되는 코루틴 함수
         public static IEnumerator CoWaitSeconds(float delaySeconds, Action callback)
         {
             yield return new WaitForSeconds(delaySeconds);
             callback();
+        }
+
+        /// <summary>
+        /// 애니메이션 이름에 해당하는 클립의 길이를 관한
+        /// </summary>
+        /// <param name="animationName">애니메이션 이름</param>
+        /// <returns></returns>
+        public static float GetAnimLength(this Animator animator, string animationName)
+        {
+            // 애니메이션 클립 길이를 반환
+            RuntimeAnimatorController ac = animator.runtimeAnimatorController;
+            foreach (AnimationClip clip in ac.animationClips)
+            {
+                if (clip.name == animationName)
+                {
+                    return clip.length;
+                }
+            }    
+            return 0;
+        }
+        /// <summary>
+        /// 애니메이션이 재생중인지를 애니메이션 이름을 통해 확인하여 반환
+        /// </summary>
+        /// <param name="animationName">확인할 애니메이션 이름</param>
+        /// <returns></returns>
+        public static bool IsAnimPlaying(this Animator animator, string animationName)
+        {
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            return stateInfo.IsName(animationName);
         }
     }
 }

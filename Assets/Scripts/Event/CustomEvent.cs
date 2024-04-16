@@ -2,7 +2,7 @@
  * Class: CustomEvent
  * Author: Yuchan Bae
  * Created: 오후 2:20:39
- * Description: (Write DESCRIPTION)
+ * Description: CustomEvent ScriptableObject, 발생한 이벤트에 대한 정보를 담는다.
  */
 
 using UnityEngine;
@@ -16,6 +16,14 @@ namespace Utils
         public string StringValue;
         public float FloatValue;
         public int IntValue;
-        public GameObject OptionalObject;
+        public UnityEngine.Object OptionalObject;
+
+        /// <summary>
+        /// 이벤트 처리 로직 구현부
+        /// </summary>
+        protected void TriggerEvent()
+        {
+            
+        }
     }
 }

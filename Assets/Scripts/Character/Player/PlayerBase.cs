@@ -15,7 +15,6 @@ namespace Character.Player
     {
         private InventoryComponent _inventory = null;
         
-        
         protected override void Awake()
         {
             base.Awake();

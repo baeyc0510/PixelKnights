@@ -20,6 +20,7 @@ namespace Character
         // Appearance
         public SpriteRenderer CharacterSprite { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
+        protected bool _flipped = false;
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -29,18 +30,17 @@ namespace Character
         public bool CanMove = true;
         public float WalkSpeed = 50.0f;
         public float JumpForce = 5.0f;
-        protected float forwardDirection = 1f;
-        
-        //Temp
-        protected bool isJumping = false;
-        public bool IsJumping => isJumping;
-        public bool IsDead { get; private set; } = false;
-        
+        private float _forwardDirection = 1f;
+        public bool IsMoving { get; protected set; } = false;
+
+        /// <summary>
+        ///  캐릭터가 바라보고 있는 X축 방향 
+        /// </summary>
         public float ForwardDirection
         {
             get
             {
-                return forwardDirection;
+                return _forwardDirection;
             }
             set
             {
@@ -51,7 +51,7 @@ namespace Character
                     return;
                 }
 
-                forwardDirection = value;
+                _forwardDirection = value;
             
                 if (value > 0f)
                 {
@@ -70,11 +70,8 @@ namespace Character
         
         
         // Meta
-        
         public bool IsGrounded { get; private set; } = false;
-        
-        protected bool _flipped = false;
-
+        public bool IsDead { get; private set; } = false;
         
         //Ability System
         protected AbilitySystemComponent ASC;
@@ -99,7 +96,10 @@ namespace Character
             CanMove = true;
             
         }
-
+        
+        /// <summary>
+        /// DefaultAbilities에 등록된 어빌리티들을 부여
+        /// </summary>
         public void GiveDefaultAbilities()
         {
             // 기본 어빌리티셋 등록
@@ -111,7 +111,6 @@ namespace Character
                 }
             }
         }
-        public bool IsMoving = false;
         protected virtual void FixedUpdate()
         {
             IsGrounded = CheckIsGround();
@@ -119,24 +118,10 @@ namespace Character
             IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.01;
         }
 
-        //private bool _isEnteredGround = false;
-        //protected virtual void OnCollisionEnter2D(Collision2D other)
-        //{
-        //    if (other.gameObject.CompareTag("Ground"))
-        //    {
-        //        _isEnteredGround = true;
-        //    }
-        //}
-
-        //protected virtual void OnCollisionExit2D(Collision2D other)
-        //{
-        //    if (other.gameObject.CompareTag("Ground"))
-        //    {
-        //        _isEnteredGround = false;
-        //    }
-        //}
-
-        // Raycast를 통한 Ground Check
+        /// <summary>
+        /// Raycast를 통한 Ground Check
+        /// </summary>
+        /// <returns>Is Character Grounded</returns>
         protected bool CheckIsGround()
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
@@ -150,8 +135,10 @@ namespace Character
           
             CharacterAnimator.SetBool("IsMoving",IsMoving);
         }
-
-        // direction 값에 따른 캐릭터 이동
+        /// <summary>
+        /// direction 값에 따른 캐릭터 이동
+        /// </summary>
+        /// <param name="direction"> 이동 방향 </param>
         public virtual void UpdateMove(float direction)
         {
             if (!CanMove)
@@ -168,24 +155,37 @@ namespace Character
                 CharacterAnimator.SetBool("IsMoving",false);
             }
         }
-
+        
+        /// <summary>
+        /// Character Animator의 애니메이션 재생
+        /// </summary>
+        /// <param name="animationName">anim state name</param>
         public void PlayAnimation(string animationName)
         {
             CharacterAnimator.Play(animationName);
         }
         
-        // animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
+        /// <summary>
+        /// animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
+        /// </summary>
+        /// <param name="animationName">애니메이션 이름</param>
+        /// <returns>애니메이션 길이</returns>
         public float GetAnimationLength(string animationName)
         {
-            return GameplayLibrary.GetAnimLength(CharacterAnimator, animationName);
+            return CharacterAnimator.GetAnimLength(animationName);
         }
-
+        
+        /// <summary>
+        /// 애니메이션 재생 여부 확인
+        /// </summary>
+        /// <param name="animationName">확인할 애니메이션 이름</param>
+        /// <returns>애니메이션 재생 여부</returns>
         public bool IsAnimPlaying(string animationName)
         {
-            return GameplayLibrary.IsAnimPlaying(CharacterAnimator, animationName);
+            return CharacterAnimator.IsAnimPlaying(animationName);
         }
-        // AbilitySystem 추가시 삭제
         
+        // Attribute System 추가시 삭제
         public float AttackDelay = 0f;
         public float AttackRange = 1f;
         public float AttackPower = 10f;
@@ -199,6 +199,9 @@ namespace Character
         public delegate void OnHealthChangedSignature(float value);
         public OnHealthChangedSignature OnHealthChanged;
 
+        /// <summary>
+        /// 캐릭터의 현재 체력, 0이 되면 캐릭터 사망 로직 실행
+        /// </summary>
         public float CurrentHealth
         {
             get
@@ -217,7 +220,11 @@ namespace Character
             }
         }
         
-        // 데미지를 "입는" 함수
+        /// <summary>
+        /// 데미지를 "입는" 함수
+        /// </summary>
+        /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
+        /// <param name="incomingDamage">데미지 크기</param>
         public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
         {
             if (incomingDamage <= 0 || IsDead)
@@ -240,6 +247,9 @@ namespace Character
             go.GetComponent<UI_FloatingText>().SetTextAndPlay(incomingDamage.ToString());
         }
 
+        /// <summary>
+        /// 캐릭터 사망 처리, Die 어빌리티를 발동한다.
+        /// </summary>
         public virtual void Die()
         {
             if (ASC.HasTag(EGameplayTag.Ability_Die))
@@ -250,6 +260,7 @@ namespace Character
             ASC.ActivateAbility(new AbilitySpec("Die"));
         }
 
+        // ~ Begin AbilitySystemInterface
         public AbilitySystemComponent GetAbilitySystemComponent()
         {
             return ASC;
@@ -259,12 +270,19 @@ namespace Character
         {
             ASC.Init(this);
         }
-
+        // ~ End AbilitySystemInterface
+        
+        // 캐릭터의 컨트롤러 설정
         public void SetController(ControllerBase controller)
         {
             CharacterController = controller;
         }
         
+        /// <summary>
+        /// 캐릭터 컨트롤러가 T 타입이면 해당 타입으로 반환
+        /// </summary>
+        /// <typeparam name="T">컨트롤러 타입</typeparam>
+        /// <returns>반환된 T타입 컨트롤러, null이 될 수 있음.</returns>
         public T GetController<T>() where T : ControllerBase
         {
             if (CharacterController is T)
@@ -275,6 +293,9 @@ namespace Character
             return null;
         }
 
+        /// <summary>
+        /// AnimationEvent를 ASC에 전달한다.
+        /// </summary>
         public void RouteAnimEventToASC(AnimationEvent animEvent)
         {
             if (ASC == null)

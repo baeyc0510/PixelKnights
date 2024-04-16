@@ -14,69 +14,63 @@ using VFX;
 
 public static class GameplayLibrary
 {
-    // 애니메이션 이름에 해당하는 클립의 길이를 관한
-    public static float GetAnimLength(Animator animator, string animationName)
-    {
-        if (animator != null)
-        {
-            // 애니메이션 클립 길이를 반환
-            RuntimeAnimatorController ac = animator.runtimeAnimatorController;
-            foreach (AnimationClip clip in ac.animationClips)
-            {
-                if (clip.name == animationName)
-                {
-                    return clip.length;
-                }
-            }    
-        }
-        return 0;
-    }
-    
-    // 애니메이션이 재생중인지를 애니메이션 이름을 통해 확인하여 반환
-    public static bool IsAnimPlaying(Animator animator, string animationName)
-    {
-        if (animator != null)
-        {
-            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            return stateInfo.IsName(animationName);    
-        }
-        
-        return false;
-        //int animationHash = Animator.StringToHash("Base Layer." + animationName);
-        //return stateInfo.shortNameHash == animationHash;
-    }
+   
     
     // ~ Begin Object Manager Interface
     public static void Destroy(GameObject go)
     {
         Managers.ObjectManager.DestroyObject(go);
     }
-
+    /// <summary>
+    /// T의 이름을 Primary 키 값으로하는 프리팹 에셋을 찾아 Spawn
+    /// </summary>
+    /// <param name="position">Spawn 위치</param>
+    /// <typeparam name="T">컴포넌트</typeparam>
+    /// <returns>Spawn된 오브젝트의 T타입 컴포넌트</returns>
     public static T SpawnFromTypeName<T>(Vector3 position) where T : UnityEngine.Object
     {
         return Managers.ObjectManager.SpawnPrefabFromTypeName<T>(position);
     }
-
+    /// <summary>
+    /// 프리팹 이름을 Primary 키값으로 하는 프리팹 에셋을 찾아 Spawn
+    /// </summary>
+    /// <param name="prefabName">프리팹 에셋의 키 값</param>
+    /// <param name="position">Spawn 위치</param>
+    /// <returns></returns>
     public static GameObject SpawnPrefab(string prefabName, Vector3 position)
     {
         return Managers.ObjectManager.SpawnPrefab(prefabName, position);
     }
 
-    public static void GetObjectsByName(string nameToFind, List<GameObject> objects)
-    {
-        Managers.ObjectManager.GetObjectsByName(nameToFind,objects);
-    }
+    // public static void GetObjectsByName(string nameToFind, List<GameObject> objects)
+    // {
+    //     Managers.ObjectManager.GetObjectsByName(nameToFind,objects);
+    // }
+    //
+    // public static void GetObjectsByName<T>(string nameToFind,List<T> objects)
+    // {
+    //     Managers.ObjectManager.GetObjectsByName<T>(nameToFind,objects);
+    // }
 
-    public static void GetObjectsByName<T>(string nameToFind,List<T> objects)
-    {
-        Managers.ObjectManager.GetObjectsByName<T>(nameToFind,objects);
-    }
-
+    /// <summary>
+    /// 키값에 해당하는 에셋을 인스턴스화
+    /// </summary>
+    /// <param name="key">에셋 키</param>
+    /// <param name="parent">부모 Transform</param>
+    /// <param name="keepInMemory">ObjectManager 캐싱 여부</param>
+    /// <returns>인스턴스화된 오브젝트</returns>
     public static GameObject InstantiatePrefab(string key, Transform parent = null, bool keepInMemory = false)
     {
         return Managers.ObjectManager.InstantiatePrefab(key, parent, keepInMemory);
     }
+    // ~ End Object Manager Interface
 
+    /// <summary>
+    /// SceneItemObject를 지정된 위치에 Spawn
+    /// </summary>
+    /// <param name="itemId">해당 아이템 Id</param>
+    /// <param name="position">Spawn 위치</param>
+    /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
     public static SceneItemObject SpawnItem(int itemId,Vector3 position)
     {
         ItemData itemData = Managers.AssetManager.GetItemData(itemId);
@@ -88,8 +82,13 @@ public static class GameplayLibrary
 
         return null;
     }
-    // ~ End Object Manager Interface
-
+    
+    /// <summary>
+    /// VFX 프리팹을 지정한 위치에 Spawn하고 해당 게임 오브젝트의 VFXComponent를 반환
+    /// </summary>
+    /// <param name="vfxPrefab">Spawn할 프리팹</param>
+    /// <param name="position">Spawn 위치</param>
+    /// <returns>VFX오브젝트의 VFXComponent</returns>
     public static VFXComponent SpawnVFX(GameObject vfxPrefab, Vector3 position)
     {
         GameObject root = GameObject.Find("VFX_Root"); 
@@ -118,6 +117,12 @@ public static class GameplayLibrary
         return null;
     }
     
+    /// <summary>
+    /// VFX 프리팹을 부모 Transform 위치에 소환하고 해당 게임 오브젝트의 VFXComponent를 반환. VFX오브젝트는 부모의 VFX_Root에 부착된다.
+    /// </summary>
+    /// <param name="vfxPrefab">소환할 프리팹</param>
+    /// <param name="parent">VFX오브젝트의 부모 Transform</param>
+    /// <returns></returns>
     public static VFXComponent SpawnVFX(GameObject vfxPrefab, Transform parent)
     {
         if (vfxPrefab != null)
