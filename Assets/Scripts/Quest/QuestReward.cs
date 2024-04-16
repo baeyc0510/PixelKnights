@@ -1,8 +1,8 @@
 /*
 * Class: QuestReward
-* Author: ÃÖ´ë¿ø
-* Created: 2024³â 4¿ù 14ÀÏ ÀÏ¿äÀÏ
-* Description: Äù½ºÆ®ÀÇ º¸»ó Áö±Ş °ü¸®
+* Author: ï¿½Ö´ï¿½ï¿½
+* Created: 2024ï¿½ï¿½ 4ï¿½ï¿½ 14ï¿½ï¿½ ï¿½Ï¿ï¿½ï¿½ï¿½
+* Description: ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
 */
 using System.Collections;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ public abstract class QuestReward : ScriptableObject
 {
 
     /// <summary>
-    /// Äù½ºÆ® Å¬¸®¾î½Ã º¸»óÀ» Áö±ŞÇÏ´Â ¸Ş¼­µå
+    /// í€˜ìŠ¤íŠ¸ ë³´ìƒ ë¶€ì—¬
     /// </summary>
     public abstract void GiveReward();
 

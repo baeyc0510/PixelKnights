@@ -1,8 +1,8 @@
 /*
  * Class: Manager_Quest
- * Author: ÃÖ´ë¿ø
- * Created: 2024³â 4¿ù 14ÀÏ ÀÏ¿äÀÏ
- * Description: Äù½ºÆ® °ü¸® ½ºÅ©¸³Æ®
+ * Author: ìµœëŒ€ì›
+ * Created: 2024ë…„ 4ì›” 14ì¼ ì¼ìš”ì¼
+ * Description: í€˜ìŠ¤íŠ¸ë¥¼ ê´€ë¦¬í•˜ëŠ” ë©”ë‹ˆì €
  */
 
 using System;
@@ -11,26 +11,26 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Äù½ºÆ®¸¦ °ü¸®ÇÏ´Â ¸Ş´ÏÀú
+/// í€˜ìŠ¤íŠ¸ ê´€ë¦¬ ìŠ¤í¬ë¦½íŠ¸
 /// </summary>
 public class Manager_Quest : IDisposable
 {
 
     /// <summary>
-    /// ÀÌ¹Ì Å¬¸®¾î ÇÑ Äù½ºÆ®µé
+    /// í´ë¦¬ì–´ í•œ í€˜ìŠ¤íŠ¸
     /// </summary>
     private Dictionary<string, Quest> _clearQuests = new();
 
     /// <summary>
-    /// ¼öÁÖÁßÀÎ Äù½ºÆ®µé
+    /// ìˆ˜ì£¼ í•œ í€˜ìŠ¤íŠ¸
     /// </summary>
     public Dictionary<string, Quest> _receiveQuests = new();
 
     /// <summary>
-    /// Äù½ºÆ® ¼öÁÖ ÇÏ±â
+    /// í€˜ìŠ¤íŠ¸ ìˆ˜ì£¼
     /// </summary>
-    /// <param name="questName">¼öÁÖÇÒ Äù½ºÆ®ÀÇ ÀÌ¸§</param>
-    /// <returns>¼öÁÖ ¼º°ø ¿©ºÎ</returns>
+    /// <param name="questName">ï¿½í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
+    /// <returns>ìˆ˜ì£¼ ì„±ê³µì—¬ë¶€</returns>
     public bool ReceiveQuest(string questName)
     {
 
@@ -52,9 +52,9 @@ public class Manager_Quest : IDisposable
     }
     
     /// <summary>
-    /// Äù½ºÆ® Å¬¸®¾î Ã³¸®
+    /// í€˜ìŠ¤íŠ¸ í´ë¦¬ì–´
     /// </summary>
-    /// <param name="questName">Å¬¸®¾î Ã³¸®ÇÒ Äù½ºÆ®ÀÇ ÀÌ¸§</param>
+    /// <param name="questName">í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
     public void ClearQuest(string questName)
     {
 
@@ -74,10 +74,10 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
-    /// ÁøÃ´µµ Ãß°¡ÇÏ±â
+    /// ì§„ì²™ë„ ë”í•˜ê¸°
     /// </summary>
-    /// <param name="questName">Äù½ºÆ®ÀÇ ÀÌ¸§</param>
-    /// <param name="value">Ãß°¡ÇÒ °ª</param>
+    /// <param name="questName">í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
+    /// <param name="value">ë”í•  ê°’</param>
     public void AddProgress(string questName, float value)
     {
 
@@ -91,10 +91,10 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
-    /// ÁøÃ´µµ ¼³Á¤ÇÏ±â
+    /// ì§„ì²™ë„ ì„¤ì •í•˜ê¸°
     /// </summary>
-    /// <param name="questName">Äù½ºÆ® ÀÌ¸§</param>
-    /// <param name="value">¼³Á¤ÇÒ °ª</param>
+    /// <param name="questName">í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
+    /// <param name="value">ì„¤ì •í•  ê°’</param>
     public void SetProgress(string questName, float value)
     {
 
@@ -108,10 +108,10 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
-    /// Æ¯Á¤ Äù½ºÆ®¸¦ Å¬¸®¾î ÇÏ¿´´ÂÁö È®ÀÎ
+    /// í´ë¦¬ì–´ ì—¬ë¶€ í™•ì¸
     /// </summary>
-    /// <param name="questName">Äù½ºÆ®ÀÇ ÀÌ¸§</param>
-    /// <returns>Å¬¸®¾î ¿©ºÎ</returns>
+    /// <param name="questName">í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
+    /// <returns>í´ë¦¬ì–´ ì—¬ë¶€</returns>
     public bool CheckClear(string questName)
     {
 
@@ -120,10 +120,10 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
-    /// Æ¯Á¤ Äù½ºÆ®¸¦ ¼öÁÖÇÏ°í ÀÖ´ÂÁö È®ÀÎ
+    /// ìˆ˜ì£¼ ì—¬ë¶€ í™•ì¸
     /// </summary>
-    /// <param name="questName">Äù½ºÆ®ÀÇ ÀÌ¸§</param>
-    /// <returns>¼öÁÖ ¿©ºÎ</returns>
+    /// <param name="questName">í€˜ìŠ¤íŠ¸ ì´ë¦„</param>
+    /// <returns>ìˆ˜ì£¼ ì—¬ë¶€</returns>
     public bool CheckReceive(string questName)
     {
 
@@ -132,7 +132,7 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
-    /// Dispose½Ã ÀúÀå ·ÎÁ÷ È£Ãâ
+    /// Disposeì‹œ ì €ì¥ë¡œì§ í˜¸ì¶œ
     /// </summary>
     public void Dispose()
     {
@@ -153,7 +153,7 @@ public class Manager_Quest : IDisposable
 
         }
 
-        //¹®ÀÚ¿­ ÆÄ½ÌÀ¸·Î ÆÄÀÏ¿¡ ÀúÀå
+        //ì§ë ¬í™” í•´ì„œ íŒŒì¼ë¡œ ì €ì¥
 
     }
 

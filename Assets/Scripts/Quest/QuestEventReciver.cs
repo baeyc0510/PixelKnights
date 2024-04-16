@@ -1,8 +1,8 @@
 /*
 * Class: QuestEventReciver
-* Author: ÃÖ´ë¿ø
-* Created: 2024³â 4¿ù 14ÀÏ ÀÏ¿äÀÏ
-* Description: ÇöÀç ¼öÁÖÁßÀÎ Äù½ºÆ®ÀÇ µ¥ÀÌÅÍ, Å¬¸®¾îÇÑ Äù½ºÆ®ÀÇ µ¥ÀÌÅÍ µîÀ» ¹ŞÀ½
+* Author: ìµœëŒ€ì›
+* Created: 2024ë…„ 4ì›” 14ì¼ ì¼ìš”ì¼
+* Description: í€˜ìŠ¤íŠ¸ í´ë¦¬ì–´, ìˆ˜ì£¼ ì—¬ë¶€ ì´ë²¤íŠ¸ ê´€ë¦¬
 */
 using System.Collections;
 using System.Collections.Generic;

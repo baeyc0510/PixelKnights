@@ -1,8 +1,8 @@
 /*
  * Class: Quest
- * Author: ÃÖ´ë¿ø
- * Created: 2024³â 4¿ù 14ÀÏ ÀÏ¿äÀÏ
- * Description: ±âº»ÀûÀÎ Äù½ºÆ®
+ * Author: ìµœëŒ€ì›
+ * Created: 2024ë…„ 4ì›” 14ì¼ ì¼ìš”ì¼
+ * Description: í€˜ìŠ¤íŠ¸
  */
 
 using System.Collections;
@@ -18,9 +18,9 @@ public class Quest : ScriptableObject
     [field: SerializeField] public QuestReward Reward { get; private set; }
 
     /// <summary>
-    /// Äù½ºÆ® Å¬¸®¾î Ã³¸®
+    /// í€˜ìŠ¤íŠ¸ í´ë¦¬ì–´ ì²˜ë¦¬
     /// </summary>
-    /// <returns>Å¬¸®¾î Ã³¸® ¼º°ø ¿©ºÎ</returns>
+    /// <returns>ì„±ê³µ ì—¬ë¶€</returns>
     public bool QuestClear()
     {
 
@@ -40,9 +40,9 @@ public class Quest : ScriptableObject
     }
 
     /// <summary>
-    /// ÁøÃ´µµ Ãß°¡
+    /// ì§„ì²™ë„ ë”í•˜ê¸°
     /// </summary>
-    /// <param name="value">Ãß°¡ÇÒ °ª</param>
+    /// <param name="value">ë”í•  ê°’</param>
     public void AddProgress(float value)
     {
 
@@ -52,9 +52,9 @@ public class Quest : ScriptableObject
 
 
     /// <summary>
-    /// ÁøÃ´µµ ¼³Á¤
+    /// ì§„ì²™ë„ ì„¤ì •í•˜ê¸°
     /// </summary>
-    /// <param name="value">¼³Á¤ÇÒ °ª</param>
+    /// <param name="value">ì„¤ì •í•  ê°’</param>
     public void SetProgress(float value)
     {
 

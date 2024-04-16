@@ -1,8 +1,8 @@
 /*
 * Class: QuestData
-* Author: ÃÖ´ë¿ø
-* Created: 2024³â 4¿ù 14ÀÏ ÀÏ¿äÀÏ
-* Description: Äù½ºÆ®ÀÇ µ¥ÀÌÅÍ
+* Author: ìµœëŒ€ì›
+* Created: 2024ë…„ 4ì›” 14ì¼ ì¼ìš”ì¼
+* Description: í€˜ìŠ¤íŠ¸ì˜ ë°ì´í„°
 */
 
 using System.Collections;
@@ -16,17 +16,17 @@ public class QuestData
     private float _questProgress;
 
     /// <summary>
-    /// Äù½ºÆ®ÀÇ ÀÌ¸§(Áßº¹ ºÒ°¡)
+    /// í€˜ìŠ¤íŠ¸ì˜ ì´ë¦„(ì¤‘ë³µ ë¶ˆê°€)
     /// </summary>
     [field:SerializeField] public string QuestName { get; private set; }
 
     /// <summary>
-    /// Äù½ºÆ®ÀÇ ¼³¸í
+    /// í€˜ìŠ¤íŠ¸ì˜ ì„¤ëª…
     /// </summary>
     [field:SerializeField, TextArea] public string QuestDescription { get; private set; }
 
     /// <summary>
-    /// Äù½ºÆ®ÀÇ ÁøÇàµµ
+    /// í€˜ìŠ¤íŠ¸ì˜ ì§„í–‰ë„
     /// </summary>
     public float QuestProgress
     {
@@ -48,7 +48,7 @@ public class QuestData
     }
 
     /// <summary>
-    /// Å¬¸®¾î ÇÏ¿´´Â°¡?
+    /// í´ë¦¬ì–´ ì—¬ë¶€
     /// </summary>
     [HideInInspector] public bool IsClear;
 

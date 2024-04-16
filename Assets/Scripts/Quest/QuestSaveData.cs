@@ -1,8 +1,8 @@
 /*
 * Struct: QuestSaveData
-* Author: ÃÖ´ë¿ø
-* Created: 2024³â 4¿ù 15ÀÏ ¿ù¿äÀÏ
-* Description: ¼öÁÖÇÑ Äù½ºÆ®¸¦ ÀúÀåÇÏ´Â µ¥ÀÌÅÍ
+* Author: ìµœëŒ€ì›
+* Created: 2024ë…„ 4ì›” 15ì¼ ì›”ìš”ì¼
+* Description: í€˜ìŠ¤íŠ¸ ì €ì¥ ë°ì´í„°
 */
 using System.Collections;
 using System.Collections.Generic;
@@ -25,9 +25,9 @@ public struct QuestSaveData
     public List<SaveData> SaveDatas;
 
     /// <summary>
-    /// Äù½ºÆ®¸¦ SaveDataÇü½ÄÀ¸·Î º¯È¯ÇÏ¿© ÀúÀå
+    /// í€˜ìŠ¤íŠ¸ ë°ì´í„°ë¥¼ ì €ì¥
     /// </summary>
-    /// <param name="data">Äù½ºÆ®ÀÇ µ¥ÀÌÅÍ</param>
+    /// <param name="data">ì €ì¥ í•  ë°ì´í„°</param>
     public void SaveQuest(QuestData data)
     {
 
