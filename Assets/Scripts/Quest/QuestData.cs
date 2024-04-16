@@ -13,6 +13,8 @@ using UnityEngine;
 public class QuestData
 {
 
+    private float _questProgress;
+
     /// <summary>
     /// 퀘스트의 이름(중복 불가)
     /// </summary>
@@ -26,6 +28,28 @@ public class QuestData
     /// <summary>
     /// 퀘스트의 진행도
     /// </summary>
-    [HideInInspector] public float QuestProgress;
+    public float QuestProgress
+    {
+
+        get
+        {
+
+            return _questProgress;
+
+        }
+
+        set
+        {
+
+            _questProgress = Mathf.Clamp(value, 0, Quest.MAX_QUEST_PROGRESS);
+
+        }
+
+    }
+
+    /// <summary>
+    /// 클리어 하였는가?
+    /// </summary>
+    [HideInInspector] public bool IsClear;
 
 }
