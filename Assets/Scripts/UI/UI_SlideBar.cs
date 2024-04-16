@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class UI_SlideBar : UIBase
 {
     private Image _image;
+    
     public float currentValue = 50f;
     public float maxValue = 50f;
     

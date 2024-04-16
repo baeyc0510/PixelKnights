@@ -11,6 +11,7 @@ using Character.Player;
 using Inventory;
 using TMPro;
 using Inputs;
+using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -166,7 +167,12 @@ namespace Controller
             }
             
             CharacterASC = Character.GetAbilitySystemComponent();
-            CharacterASC?.ActivateAbility(_moveSpec);
+
+            Transform skillSlot1 = UIRoot.transform.Find("HUD/Skills/SkillSlot1");
+            UI_SkillSlot slot1 = skillSlot1.GetComponent<UI_SkillSlot>();
+
+            AbilitySpec testSpec = CharacterASC.GetFirstSpecByName("TestAbility");
+            slot1.SetSkill(CharacterASC.GetActivationInfo(testSpec));
         }
 
     }

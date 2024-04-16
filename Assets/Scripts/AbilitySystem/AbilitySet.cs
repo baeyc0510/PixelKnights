@@ -6,6 +6,7 @@
  */
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace AbilitySystem
@@ -14,5 +15,11 @@ namespace AbilitySystem
     public class AbilitySet : ScriptableObject
     {
         public List<AbilitySpec> Abilities = new List<AbilitySpec>();
+
+        public AbilitySpec GetSpecByName(string abilityName)
+        {
+            AbilitySpec ret = Abilities.First((spec => spec.AbilityName == abilityName));
+            return ret;
+        }
     }
 }

@@ -101,7 +101,38 @@ public static class GameplayLibrary
         if (vfxPrefab != null)
         {
             GameObject go = GameObject.Instantiate(vfxPrefab);
+            go.transform.SetParent(root.transform);
             go.transform.position = position;
+            
+            VFXComponent vfxComponent = go.GetComponent<VFXComponent>();
+            
+            if (vfxComponent == null)
+            {
+                Destroy(go);
+                return null;
+            }
+
+            return vfxComponent;
+        }
+
+        return null;
+    }
+    
+    public static VFXComponent SpawnVFX(GameObject vfxPrefab, Transform parent)
+    {
+        if (vfxPrefab != null)
+        {
+            Transform root = parent.transform.Find("VFX_Root");
+            if (root == null)
+            {
+                GameObject rootObject = new GameObject { name ="VFX_Root"};
+                root = rootObject.transform;
+                root.SetParent(parent);
+            }
+            
+            GameObject go = GameObject.Instantiate(vfxPrefab);
+            go.transform.SetParent(root);
+            go.transform.position = parent.position;
 
             VFXComponent vfxComponent = go.GetComponent<VFXComponent>();
             

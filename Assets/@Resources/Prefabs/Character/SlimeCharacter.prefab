@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5098786055196794200}
   - component: {fileID: 9214670664700972774}
   - component: {fileID: 4148264724835094590}
-  - component: {fileID: 4484084766535258058}
   - component: {fileID: 2961251752944162056}
   - component: {fileID: 2033776356032609832}
+  - component: {fileID: 6560875937783920597}
   m_Layer: 6
   m_Name: SlimeCharacter
   m_TagString: Enemy
@@ -138,24 +138,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4484084766535258058
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 33c3c35b9399418fa390b8654f17b7d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DestX: 0
-  MoveDirection: 0
-  SearchRange: 1.5
-  TickRate: 0.1
-  AttackDelay: 1
-  GoldUIPrefab: {fileID: 0}
 --- !u!114 &2961251752944162056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -172,6 +154,7 @@ MonoBehaviour:
   WalkSpeed: 50
   JumpForce: 2
   DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
+  IsMoving: 0
   AttackDelay: 0
   AttackRange: 1
   AttackPower: 5
@@ -224,6 +207,24 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.7151823, y: 0.46547484}
   m_EdgeRadius: 0
+--- !u!114 &6560875937783920597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ab471757290a54d994609e47004262, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DestX: 0
+  MoveDirection: 0
+  SearchRange: 1.5
+  TickRate: 0.1
+  AttackDelay: 1
+  GoldUIPrefab: {fileID: 0}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

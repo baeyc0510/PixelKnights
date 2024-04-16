@@ -1,0 +1,510 @@
+fileFormatVersion: 2
+guid: 2e0382b1bc35c944b85f540c3b0c11dc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: atlas_59_5x4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1228.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f9485f5899b94478ddd5a010a5692f
+      internalID: 696061042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_1
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 1228.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0982496158125de43a2cf4701f88eb45
+      internalID: -1224818245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_2
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1228.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cbb0db01e986b649826b6b468ccca34
+      internalID: 1731786653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_3
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 1228.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b71453211eccc41adff6159dd4a0a3
+      internalID: 510878644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_4
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1228.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d99a6c35506941342807c5ce2b9b0cea
+      internalID: 698467524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 819.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa4f3791f941f44db11e7ac7c969608
+      internalID: -1118207981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_6
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 819.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d61aa9cad65d4d4f9e0d61174c233d5
+      internalID: -674325890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_7
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 819.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce5c9e5d4c1fc3d41b83308bb9932c7b
+      internalID: -881326514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_8
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 819.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c296671bfe0c3754e80420e332febf25
+      internalID: -922430010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_9
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 819.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 615bbad3376102b43befb0c07a390b4b
+      internalID: -850954283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 410.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aec89c11dcef09c4aa6a06a7305aeec9
+      internalID: -1936532938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_11
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 410.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f282ac345d0b5df4d93625e124258fa7
+      internalID: 2018546693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_12
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 410.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0829ccb6aa606244cb1ab89e49889c02
+      internalID: -1841286254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_13
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 410.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c43957f0b18ce9b4fbad1cb590fce3d0
+      internalID: -1862488355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_14
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 410.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e42b1a78dba51f45bbf877325592e46
+      internalID: -478225284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e7e7f5efc98112458705ebd2ccf3dac
+      internalID: -2053097108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_16
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 1.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2441f559df20fb148a90c3421cd39d7f
+      internalID: 753556086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: atlas_59_5x4_17
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1.5
+        width: 409.6
+        height: 409.5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a268abe76da1b2f4e9ca586b8d57610d
+      internalID: 769133418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      atlas_59_5x4_0: 696061042
+      atlas_59_5x4_1: -1224818245
+      atlas_59_5x4_10: -1936532938
+      atlas_59_5x4_11: 2018546693
+      atlas_59_5x4_12: -1841286254
+      atlas_59_5x4_13: -1862488355
+      atlas_59_5x4_14: -478225284
+      atlas_59_5x4_15: -2053097108
+      atlas_59_5x4_16: 753556086
+      atlas_59_5x4_17: 769133418
+      atlas_59_5x4_2: 1731786653
+      atlas_59_5x4_3: 510878644
+      atlas_59_5x4_4: 698467524
+      atlas_59_5x4_5: -1118207981
+      atlas_59_5x4_6: -674325890
+      atlas_59_5x4_7: -881326514
+      atlas_59_5x4_8: -922430010
+      atlas_59_5x4_9: -850954283
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

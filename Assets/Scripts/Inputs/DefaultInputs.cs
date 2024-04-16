@@ -64,6 +64,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Test"",
+                    ""type"": ""Button"",
+                    ""id"": ""d2182e0e-8323-485f-bd58-77c75bec4b9c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Inventory"",
                     ""type"": ""Button"",
                     ""id"": ""08b3068d-b0da-4858-b6a0-5a1d76f7c345"",
@@ -97,7 +106,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""1763939b-feaf-44b6-9667-c400c79581b9"",
-                    ""path"": ""<Keyboard>/alt"",
+                    ""path"": ""<Keyboard>/space"",
                     ""interactions"": ""Press"",
                     ""processors"": """",
                     ""groups"": """",
@@ -181,6 +190,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Attack2"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4d59f41f-d092-4a90-962d-b5e959cb5b65"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Test"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -193,6 +213,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext_Jump = m_DefaultContext.FindAction("Jump", throwIfNotFound: true);
         m_DefaultContext_Attack1 = m_DefaultContext.FindAction("Attack1", throwIfNotFound: true);
         m_DefaultContext_Attack2 = m_DefaultContext.FindAction("Attack2", throwIfNotFound: true);
+        m_DefaultContext_Test = m_DefaultContext.FindAction("Test", throwIfNotFound: true);
         m_DefaultContext_Inventory = m_DefaultContext.FindAction("Inventory", throwIfNotFound: true);
         m_DefaultContext_Status = m_DefaultContext.FindAction("Status", throwIfNotFound: true);
     }
@@ -260,6 +281,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_DefaultContext_Jump;
     private readonly InputAction m_DefaultContext_Attack1;
     private readonly InputAction m_DefaultContext_Attack2;
+    private readonly InputAction m_DefaultContext_Test;
     private readonly InputAction m_DefaultContext_Inventory;
     private readonly InputAction m_DefaultContext_Status;
     public struct DefaultContextActions
@@ -270,6 +292,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Jump => m_Wrapper.m_DefaultContext_Jump;
         public InputAction @Attack1 => m_Wrapper.m_DefaultContext_Attack1;
         public InputAction @Attack2 => m_Wrapper.m_DefaultContext_Attack2;
+        public InputAction @Test => m_Wrapper.m_DefaultContext_Test;
         public InputAction @Inventory => m_Wrapper.m_DefaultContext_Inventory;
         public InputAction @Status => m_Wrapper.m_DefaultContext_Status;
         public InputActionMap Get() { return m_Wrapper.m_DefaultContext; }
@@ -293,6 +316,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Attack2.started += instance.OnAttack2;
             @Attack2.performed += instance.OnAttack2;
             @Attack2.canceled += instance.OnAttack2;
+            @Test.started += instance.OnTest;
+            @Test.performed += instance.OnTest;
+            @Test.canceled += instance.OnTest;
             @Inventory.started += instance.OnInventory;
             @Inventory.performed += instance.OnInventory;
             @Inventory.canceled += instance.OnInventory;
@@ -315,6 +341,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Attack2.started -= instance.OnAttack2;
             @Attack2.performed -= instance.OnAttack2;
             @Attack2.canceled -= instance.OnAttack2;
+            @Test.started -= instance.OnTest;
+            @Test.performed -= instance.OnTest;
+            @Test.canceled -= instance.OnTest;
             @Inventory.started -= instance.OnInventory;
             @Inventory.performed -= instance.OnInventory;
             @Inventory.canceled -= instance.OnInventory;
@@ -344,6 +373,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnJump(InputAction.CallbackContext context);
         void OnAttack1(InputAction.CallbackContext context);
         void OnAttack2(InputAction.CallbackContext context);
+        void OnTest(InputAction.CallbackContext context);
         void OnInventory(InputAction.CallbackContext context);
         void OnStatus(InputAction.CallbackContext context);
     }

@@ -94,15 +94,28 @@ namespace AbilitySystem
             private set;
         }
 
-        
+        public long ActivationCount { get; private set; } = 0;
         private float _lastActivateTime = 0.0f;
         private float _coolDownFactor = 0.0f;
+
+        public float CoolDownDuration
+        {
+            get
+            {
+                return Ability.CoolDownDuration;
+            }
+        }
         public float CoolTimeRemaining
         {
             get
             {
-                float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + _coolDownFactor - (Time.time - _lastActivateTime));
-                return remain;
+                if (ActivationCount > 0)
+                {
+                    float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + _coolDownFactor - (Time.time - _lastActivateTime));    
+                    return remain;
+                }
+
+                return 0.0f;
             }
             set
             {
@@ -113,6 +126,7 @@ namespace AbilitySystem
         public void UpdateActivateTime()
         {
             _lastActivateTime = Time.time;
+            ActivationCount++;
         }
         
         
@@ -147,7 +161,7 @@ namespace AbilitySystem
 
     public struct AbilityCoolTimeInfo
     {
-        public AbilityActivationInfo AbilityInfo;
+        public AbilityActivationInfo ActivationInfo;
         public float CoolDownDuration;
         public float CoolTimeRemaining;
     }
