@@ -4,12 +4,43 @@
 * Created: 2024년 4월 16일 화요일
 * Description: UI 요소의 기본 클래스
 */
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
-public class UIElement : MonoBehaviour
+public delegate void UIElementMouseEvent(PointerEventData.InputButton inputBtn);
+
+public class UIElement : MonoBehaviour, 
+    IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
+
+    [SerializeField] protected UnityEvent<int> _mouseDown;
+    [SerializeField] protected UnityEvent<int> _mouseUp;
+    [SerializeField] protected UnityEvent _mouseEnter;
+    [SerializeField] protected UnityEvent _mouseExit;
+
+    /// <summary>
+    /// 클릭 되었을 때
+    /// </summary>
+    public event UIElementMouseEvent OnMouseDown;
+
+    /// <summary>
+    /// 클릭을 때었을 때
+    /// </summary>
+    public event UIElementMouseEvent OnMouseUp;
+
+    /// <summary>
+    /// 포인터가 위로 올라갔을때
+    /// </summary>
+    public event Action OnMouseEnter;
+
+    /// <summary>
+    /// 포인터가 위에서 사라졌을때
+    /// </summary>
+    public event Action OnMouseExit;
 
     /// <summary>
     /// 요소의 부모
@@ -132,6 +163,38 @@ public class UIElement : MonoBehaviour
         }
 
         Destroy(gameObject);
+
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+
+        _mouseDown?.Invoke((int)eventData.button);
+        OnMouseDown?.Invoke(eventData.button);
+
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+
+        _mouseUp?.Invoke((int)eventData.button);
+        OnMouseUp?.Invoke(eventData.button);
+
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+
+        _mouseEnter?.Invoke();
+        OnMouseEnter?.Invoke();
+
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+
+        _mouseExit?.Invoke();
+        OnMouseExit?.Invoke();
 
     }
 
