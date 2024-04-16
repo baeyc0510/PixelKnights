@@ -1,14 +1,79 @@
 /*
-* Class: Class
+* Class: Manager_File
 * Author: 최대원
-* Created: 2024년 #월 ##일 #요일
-* Description: 파일 저장 불러오기 를 관리하는 메니저
+* Created: 2024년 4월 16일 화요일
+* Description: 파일 저장 불러오기를 관리하는 메니저
 */
 
-using System.Collections;
-using System.Collections.Generic;
+using System.IO;
+using System.Text;
 using UnityEngine;
-public class Manager_File : MonoBehaviour
+using Directory = UnityEngine.Windows.Directory;
+using File = System.IO.File;
+
+public class Manager_File
 {
+
+    /// <summary>
+    /// Json으로 직렬화하여 경로에 저장
+    /// </summary>
+    /// <typeparam name="T">타입</typeparam>
+    /// <param name="path">저장 경로</param>
+    /// <param name="fileName">파일 이름</param>
+    /// <param name="obj">저장 할 오브젝트</param>
+    public void SaveToJson<T>(string path, string fileName, T obj)
+    {
+
+        var fullPath = Path.Combine(path, $"{fileName}.json");
+
+        if (!Directory.Exists(path))
+        {
+
+            Directory.CreateDirectory(path);
+
+        }
+
+        using(FileStream fs = File.Exists(fullPath) ? File.OpenWrite(fullPath) : File.Create(fullPath))
+        {
+
+            var text = JsonUtility.ToJson(obj, true);
+
+            fs.SetLength(0);
+            fs.Write(Encoding.UTF8.GetBytes(text));
+            fs.Close();
+
+        }
+
+    }
+
+    /// <summary>
+    /// Json데이터를 읽어서 객체로 변환
+    /// </summary>
+    /// <typeparam name="T">타입</typeparam>
+    /// <param name="path">경로</param>
+    /// <param name="fileName">파일 이름</param>
+    /// <returns>생성된 T형식 객체</returns>
+    public T FileLoad<T>(string path, string fileName)
+    {
+
+        var fullPath = Path.Combine(path, $"{fileName}.json");
+
+        if (!Directory.Exists(path) || !File.Exists(fullPath)) return default(T);
+
+        using(FileStream fs = File.OpenRead(fullPath))
+        {
+
+            byte[] bytes = new byte[fs.Length];
+
+            fs.Read(bytes, 0, bytes.Length);
+
+            var text = Encoding.UTF8.GetString(bytes);
+            fs.Close();
+
+            return JsonUtility.FromJson<T>(text);
+
+        }
+
+    }
 
 }

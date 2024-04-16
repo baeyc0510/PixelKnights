@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 /// <summary>
@@ -15,6 +16,9 @@ using UnityEngine;
 /// </summary>
 public class Manager_Quest : IDisposable
 {
+
+    private string _qusetSavePath => Path.Combine(Application.dataPath, "SaveData");
+    private string _questSaveFileName => "QusetSave";
 
     /// <summary>
     /// 클리어 한 퀘스트
@@ -25,6 +29,65 @@ public class Manager_Quest : IDisposable
     /// 수주 한 퀘스트
     /// </summary>
     public Dictionary<string, Quest> _receiveQuests = new();
+    
+    /// <summary>
+    /// 파일에서 저장 데이터를 읽어옴
+    /// </summary>
+    public void Load() 
+    {
+
+        var saveData = Managers.FileManager.FileLoad<QuestSaveData>(_qusetSavePath, _questSaveFileName);
+
+        _clearQuests.Clear();
+        _receiveQuests.Clear();
+
+        if(saveData.SaveDatas != null)
+        {
+
+            foreach(var item in saveData.SaveDatas)
+            {
+
+                LoadQuestData(item);
+
+            }
+
+        }
+
+    }
+
+
+    /// <summary>
+    /// 저장데이터를 기반으로 퀘스트를 로드
+    /// </summary>
+    /// <param name="data">저장 데이터</param>
+    private void LoadQuestData(QuestSaveData.SaveData data)
+    {
+
+        var quset = Managers.AssetManager.GetLoadedAsset<Quest>(data.QuestName);
+
+        quset.Data.IsClear = data.IsClear;
+        quset.SetProgress(data.QuestProgress);
+
+#if UNITY_EDITOR
+
+        Debug.Log($"퀘스트 데이터 로딩 : {quset.Data.QuestName}, {quset.Data.QuestProgress}, {quset.Data.IsClear}");
+
+#endif
+
+        if (quset.Data.IsClear)
+        {
+
+            _clearQuests.Add(data.QuestName, quset);
+
+        }
+        else
+        {
+
+            _receiveQuests.Add(data.QuestName, quset);
+
+        }
+
+    }
 
     /// <summary>
     /// 퀘스트 수주
@@ -153,7 +216,9 @@ public class Manager_Quest : IDisposable
 
         }
 
-        //직렬화 해서 파일로 저장
+        Managers.FileManager.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
+        _clearQuests.Clear();
+        _receiveQuests.Clear();
 
     }
 

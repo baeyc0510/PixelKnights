@@ -31,6 +31,8 @@ public struct QuestSaveData
     public void SaveQuest(QuestData data)
     {
 
+        if(SaveDatas == null) SaveDatas = new List<SaveData>();
+
         var saveData = new SaveData()
         {
 
