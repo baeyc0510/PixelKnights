@@ -11,6 +11,10 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
+/// <summary>
+/// 마우스 클릭 관련 이벤트에 사용
+/// </summary>
+/// <param name="inputBtn"></param>
 public delegate void UIElementMouseEvent(PointerEventData.InputButton inputBtn);
 
 public class UIElement : MonoBehaviour, 
