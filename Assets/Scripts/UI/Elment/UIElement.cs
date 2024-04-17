@@ -85,14 +85,30 @@ public class UIElement : MonoBehaviour,
     public void SpanwElement(UIElement parent)
     {
 
+        SpanwElement(parent, Vector3.zero, Quaternion.identity);
+
+    }
+
+    /// <summary>
+    /// 요소를 스폰한다
+    /// </summary>
+    /// <param name="parent">요소의 부모</param>
+    /// <param name="localPosition">요소의 위치</param>
+    /// <param name="localRotaition">요소의 회전</param>
+    public void SpanwElement(UIElement parent, Vector3 localPosition, Quaternion localRotaition)
+    {
+
         if (_isSpawn) return;
 
         Parent = parent;
         transform.SetParent(parent.transform);
+        transform.localPosition = localPosition;
+        transform.localRotation = localRotaition;
 
         _isSpawn = true;
 
     }
+
 
     /// <summary>
     /// 요소를 추가한다
@@ -196,6 +212,23 @@ public class UIElement : MonoBehaviour,
         }
 
         Destroy(gameObject);
+
+    }
+
+    /// <summary>
+    /// 자신의 모든 자식요소를 제거한다
+    /// </summary>
+    public void Clear()
+    {
+
+        foreach(var item in Childrens)
+        {
+
+            Destroy(item.gameObject);
+
+        }
+
+        Childrens.Clear();
 
     }
 
