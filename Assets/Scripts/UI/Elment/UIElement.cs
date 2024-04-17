@@ -86,13 +86,16 @@ public class UIElement : MonoBehaviour,
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <param name="element">복제 할 요소</param>
-    public void CloneElement<T>(T element) where T : UIElement
+    /// <returns>복제된 요소</returns>
+    public T CloneElement<T>(T element) where T : UIElement
     {
 
         var clone = Instantiate(element);
         
         AddElement(clone);
         clone.SpanwElement(this);
+
+        return clone;
 
     }
 

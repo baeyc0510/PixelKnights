@@ -11,4 +11,11 @@ using UnityEngine;
 public class QuestUI_Controller : MonoBehaviour
 {
 
+    private void Awake()
+    {
+        
+
+
+    }
+
 }
