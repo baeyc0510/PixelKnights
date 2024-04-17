@@ -41,11 +41,6 @@ public class UIElement : MonoBehaviour,
     /// 포인터가 위에서 사라졌을때
     /// </summary>
     public event Action OnMouseExit;
-
-    [SerializeField] protected UnityEvent<int> _mouseDown;
-    [SerializeField] protected UnityEvent<int> _mouseUp;
-    [SerializeField] protected UnityEvent _mouseEnter;
-    [SerializeField] protected UnityEvent _mouseExit;
     
     /// <summary>
     /// 자신이 가지고 있는 컴포넌트들
@@ -377,7 +372,6 @@ public class UIElement : MonoBehaviour,
     public void OnPointerUp(PointerEventData eventData)
     {
 
-        _mouseUp?.Invoke((int)eventData.button);
         OnMouseUp?.Invoke(eventData.button);
 
     }
@@ -389,7 +383,6 @@ public class UIElement : MonoBehaviour,
     public void OnPointerEnter(PointerEventData eventData)
     {
 
-        _mouseEnter?.Invoke();
         OnMouseEnter?.Invoke();
 
     }
@@ -401,7 +394,6 @@ public class UIElement : MonoBehaviour,
     public void OnPointerExit(PointerEventData eventData)
     {
 
-        _mouseExit?.Invoke();
         OnMouseExit?.Invoke();
 
     }
