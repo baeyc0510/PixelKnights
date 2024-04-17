@@ -360,7 +360,6 @@ public class UIElement : MonoBehaviour,
     public void OnPointerDown(PointerEventData eventData)
     {
 
-        _mouseDown?.Invoke((int)eventData.button);
         OnMouseDown?.Invoke(eventData.button);
 
     }
