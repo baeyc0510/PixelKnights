@@ -9,6 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -191,6 +192,28 @@ public class Manager_Quest : IDisposable
     {
 
         return _receiveQuests.ContainsKey(questName);
+
+    }
+
+    /// <summary>
+    /// 수주중인 퀘스트를 가져온다
+    /// </summary>
+    /// <returns>수주중인 퀘스트</returns>
+    public List<Quest> GetReceiveQuest()
+    {
+
+        return _receiveQuests.Values.ToList();
+
+    }
+
+    /// <summary>
+    /// 클리어한 퀘스트를 가져온다
+    /// </summary>
+    /// <returns>클리어한 퀘스트</returns>
+    public List<Quest> GetClearQuest()
+    {
+
+        return _clearQuests.Values.ToList();
 
     }
 
