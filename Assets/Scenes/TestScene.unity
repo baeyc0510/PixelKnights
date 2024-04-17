@@ -181,7 +181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1622277548, guid: 5dfdf75e11ef67644a3be09e9aad5f05, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -211,7 +211,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfd48cd8a7438774abf91feb0692ebf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefab: {fileID: 7392236642300623206, guid: 2e34128bff83ca149bf78b61d48af176, type: 3}
 --- !u!1 &253083093
 GameObject:
   m_ObjectHideFlags: 0

@@ -28,7 +28,14 @@ public class Manager_Quest : IDisposable
     /// </summary>
     public event Action OnClearQuestChanged;
 
+    /// <summary>
+    /// 퀘스트 저장파일의 경로
+    /// </summary>
     private string _qusetSavePath => Path.Combine(Application.dataPath, "SaveData");
+
+    /// <summary>
+    /// 퀘스트 저장파일의 이름
+    /// </summary>
     private string _questSaveFileName => "QusetSave";
 
     /// <summary>
