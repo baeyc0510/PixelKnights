@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using static UnityEditor.Progress;
 
 /// <summary>
 /// 마우스 클릭 관련 이벤트에 사용
@@ -46,11 +47,7 @@ public class UIElement : MonoBehaviour,
     /// 자신이 가지고 있는 컴포넌트들
     /// </summary>
     protected Dictionary<Type, UIElementComponent> _componentContainer = new();
-    
-    /// <summary>
-    /// 현재 스폰여부
-    /// </summary>
-    protected bool _isSpawn;
+   
 
     /// <summary>
     /// 요소의 부모
@@ -60,7 +57,7 @@ public class UIElement : MonoBehaviour,
     /// <summary>
     /// 요소의 자식
     /// </summary>
-    public List<UIElement> Childrens { get; private set; }
+    public List<UIElement> Childrens { get; private set; } = new();
 
     protected virtual void Awake()
     {
@@ -74,56 +71,33 @@ public class UIElement : MonoBehaviour,
 
         }
 
-    }
+        int cnt = transform.childCount;
 
-    protected virtual void Start()
-    {
-
-        if (!_isSpawn && transform.parent != null)
+        for(int i = 0; i < cnt; i++)
         {
 
-            if(transform.parent.TryGetComponent<UIElement>(out var compo))
-            {
+            var item = transform.GetChild(i).GetComponent<UIElement>();
 
-                compo.SpanwElement(this);
+            if(item == null) continue;
 
-            }
+            AddElement(item);
 
         }
 
     }
 
     /// <summary>
-    /// 요소를 스폰한다
+    /// 요소의 부모를 설정한다
     /// </summary>
-    /// <param name="parent">요소의 부모</param>
-    public void SpanwElement(UIElement parent)
+    /// <param name="parent"></param>
+    public void SetParent(UIElement parent)
     {
-
-        SpanwElement(parent, Vector3.zero, Quaternion.identity);
-
-    }
-
-    /// <summary>
-    /// 요소를 스폰한다
-    /// </summary>
-    /// <param name="parent">요소의 부모</param>
-    /// <param name="localPosition">요소의 위치</param>
-    /// <param name="localRotaition">요소의 회전</param>
-    public void SpanwElement(UIElement parent, Vector3 localPosition, Quaternion localRotaition)
-    {
-
-        if (_isSpawn) return;
 
         Parent = parent;
-        transform.SetParent(parent.transform);
-        transform.localPosition = localPosition;
-        transform.localRotation = localRotaition;
 
-        _isSpawn = true;
+        transform.SetParent(parent.transform);
 
     }
-
 
     /// <summary>
     /// 요소를 추가한다
@@ -133,7 +107,7 @@ public class UIElement : MonoBehaviour,
     public void AddElement<T>(T element) where T : UIElement
     {
 
-        element.SpanwElement(this);
+        element.SetParent(this);
         Childrens.Add(element);
 
     }
@@ -167,7 +141,6 @@ public class UIElement : MonoBehaviour,
         var clone = Instantiate(element);
         
         AddElement(clone);
-        clone.SpanwElement(this);
 
         return clone;
 
@@ -241,6 +214,27 @@ public class UIElement : MonoBehaviour,
         if (element == null) return null;
 
         return element as T;
+
+    }
+
+    /// <summary>
+    /// 타입으로 요소를 찾는다
+    /// </summary>
+    /// <typeparam name="T">요소의 타입</typeparam>
+    /// <returns>찾은 요소</returns>
+    public T FindElement<T>() where T : UIElement
+    {
+
+        foreach(var item in Childrens)
+        {
+
+            var compo = item as T;
+
+            if (compo != null) return compo;
+
+        }
+
+        return null;
 
     }
 

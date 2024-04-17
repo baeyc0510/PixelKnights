@@ -18,7 +18,10 @@ namespace Scene
                     if (count == totalCount)
                     {
                         _loaded = true;
-                        SceneManager.LoadScene("PlayScene");
+
+                        Managers.QuestManager.Load();
+
+                        SceneManager.LoadScene("TestScene");
                     }
                 });
             }
