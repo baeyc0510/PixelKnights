@@ -18,6 +18,16 @@ using UnityEngine;
 public class Manager_Quest : IDisposable
 {
 
+    /// <summary>
+    /// 수주중인 퀘스트가 바뀜
+    /// </summary>
+    public event Action OnReceiveQuestChanged;
+
+    /// <summary>
+    /// 클리어한 퀘스트가 바뀜
+    /// </summary>
+    public event Action OnClearQuestChanged;
+
     private string _qusetSavePath => Path.Combine(Application.dataPath, "SaveData");
     private string _questSaveFileName => "QusetSave";
 
@@ -29,7 +39,7 @@ public class Manager_Quest : IDisposable
     /// <summary>
     /// 수주 한 퀘스트
     /// </summary>
-    public Dictionary<string, Quest> _receiveQuests = new();
+    private Dictionary<string, Quest> _receiveQuests = new();
     
     /// <summary>
     /// 파일에서 저장 데이터를 읽어옴
@@ -110,6 +120,7 @@ public class Manager_Quest : IDisposable
         if (quest == null) return false;
 
         _receiveQuests.Add(questName, quest);
+        OnReceiveQuestChanged?.Invoke();
 
         return true;
 
@@ -130,6 +141,9 @@ public class Manager_Quest : IDisposable
 
                 _receiveQuests.Remove(questName);
                 _clearQuests.Add(questName, quest);
+
+                OnReceiveQuestChanged?.Invoke();
+                OnClearQuestChanged?.Invoke();
 
             }
 
