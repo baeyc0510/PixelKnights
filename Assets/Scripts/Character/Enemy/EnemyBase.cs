@@ -17,9 +17,11 @@ namespace Character
         // 사망시 드랍하는 골드 양
         public int DropGoldAmount = 0;
         
+        // ~Begin EnemyInterface
         public int GetDropGold()
         {
             return DropGoldAmount;
         }
+        // ~End EnemyInterface
     }
 }

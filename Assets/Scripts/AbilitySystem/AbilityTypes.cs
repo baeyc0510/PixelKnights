@@ -98,6 +98,9 @@ namespace AbilitySystem
         private float _lastActivateTime = 0.0f;
         private float _coolDownFactor = 0.0f;
 
+        /// <summary>
+        /// 어빌리티의 쿨타임 설정값
+        /// </summary>
         public float CoolDownDuration
         {
             get
@@ -105,6 +108,10 @@ namespace AbilitySystem
                 return Ability.CoolDownDuration;
             }
         }
+        
+        /// <summary>
+        /// 어빌리티의 남은 쿨타임
+        /// </summary>
         public float CoolTimeRemaining
         {
             get
@@ -123,12 +130,14 @@ namespace AbilitySystem
             }
         }
 
+        /// <summary>
+        /// 어빌리티의 마지막 활성 시간을 갱신
+        /// </summary>
         public void UpdateActivateTime()
         {
             _lastActivateTime = Time.time;
             ActivationCount++;
         }
-        
         
         public bool Init(AbilitySystemComponent owner, AbilitySpec spec)
         {
@@ -157,12 +166,5 @@ namespace AbilitySystem
 
             return true;
         }
-    }
-
-    public struct AbilityCoolTimeInfo
-    {
-        public AbilityActivationInfo ActivationInfo;
-        public float CoolDownDuration;
-        public float CoolTimeRemaining;
     }
 }

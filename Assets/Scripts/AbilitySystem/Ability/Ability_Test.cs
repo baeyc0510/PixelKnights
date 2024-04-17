@@ -3,6 +3,9 @@ using VFX;
 
 namespace AbilitySystem.Ability
 {
+    /*
+     * 테스트용 어빌리티
+     */
     public class Ability_Test : AbilityBase
     {
         public GameObject TestVFX;

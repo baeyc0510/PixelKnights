@@ -53,11 +53,12 @@ namespace AbilitySystem
         private Dictionary<EGameplayTag, int> _grantedTagStacks = new Dictionary<EGameplayTag, int>();
         // 차단된 어빌리티 태그 스택
         private Dictionary<EGameplayTag, int> _blockedAbilityStacks = new Dictionary<EGameplayTag, int>();
-
+        // 어빌리티 이름을 통해 Spec을 찾기위한 Dictionary
         private Dictionary<string, List<AbilitySpec>> _abilityNameSpecMap = new Dictionary<string, List<AbilitySpec>>();
-        
+        // CustomEvent를 기다리는 콜백의 Dictionary
         private Dictionary<string, Action<CustomEvent>> _customEventHandles = new Dictionary<string, Action<CustomEvent>>();
 
+        // AbilityNameSpecMap에 이름과 Spec을 등록
         private void AddAbilitySpec(AbilitySpec abilitySpec)
         {
             string abilityName = abilitySpec.AbilityName;
@@ -73,6 +74,12 @@ namespace AbilitySystem
             }
         }
         
+        /// <summary>
+        ///  CustomEvent를 기다리는 콜백 등록
+        /// </summary>
+        /// <param name="eventName">이벤트의 이름</param>
+        /// <param name="callback">콜백함수</param>
+        /// <returns>등록 해제를 위한 콜백</returns>
         public Action RegisterWaitEvent(string eventName, Action<CustomEvent> callback)
         {
             if (!_customEventHandles.ContainsKey(eventName))
@@ -101,6 +108,11 @@ namespace AbilitySystem
             };
         }
 
+        /// <summary>
+        /// EventName을 기다리는 콜백에 CustomEvent를 Broadcast
+        /// </summary>
+        /// <param name="eventName">이벤트 이름</param>
+        /// <param name="customEvent">발생한 이벤트 정보</param>
         public void BroadcastWaitEvents(string eventName, CustomEvent customEvent)
         {
             if (_customEventHandles.TryGetValue(eventName,out var value) && value != null)
@@ -109,7 +121,10 @@ namespace AbilitySystem
             }
         }
         
-        // 부여할 AbilitySpec을 부여된 어빌리티 목록에 추가
+        /// <summary>
+        /// 어빌리티를 부여함. 부여할 AbilitySpec을 목록에 추가
+        /// </summary>
+        /// <param name="abilitySpec">부여할 AbilitySpec</param>
         public void GiveAbility(AbilitySpec abilitySpec)
         {
             if (!string.IsNullOrEmpty(abilitySpec.AbilityName))
@@ -132,7 +147,9 @@ namespace AbilitySystem
             }
         }
         
-        // Spec에 해당하는 어빌리티가 부여되어 있다면 ActivationInfo를 반환
+        /// <summary>
+        /// Spec에 해당하는 어빌리티가 부여되어 있다면 ActivationInfo를 반환
+        /// </summary>
         public AbilityActivationInfo GetActivationInfo(AbilitySpec spec)
         {
             if (_grantedAbilities.TryGetValue(spec, out var activationInfo))
@@ -143,7 +160,9 @@ namespace AbilitySystem
             return null;
         }
         
-        // 활성 가능한 어빌리티 스펙일 경우 어빌리티를 활성화
+        /// <summary>
+        ///  활성 가능한 어빌리티 스펙일 경우 어빌리티를 활성화
+        /// </summary>
         public void ActivateAbility(AbilitySpec abilitySpec)
         {
             if (!IsActivatable(abilitySpec))
@@ -190,6 +209,10 @@ namespace AbilitySystem
             }
         }
 
+        /// <summary>
+        /// Tag를 통해 어빌리티를 활성화
+        /// </summary>
+        /// <param name="gameplayTag">활성을 원하는 어빌리티 태그</param>
         public void ActivateAbilityByTag(EGameplayTag gameplayTag)
         {
             foreach (var specAbilityPair in _grantedAbilities)
@@ -201,7 +224,11 @@ namespace AbilitySystem
             }
         }
         
-        
+        /// <summary>
+        /// 어빌리티의 활성을 취소
+        /// </summary>
+        /// <param name="abilitySpec">취소를 원하는 어빌리티 스펙</param>
+        /// <param name="instigator">취소를 유발시킨 유발자</param>
         public void CancelAbility(AbilitySpec abilitySpec, SceneObject instigator = null)
         {
             if (_activatedAbilities.TryGetValue(abilitySpec,out HashSet<AbilityBase> outSet))
@@ -219,7 +246,12 @@ namespace AbilitySystem
                 }
             }
         }
-
+        
+        /// <summary>
+        /// Tag를 통해 어빌리티의 활성을 취소
+        /// </summary>
+        /// <param name="tags">취소를 원하는 어빌리티 태그</param>
+        /// <param name="instigator">취소를 발생시킨 유발자</param>
         public void CancelAbilityByTag(GameplayTagContainer tags, SceneObject instigator = null)
         {
             List<AbilitySpec> specsToCancel = new List<AbilitySpec>();
@@ -239,7 +271,8 @@ namespace AbilitySystem
                 CancelAbility(spec,instigator);
             }
         }
-
+        
+        // 어빌리티 이름을통해 활성을 취소
         public void CancelAbilityByName(string abilityName, SceneObject instigator = null)
         {
             if (_abilityNameSpecMap.TryGetValue(abilityName, out var specs))
@@ -251,6 +284,11 @@ namespace AbilitySystem
             }
         }
 
+        /// <summary>
+        /// Tag에 해당하는 어빌리티를 활성화하고 InputPerformed의 CallbackContext를 전달
+        /// </summary>
+        /// <param name="abilityTag">어빌리티 태그</param>
+        /// <param name="context">InputCallabackContext</param>
         public void AbilityInputTagPressed(EGameplayTag abilityTag, InputAction.CallbackContext context)
         {
             foreach (var specAbilityPair in _grantedAbilities)
@@ -262,6 +300,13 @@ namespace AbilitySystem
                 }
             }
         }
+        
+        
+        /// <summary>
+        /// Tag에 해당하는 어빌리티를 활성화하고 InputCanceled CallbackContext를 전달
+        /// </summary>
+        /// <param name="abilityTag">어빌리티 태그</param>
+        /// <param name="context">InputCallabackContext</param>
         public void AbilityInputTagReleased(EGameplayTag abilityTag, InputAction.CallbackContext context)
         {
             foreach (var specAbilityPair in _grantedAbilities)
@@ -272,6 +317,10 @@ namespace AbilitySystem
                 }
             }
         }
+        
+        /// <summary>
+        /// 어빌리티의 OnAbilityInputPerformed 델리게이트에 InputAction CallbackContext를 broadcast
+        /// </summary>
         public void AbilityInputPerformed(AbilitySpec spec, InputAction.CallbackContext context)
         {
             if (_activatedAbilities.TryGetValue(spec, out var abilities))
@@ -284,6 +333,9 @@ namespace AbilitySystem
             }
         }
         
+        /// <summary>
+        /// 어빌리티의 OnAbilityInputCanceled 델리게이트에 InputAction CallbackContext를 broadcast
+        /// </summary>
         public void AbilityInputCanceled(AbilitySpec spec, InputAction.CallbackContext context)
         {
             if (_activatedAbilities.TryGetValue(spec, out var abilities))
@@ -295,29 +347,12 @@ namespace AbilitySystem
                 }
             }
         }
-
-        public AbilityCoolTimeInfo GetCoolTimeInfo(AbilitySpec spec)
-        {
-            AbilityCoolTimeInfo ret = new AbilityCoolTimeInfo();
-            
-            if (_grantedAbilities.TryGetValue(spec, out var activationInfo))
-            {
-                ret.ActivationInfo = activationInfo;
-                ret.CoolDownDuration = activationInfo.Ability.CoolDownDuration;
-                ret.CoolTimeRemaining = activationInfo.CoolTimeRemaining;
-            }
-
-            return ret;
-        }
-
-        // abilityName과 레벨로부터 AbiiltySpec을 만들어 반환
-        public AbilitySpec MakeAbilitySpec(string abilityName, int level = 0)
-        {
-            AbilitySpec ret = new AbilitySpec(abilityName,level);
-            return ret;
-        }
         
-        // 어빌리티 이름을 통해 grantedAbilities의 첫 번째로 발견되는 spec을 반환
+        /// <summary>
+        /// // 어빌리티 이름을 통해 grantedAbilities의 첫 번째로 발견되는 spec을 반환
+        /// </summary>
+        /// <param name="abilityName">찾을 AbiltyName</param>
+        /// <returns>발견된 AbilitySpec, 검색에 실패한 경우 반환된 Spec의 AbilityName은 None이 된다.</returns>
         public AbilitySpec GetFirstSpecByName(string abilityName)
         {
             var found = _grantedAbilities.FirstOrDefault((ability => ability.Key.AbilityName == abilityName));
@@ -329,7 +364,9 @@ namespace AbilitySystem
             return new AbilitySpec("None");
         }
 
-        // AbilitySpec이 사용가능한 상태인지 확인
+        /// <summary>
+        /// AbilitySpec에 해당하는 어빌리티가 활성 가능한 상태인지 확인
+        /// </summary>
         public bool IsActivatable(AbilitySpec abilitySpec)
         {
             if (!_grantedAbilities.ContainsKey(abilitySpec))
@@ -355,7 +392,9 @@ namespace AbilitySystem
             return true;
         }
 
-        // AbilitySpec에 해당하는 어빌리티 객체를 목록에서 제거
+        /// <summary>
+        /// AbilitySpec에 해당하는 어빌리티 객체를 활성 목록에서 제거
+        /// </summary>
         public void RemoveActivedAbilityGameObject(AbilityBase abilityToRemove)
         {
             if (_activatedAbilities.TryGetValue(abilityToRemove.Spec,out HashSet<AbilityBase> outSet))
@@ -364,18 +403,24 @@ namespace AbilitySystem
             }
         }
         
-        // 특정태그가 부여되어 있는지 확인하여 반환
+        /// <summary>
+        /// ASC에 특정태그가 부여되어 있는지 확인하여 반환
+        /// </summary>
         public bool HasTag(EGameplayTag gameplayTag)
         {
             return _grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0;
         }
         
-        // Block할 어빌리티 태그 스택을 증가
+        /// <summary>
+        /// Block할 어빌리티 태그 스택을 증가, 해당 태그를 가진 어빌리티는 활성 불가능
+        /// </summary>
         public void BlockAbilityTag(EGameplayTag gameplayTag)
         {
             IncreaseTagStack(_blockedAbilityStacks,gameplayTag);
         }
-
+        /// <summary>
+        /// Container에 있는 태그들의 Block 스택을 증가, 해당 태그를 가진 어빌리티는 활성 불가능
+        /// </summary>
         public void BlockAbilityTag(GameplayTagContainer container)
         {
             if (container != null)
@@ -386,11 +431,17 @@ namespace AbilitySystem
                 }
             }
         }
-        // Block된 어빌리티 태그 스택을 감소
+        /// <summary>
+        /// Block된 어빌리티 태그 스택을 감소, 스택이 0이 될 경우 Block 해제
+        /// </summary>
         public void EnableAbilityTag(EGameplayTag gameplayTag)
         {
             DecreaseTagStack(_blockedAbilityStacks,gameplayTag);
         }
+        
+        /// <summary>
+        /// Block된 어빌리티 태그 스택을 감소, 스택이 0이 될 경우 Block 해제
+        /// </summary>
         public void EnableAbilityTag(GameplayTagContainer container)
         {
             if (container != null)
@@ -401,12 +452,16 @@ namespace AbilitySystem
                 }
             }
         }
-        // 태그 부여 및 스택 증가
+        /// <summary>
+        /// ASC에 태그 부여 및 스택 증가
+        /// </summary>
         public void GrantTag(EGameplayTag gameplayTag)
         {
             IncreaseTagStack(_grantedTagStacks,gameplayTag);
         }
-
+        /// <summary>
+        /// ASC에 태그 부여 및 스택 증가
+        /// </summary>
         public void GrantTag(GameplayTagContainer container)
         {
             if (container != null)
@@ -418,12 +473,17 @@ namespace AbilitySystem
             }
         }
         
-        // 태그 스택 감소
+        /// <summary>
+        /// 태그 스택 증가
+        /// </summary>
         public void RemoveGrantedTag(EGameplayTag gameplayTag)
         {
             DecreaseTagStack(_grantedTagStacks,gameplayTag);
         }
 
+        /// <summary>
+        /// 태그 스택 감소
+        /// </summary>
         public void RemoveGrantedTag(GameplayTagContainer container)
         {
             if (container != null)
@@ -434,8 +494,8 @@ namespace AbilitySystem
                 }
             }
         }
-
-
+        
+        // Tag스택 증가
         private void IncreaseTagStack(Dictionary<EGameplayTag, int> stacks, EGameplayTag gameplayTag)
         {
             if (stacks.ContainsKey(gameplayTag))
@@ -446,8 +506,9 @@ namespace AbilitySystem
             {
                 stacks.Add(gameplayTag,1);
             }
-        }
-
+        } 
+        
+        //Tag스택 감소
         private void DecreaseTagStack(Dictionary<EGameplayTag, int> stacks, EGameplayTag gameplayTag)
         {
             if (stacks.ContainsKey(gameplayTag))

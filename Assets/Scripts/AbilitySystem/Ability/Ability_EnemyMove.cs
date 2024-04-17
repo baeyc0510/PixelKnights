@@ -2,7 +2,7 @@
  * Class: Ability_EnemyMove
  * Author: Yuchan Bae
  * Created: 2024년 4월 6일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: AI Enemy 캐릭터의 이동 로직을 구현한 어빌리티 
  */
 
 using Character;

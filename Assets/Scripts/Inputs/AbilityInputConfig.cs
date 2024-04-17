@@ -1,8 +1,8 @@
 /*
- * Class: UI_InputConfig
+ * Class: AbilityInputConfig
  * Author: Yuchan Bae
  * Created: 2024년 4월 1일 월요일
- * Description: UI입력에 대응되는 UI 프리펩을 매핑
+ * Description: 입력에 대응되는 어빌리티 태그를 매핑
  */
 
 using System.Collections.Generic;

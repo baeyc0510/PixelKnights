@@ -19,41 +19,53 @@ namespace AbilitySystem.Ability
 {
     public class AbilityBase : SceneObject
     {
+        // 어빌리티 인스턴스 Id
         private static long s_idGenerator = 0;
-        
         public long InstanceId { get; private set; }
         
         public string AbilityName = String.Empty;
-
+        
+        // 어빌리티 타입 (Passive 또는 Active)
         public EAbilityActivationType AbilityType = EAbilityActivationType.Active;
         
+        // 어빌리티 Icon 이미지
         public Sprite Icon;
 
+        // true일 경우 활성화시 ASC에 어빌리티 태그를 부여
         public bool ShouldGrantAbilityTags = true;
 
         private AbilitySystemComponent _ownerASC;
-
+        /// <summary>
+        /// 어빌리티를 소유하는 ASC
+        /// </summary>
         public AbilitySystemComponent OwnerASC
         {
             get { return _ownerASC; }
         }
 
         private CharacterBase _ownerCharacter;
-
+        /// <summary>
+        /// 어빌리티를 소유하는 캐릭터
+        /// </summary>
         public CharacterBase OwnerCharacter
         {
             get { return _ownerCharacter; }
         }
 
         private AbilitySpec _abilitySpec;
-
+        /// <summary>
+        /// 현재 어빌리티 스펙
+        /// </summary>
         public AbilitySpec Spec
         {
             get { return _abilitySpec; }
         }
 
         private bool _isActived = false;
-
+        
+        /// <summary>
+        /// 쿨타임 설정값
+        /// </summary>
         public float CoolDownDuration = 0.0f;
         
         // Activate시 true가 되며, EndAbility에서 false가 된다.
@@ -96,7 +108,11 @@ namespace AbilitySystem.Ability
             _isInitialized = true;
         }
 
-        // AbilitySystemComponent에 어빌리티가 부여된 후 호출되어 Init함수 실행
+        /// <summary>
+        /// AbilitySystemComponent에 어빌리티가 부여된 후 호출되어 Init함수 실행
+        /// </summary>
+        /// <param name="ownerASC">어빌리티를 소유한 ASC</param>
+        /// <param name="spec">부여된 어빌리티 Spec</param>
         public virtual void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             if (!_isInitialized)
@@ -111,6 +127,9 @@ namespace AbilitySystem.Ability
             }
         }
 
+        /// <summary>
+        /// 어빌리티 활성화
+        /// </summary>
         public void ActivateAbility()
         {
             if (OwnerASC == null)
@@ -144,13 +163,17 @@ namespace AbilitySystem.Ability
             OnActivateAbility();
         }
 
-        // 어빌리티의 실행 동작의 구현
+        /// <summary>
+        /// 어빌리티의 실행 동작의 구현
+        /// </summary>
         protected virtual void OnActivateAbility()
         {
 
         }
 
-        // 어빌리티를 종료, 명시적으로 호출되어야 함
+        /// <summary>
+        /// 어빌리티를 종료, 명시적으로 호출되어야 함
+        /// </summary>
         public void EndAbility()
         {
             if (_isActived)
@@ -159,14 +182,16 @@ namespace AbilitySystem.Ability
                 Internal_EndAbility();    
             }
         }
-
-        // 어빌리티 종료 동작의 구현
+        
+        /// <summary>
+        /// 어빌리티 종료시 동작의 구현
+        /// </summary>
         protected virtual void OnEndAbility()
         {
 
         }
 
-        // OnEndAbility 작업 후 호출되어, 어빌리티 오브젝트를 삭제 
+        // OnEndAbility 작업 후 호출되어, 정리작업을 수행
         private void Internal_EndAbility()
         {
             if (_isActived)
@@ -188,23 +213,23 @@ namespace AbilitySystem.Ability
                 }
                 
                 OwnerASC.EnableAbilityTag(BlockAbilityTags);
-                
-                // 실행 당 인스턴스인 경우 어빌리티가 종료되면 어빌리티 오브젝트 삭제
-                // if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
-                // {
-                //     GameplayLibrary.Destroy(gameObject); 
-                // }
             }
         }
 
-        // 어빌리티 실행을 취소시키고 유발자를 전달 받음
+        /// <summary>
+        /// 어빌리티 실행을 취소시키고 유발자를 전달 받음
+        /// </summary>
+        /// <param name="instigator">취소 유발자</param>
         public void CancelAbility(SceneObject instigator)
         {
             OnCanceledAbility(instigator);
             EndAbility();
         }
-
-        // 어빌리티 실행 취소 동작의 구현
+        
+        /// <summary>
+        ///  // 어빌리티 실행 취소 동작의 구현
+        /// </summary>
+        /// <param name="instigator">취소 유발자</param>
         protected virtual void OnCanceledAbility(SceneObject instigator)
         {
             
@@ -225,7 +250,9 @@ namespace AbilitySystem.Ability
             }
         }
 
-        // 어빌리티의 Update 함수
+        /// <summary>
+        /// 어빌리티의 Update 함수
+        /// </summary>
         protected virtual void UpdateAbility()
         {
             
@@ -254,8 +281,12 @@ namespace AbilitySystem.Ability
         }
 
         private Action _unregisterOps = null;
-
-        // ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 발생시키면 콜백함수 실행 
+        
+        /// <summary>
+        /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행
+        /// </summary>
+        /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
+        /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
         {
             if (OwnerASC != null)
@@ -274,7 +305,10 @@ namespace AbilitySystem.Ability
             }
         }
 
-        // 애니메이션 재생시간이 지나면 어빌리티 종료
+        /// <summary>
+        /// 애니메이션 재생시간이 지나면 어빌리티 종료
+        /// </summary>
+        /// <param name="animationName"></param>
         protected void EndAbilityOnAnimationEnded(string animationName)
         {
             if (OwnerCharacter != null)

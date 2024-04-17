@@ -2,7 +2,7 @@
  * Class: Ability_EnemyDie
  * Author: Yuchan Bae
  * Created: 2024년 4월 7일 일요일
- * Description: (Write DESCRIPTION)
+ * Description: 캐릭터의 사망 이벤트를 처리하는 어빌리티
  */
 
 using Character;
