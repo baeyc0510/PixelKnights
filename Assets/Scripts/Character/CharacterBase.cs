@@ -76,6 +76,7 @@ namespace Character
         //Ability System
         protected AbilitySystemComponent ASC;
         [SerializeField] protected AbilitySet DefaultAbilities;
+        protected AttributeSet Attributes = new AttributeSet();
         
         protected virtual void Awake()
         {
@@ -186,11 +187,42 @@ namespace Character
         }
         
         // Attribute System 추가시 삭제
-        public float AttackDelay = 0f;
         public float AttackRange = 1f;
-        public float AttackPower = 10f;
-        private float _currentHealth = 100f;
-        public float MaxHealth = 100f;
+
+        public float AttackPower
+        {
+            get
+            {
+                return Attributes.AttackPower;
+            }
+            set
+            {
+                Attributes.AttackPower = value;
+            }
+        }
+        public float MaxHealth
+        {
+            get
+            {
+                return Attributes.MaxHealth;
+            }
+            set
+            {
+                Attributes.MaxHealth = value;
+            }
+        }
+        public float CurrentHealth
+        {
+            get
+            {
+                return Attributes.Health;
+            }
+            set
+            {
+                Attributes.Health = value;
+            }
+        }
+        
         public float KnockbackForce = 1f;
         public GameObject FloatingTextPrefab = null;
 
@@ -198,27 +230,8 @@ namespace Character
 
         public delegate void OnHealthChangedSignature(float value);
         public OnHealthChangedSignature OnHealthChanged;
-
-        /// <summary>
-        /// 캐릭터의 현재 체력, 0이 되면 캐릭터 사망 로직 실행
-        /// </summary>
-        public float CurrentHealth
-        {
-            get
-            {
-                return _currentHealth;
-            }
-            set
-            {
-                _currentHealth = Mathf.Clamp(value, 0f, MaxHealth);
-                OnHealthChanged?.Invoke(_currentHealth);
-                if (value <= 0.000001f)
-                {
-                    Die();
-                    IsDead = true;
-                }
-            }
-        }
+        
+       
         
         /// <summary>
         /// 데미지를 "입는" 함수
@@ -269,6 +282,11 @@ namespace Character
         public void InitAbilitySystemComponent(CharacterBase ownerCharacter)
         {
             ASC.Init(this);
+        }
+
+        public AttributeSet GetAttributeSet()
+        {
+            return Attributes;
         }
         // ~ End AbilitySystemInterface
         

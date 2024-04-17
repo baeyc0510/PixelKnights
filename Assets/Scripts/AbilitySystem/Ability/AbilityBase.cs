@@ -24,6 +24,7 @@ namespace AbilitySystem.Ability
         public long InstanceId { get; private set; }
         
         public string AbilityName = String.Empty;
+        public string AbilityDescription = String.Empty;
         
         // 어빌리티 타입 (Passive 또는 Active)
         public EAbilityActivationType AbilityType = EAbilityActivationType.Active;

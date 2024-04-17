@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AbilitySystem.Ability;
+using AbilitySystem.Effect;
 using Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -520,6 +521,139 @@ namespace AbilitySystem
                 }
             }
         }
+
+        private AttributeSet _attributeSet = null;
+        private Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
+        private int _effectCounter = 0;
         
+        public EffectHandle ApplyEffect(EffectData effect, SceneObject source = null)
+        {
+            EffectExecutionInfo executionInfo = new EffectExecutionInfo(effect);
+            
+            if (effect.DurationPolicy == EEffectDurationPolicy.Instant)
+            {
+                ExecuteInstantEffect(effect);
+            }
+            else
+            {
+                EffectHandle handle = new EffectHandle(++_effectCounter);
+                _appliedEffects.Add(handle,executionInfo);
+            }
+
+            return new EffectHandle(-1);
+        }
+
+        public void RemoveEffect(EffectHandle handle)
+        {
+            _appliedEffects.Remove(handle);
+        }
+
+        private void ExecuteInstantEffect(EffectData effectData)
+        {
+            foreach (var modifier in effectData.Modifiers)
+            {
+                Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+
+                switch (modifier.ModifierOp)
+                {
+                    case EModifierOp.Add :
+                        attribute.BaseValue += modifier.Magnitude;
+                        attribute.CurrentValue += modifier.Magnitude;
+                        break;
+                    case EModifierOp.Multiply :
+                        attribute.BaseValue *= modifier.Magnitude;
+                        attribute.CurrentValue *= modifier.Magnitude;
+                        break;
+                }
+            }
+        }
+        private void ExecuteEffect(EffectExecutionInfo executionInfo,EModifierOp modifierOp)
+        {
+            if (executionInfo.IsPeriodic)
+            {
+                if (executionInfo.LastExecutionTime + executionInfo.Period > Time.time)
+                {
+                    return;
+                }
+            }
+            
+            switch (modifierOp)
+            {
+                case EModifierOp.Add :
+                    foreach (var modifier in executionInfo.AddModifiers)
+                    {
+                        Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                        
+                        if (executionInfo.IsPeriodic)
+                        {
+                            attribute.BaseValue += modifier.Magnitude;
+                        }
+                        else
+                        {
+                            attribute.CurrentValue += modifier.Magnitude;
+                        }
+                    }
+                    break;
+                case EModifierOp.Multiply :
+                    
+                    foreach (var modifier in executionInfo.MultiplyModifiers)
+                    {
+                        Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                        
+                        if (executionInfo.IsPeriodic)
+                        {
+                            attribute.BaseValue *= modifier.Magnitude;
+                        }
+                        else
+                        {
+                            attribute.CurrentValue *= modifier.Magnitude;
+                        }
+                    }
+                    break;
+            }
+            
+            executionInfo.UpdateExecutionTime();
+        }
+        
+        public void UpdateEffects()
+        {
+            _attributeSet.InitAttributeCurrentValue();
+
+            List<EffectHandle> finishedEffects = new List<EffectHandle>();
+            
+            foreach (var kvp in _appliedEffects)
+            {
+                EffectHandle handle = kvp.Key;
+                EffectExecutionInfo executionInfo = kvp.Value;
+                
+                ExecuteEffect(executionInfo,EModifierOp.Add);
+            }
+            
+            foreach (var kvp in _appliedEffects)
+            {
+                EffectHandle handle = kvp.Key;
+                EffectExecutionInfo executionInfo = kvp.Value;
+                
+                ExecuteEffect(executionInfo,EModifierOp.Multiply);
+                
+                if (executionInfo.DurationPolicy == EEffectDurationPolicy.HasDuration)
+                {
+                    if (executionInfo.FirstExecutionTime + executionInfo.Duration >= Time.time)
+                    {
+                        finishedEffects.Add(handle);
+                    }
+                }
+            }
+
+            foreach (var handle in finishedEffects)
+            {
+                _appliedEffects.Remove(handle);
+            }
+        }
+
+        protected virtual void Update()
+        {
+            UpdateEffects();
+        }
     }
 }

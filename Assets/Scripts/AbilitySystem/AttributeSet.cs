@@ -13,6 +13,7 @@ namespace AbilitySystem
     {
         None,
         Health,
+        MaxHealth,
         AttackPower,
         Armor
     }
@@ -21,8 +22,27 @@ namespace AbilitySystem
     {
         public EAttributeDef AttributeDef;
         public float BaseValue;
-        public float CurrentValue;
-        
+        private float _currentValue = 0.0f;
+        public float CurrentValue
+        {
+            get { return _currentValue; }
+            set
+            {
+                float oldValue = _currentValue;
+                float newValue = PreAttributeChanged?.Invoke(value) ?? value;
+                _currentValue = newValue;
+                OnAttributeValueChanged?.Invoke(oldValue,newValue);
+            }
+        }
+
+        public float Value
+        {
+            get { return CurrentValue; }
+        }
+
+        public delegate float PreAttributeChangedSignature(float newValue);
+
+        public PreAttributeChangedSignature PreAttributeChanged;
         public delegate void AttributeChangedSignature(float oldValue, float currentValue);
         public AttributeChangedSignature OnAttributeValueChanged;
 
@@ -37,23 +57,43 @@ namespace AbilitySystem
     public class AttributeSet
     {
         private Dictionary<EAttributeDef, Attribute> _attributes = new Dictionary<EAttributeDef, Attribute>();
-        public Attribute HealthAttribute = new Attribute(EAttributeDef.Health);
-        public Attribute AttackPowerAttribute = new Attribute(EAttributeDef.AttackPower);
-        public Attribute ArmorAttribute = new Attribute(EAttributeDef.Armor);
-
         public float Health
         {
             get
             {
-                return HealthAttribute.CurrentValue;
+                return GetAttribute(EAttributeDef.Health).CurrentValue;
+            }
+            set
+            {
+                Attribute attribute = GetAttribute(EAttributeDef.Health);
+                attribute.BaseValue = value;
+                attribute.CurrentValue = value;
             }
         }
-
+        public float MaxHealth
+        {
+            get
+            {
+                return GetAttribute(EAttributeDef.MaxHealth).CurrentValue;
+            }
+            set
+            {
+                Attribute attribute = GetAttribute(EAttributeDef.MaxHealth);
+                attribute.BaseValue = value;
+                attribute.CurrentValue = value;
+            }
+        }
         public float AttackPower
         {
             get
             {
-                return AttackPowerAttribute.CurrentValue;
+                return GetAttribute(EAttributeDef.AttackPower).CurrentValue;
+            }
+            set
+            {
+                Attribute attribute = GetAttribute(EAttributeDef.AttackPower);
+                attribute.BaseValue = value;
+                attribute.CurrentValue = value;
             }
         }
 
@@ -61,18 +101,32 @@ namespace AbilitySystem
         {
             get
             {
-                return ArmorAttribute.CurrentValue;
+                return GetAttribute(EAttributeDef.Armor).CurrentValue;
+            }
+            set
+            {
+                Attribute attribute = GetAttribute(EAttributeDef.Armor);
+                attribute.BaseValue = value;
+                attribute.CurrentValue = value;
             }
         }
 
         public Attribute GetAttribute(EAttributeDef attributeDef)
         {
-            if (_attributes.TryGetValue(attributeDef, out var attribute))
+            if (!_attributes.ContainsKey(attributeDef))
             {
-                return attribute;
+                _attributes.Add(attributeDef,new Attribute(attributeDef));
             }
 
-            return null;
+            return _attributes[attributeDef];
+        }
+
+        public void InitAttributeCurrentValue()
+        {
+            foreach (var attribute in _attributes.Values)
+            {
+                attribute.CurrentValue = attribute.BaseValue;
+            }
         }
     }
 }
