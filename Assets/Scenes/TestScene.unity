@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 73541984}
   - component: {fileID: 73541986}
   - component: {fileID: 73541985}
+  - component: {fileID: 73541987}
   m_Layer: 5
   m_Name: RecvQusetPanel
   m_TagString: Untagged
@@ -198,6 +199,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 73541983}
   m_CullTransparentMesh: 1
+--- !u!114 &73541987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73541983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd48cd8a7438774abf91feb0692ebf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 7392236642300623206, guid: 2e34128bff83ca149bf78b61d48af176, type: 3}
 --- !u!1 &253083093
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,11 +21,6 @@ public class UIElement : MonoBehaviour,
     IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
 {
 
-    [SerializeField] protected UnityEvent<int> _mouseDown;
-    [SerializeField] protected UnityEvent<int> _mouseUp;
-    [SerializeField] protected UnityEvent _mouseEnter;
-    [SerializeField] protected UnityEvent _mouseExit;
-
     /// <summary>
     /// 클릭 되었을 때
     /// </summary>
@@ -46,6 +41,16 @@ public class UIElement : MonoBehaviour,
     /// </summary>
     public event Action OnMouseExit;
 
+    [SerializeField] protected UnityEvent<int> _mouseDown;
+    [SerializeField] protected UnityEvent<int> _mouseUp;
+    [SerializeField] protected UnityEvent _mouseEnter;
+    [SerializeField] protected UnityEvent _mouseExit;
+    
+    /// <summary>
+    /// 현재 스폰여부
+    /// </summary>
+    protected bool _isSpawn;
+
     /// <summary>
     /// 요소의 부모
     /// </summary>
@@ -56,6 +61,23 @@ public class UIElement : MonoBehaviour,
     /// </summary>
     public List<UIElement> Childrens { get; private set; }
 
+    protected virtual void Start()
+    {
+
+        if (!_isSpawn && transform.parent != null)
+        {
+
+            if(transform.parent.TryGetComponent<UIElement>(out var compo))
+            {
+
+                compo.SpanwElement(this);
+
+            }
+
+        }
+
+    }
+
     /// <summary>
     /// 요소를 스폰한다
     /// </summary>
@@ -63,8 +85,12 @@ public class UIElement : MonoBehaviour,
     public void SpanwElement(UIElement parent)
     {
 
+        if (_isSpawn) return;
+
         Parent = parent;
         transform.SetParent(parent.transform);
+
+        _isSpawn = true;
 
     }
 
@@ -173,6 +199,10 @@ public class UIElement : MonoBehaviour,
 
     }
 
+    /// <summary>
+    /// IPointerDownHandler에서 상속됨
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerDown(PointerEventData eventData)
     {
 
@@ -181,6 +211,10 @@ public class UIElement : MonoBehaviour,
 
     }
 
+    /// <summary>
+    /// IPointerUpHandler에서 상속됨
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerUp(PointerEventData eventData)
     {
 
@@ -189,6 +223,10 @@ public class UIElement : MonoBehaviour,
 
     }
 
+    /// <summary>
+    /// IPointerEnterHandler에서 상속됨
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerEnter(PointerEventData eventData)
     {
 
@@ -197,6 +235,10 @@ public class UIElement : MonoBehaviour,
 
     }
 
+    /// <summary>
+    /// IPointerExitHandler에서 상속됨
+    /// </summary>
+    /// <param name="eventData"></param>
     public void OnPointerExit(PointerEventData eventData)
     {
 
