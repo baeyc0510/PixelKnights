@@ -16,8 +16,10 @@ public class QuestUI_PlayerQuestPanel : UIElement
     [SerializeField] private UIElement _questPanelRoot;
     [SerializeField] private QuestUI_QuestPanel _questPanelPrefab; //나중에 어드레서블로 바꾸기
     
+    /// <summary>
+    /// 현재 어떤 퀘스트를 보여주고 있는가
+    /// </summary>
     private EPanelState _currentState;
-    private bool _start;
 
     public enum EPanelState
     {
@@ -38,7 +40,10 @@ public class QuestUI_PlayerQuestPanel : UIElement
     }
 
 
-
+    /// <summary>
+    /// 퀘스트 패널을 생성
+    /// </summary>
+    /// <param name="panelState"></param>
     private void SettingPanel(EPanelState panelState)
     {
 
@@ -49,7 +54,8 @@ public class QuestUI_PlayerQuestPanel : UIElement
         foreach(var item in questDatas)
         {
 
-            _questPanelRoot.CloneElement(_questPanelPrefab).SetQuestData(item);
+            //수정
+            _questPanelRoot.CloneElement(_questPanelPrefab).SetUpPanel(item, null);
 
         }
 
@@ -64,7 +70,10 @@ public class QuestUI_PlayerQuestPanel : UIElement
 
     }
 
-
+    /// <summary>
+    /// 퀘스트 패널 설정(UnityEvent와 연동용)
+    /// </summary>
+    /// <param name="state"></param>
     public void SettingPanel(int state)
     {
 
@@ -74,6 +83,8 @@ public class QuestUI_PlayerQuestPanel : UIElement
 
     private void OnDisable()
     {
+
+        if (Managers.Destroyed == true) return;
 
         Managers.QuestManager.OnClearQuestChanged -= HandleQuestChange;
         Managers.QuestManager.OnReceiveQuestChanged -= HandleQuestChange;

@@ -2,8 +2,8 @@
     "SaveDatas": [
         {
             "QuestName": "Test",
-            "QuestProgress": 0.0,
-            "IsClear": false
+            "QuestProgress": 100.0,
+            "IsClear": true
         }
     ]
 }

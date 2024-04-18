@@ -5,6 +5,7 @@
 * Description: 받거나 클리어한 퀘스트의 정보를 표현하는 UI
 */
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,7 +22,11 @@ public class QuestUI_QuestPanel : UIElement
         _questNameLable = FindElement<TextElement>();
     }
 
-    public void SetQuestData(Quest quest)
+    /// <summary>
+    /// 패널 데이터를 설정한다
+    /// </summary>
+    /// <param name="quest"></param>
+    public void SetUpPanel(Quest quest, Action<Quest> clickCallback)
     {
 
         _quest = quest;

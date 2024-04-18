@@ -23,7 +23,7 @@ public class QuestDebug : MonoBehaviour
         else if(Input.GetKeyDown(KeyCode.E))
         {
 
-            Managers.QuestManager.ClearQuest("");
+            Managers.QuestManager.ClearQuest("Test");
 
         }
 

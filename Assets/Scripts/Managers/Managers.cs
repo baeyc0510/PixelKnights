@@ -10,6 +10,7 @@ using Utils.GameplayTags;
 public class Managers : MonoBehaviour
 {
     public static bool Initialized { get; set; } = false;
+    public static bool Destroyed { get; private set; }
     private static Managers _instance;
     public static Managers Instance
     {
@@ -58,6 +59,9 @@ public class Managers : MonoBehaviour
 
     public static void Init()
     {
+
+        Destroyed = false;
+
         if (_instance == null)
         {
             GameObject go = GameObject.Find("@Managers");
@@ -79,6 +83,8 @@ public class Managers : MonoBehaviour
     {
         
         QuestManager.Dispose();
+
+        Destroyed = true;
 
     }
 

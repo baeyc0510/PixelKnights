@@ -4,13 +4,13 @@
 * Created: 2024년 4월 16일 화요일
 * Description: UI 요소의 기본 클래스
 */
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using static UnityEditor.Progress;
 
 /// <summary>
 /// 마우스 클릭 관련 이벤트에 사용
