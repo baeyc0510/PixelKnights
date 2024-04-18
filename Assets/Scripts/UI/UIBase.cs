@@ -19,7 +19,9 @@ public enum EUIEventType
     Click,
     PointerDown,
     PointerUp,
-    Drag
+    Drag,
+    PointerEnter,
+    PointerExit
 }
 
 public class UIBase : MonoBehaviour
@@ -47,12 +49,7 @@ public class UIBase : MonoBehaviour
         
         if (childTransform != null)
         {
-            T comp = childTransform.GetComponent<T>();
-
-            if (comp != null)
-            {
-                return comp;
-            }
+            return childTransform.gameObject.AddOrGetComponent<T>();
         }
         
         return null;
@@ -80,6 +77,14 @@ public class UIBase : MonoBehaviour
             case EUIEventType.Drag:
                 eventHandler.OnDragHandler -= action;
                 eventHandler.OnDragHandler += action;
+                break;
+            case EUIEventType.PointerEnter :
+                eventHandler.OnPointerEnterHandler -= action;
+                eventHandler.OnPointerEnterHandler += action;
+                break;
+            case EUIEventType.PointerExit :
+                eventHandler.OnPointerExitHandler -= action;
+                eventHandler.OnPointerExitHandler += action;
                 break;
         }
     }

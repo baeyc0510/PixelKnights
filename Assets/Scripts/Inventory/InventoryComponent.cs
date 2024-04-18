@@ -5,8 +5,10 @@
  * Description: 캐릭터가 소유하는 인벤토리 컴포넌트
  */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Character;
 using Item;
 using UnityEngine;
 
@@ -14,10 +16,11 @@ namespace Inventory
 {
     public class InventoryComponent : MonoBehaviour
     {
+        private CharacterBase _ownerCharacter = null;
+        public int MaxSlotNumber = 20;
         private long _gold = 0;
 
         public delegate void OnGoldChangedSignature(float oldValue, float newValue);
-
         public OnGoldChangedSignature OnGoldChanged = null;
 
         public long Gold
@@ -38,15 +41,104 @@ namespace Inventory
 
         public OnInventoryChangedSignature OnInventoryChanged;
         
-        private Dictionary<int, ItemInstance> _itemList;
+        private Dictionary<int, ItemInstance> _itemList = new Dictionary<int, ItemInstance>();
 
+        private void Awake()
+        {
+            _ownerCharacter = gameObject.GetComponent<CharacterBase>();
+        }
+
+        private bool IsEquipmentIndex(int slotIndex)
+        {
+            return slotIndex >= 100 && slotIndex <= 106;
+        }
+        
+        public void UnEquipItem(int slotIndex, int returnIndex = -1)
+        {
+            if (!IsEquipmentIndex(slotIndex))
+            {
+                return;
+            }
+            
+            if (_itemList.TryGetValue(slotIndex, out var itemInstance))
+            {
+                if (itemInstance is EquipmentItemInstance equipmentInstance)
+                {
+                    returnIndex = returnIndex != -1 ? returnIndex : FindAvailableSlot(equipmentInstance);
+                    if (IsValidSlotIndex(returnIndex))
+                    {
+                        equipmentInstance.UnEquipItem();
+                        SetSlotEmpty(slotIndex);
+                        equipmentInstance.SlotIndex = returnIndex;
+                        TryAddItem(equipmentInstance);
+                    }
+                }
+            }
+        }
+        
+        private bool TryEquipItem(EquipmentItemInstance itemInstance)
+        {
+            if (itemInstance == null)
+            {
+                return false;
+            }
+            
+            if (itemInstance.Data.GetItemGroup() == EItemGroup.Equipment)
+            {
+                int slotIndex = -1;
+                switch (itemInstance.Data.ItemType)
+                {
+                    case EItemType.Weapon :
+                        slotIndex = 100;
+                        break;
+                    case EItemType.Armor :
+                        break;
+                    case EItemType.ForceArtifact :
+                        slotIndex = 104;
+                        break;
+                    case EItemType.ProtectionArtifact :
+                        slotIndex = 105;
+                        break;
+                    case EItemType.VigorArtifact :
+                        slotIndex = 106;
+                        break;
+                }
+
+                if (!IsEquipmentIndex(slotIndex))
+                {
+                    return false;
+                }
+                
+                SetSlotEmpty(itemInstance.SlotIndex);
+                
+                // 장착하려는 아이템과 기존 장착된 아이템 바꿔치기
+                if (_itemList.TryGetValue(slotIndex,out var prevItem))
+                {
+                    UnEquipItem(slotIndex,itemInstance.SlotIndex);
+                }
+                
+                AddToItemList(slotIndex,itemInstance);
+                itemInstance.UseItem();
+                
+                return true;
+            }
+
+            return false;
+        }
         public void UseItemInSlot(int slotIndex)
         {
             if(_itemList.TryGetValue(slotIndex,out var instance))
             {
-                instance.UseItem();
-                instance.StackCount--;
-                OnInventoryChanged?.Invoke(slotIndex);
+                if (instance.Data.GetItemGroup() == EItemGroup.Equipment)
+                {
+                    TryEquipItem(instance as EquipmentItemInstance);
+                }
+                else
+                {
+                    instance.UseItem();
+                    instance.StackCount--;
+                    OnInventoryChanged?.Invoke(slotIndex);
+                }
             }
         }
 
@@ -72,9 +164,79 @@ namespace Inventory
         {
             if (_itemList.ContainsKey(slotIndex))
             {
+                RemoveFromItemList(slotIndex);
+            }
+        }
+
+        public int FindAvailableSlot(ItemInstance itemInstance)
+        {
+            // ToDo : 겹치기?
+            for (int i = 0; i < MaxSlotNumber; i++)
+            {
+                if (!_itemList.ContainsKey(i))
+                {
+                    return i;
+                }
+            }
+            
+            return -1;
+        }
+        public bool IsValidSlotIndex(int slotIndex)
+        {
+            return ((slotIndex >= 0 && slotIndex < MaxSlotNumber) || (slotIndex >= 100 && slotIndex <= 106));
+        }
+
+        private void AddToItemList(int slotIndex, ItemInstance itemInstance)
+        {
+            itemInstance.SlotIndex = slotIndex;
+            
+            if (_itemList.TryAdd(slotIndex,itemInstance))
+            {
+                itemInstance.Owner = _ownerCharacter;
+                OnInventoryChanged?.Invoke(slotIndex);
+            }
+        }
+
+        private void RemoveFromItemList(int slotIndex)
+        {
+            if (_itemList.ContainsKey(slotIndex))
+            {
                 _itemList.Remove(slotIndex);
+                OnInventoryChanged?.Invoke(slotIndex);
             }
         }
         
+        public bool TryAddItem(ItemInstance itemInstance)
+        {
+            if (itemInstance == null)
+            {
+                return false;
+            }
+            
+            if (IsValidSlotIndex(itemInstance.SlotIndex))
+            {
+                if (_itemList.ContainsKey(itemInstance.SlotIndex))
+                {
+                    return false;
+                }
+                else
+                {
+                    AddToItemList(itemInstance.SlotIndex, itemInstance);
+                    return true;
+                }
+            }
+            else
+            {
+                int foundSlot = FindAvailableSlot(itemInstance);
+                
+                if (foundSlot > -1)
+                {
+                    AddToItemList(foundSlot, itemInstance);
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }

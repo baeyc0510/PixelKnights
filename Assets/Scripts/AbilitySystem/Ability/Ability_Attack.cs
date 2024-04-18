@@ -29,6 +29,7 @@ namespace AbilitySystem.Ability
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
                 (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset); }));
+            WaitEvent("End Attack",(@event => {EndAbility();}));
         }
 
         protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset)
@@ -36,7 +37,7 @@ namespace AbilitySystem.Ability
             // 공격 판정
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
             
-            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,Managers.CreatureLayer);
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
 
             foreach (var enemy in hitEnemies)
             {

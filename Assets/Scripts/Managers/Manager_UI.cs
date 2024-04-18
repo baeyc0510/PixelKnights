@@ -8,36 +8,81 @@ using System.Collections.Generic;
 using UnityEngine;
 public class Manager_UI
 {
-    private Dictionary<string, GameObject> _uiMap = new Dictionary<string, GameObject>();
-
-    public GameObject ShowUI(GameObject go)
+    public GameObject GetUI(string name)
     {
-        GameObject newObject =  Object.Instantiate(go);
-        
-        if (newObject != null)
+        if (UIBase.Root.transform.Find(name) is { } found)
         {
-            _uiMap.Add(go.name,newObject);
+            return found.gameObject;
         }
-        
-        return newObject;
+
+        return null;
     }
 
-    public void CloseUI(string name)
+    public void AddUI(GameObject go, bool isActive = false)
     {
-        if (_uiMap.TryGetValue(name, out GameObject go) && go != null)
+        if (UIBase.Root.transform.Find(go.name) == null)
         {
-            Object.Destroy(go);
-            _uiMap.Remove(name);
+            GameObject newObject =  Object.Instantiate(go,go.transform.position,go.transform.rotation);
+            newObject.transform.SetParent(UIBase.Root.transform,false);
+            newObject.name = go.name;
+            newObject.SetActive(isActive);
+        }
+    }
+    public GameObject ShowUI(string name)
+    {
+        if (UIBase.Root.transform.Find(name) is { } found)
+        {
+            GameObject gameObject;
+            (gameObject = found.gameObject).SetActive(true);
+            return gameObject;
+        }
+
+        return null;
+    }
+    
+    public GameObject ShowUI(GameObject go)
+    {
+        if (UIBase.Root.transform.Find(go.name) is { } found)
+        {
+            GameObject gameObject;
+            (gameObject = found.gameObject).SetActive(true);
+            return gameObject;
+        }
+        else
+        {
+            GameObject newObject =  Object.Instantiate(go,go.transform.position,go.transform.rotation);
+            newObject.transform.SetParent(UIBase.Root.transform,false);
+            newObject.name = go.name;
+            newObject.SetActive(true);
+            return newObject;
+        }
+    }
+
+    public void HideUI(string name)
+    {
+        if (UIBase.Root.transform.Find(name) is { } found)
+        {
+            found.gameObject.SetActive(false);
+        }
+    }
+    public void DestroyUI(string name)
+    {
+        if (UIBase.Root.transform.Find(name) is { } found)
+        {
+            Object.Destroy(found.gameObject);
         }
     }
 
     public bool IsInScene(string name)
     {
-        if (_uiMap.TryGetValue(name, out GameObject go) && go != null)
+        if (UIBase.Root.transform.Find(name) is { } found)
         {
-            return true;
+            if (found.gameObject.activeInHierarchy)
+            {
+                return true;
+            }
         }
-
+        
         return false;
     }
 }

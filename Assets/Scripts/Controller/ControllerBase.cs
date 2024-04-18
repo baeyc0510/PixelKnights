@@ -18,11 +18,6 @@ namespace Controller
 
         protected virtual void Awake()
         {
-            
-        }
-
-        protected virtual void Start()
-        {
             Character = gameObject.GetComponent<CharacterBase>();
             if (Character == null)
             {
@@ -30,6 +25,10 @@ namespace Controller
                 return;
             }
             Character.SetController(this);
+        }
+
+        protected virtual void Start()
+        {
             Character.GiveDefaultAbilities();
         }
     }

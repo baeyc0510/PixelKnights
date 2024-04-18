@@ -5,6 +5,7 @@
  * Description: 플레이어 캐릭터의 조작을 담당하는 클래스
  */
 
+using System;
 using AbilitySystem;
 using Character;
 using Character.Player;
@@ -19,6 +20,7 @@ namespace Controller
 {
     public class PlayerController : ControllerBase
     {
+        protected PlayerBase PlayerCharacter = null;
         private DefaultInputs _input = null;
         public DefaultInputs PlayerInput
         {
@@ -35,7 +37,9 @@ namespace Controller
         protected override void Awake()
         {
             base.Awake();
+            PlayerCharacter = Character as PlayerBase;
             _input = new DefaultInputs();
+            CharacterASC = Character.GetAbilitySystemComponent();
         }
         private void OnEnable()
         {
@@ -72,6 +76,7 @@ namespace Controller
                     InputAction action = _input.FindAction(uiInputInfo.ActionName);
                     if (action != null && uiInputInfo.UIPrefab != null)
                     {
+                        Managers.UIManager.AddUI(uiInputInfo.UIPrefab);
                         string uiName = uiInputInfo.UIPrefab.name;
                         
                         action.performed += (context) =>
@@ -82,7 +87,7 @@ namespace Controller
                             }
                             else
                             {
-                                Managers.UIManager.CloseUI(uiName);
+                                Managers.UIManager.HideUI(uiName);
                             }
                         };
                     }
@@ -139,22 +144,32 @@ namespace Controller
             base.Start();
             
             // 체력 UI 바인딩
-            Transform healthBarTransform = UIRoot.transform.Find("HUD/Vital/HealthBar");
+            Transform healthBarTransform = UIRoot.transform.Find("UI_HUD/Vital/HealthBar");
             UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
 
-            Character.OnHealthChanged += (value) =>
+            PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                healthBar.currentValue = value;
+                if (healthBar != null)
+                {
+                    healthBar.CurrentValue = currentValue;    
+                }
             };
-
-            healthBar.currentValue = Character.CurrentHealth;
-            healthBar.maxValue = Character.MaxHealth;
+            PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
+            {
+                if (healthBar != null)
+                {
+                    healthBar.MaxValue = currentValue;
+                }
+            };
+            
+            healthBar.CurrentValue = PlayerCharacter.CurrentHealth;
+            healthBar.MaxValue = PlayerCharacter.MaxHealth;
 
             // 골드 UI 바인딩
-            Transform goldTransform = UIRoot.transform.Find("HUD/Gold");
+            Transform goldTransform = UIRoot.transform.Find("UI_HUD/Gold");
             TMP_Text goldText = goldTransform.GetComponent<TMP_Text>();
 
-            IInventoryInterface inventoryInterface = Character as IInventoryInterface;
+            IInventoryInterface inventoryInterface = PlayerCharacter as IInventoryInterface;
             InventoryComponent inventory = inventoryInterface?.GetInventory();
 
             if (inventory != null)
@@ -163,17 +178,35 @@ namespace Controller
                 inventory.OnGoldChanged += (oldValue, newValue) =>
                 {
                     goldText.SetText("GOLD : " + newValue);
-                };    
+                };
             }
             
-            CharacterASC = Character.GetAbilitySystemComponent();
+            {
+                if(Managers.UIManager.GetUI("UI_Inventory") is {} go)
+                {
+                    if (go.GetComponent<UI_Inventory>() is { } inventoryUI)
+                    {
+                        inventoryUI.InitInventory(inventory);
+                    }
+                }
+            }
+                
+            {
+                if (Managers.UIManager.GetUI("UI_Equipments") is { } go)
+                {
+                    if (go.GetComponent<UI_Equipments>() is { } equipmentsUI)
+                    {
+                        equipmentsUI.InitInventory(inventory);
+                    }
+                }
+            }
 
-            Transform skillSlot1 = UIRoot.transform.Find("HUD/Skills/SkillSlot1");
+            Transform skillSlot1 = UIRoot.transform.Find("UI_HUD/Skills/SkillSlot1");
             UI_SkillSlot slot1 = skillSlot1.GetComponent<UI_SkillSlot>();
 
             AbilitySpec testSpec = CharacterASC.GetFirstSpecByName("TestAbility");
             slot1.SetSkill(CharacterASC.GetActivationInfo(testSpec));
+            
         }
-
     }
 }

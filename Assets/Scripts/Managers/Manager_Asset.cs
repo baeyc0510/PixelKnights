@@ -46,6 +46,18 @@ public class Manager_Asset
         };
     }
 
+    public void LoadSynchronous<T>(string key) where T : UnityEngine.Object
+    {
+        AsyncOperationHandle<T> handle = Addressables.LoadAssetAsync<T>(key);
+
+        T result = handle.WaitForCompletion() as T;
+
+        if (result != null)
+        {
+            _loadedAssets.TryAdd(key, result);
+            _handles.TryAdd(key, handle);
+        }
+    }
     public void LoadAllAsync<T>(string label, Action<string, int, int> callback) where T : UnityEngine.Object
     {
         var asyncOperation = Addressables.LoadResourceLocationsAsync(label, typeof(T));

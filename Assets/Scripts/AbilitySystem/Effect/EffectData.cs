@@ -13,8 +13,10 @@ namespace AbilitySystem.Effect
     public enum EModifierOp
     {
         Add,
-        Multiply
+        Multiply,
+        Override
     }
+    [System.Serializable]
     public class EffectModifier
     {
         public EAttributeDef AttributeDef;
@@ -34,6 +36,7 @@ namespace AbilitySystem.Effect
         private EffectData _effectData;
         public List<EffectModifier> AddModifiers = new List<EffectModifier>();
         public List<EffectModifier> MultiplyModifiers = new List<EffectModifier>();
+        public List<EffectModifier> OverrideModifiers = new List<EffectModifier>();
         public long ExecutionCount = 0;
         public float FirstExecutionTime = 0.0f;
         public float LastExecutionTime = 0.0f;
@@ -61,6 +64,10 @@ namespace AbilitySystem.Effect
                 else if(modifier.ModifierOp == EModifierOp.Multiply)
                 {
                     MultiplyModifiers.Add(modifier);
+                }
+                else if (modifier.ModifierOp == EModifierOp.Override)
+                {
+                    OverrideModifiers.Add(modifier);
                 }
             }
         }
@@ -103,13 +110,13 @@ namespace AbilitySystem.Effect
     public struct EffectHandle
     {
         private int _id;
-        public EffectHandle(int id)
+        public EffectHandle(int id = -1)
         {
             _id = id;
         }
     }
     
-    [CreateAssetMenu(fileName = "FILENAME", menuName = "MENUNAME", order = 0)]
+    [CreateAssetMenu(fileName = "Effect", menuName = "AbilitySystem/Effect", order = 0)]
     public class EffectData : ScriptableObject
     {
         public EEffectDurationPolicy DurationPolicy;

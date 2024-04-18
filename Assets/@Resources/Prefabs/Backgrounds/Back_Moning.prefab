@@ -4126,7 +4126,7 @@ MonoBehaviour:
   - layer: {fileID: 7009025023048696394}
     speed: -0.15
   - layer: {fileID: 4055848497290186512}
-    speed: -0.1
+    speed: 0
   - layer: {fileID: 1148238168925651631}
     speed: -0.05
   - layer: {fileID: 4315654553945257333}

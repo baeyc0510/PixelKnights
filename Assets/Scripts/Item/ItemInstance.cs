@@ -5,6 +5,9 @@
  * Description: (Write DESCRIPTION)
  */
 
+using System.Collections.Generic;
+using AbilitySystem;
+using AbilitySystem.Effect;
 using Inventory;
 using UnityEngine;
 
@@ -13,7 +16,7 @@ namespace Item
     public class ItemInstance
     {
         private ItemData _data;
-        public ItemData data { get { return _data; } }
+        public ItemData Data { get { return _data; } }
         public ItemSaveData SaveData = new ItemSaveData();
         public SceneObject Owner;
         
@@ -85,9 +88,27 @@ namespace Item
             UseItem_Implement();
         }
 
+        protected EffectHandle ItemEffectHandle = new EffectHandle();
+        
         protected virtual void UseItem_Implement()
         {
-            
+            if (Owner is IAbilitySystemInterface ASI)
+            {
+                AbilitySystemComponent ASC = ASI.GetAbilitySystemComponent();
+                if (Data.ItemEffect != null)
+                {
+                    EffectHandle handle = ASC.ApplyEffect(Data.ItemEffect);
+                    if (Data.ItemEffect.DurationPolicy != EEffectDurationPolicy.Instant)
+                    {
+                        ItemEffectHandle = handle;
+                    }
+                }
+
+                foreach (var abilityGrantInfo in Data.AbilitiesToGrant)
+                {
+                    ASC.GiveAbility(abilityGrantInfo.AbilityToGrant,abilityGrantInfo.AbilityGrantPolicy);
+                }
+            }
         }
     }
 }

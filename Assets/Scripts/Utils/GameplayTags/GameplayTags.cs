@@ -43,6 +43,12 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Movement_Move = new GameplayTag();
         public static GameplayTag Ability_Movement_Move => _Ability_Movement_Move;
 
+        private static GameplayTag _Ability_Passive = new GameplayTag();
+        public static GameplayTag Ability_Passive => _Ability_Passive;
+
+        private static GameplayTag _Ability_Passive_Resurrection = new GameplayTag();
+        public static GameplayTag Ability_Passive_Resurrection => _Ability_Passive_Resurrection;
+
         private static GameplayTag _Ability_Test = new GameplayTag();
         public static GameplayTag Ability_Test => _Ability_Test;
 
@@ -69,6 +75,8 @@ namespace Utils.GameplayTags
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
             Ability_Movement_Jump.Init(EGameplayTag.Ability_Movement_Jump,Ability_Movement);
             Ability_Movement_Move.Init(EGameplayTag.Ability_Movement_Move,Ability_Movement);
+            Ability_Passive.Init(EGameplayTag.Ability_Passive,Ability);
+            Ability_Passive_Resurrection.Init(EGameplayTag.Ability_Passive_Resurrection,Ability_Passive);
             Ability_Test.Init(EGameplayTag.Ability_Test,Ability);
             Event.Init(EGameplayTag.Event,EmptyTag);
             Event_Camera.Init(EGameplayTag.Event_Camera,Event);
@@ -84,6 +92,8 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Jump, Ability_Movement_Jump);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Move, Ability_Movement_Move);
+            _enumToTagMap.Add(EGameplayTag.Ability_Passive, Ability_Passive);
+            _enumToTagMap.Add(EGameplayTag.Ability_Passive_Resurrection, Ability_Passive_Resurrection);
             _enumToTagMap.Add(EGameplayTag.Ability_Test, Ability_Test);
             _enumToTagMap.Add(EGameplayTag.Event, Event);
             _enumToTagMap.Add(EGameplayTag.Event_Camera, Event_Camera);
@@ -105,6 +115,8 @@ public enum EGameplayTag
     Ability_Movement = 8,
     Ability_Movement_Jump = 9,
     Ability_Movement_Move = 10,
+    Ability_Passive = 17,
+    Ability_Passive_Resurrection = 18,
     Ability_Test = 16,
     Event = 13,
     Event_Camera = 14,

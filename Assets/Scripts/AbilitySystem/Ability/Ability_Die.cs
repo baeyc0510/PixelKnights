@@ -9,18 +9,29 @@ using Character;
 using Controller.AI;
 using Interaction;
 using Inventory;
+using UnityEngine;
 using Utils;
 
 namespace AbilitySystem.Ability
 {
     public class Ability_Die : AbilityBase
     {
+        private Coroutine _dieTask = null;
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             Die();
         }
-        
+
+        protected override void OnCanceledAbility(SceneObject instigator)
+        {
+            if (_dieTask != null)
+            {
+                StopCoroutine(_dieTask);
+                _dieTask = null;
+            }
+        }
+
         protected void Die()
         {
             OwnerCharacter.PlayAnimation("Die");
@@ -46,7 +57,7 @@ namespace AbilitySystem.Ability
                 }
             }
 
-            this.WaitSeconds(3f, (() =>
+            _dieTask = this.WaitSeconds(3f, (() =>
             {
                 Destroy(OwnerCharacter.gameObject);
                 EndAbility();

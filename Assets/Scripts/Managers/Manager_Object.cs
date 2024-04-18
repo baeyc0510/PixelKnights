@@ -108,10 +108,17 @@ public class Manager_Object
     public GameObject InstantiatePrefab(string key, Transform parent = null, bool keepInMemory = false)
     {
         GameObject prefab = Managers.AssetManager.GetLoadedAsset<GameObject>(key);
+        
         if (prefab == null)
         {
-            Debug.LogError($"Failed to load prefab : {key}");
-            return null;
+            Managers.AssetManager.LoadSynchronous<GameObject>(key);
+            prefab = Managers.AssetManager.GetLoadedAsset<GameObject>(key);
+            
+            if (prefab == null)
+            {
+                Debug.LogError($"Failed to load prefab : {key}");
+                return null;
+            }
         }
 
         GameObject go = Object.Instantiate(prefab, parent);

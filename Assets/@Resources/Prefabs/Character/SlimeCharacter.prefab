@@ -154,11 +154,8 @@ MonoBehaviour:
   WalkSpeed: 50
   JumpForce: 2
   DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
-  IsMoving: 0
-  AttackDelay: 0
+  DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
   AttackRange: 1
-  AttackPower: 5
-  MaxHealth: 100
   KnockbackForce: 2
   FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
   DropGoldAmount: 50

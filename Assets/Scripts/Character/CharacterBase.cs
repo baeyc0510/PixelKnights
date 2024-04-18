@@ -8,6 +8,7 @@ using System;
 using System.Collections;
 using AbilitySystem;
 using AbilitySystem.Ability;
+using AbilitySystem.Effect;
 using Controller;
 using UI;
 using UnityEngine;
@@ -74,9 +75,23 @@ namespace Character
         public bool IsDead { get; private set; } = false;
         
         //Ability System
-        protected AbilitySystemComponent ASC;
+        private AbilitySystemComponent _abilitySystemComponent;
+
+        protected AbilitySystemComponent ASC
+        {
+            get
+            {
+                if (_abilitySystemComponent == null)
+                {
+                    _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
+                }
+
+                return _abilitySystemComponent;
+            }
+        }
         [SerializeField] protected AbilitySet DefaultAbilities;
         protected AttributeSet Attributes = new AttributeSet();
+        [SerializeField] protected EffectData DefaultAttributes;
         
         protected virtual void Awake()
         {
@@ -88,14 +103,22 @@ namespace Character
             
             _flipped = CharacterSprite.flipX;
 
-            ASC = gameObject.AddOrGetComponent<AbilitySystemComponent>();
+            _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
             InitAbilitySystemComponent(this);
+            
+            Attributes.GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
+            {
+                if (currentValue < 0.000001f)
+                {
+                    Die();
+                }
+            };
         }
 
         protected virtual void Start()
         {
             CanMove = true;
-            
+            InitAttributes();
         }
         
         /// <summary>
@@ -110,6 +133,18 @@ namespace Character
                 {
                     ASC.GiveAbility(spec);
                 }
+            }
+        }
+
+        protected void InitAttributes()
+        {
+            if (DefaultAttributes != null)
+            {
+                ASC.ApplyEffect(DefaultAttributes);
+                Transform healthBarTransform = UIBase.Root.transform.Find("UI_HUD/Vital/HealthBar");
+                UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
+                healthBar.CurrentValue = CurrentHealth;
+                healthBar.MaxValue = MaxHealth;
             }
         }
         protected virtual void FixedUpdate()
@@ -128,7 +163,7 @@ namespace Character
             // BoxCollider2D의 바닥 중심점 위치 계산
             Vector2 characterColliderBottomCenter = new Vector2(CharacterCollider.bounds.center.x, CharacterCollider.bounds.min.y);
             // OverlapCircle을 사용하여 지면 체크
-            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, Managers.GroundLayer);
+            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
         }
 
         private void Update()
@@ -225,13 +260,6 @@ namespace Character
         
         public float KnockbackForce = 1f;
         public GameObject FloatingTextPrefab = null;
-
-
-
-        public delegate void OnHealthChangedSignature(float value);
-        public OnHealthChangedSignature OnHealthChanged;
-        
-       
         
         /// <summary>
         /// 데미지를 "입는" 함수
@@ -240,12 +268,13 @@ namespace Character
         /// <param name="incomingDamage">데미지 크기</param>
         public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
         {
+            Debug.Log(Attributes.Health);
             if (incomingDamage <= 0 || IsDead)
             {
                 return;
             }
             
-            CurrentHealth = CurrentHealth - incomingDamage;
+            CurrentHealth -= incomingDamage;
 
             float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
             CharacterRigidbody.velocity = Vector2.zero;

@@ -90,7 +90,8 @@ namespace AbilitySystem.Ability
         
         public OnInputActionSignature OnAbilityInputPerformed = null;
         public OnInputActionSignature OnAbilityInputCanceled = null;
-        
+
+        protected AbilityActivationInfo ActivationInfo = null;
         
         protected virtual void Awake()
         {
@@ -114,13 +115,15 @@ namespace AbilitySystem.Ability
         /// </summary>
         /// <param name="ownerASC">어빌리티를 소유한 ASC</param>
         /// <param name="spec">부여된 어빌리티 Spec</param>
-        public virtual void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public virtual void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
             if (!_isInitialized)
             {
                 Init(ownerASC, spec);
             }
 
+            ActivationInfo = activationInfo;
+            
             // Passive 어빌리티인 경우 부여 즉시 활성화
             if (AbilityType == EAbilityActivationType.Passive)
             {
@@ -205,7 +208,6 @@ namespace AbilitySystem.Ability
                 }
 
                 // 정리 작업
-                OwnerASC.RemoveActivedAbilityGameObject(this);
                 UnregisterWaitEvents();
                 
                 if (ShouldGrantAbilityTags)
@@ -214,6 +216,13 @@ namespace AbilitySystem.Ability
                 }
                 
                 OwnerASC.EnableAbilityTag(BlockAbilityTags);
+
+                OwnerASC.RemoveActivedAbilityGameObject(this);
+                
+                if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || !OwnerASC.HasAbility(Spec))
+                {
+                    Destroy(gameObject);
+                }
             }
         }
 

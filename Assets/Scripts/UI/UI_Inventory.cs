@@ -5,6 +5,7 @@
  * Description: 인벤토리 UI 클래스
  */
 
+using System;
 using System.Collections.Generic;
 using Inventory;
 using Item;
@@ -20,22 +21,28 @@ namespace UI
         private InventoryComponent _inventory = null;
         private List<UI_ItemSlot> _itemSlots = new List<UI_ItemSlot>();
 
-        public void Init(InventoryComponent inventoryComponent)
+        private void Awake()
         {
             InitSlots();
-            _inventory = inventoryComponent;
-            BindCallbackToInventoryChanged(inventoryComponent);
+        }
+
+        public void InitInventory(InventoryComponent inventoryComponent)
+        {
+            if (inventoryComponent != null)
+            {
+                _inventory = inventoryComponent;
+                BindCallbackToInventoryChanged(inventoryComponent);    
+            }
         }
         
         public void InitSlots()
         {
-            Transform inventoryPanel = gameObject.transform.Find("Panel_Inventory");
+            Transform slotPanel = gameObject.transform.Find("Panel_Slots");
             _itemSlots.Clear();
             
             for (int i = 0; i < MaxSlotNumber; i++)
             {
-                GameObject go = GameObject.Instantiate(ItemSlotPrefab, inventoryPanel);
-                
+                GameObject go = GameObject.Instantiate(ItemSlotPrefab, slotPanel);
                 // Bind Events
                 BindEvent(go,OnItemSlotClicked,EUIEventType.Click);
                 BindEvent(go,OnItemSlotPointerUp, EUIEventType.PointerUp);
@@ -45,6 +52,7 @@ namespace UI
                 // Init Slot Instance
                 UI_ItemSlot itemSlot = go.AddOrGetComponent<UI_ItemSlot>();
                 itemSlot.SlotIndex = i;
+                itemSlot.SlotItem = null;
                 _itemSlots.Add(itemSlot);
             }
         }
@@ -109,7 +117,15 @@ namespace UI
         // ~Begin UI_EventHandler Interface
         public void OnItemSlotClicked(PointerEventData eventData)
         {
+            UI_ItemSlot selectedSlot = eventData.pointerClick?.GetComponent<UI_ItemSlot>();
             
+            if(selectedSlot != null)
+            {
+                if (_inventory != null)
+                {
+                    _inventory.UseItemInSlot(selectedSlot.SlotIndex);
+                }
+            }
         }
 
         public void OnItemSlotPointerUp(PointerEventData eventData)

@@ -27,10 +27,9 @@ namespace AbilitySystem.Ability
         private PlayerController _playerController;
         private DefaultInputs _playerInput;
 
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
-            base.OnGrantedAbility(ownerASC,spec);
-
+            base.OnGrantedAbility(ownerASC, spec, activationInfo);
             OnAbilityInputPerformed += OnMove;
             OnAbilityInputCanceled += OnCancelMove;
         }

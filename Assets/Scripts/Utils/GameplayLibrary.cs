@@ -152,5 +152,26 @@ public static class GameplayLibrary
 
         return null;
     }
-  
+
+    public static LayerMask GroundLayer
+    {
+        get
+        {
+            return LayerMask.GetMask("Ground");
+        }
+    }
+    public static LayerMask CreatureLayer
+    {
+        get
+        {
+            return LayerMask.GetMask("Creature");
+        }
+    }
+    public static LayerMask ItemLayer
+    {
+        get
+        {
+            return LayerMask.GetMask("Item");
+        }
+    }
 }

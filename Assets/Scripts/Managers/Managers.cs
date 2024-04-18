@@ -27,10 +27,6 @@ public class Managers : MonoBehaviour
     private Manager_Quest _questManager = new Manager_Quest();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
-    public static LayerMask GroundLayer;
-    public static LayerMask CreatureLayer;
-    public static LayerMask ItemLayer;
-    
     public static Manager_UI UIManager
     {
         get { return Instance?._uiManager; }
@@ -69,8 +65,6 @@ public class Managers : MonoBehaviour
             DontDestroyOnLoad(go);
             _instance = go.GetComponent<Managers>();
             
-            GroundLayer = 1 << LayerMask.NameToLayer("Ground");
-            CreatureLayer = 1 << LayerMask.NameToLayer("Creature");
         }
     }
 

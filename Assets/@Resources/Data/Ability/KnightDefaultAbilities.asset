@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KnightDefaultAbilities
   m_EditorClassIdentifier: 
   Abilities:
-  - _abilityName: Jump
+  - _abilityName: PlayerJump
     AbilityLevel: 0
   - _abilityName: Die
     AbilityLevel: 0

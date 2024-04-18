@@ -5,15 +5,14 @@
  * Description: (Write DESCRIPTION)
  */
 
+using System.Collections.Generic;
+using AbilitySystem;
 using AbilitySystem.Effect;
 using UnityEngine;
 
 namespace Item
 {
-    public enum EItemType
-    {
-        None,
-    }
+    
     [CreateAssetMenu(fileName = "ItemData", menuName = "Contents/Item", order = 0)]
     public class ItemData : ScriptableObject
     {
@@ -25,6 +24,7 @@ namespace Item
         [SerializeField] private int _sellCost;
         [SerializeField] private int _maxStackSize;
         [SerializeField] private EffectData _itemEffect;
+        [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
         public int ItemId { get { return _itemId;} }
         public EItemType ItemType{ get { return _itemType;}}
         public string ItemName { get { return _itemName;} }
@@ -33,10 +33,21 @@ namespace Item
         public int SellCost { get { return _sellCost;} }
         public int MaxStackSize { get { return _maxStackSize;} }
         public EffectData ItemEffect { get { return _itemEffect;} }
-
+        public List<AbilityGrantInfo> AbilitiesToGrant { get { return _abilitiesToGrant; } }
+        
         public ItemInstance CreateItemInstance(int stack = 1, int level = 0, SceneObject owner = null ,int slotIndex = -1)
         {
-            ItemInstance instance = new ItemInstance();
+            EItemGroup itemGroup = GetItemGroup();
+            ItemInstance instance = null;
+            
+            if (itemGroup == EItemGroup.Equipment)
+            {
+                instance = new EquipmentItemInstance();
+            }
+            else
+            {
+                instance = new ItemInstance();
+            }
             
             instance.Init(this);
             instance.StackCount = stack;
@@ -44,6 +55,34 @@ namespace Item
             instance.SlotIndex = slotIndex;
             
             return instance;
+        }
+
+        public EItemGroup GetItemGroup()
+        {
+            return GetItemGroup(ItemType);
+        }
+
+        public static EItemGroup GetItemGroup(EItemType itemType)
+        {
+            EItemGroup ret;
+            switch (itemType)
+            {
+                case EItemType.Weapon :
+                case EItemType.Armor :
+                case EItemType.ForceArtifact :
+                case EItemType.ProtectionArtifact :
+                case EItemType.VigorArtifact :
+                    ret = EItemGroup.Equipment;
+                    break;
+                case EItemType.Consumable :
+                    ret = EItemGroup.Consumable;
+                    break;
+                default:
+                    ret = EItemGroup.Miscellaneous;
+                    break;
+            }
+
+            return ret;
         }
     }
 

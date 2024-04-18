@@ -24,6 +24,19 @@ namespace AbilitySystem
         Active,
         Passive
     }
+
+    public enum EAbilityGrantPolicy
+    {
+        GiveAbility,
+        GiveAndActivateOnce
+    }
+
+    [Serializable]
+    public struct AbilityGrantInfo
+    {
+        public EAbilityGrantPolicy AbilityGrantPolicy;
+        public AbilitySpec AbilityToGrant;
+    }
     
     [Serializable]
     public struct AbilitySpec
@@ -96,7 +109,7 @@ namespace AbilitySystem
 
         public long ActivationCount { get; private set; } = 0;
         private float _lastActivateTime = 0.0f;
-        private float _coolDownFactor = 0.0f;
+        public float CoolDownFactor = 0.0f;
 
         /// <summary>
         /// 어빌리티의 쿨타임 설정값
@@ -105,7 +118,12 @@ namespace AbilitySystem
         {
             get
             {
-                return Ability.CoolDownDuration;
+                if (Ability != null)
+                {
+                    return Ability.CoolDownDuration;    
+                }
+
+                return 0.0f;
             }
         }
         
@@ -116,9 +134,9 @@ namespace AbilitySystem
         {
             get
             {
-                if (ActivationCount > 0)
+                if (ActivationCount > 0 && Ability != null)
                 {
-                    float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + _coolDownFactor - (Time.time - _lastActivateTime));    
+                    float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + CoolDownFactor - (Time.time - _lastActivateTime));    
                     return remain;
                 }
 
@@ -126,7 +144,10 @@ namespace AbilitySystem
             }
             set
             {
-                _coolDownFactor = Mathf.Max(-Ability.CoolDownDuration, value);
+                if (Ability != null)
+                {
+                    _lastActivateTime = Mathf.Max(_lastActivateTime + CoolTimeRemaining - value, Time.time);
+                }
             }
         }
 

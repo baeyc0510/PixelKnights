@@ -12,6 +12,8 @@ namespace AbilitySystem
 {
     public class Ability_Jump : AbilityBase
     {
+        public int MaxJumpCount = 1;
+        private int _jumpStack = 0;
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
@@ -24,7 +26,17 @@ namespace AbilitySystem
         {
             get
             {
-                return OwnerCharacter.IsGrounded;
+                if (OwnerCharacter.IsGrounded)
+                {
+                    _jumpStack = 0;
+                    return true;
+                }
+                else if(_jumpStack < MaxJumpCount)
+                {
+                    return true;
+                }
+
+                return false;
             }
         }
         public virtual void Jump()
@@ -33,6 +45,7 @@ namespace AbilitySystem
             {
                 Rigidbody2D rb = OwnerCharacter.CharacterRigidbody;
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
+                _jumpStack++;
             }
         }
     }

@@ -12,9 +12,9 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
-            base.OnGrantedAbility(ownerASC, spec);
+            base.OnGrantedAbility(ownerASC, spec, activationInfo);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
         }
 

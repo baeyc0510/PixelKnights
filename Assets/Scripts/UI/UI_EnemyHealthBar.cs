@@ -10,9 +10,9 @@ using UnityEngine;
 public class UI_EnemyHealthBar : UIBase
 {
     private RectTransform _healthBarTransform;
-    public float currentHealth = 50f;
-    public float maxHealth = 100f;
-
+    public float CurrentValue = 0f;
+    public float MaxValue = 0f;
+    public float CurrentRatio = 0f;
     private void Awake()
     {
         _healthBarTransform = GetComponent<RectTransform>();
@@ -20,7 +20,10 @@ public class UI_EnemyHealthBar : UIBase
     
     void LateUpdate()
     {
-        float ratio = currentHealth / maxHealth;
-        _healthBarTransform.localScale = new Vector3(ratio, 1, 1);
+        if (MaxValue > 0)
+        {
+            CurrentRatio = Mathf.Max(0.0f, CurrentValue / MaxValue);
+        }
+        _healthBarTransform.localScale = new Vector3(CurrentRatio, 1, 1);
     }
 }

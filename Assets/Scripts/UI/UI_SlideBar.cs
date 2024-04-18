@@ -10,8 +10,9 @@ public class UI_SlideBar : UIBase
 {
     private Image _image;
     
-    public float currentValue = 50f;
-    public float maxValue = 50f;
+    public float CurrentValue = 0f;
+    public float MaxValue = 0f;
+    public float CurrentRatio = 0f;
     
     private void Awake()
     {
@@ -20,7 +21,11 @@ public class UI_SlideBar : UIBase
 
     private void LateUpdate()
     {
-        float ratio = currentValue / maxValue;
-        _image.fillAmount = ratio;
+        if (MaxValue > 0f)
+        {
+            CurrentRatio = CurrentValue / MaxValue;
+        }
+        
+        _image.fillAmount = CurrentRatio;
     }
 }

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
+  m_Name: Item_001_Test
+  m_EditorClassIdentifier: 
+  _itemId: 0
+  _itemType: 5
+  _itemName: TestItem
+  _itemSprite: {fileID: 56445137, guid: f4b04873c235844419b3797d3041a28d, type: 3}
+  _descriptionText: "\uCCB4\uB825 50% \uAC10\uC18C, \uCE90\uB9AD\uD130 \uC0AC\uB9DD\uC2DC
+    50%\uC758 \uCCB4\uB825\uC73C\uB85C \uBD80\uD65C (\uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04
+    300\uCD08)"
+  _sellCost: 0
+  _maxStackSize: 1
+  _itemEffect: {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
+  _abilitiesToGrant:
+  - AbilityGrantPolicy: 0
+    AbilityToGrant:
+      _abilityName: Resurrection
+      AbilityLevel: 0
