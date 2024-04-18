@@ -9,6 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -17,7 +18,24 @@ using UnityEngine;
 public class Manager_Quest : IDisposable
 {
 
+    /// <summary>
+    /// 수주중인 퀘스트가 바뀜
+    /// </summary>
+    public event Action OnReceiveQuestChanged;
+
+    /// <summary>
+    /// 클리어한 퀘스트가 바뀜
+    /// </summary>
+    public event Action OnClearQuestChanged;
+
+    /// <summary>
+    /// 퀘스트 저장파일의 경로
+    /// </summary>
     private string _qusetSavePath => Path.Combine(Application.dataPath, "SaveData");
+
+    /// <summary>
+    /// 퀘스트 저장파일의 이름
+    /// </summary>
     private string _questSaveFileName => "QusetSave";
 
     /// <summary>
@@ -28,7 +46,7 @@ public class Manager_Quest : IDisposable
     /// <summary>
     /// 수주 한 퀘스트
     /// </summary>
-    public Dictionary<string, Quest> _receiveQuests = new();
+    private Dictionary<string, Quest> _receiveQuests = new();
     
     /// <summary>
     /// 파일에서 저장 데이터를 읽어옴
@@ -64,6 +82,8 @@ public class Manager_Quest : IDisposable
     {
 
         var quset = Managers.AssetManager.GetLoadedAsset<Quest>(data.QuestName);
+
+        quset = UnityEngine.Object.Instantiate(quset);
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
@@ -106,9 +126,12 @@ public class Manager_Quest : IDisposable
 
         var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
 
+        quest = UnityEngine.Object.Instantiate(quest);
+
         if (quest == null) return false;
 
         _receiveQuests.Add(questName, quest);
+        OnReceiveQuestChanged?.Invoke();
 
         return true;
 
@@ -118,7 +141,7 @@ public class Manager_Quest : IDisposable
     /// 퀘스트 클리어
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
-    public void ClearQuest(string questName)
+    public bool ClearQuest(string questName)
     {
 
         if (_receiveQuests.TryGetValue(questName, out var quest))
@@ -130,11 +153,19 @@ public class Manager_Quest : IDisposable
                 _receiveQuests.Remove(questName);
                 _clearQuests.Add(questName, quest);
 
+                OnReceiveQuestChanged?.Invoke();
+                OnClearQuestChanged?.Invoke();
+
+                return true;
+
             }
 
         }
 
+        return false;
+
     }
+
 
     /// <summary>
     /// 진척도 더하기
@@ -191,6 +222,28 @@ public class Manager_Quest : IDisposable
     {
 
         return _receiveQuests.ContainsKey(questName);
+
+    }
+
+    /// <summary>
+    /// 수주중인 퀘스트를 가져온다
+    /// </summary>
+    /// <returns>수주중인 퀘스트</returns>
+    public List<Quest> GetReceiveQuest()
+    {
+
+        return _receiveQuests.Values.ToList();
+
+    }
+
+    /// <summary>
+    /// 클리어한 퀘스트를 가져온다
+    /// </summary>
+    /// <returns>클리어한 퀘스트</returns>
+    public List<Quest> GetClearQuest()
+    {
+
+        return _clearQuests.Values.ToList();
 
     }
 

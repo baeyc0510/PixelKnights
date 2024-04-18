@@ -16,4 +16,10 @@ public abstract class QuestReward : ScriptableObject
     /// </summary>
     public abstract void GiveReward();
 
+    /// <summary>
+    /// 퀘스트 보상 지급 UI를 표현
+    /// </summary>
+    /// <param name="rootElement"></param>
+    public abstract void SetRewardUI(UIElement rootElement);
+
 }
