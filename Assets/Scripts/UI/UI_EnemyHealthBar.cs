@@ -22,7 +22,7 @@ public class UI_EnemyHealthBar : UIBase
     {
         if (MaxValue > 0)
         {
-            CurrentRatio = Mathf.Max(0.0f, CurrentValue / MaxValue);
+            CurrentRatio = CurrentValue / MaxValue;
         }
         _healthBarTransform.localScale = new Vector3(CurrentRatio, 1, 1);
     }

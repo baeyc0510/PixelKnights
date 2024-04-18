@@ -21,7 +21,7 @@ MonoBehaviour:
     EffectCalcType: 1
     FloatMagnitude: 0
     AttributeBasedMagnitude:
-      BaseAttribute: 1
+      BaseAttribute: 2
       Coefficient: -0.5
       PreMultiplyAdditive: 0
       PostMultiplyAdditive: 0

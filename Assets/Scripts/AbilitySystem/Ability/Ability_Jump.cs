@@ -44,6 +44,10 @@ namespace AbilitySystem
             if (CanJump)
             {
                 Rigidbody2D rb = OwnerCharacter.CharacterRigidbody;
+                if (!OwnerCharacter.IsGrounded)
+                {
+                    rb.velocity = Vector3.zero;
+                }
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
                 _jumpStack++;
             }

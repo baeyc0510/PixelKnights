@@ -141,10 +141,6 @@ namespace Character
             if (DefaultAttributes != null)
             {
                 ASC.ApplyEffect(DefaultAttributes);
-                Transform healthBarTransform = UIBase.Root.transform.Find("UI_HUD/Vital/HealthBar");
-                UI_SlideBar healthBar = healthBarTransform.GetComponent<UI_SlideBar>();
-                healthBar.CurrentValue = CurrentHealth;
-                healthBar.MaxValue = MaxHealth;
             }
         }
         protected virtual void FixedUpdate()
@@ -269,7 +265,7 @@ namespace Character
         public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
         {
             Debug.Log(Attributes.Health);
-            if (incomingDamage <= 0 || IsDead)
+            if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
             {
                 return;
             }

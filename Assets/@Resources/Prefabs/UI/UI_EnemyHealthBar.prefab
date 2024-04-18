@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6728694524009676527}
   - component: {fileID: 8408128039867239952}
   - component: {fileID: 7460703754355167400}
-  - component: {fileID: 8416994127556376430}
+  - component: {fileID: 7185937166003818025}
   m_Layer: 5
   m_Name: Image_HealthBar
   m_TagString: Untagged
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8416994127556376430
+--- !u!114 &7185937166003818025
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -88,8 +88,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbdaca4428bc43e46a54551dede55e33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentHealth: 50
-  maxHealth: 100
+  CurrentValue: 0
+  MaxValue: 0
+  CurrentRatio: 0
 --- !u!1 &7596861652673758583
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,7 +175,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &2413936117078993725
 MonoBehaviour:
   m_ObjectHideFlags: 0

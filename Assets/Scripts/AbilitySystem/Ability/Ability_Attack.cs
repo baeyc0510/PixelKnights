@@ -19,6 +19,10 @@ namespace AbilitySystem.Ability
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
 
+    #if UNITY_EDITOR
+        public bool ShowAttackRange = false;
+    #endif
+        
         private Coroutine _waitTask = null;
         protected override void OnActivateAbility()
         { 
@@ -53,6 +57,31 @@ namespace AbilitySystem.Ability
                     enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower);
                 }
             }
+            
+        #if UNITY_EDITOR
+            if (ShowAttackRange)
+            {
+                _shouldShowAttackRange = true;
+                this.WaitSeconds(1f, () =>
+                {
+                    _shouldShowAttackRange = false;
+                });
+            }
+        #endif
         }
+
+    #if UNITY_EDITOR
+        private bool _shouldShowAttackRange = false;
+        private void OnDrawGizmos()
+        {
+            if (_shouldShowAttackRange)
+            {
+                Gizmos.color = Color.magenta;
+                Gizmos.DrawWireSphere((OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection * AttackOffset),
+                    AttackRange/2);    
+            }
+        }
+        
+    #endif
     }
 }

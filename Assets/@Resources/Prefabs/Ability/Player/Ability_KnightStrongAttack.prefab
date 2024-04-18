@@ -60,4 +60,5 @@ MonoBehaviour:
   AttackAnimName: Attack1
   AttackCoeff: 1.5
   AttackRange: 1
-  AttackOffset: {x: 0.5, y: 0, z: 0}
+  AttackOffset: {x: 0.4, y: 0, z: 0}
+  ShowAttackRange: 1

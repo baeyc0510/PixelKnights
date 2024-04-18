@@ -108,18 +108,18 @@ namespace Controller.AI
             Transform healthBarTransform = transform.Find("HealthBar/Image_HealthBar");
             UI_EnemyHealthBar healthBar = healthBarTransform.GetComponent<UI_EnemyHealthBar>();
 
-            _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (value, currentValue) =>
+            _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
                 if (healthBar != null)
                 {
-                    healthBar.CurrentValue = value;    
+                    healthBar.CurrentValue = currentValue;    
                 }
             };
-            _character.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (value, currentValue) =>
+            _character.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
                 if (healthBar != null)
                 {
-                    healthBar.MaxValue = _character.MaxHealth;
+                    healthBar.MaxValue = currentValue;
                 }
             };
             

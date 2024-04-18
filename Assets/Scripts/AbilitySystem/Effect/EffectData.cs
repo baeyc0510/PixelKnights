@@ -38,8 +38,6 @@ namespace AbilitySystem.Effect
         public EEffectCalcType EffectCalcType;
         public float FloatMagnitude;
         public AttributeBasedMagnitudeInfo AttributeBasedMagnitude;
-
-        private float _baseValue = 0.0f;
         public float GetMagnitude(AttributeSet attributeSet)
         {
             if (EffectCalcType == EEffectCalcType.SetFloatMagnitude)
@@ -50,11 +48,7 @@ namespace AbilitySystem.Effect
             {
                 AttributeBasedMagnitudeInfo info = AttributeBasedMagnitude;
                 Attribute attribute = attributeSet.GetAttribute(info.BaseAttribute);
-                if (Mathf.Approximately(_baseValue, 0.0f))
-                {
-                    _baseValue = attribute.Value;
-                }
-                return (info.Coefficient * (_baseValue + info.PreMultiplyAdditive) + info.PostMultiplyAdditive);
+                return (info.Coefficient * (attribute.Value + info.PreMultiplyAdditive) + info.PostMultiplyAdditive);
             }
 
             return 0.0f;
