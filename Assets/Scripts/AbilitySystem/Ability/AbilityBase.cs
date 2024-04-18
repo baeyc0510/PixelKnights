@@ -319,12 +319,14 @@ namespace AbilitySystem.Ability
         /// 애니메이션 재생시간이 지나면 어빌리티 종료
         /// </summary>
         /// <param name="animationName"></param>
-        protected void EndAbilityOnAnimationEnded(string animationName)
+        protected Coroutine EndAbilityOnAnimationEnded(string animationName)
         {
             if (OwnerCharacter != null)
             {
-                this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
+                return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
             }
+
+            return null;
         }
     }
 }

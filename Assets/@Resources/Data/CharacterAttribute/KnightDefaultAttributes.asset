@@ -18,13 +18,37 @@ MonoBehaviour:
   Modifiers:
   - AttributeDef: 2
     ModifierOp: 2
-    Magnitude: 100
+    EffectCalcType: 0
+    FloatMagnitude: 100
+    AttributeBasedMagnitude:
+      BaseAttribute: 0
+      Coefficient: 0
+      PreMultiplyAdditive: 0
+      PostMultiplyAdditive: 0
   - AttributeDef: 1
     ModifierOp: 2
-    Magnitude: 100
+    EffectCalcType: 0
+    FloatMagnitude: 100
+    AttributeBasedMagnitude:
+      BaseAttribute: 0
+      Coefficient: 0
+      PreMultiplyAdditive: 0
+      PostMultiplyAdditive: 0
   - AttributeDef: 3
     ModifierOp: 2
-    Magnitude: 10
+    EffectCalcType: 0
+    FloatMagnitude: 10
+    AttributeBasedMagnitude:
+      BaseAttribute: 0
+      Coefficient: 0
+      PreMultiplyAdditive: 0
+      PostMultiplyAdditive: 0
   - AttributeDef: 4
     ModifierOp: 2
-    Magnitude: 10
+    EffectCalcType: 0
+    FloatMagnitude: 10
+    AttributeBasedMagnitude:
+      BaseAttribute: 0
+      Coefficient: 0
+      PreMultiplyAdditive: 0
+      PostMultiplyAdditive: 0

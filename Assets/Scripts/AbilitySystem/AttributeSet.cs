@@ -95,7 +95,6 @@ namespace AbilitySystem
         {
             get
             {
-                Debug.Log("Value"+GetAttribute(EAttributeDef.Health).Value);
                 return GetAttribute(EAttributeDef.Health).Value;
             }
             set
@@ -171,10 +170,8 @@ namespace AbilitySystem
         {
             foreach (var attribute in _attributes.Values)
             {
-                if (Mathf.Abs(attribute.Value - attribute.CurrentValue) > 0.000001f)
-                {
-                    attribute.Value = attribute.CurrentValue;    
-                }
+                attribute.Value = attribute.CurrentValue;
+                Debug.Log("Value"+attribute.CurrentValue);
             }
         }
     }

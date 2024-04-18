@@ -18,10 +18,17 @@ namespace AbilitySystem.Ability
         public float AttackCoeff = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
+
+        private Coroutine _waitTask = null;
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-            EndAbilityOnAnimationEnded(AttackAnimName);
+            if (_waitTask != null)
+            {
+                StopCoroutine(_waitTask);
+                _waitTask = null;
+            }
+            _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
         }
 
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)

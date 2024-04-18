@@ -589,16 +589,16 @@ namespace AbilitySystem
                 switch (modifier.ModifierOp)
                 {
                     case EModifierOp.Add :
-                        attribute.BaseValue += modifier.Magnitude;
-                        attribute.CurrentValue += modifier.Magnitude;
+                        attribute.BaseValue += modifier.GetMagnitude(_attributeSet);
+                        attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
                         break;
                     case EModifierOp.Multiply :
-                        attribute.BaseValue *= modifier.Magnitude;
-                        attribute.CurrentValue *= modifier.Magnitude;
+                        attribute.BaseValue *= modifier.GetMagnitude(_attributeSet);
+                        attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
                         break;
                     case EModifierOp.Override :
-                        attribute.BaseValue = modifier.Magnitude;
-                        attribute.CurrentValue = modifier.Magnitude;
+                        attribute.BaseValue = modifier.GetMagnitude(_attributeSet);
+                        attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         break;
                 }
             }
@@ -622,11 +622,11 @@ namespace AbilitySystem
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue += modifier.Magnitude;
+                            attribute.BaseValue += modifier.GetMagnitude(_attributeSet);
                         }
                         else
                         {
-                            attribute.CurrentValue += modifier.Magnitude;
+                            attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
                         }
                     }
                     break;
@@ -638,11 +638,11 @@ namespace AbilitySystem
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue *= modifier.Magnitude;
+                            attribute.BaseValue *= modifier.GetMagnitude(_attributeSet);
                         }
                         else
                         {
-                            attribute.CurrentValue *= modifier.Magnitude;
+                            attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
                         }
                     }
                     break;
@@ -654,11 +654,11 @@ namespace AbilitySystem
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue = modifier.Magnitude;
+                            attribute.BaseValue = modifier.GetMagnitude(_attributeSet);
                         }
                         else
                         {
-                            attribute.CurrentValue = modifier.Magnitude;
+                            attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         }
                     }
                     break;

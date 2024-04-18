@@ -18,4 +18,10 @@ MonoBehaviour:
   Modifiers:
   - AttributeDef: 1
     ModifierOp: 0
-    Magnitude: -50
+    EffectCalcType: 1
+    FloatMagnitude: 0
+    AttributeBasedMagnitude:
+      BaseAttribute: 1
+      Coefficient: -0.5
+      PreMultiplyAdditive: 0
+      PostMultiplyAdditive: 0

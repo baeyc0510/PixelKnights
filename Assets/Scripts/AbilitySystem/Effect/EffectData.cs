@@ -16,12 +16,49 @@ namespace AbilitySystem.Effect
         Multiply,
         Override
     }
+
+    public enum EEffectCalcType
+    {
+        SetFloatMagnitude,
+        AttributeBased
+    }
+    [System.Serializable]
+    public struct AttributeBasedMagnitudeInfo
+    {
+        public EAttributeDef BaseAttribute;
+        public float Coefficient;
+        public float PreMultiplyAdditive;
+        public float PostMultiplyAdditive;
+    }
     [System.Serializable]
     public class EffectModifier
     {
         public EAttributeDef AttributeDef;
         public EModifierOp ModifierOp;
-        public float Magnitude;
+        public EEffectCalcType EffectCalcType;
+        public float FloatMagnitude;
+        public AttributeBasedMagnitudeInfo AttributeBasedMagnitude;
+
+        private float _baseValue = 0.0f;
+        public float GetMagnitude(AttributeSet attributeSet)
+        {
+            if (EffectCalcType == EEffectCalcType.SetFloatMagnitude)
+            {
+                return FloatMagnitude;
+            }
+            else if (EffectCalcType == EEffectCalcType.AttributeBased)
+            {
+                AttributeBasedMagnitudeInfo info = AttributeBasedMagnitude;
+                Attribute attribute = attributeSet.GetAttribute(info.BaseAttribute);
+                if (Mathf.Approximately(_baseValue, 0.0f))
+                {
+                    _baseValue = attribute.Value;
+                }
+                return (info.Coefficient * (_baseValue + info.PreMultiplyAdditive) + info.PostMultiplyAdditive);
+            }
+
+            return 0.0f;
+        }
     }
 
     public enum EEffectDurationPolicy

@@ -7,20 +7,26 @@
 
 using Character;
 using Controller.AI;
+using UnityEngine;
 using Utils;
 
 namespace AbilitySystem.Ability
 {
     public class Ability_EnemyAttack : Ability_Attack
     {
+        private Coroutine _waitTask = null;
         protected override void OnActivateAbility()
         {
             AIController _controller =  OwnerCharacter.GetController<AIController>();
            _controller?.FacingToTarget();
-            
-            PlayAttackAndWaitEvent(AttackAnimName);
 
-            this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
+           if (_waitTask != null)
+           {
+               StopCoroutine(_waitTask);
+               _waitTask = null;
+           }
+            PlayAttackAndWaitEvent(AttackAnimName);
+            _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
                 if (_controller != null)
                 {
