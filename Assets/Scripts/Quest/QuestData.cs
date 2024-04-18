@@ -50,6 +50,6 @@ public class QuestData
     /// <summary>
     /// 클리어 여부
     /// </summary>
-    [HideInInspector] public bool IsClear;
+    [HideInInspector] public bool IsClear = false;
 
 }

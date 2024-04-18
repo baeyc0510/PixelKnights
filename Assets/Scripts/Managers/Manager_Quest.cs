@@ -83,6 +83,8 @@ public class Manager_Quest : IDisposable
 
         var quset = Managers.AssetManager.GetLoadedAsset<Quest>(data.QuestName);
 
+        quset = UnityEngine.Object.Instantiate(quset);
+
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
 
@@ -124,6 +126,8 @@ public class Manager_Quest : IDisposable
 
         var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
 
+        quest = UnityEngine.Object.Instantiate(quest);
+
         if (quest == null) return false;
 
         _receiveQuests.Add(questName, quest);
@@ -137,7 +141,7 @@ public class Manager_Quest : IDisposable
     /// 퀘스트 클리어
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
-    public void ClearQuest(string questName)
+    public bool ClearQuest(string questName)
     {
 
         if (_receiveQuests.TryGetValue(questName, out var quest))
@@ -152,11 +156,16 @@ public class Manager_Quest : IDisposable
                 OnReceiveQuestChanged?.Invoke();
                 OnClearQuestChanged?.Invoke();
 
+                return true;
+
             }
 
         }
 
+        return false;
+
     }
+
 
     /// <summary>
     /// 진척도 더하기

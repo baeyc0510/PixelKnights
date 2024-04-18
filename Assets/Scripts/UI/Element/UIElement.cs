@@ -54,6 +54,8 @@ public class UIElement : MonoBehaviour,
     /// </summary>
     public UIElement Parent {  get; private set; }
 
+    public RectTransform RTTransform { get; private set; }
+
     /// <summary>
     /// 요소의 자식
     /// </summary>
@@ -62,6 +64,8 @@ public class UIElement : MonoBehaviour,
     protected virtual void Awake()
     {
         
+        RTTransform = GetComponent<RectTransform>();
+
         var compos = GetComponents<UIElementComponent>();
 
         foreach(var item in compos)

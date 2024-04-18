@@ -1,37 +1,57 @@
 /*
 * Class: QuestUI_QuestPanel
 * Author: 최대원
-* Created: 2024년 4월 17일 수요일
-* Description: 받거나 클리어한 퀘스트의 정보를 표현하는 UI
+* Created: 2024년 4월 18일 목요일
+* Description: 받은 퀘스트 정보 UI
 */
 
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class QuestUI_QuestPanel : UIElement
 {
 
-    private TextElement _questNameLable;
+    private TextElement _questText;
     private Quest _quest;
+    private Action<Quest> _buttonClicked;
 
     protected override void Awake()
     {
+
         base.Awake();
-        _questNameLable = FindElement<TextElement>();
+
+        _questText = FindElement<TextElement>();
+
+        OnMouseDown += HandleMouseDown;
+
+    }
+
+    private void HandleMouseDown(PointerEventData.InputButton inputBtn)
+    {
+
+        if(inputBtn == PointerEventData.InputButton.Left && _quest != null)
+        {
+
+            _buttonClicked?.Invoke(_quest);
+
+        }
+
     }
 
     /// <summary>
-    /// 패널 데이터를 설정한다
+    /// 패널의 데이터를 설정
     /// </summary>
-    /// <param name="quest"></param>
-    public void SetUpPanel(Quest quest, Action<Quest> clickCallback)
+    /// <param name="quest">설정 할 퀘스트</param>
+    /// <param name="panelClickCallback">클릭시 실행할 이밴트</param>
+    public void SetUpData(Quest quest, Action<Quest> panelClickCallback)
     {
 
+        _buttonClicked = panelClickCallback;
         _quest = quest;
-
-        _questNameLable.Text = _quest.Data.QuestName;
+        _questText.Text = quest.Data.QuestName;
 
     }
 
