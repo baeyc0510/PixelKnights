@@ -21,6 +21,20 @@ namespace AbilitySystem.Ability
 
             base.OnActivateAbility();
 
+            var interactonObject = Physics2D.OverlapBox(OwnerASC.transform.position, OwnerASC.transform.localScale, 0, GameplayLibrary.InteractionLayer);
+
+            if(interactonObject != null)
+            {
+
+                if(interactonObject.TryGetComponent<IInteratcionAble>(out var interatcion))
+                {
+
+                    interatcion.Interaction(this);
+
+                }
+
+            }
+
         }
 
     }

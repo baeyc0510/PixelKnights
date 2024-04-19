@@ -94,6 +94,13 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 196794607ebc4ce4ca74aac8050ca3bf
+    m_Address: Ability_Interaction
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

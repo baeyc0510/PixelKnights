@@ -115,6 +115,7 @@ public enum EGameplayTag
     Ability_Movement = 8,
     Ability_Movement_Jump = 9,
     Ability_Movement_Move = 10,
+    Ability_Interaction = 11,
     Ability_Passive = 17,
     Ability_Passive_Resurrection = 18,
     Ability_Test = 16,

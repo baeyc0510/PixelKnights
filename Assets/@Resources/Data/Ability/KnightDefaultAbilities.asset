@@ -27,3 +27,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: TestAbility
     AbilityLevel: 0
+  - _abilityName: Interaction
+    AbilityLevel: 0
