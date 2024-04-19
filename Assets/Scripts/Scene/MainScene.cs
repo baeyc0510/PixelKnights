@@ -21,7 +21,7 @@ namespace Scene
 
                         Managers.QuestManager.Load();
 
-                        SceneManager.LoadScene("PlayScene");
+                        SceneManager.LoadScene("TestPlayScene");
                     }
                 });
             }

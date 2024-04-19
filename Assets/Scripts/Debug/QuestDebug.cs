@@ -6,23 +6,6 @@ using UnityEngine.SceneManagement;
 public class QuestDebug : MonoBehaviour
 {
 
-    private void Awake()
-    {
-
-        Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
-        {
-            Debug.Log($"{key} {count}/{totalCount}");
-
-            if (count == totalCount)
-            {
-
-                Managers.QuestManager.Load();
-
-            }
-        });
-
-    }
-
     private void Update()
     {
 

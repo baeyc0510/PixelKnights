@@ -29,7 +29,7 @@ public class TalkUI_Controller : UIElement
     /// </summary>
     public IEnumerator SetUpUI(string name, string text, Sprite talkSprite)
     {
-
+        _textElement.Text = "";
         _nameElement.Text = name;
         _talkImage.sprite = talkSprite;
 

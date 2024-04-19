@@ -16,4 +16,4 @@ MonoBehaviour:
     <QuestName>k__BackingField: Test
     <QuestDescription>k__BackingField: Test
     IsClear: 0
-  <Reward>k__BackingField: {fileID: 0}
+  <Reward>k__BackingField: {fileID: 11400000, guid: 1600c2244d7b0ca438c440a26705a4d5, type: 2}

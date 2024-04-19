@@ -25,6 +25,8 @@ public class TalkSystem : MonoBehaviour
         
         Instance = this;
 
+        _talkUI = Instantiate(_talkUIPrefab, rootCanvas);
+
     }
 
     /// <summary>
@@ -42,7 +44,7 @@ public class TalkSystem : MonoBehaviour
 
             yield return StartCoroutine(_talkUI.SetUpUI(item.TalkName, item.TalkText, item.TalkSprite));
 
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.E)); //나중에 InputSystem기반으로 바꾸기
+            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.F)); //나중에 InputSystem기반으로 바꾸기
 
         }
 

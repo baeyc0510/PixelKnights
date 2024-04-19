@@ -21,3 +21,5 @@ MonoBehaviour:
     AbilityTag: 4
   - ActionName: Test
     AbilityTag: 16
+  - ActionName: Interaction
+    AbilityTag: 19

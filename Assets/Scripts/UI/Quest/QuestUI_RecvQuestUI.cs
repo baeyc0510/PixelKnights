@@ -10,6 +10,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuestUI_RecvQuestUI : UIElement
 {
@@ -38,6 +39,9 @@ public class QuestUI_RecvQuestUI : UIElement
     /// 최대 패널 크기
     /// </summary>
     [SerializeField] private float _maxPanelSize;
+
+    [SerializeField] private Image _dropDownBarUI;
+    [SerializeField] private Sprite _openSprite, _closeSprite;
 
     /// <summary>
     /// 패널이 열려있는가
@@ -93,7 +97,22 @@ public class QuestUI_RecvQuestUI : UIElement
     public void OpenOrClosePanel()
     {
 
-        var hig = _isPanelOpen ? 0 : Mathf.Clamp(_maxPanelSize, _maxPanelSize, Childrens.Count * 100);
+        if (_isPanelOpen)
+        {
+
+            _dropDownBarUI.sprite = _closeSprite;
+
+        }
+        else
+        {
+
+            _dropDownBarUI.sprite = _openSprite;
+
+        }
+
+        var cnt = Managers.QuestManager.GetReceiveQuest().Count;
+
+        var hig = _isPanelOpen ? 0 : Mathf.Clamp(_maxPanelSize, _maxPanelSize, cnt * 100);
         var wid = _dropDownPanel.RTTransform.sizeDelta.x;
 
         DOTween.To(

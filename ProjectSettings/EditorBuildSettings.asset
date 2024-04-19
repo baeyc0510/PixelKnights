@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestScene.unity
     guid: a79e81315b3c772409c5dc908d7fd339
+  - enabled: 1
+    path: Assets/Scenes/TestPlayScene.unity
+    guid: df5d5caf489825e43b27287067d22e4d
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 382be8e7631a350408d13a14774fb0d7, type: 2}
