@@ -102,7 +102,7 @@ namespace AbilitySystem.Ability
         private bool _isInitialized = false;
 
         // ASC와 캐릭터 정보를 저장
-        public void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        protected virtual void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             _ownerASC = ownerASC;
             _ownerCharacter = _ownerASC.OwnerCharacter;

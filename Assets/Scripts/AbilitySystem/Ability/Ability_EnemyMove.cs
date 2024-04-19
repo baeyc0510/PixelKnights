@@ -16,9 +16,9 @@ namespace AbilitySystem.Ability
         private AIController _controller;
         private float _moveDirection = 0;
 
-        protected override void Awake()
+        protected override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-            base.Awake();
+            base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
         }
 

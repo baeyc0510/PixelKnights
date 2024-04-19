@@ -60,7 +60,11 @@ namespace AbilitySystem
             _abilityName = abilityName;
             AbilityLevel = level;
         }
-        
+
+        public bool IsValid()
+        {
+            return (!string.IsNullOrEmpty(_abilityName));
+        }
         public override int GetHashCode()
         {
             return HashCode.Combine(AbilityName);

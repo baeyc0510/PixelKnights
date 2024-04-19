@@ -16,10 +16,10 @@ namespace AbilitySystem.Ability
     public class Ability_PlayerMove : AbilityBase
     {
         private float _moveDirection = 0f;
-        
-        protected override void Awake()
+
+        protected override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-            base.Awake();
+            base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             AbilityType = EAbilityActivationType.Passive;
         }
