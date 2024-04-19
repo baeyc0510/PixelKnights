@@ -21,6 +21,15 @@ public class NPC_Quest : NPCBase
     /// </summary>
     [SerializeField] private TalkDataSO _talkData;
 
+    [SerializeField] private GameObject _questNotify;
+
+    private void Awake()
+    {
+
+        Managers.QuestManager.OnClearQuestChanged += SetUpNotify;
+        Managers.QuestManager.OnReceiveQuestChanged += SetUpNotify;
+
+    }
 
     public override void Interaction(Ability_Interaction interactionAbility)
     {
@@ -34,7 +43,26 @@ public class NPC_Quest : NPCBase
 
         yield return StartCoroutine(TalkSystem.Instance.StartTalking(_talkData));
 
+        Managers.QuestManager.ReceiveQuest(_questName);
+
         ablty.EndAbility();
+
+    }
+
+    private void SetUpNotify()
+    {
+
+        _questNotify.SetActive(!Managers.QuestManager.CheckClearOrRecv(_questName));
+
+    }
+
+    private void OnDestroy()
+    {
+        
+        if(Managers.Destroyed) return;
+
+        Managers.QuestManager.OnClearQuestChanged -= SetUpNotify;
+        Managers.QuestManager.OnReceiveQuestChanged -= SetUpNotify;
 
     }
 

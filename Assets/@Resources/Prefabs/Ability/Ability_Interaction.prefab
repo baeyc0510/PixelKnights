@@ -51,9 +51,9 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0
   AbilityTags:
-    gameplayTags: 0b000000
+    gameplayTags: 13000000
   BlockAbilityTags:
     gameplayTags: 020000000300000004000000050000000600000008000000090000000a000000
   CancelAbilityTags:
     gameplayTags: 
-  InstancingPolicy: 1
+  InstancingPolicy: 0
