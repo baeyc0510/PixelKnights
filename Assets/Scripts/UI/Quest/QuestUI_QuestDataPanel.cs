@@ -29,6 +29,11 @@ public class QuestUI_QuestDataPanel : UIElement
     [SerializeField] private UIElement _panel;
 
     /// <summary>
+    /// 자식 패널
+    /// </summary>
+    [SerializeField] private UIElement _rewardPanel;
+
+    /// <summary>
     /// 받은 퀘스트UI
     /// </summary>
     [SerializeField] private QuestUI_RecvQuestUI _recvQuestUI;
@@ -60,6 +65,8 @@ public class QuestUI_QuestDataPanel : UIElement
 
         _questNameText.Text = quest.Data.QuestName;
         _questDescText.Text = quest.Data.QuestDescription;
+
+        _quest.Reward.SetRewardUI(_rewardPanel);
 
     }
 

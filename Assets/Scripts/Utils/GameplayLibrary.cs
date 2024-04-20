@@ -174,4 +174,13 @@ public static class GameplayLibrary
             return LayerMask.GetMask("Item");
         }
     }
+
+    public static LayerMask InteractionLayer
+    {
+        get
+        {
+            return LayerMask.GetMask("Interaction");
+        }
+    }
+
 }

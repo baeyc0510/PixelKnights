@@ -34,6 +34,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Die = new GameplayTag();
         public static GameplayTag Ability_Die => _Ability_Die;
 
+        private static GameplayTag _Ability_Interaction = new GameplayTag();
+        public static GameplayTag Ability_Interaction => _Ability_Interaction;
+
         private static GameplayTag _Ability_Movement = new GameplayTag();
         public static GameplayTag Ability_Movement => _Ability_Movement;
 
@@ -72,6 +75,7 @@ namespace Utils.GameplayTags
             Ability_Active_Attack_Weak.Init(EGameplayTag.Ability_Active_Attack_Weak,Ability_Active_Attack);
             Ability_Active_Hurt.Init(EGameplayTag.Ability_Active_Hurt,Ability_Active);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
+            Ability_Interaction.Init(EGameplayTag.Ability_Interaction,Ability);
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
             Ability_Movement_Jump.Init(EGameplayTag.Ability_Movement_Jump,Ability_Movement);
             Ability_Movement_Move.Init(EGameplayTag.Ability_Movement_Move,Ability_Movement);
@@ -89,6 +93,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Weak, Ability_Active_Attack_Weak);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Hurt, Ability_Active_Hurt);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
+            _enumToTagMap.Add(EGameplayTag.Ability_Interaction, Ability_Interaction);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Jump, Ability_Movement_Jump);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Move, Ability_Movement_Move);
@@ -112,6 +117,7 @@ public enum EGameplayTag
     Ability_Active_Attack_Weak = 5,
     Ability_Active_Hurt = 6,
     Ability_Die = 7,
+    Ability_Interaction = 19,
     Ability_Movement = 8,
     Ability_Movement_Jump = 9,
     Ability_Movement_Move = 10,

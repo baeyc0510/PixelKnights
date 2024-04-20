@@ -98,6 +98,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Interaction"",
+                    ""type"": ""Button"",
+                    ""id"": ""e598ab79-f5c1-4a73-a11b-1cd28c0f6197"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -221,6 +230,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Equipments"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""31154d1f-eff0-46d5-b134-be63c8dbf6a6"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interaction"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -237,6 +257,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext_Inventory = m_DefaultContext.FindAction("Inventory", throwIfNotFound: true);
         m_DefaultContext_Status = m_DefaultContext.FindAction("Status", throwIfNotFound: true);
         m_DefaultContext_Equipments = m_DefaultContext.FindAction("Equipments", throwIfNotFound: true);
+        m_DefaultContext_Interaction = m_DefaultContext.FindAction("Interaction", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -306,6 +327,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_DefaultContext_Inventory;
     private readonly InputAction m_DefaultContext_Status;
     private readonly InputAction m_DefaultContext_Equipments;
+    private readonly InputAction m_DefaultContext_Interaction;
     public struct DefaultContextActions
     {
         private @DefaultInputs m_Wrapper;
@@ -318,6 +340,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Inventory => m_Wrapper.m_DefaultContext_Inventory;
         public InputAction @Status => m_Wrapper.m_DefaultContext_Status;
         public InputAction @Equipments => m_Wrapper.m_DefaultContext_Equipments;
+        public InputAction @Interaction => m_Wrapper.m_DefaultContext_Interaction;
         public InputActionMap Get() { return m_Wrapper.m_DefaultContext; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -351,6 +374,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Equipments.started += instance.OnEquipments;
             @Equipments.performed += instance.OnEquipments;
             @Equipments.canceled += instance.OnEquipments;
+            @Interaction.started += instance.OnInteraction;
+            @Interaction.performed += instance.OnInteraction;
+            @Interaction.canceled += instance.OnInteraction;
         }
 
         private void UnregisterCallbacks(IDefaultContextActions instance)
@@ -379,6 +405,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Equipments.started -= instance.OnEquipments;
             @Equipments.performed -= instance.OnEquipments;
             @Equipments.canceled -= instance.OnEquipments;
+            @Interaction.started -= instance.OnInteraction;
+            @Interaction.performed -= instance.OnInteraction;
+            @Interaction.canceled -= instance.OnInteraction;
         }
 
         public void RemoveCallbacks(IDefaultContextActions instance)
@@ -406,5 +435,6 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnInventory(InputAction.CallbackContext context);
         void OnStatus(InputAction.CallbackContext context);
         void OnEquipments(InputAction.CallbackContext context);
+        void OnInteraction(InputAction.CallbackContext context);
     }
 }

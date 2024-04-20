@@ -248,6 +248,17 @@ public class Manager_Quest : IDisposable
     }
 
     /// <summary>
+    /// 클리어나 수주중인지 확인
+    /// </summary>
+    /// <returns></returns>
+    public bool CheckClearOrRecv(string questName)
+    {
+
+        return _clearQuests.ContainsKey(questName) || _receiveQuests.ContainsKey(questName);
+
+    }
+
+    /// <summary>
     /// Dispose시 저장로직 호출
     /// </summary>
     public void Dispose()

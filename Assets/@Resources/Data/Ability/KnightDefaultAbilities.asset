@@ -25,9 +25,7 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: KnightStrongAttack
     AbilityLevel: 0
-  - _abilityName: KnightSkillCommand
-    AbilityLevel: 0
   - _abilityName: TestAbility
     AbilityLevel: 0
-  - _abilityName: TestAbility2
+  - _abilityName: Interaction
     AbilityLevel: 0
