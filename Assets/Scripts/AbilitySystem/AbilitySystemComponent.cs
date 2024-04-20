@@ -94,7 +94,7 @@ namespace AbilitySystem
 
             return () =>
             {
-                if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> existingCallback) && existingCallback is not null)
+                if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> existingCallback) && existingCallback != null)
                 {
                     existingCallback -= callback;
                     if (existingCallback == null)
@@ -121,7 +121,7 @@ namespace AbilitySystem
         /// <param name="customEvent">발생한 이벤트 정보</param>
         public void NotifyEvent(string eventName, CustomEvent customEvent)
         {
-            if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> value) && value is not null)
+            if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> value) && value != null)
             {
                 value.Invoke(customEvent);
             }
@@ -137,7 +137,7 @@ namespace AbilitySystem
                 return;
             }
             
-            if (_customEventHandles.TryGetValue(customEvent.EventName,out Action<CustomEvent> value) && value is not null)
+            if (_customEventHandles.TryGetValue(customEvent.EventName,out Action<CustomEvent> value) && value != null)
             {
                 value.Invoke(customEvent);
             }
@@ -173,7 +173,7 @@ namespace AbilitySystem
                     _grantedAbilities.Remove(abilitySpec);
                     
                     AbilityBase ability = activationInfo.Ability;
-                    if (ability is not null && !ability.IsActived )
+                    if (ability != null && !ability.IsActived )
                     {
                         GameObject.Destroy(ability.gameObject);
                     }
@@ -245,7 +245,7 @@ namespace AbilitySystem
                 GameObject go = Instantiate(abilityToActive.gameObject, AbilityRoot.transform, true);
                 AbilityBase instance = go.GetComponent<AbilityBase>();
                 
-                if (instance is not null)
+                if (instance != null)
                 {
                     instance.Init(this,abilitySpec);
                     
@@ -313,7 +313,7 @@ namespace AbilitySystem
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags is not null && abilityTags.MatchesAny(tags))
+                if (abilityTags != null && abilityTags.MatchesAny(tags))
                 {
                     specsToCancel.Add(spec);
                 }
@@ -337,7 +337,7 @@ namespace AbilitySystem
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags is not null && abilityTags.ContainsAny(abilityTagToCancel))
+                if (abilityTags != null && abilityTags.ContainsAny(abilityTagToCancel))
                 {
                     specsToCancel.Add(spec);
                 }
@@ -512,7 +512,7 @@ namespace AbilitySystem
         /// </summary>
         public void BlockAbilityTag(GameplayTagContainer container)
         {
-            if (container is not null)
+            if (container != null)
             {
                 foreach (EGameplayTag gameplayTag in container.Tags)
                 {
@@ -533,7 +533,7 @@ namespace AbilitySystem
         /// </summary>
         public void EnableAbilityTag(GameplayTagContainer container)
         {
-            if (container is not null)
+            if (container != null)
             {
                 foreach (EGameplayTag gameplayTag in container.Tags)
                 {
@@ -553,7 +553,7 @@ namespace AbilitySystem
         /// </summary>
         public void GrantTag(GameplayTagContainer container)
         {
-            if (container is not null)
+            if (container != null)
             {
                 foreach (EGameplayTag gameplayTag in container.Tags)
                 {
@@ -575,7 +575,7 @@ namespace AbilitySystem
         /// </summary>
         public void RemoveGrantedTag(GameplayTagContainer container)
         {
-            if (container is not null)
+            if (container != null)
             {
                 foreach (EGameplayTag gameplayTag in container.Tags)
                 {

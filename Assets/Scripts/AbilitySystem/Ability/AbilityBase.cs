@@ -336,7 +336,7 @@ namespace AbilitySystem.Ability
         /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
         {
-            if (OwnerASC is not null)
+            if (OwnerASC != null)
             {
                 _unregisterOps += OwnerASC.RegisterWaitEvent(eventName, callback);
             }
@@ -349,7 +349,7 @@ namespace AbilitySystem.Ability
         /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(EEventNames eventName, Action<CustomEvent> callback)
         {
-            if (OwnerASC is not null)
+            if (OwnerASC != null)
             {
                 _unregisterOps += OwnerASC.RegisterWaitEvent(eventName, callback);
             }
@@ -358,7 +358,7 @@ namespace AbilitySystem.Ability
         // 이벤트에 대해 등록한 콜백을 제거
         protected void UnregisterWaitEvents()
         {
-            if (_unregisterOps is not null)
+            if (_unregisterOps != null)
             {
                 _unregisterOps.Invoke();
                 _unregisterOps = null;
@@ -371,7 +371,7 @@ namespace AbilitySystem.Ability
         /// <param name="animationName"></param>
         protected Coroutine EndAbilityOnAnimationEnded(string animationName)
         {
-            if (OwnerCharacter is not null)
+            if (OwnerCharacter != null)
             {
                 return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
             }

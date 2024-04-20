@@ -25,7 +25,7 @@ namespace AbilitySystem.Ability
 
         protected override void OnCanceledAbility(SceneObject instigator)
         {
-            if (_dieTask is not null)
+            if (_dieTask != null)
             {
                 StopCoroutine(_dieTask);
                 _dieTask = null;
@@ -44,7 +44,7 @@ namespace AbilitySystem.Ability
                 }
                 
                 // 캐릭터 사망시 플레이어에게 골드 지급
-                if (controller.Target is not null)
+                if (controller.Target != null)
                 {
                     CharacterBase targetCharacter = controller.Target.GetComponent<CharacterBase>();
                 

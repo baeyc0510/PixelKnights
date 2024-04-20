@@ -127,7 +127,7 @@ namespace AbilitySystem
         {
             get
             {
-                if (Ability is not null)
+                if (Ability != null)
                 {
                     return Ability.CoolDownDuration;    
                 }
@@ -143,7 +143,7 @@ namespace AbilitySystem
         {
             get
             {
-                if (ActivationCount > 0 && Ability is not null)
+                if (ActivationCount > 0 && Ability != null)
                 {
                     float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + CoolDownFactor - (Time.time - _lastActivateTime));    
                     return remain;
@@ -153,7 +153,7 @@ namespace AbilitySystem
             }
             set
             {
-                if (Ability is not null)
+                if (Ability != null)
                 {
                     _lastActivateTime = Mathf.Max(_lastActivateTime + CoolTimeRemaining - value, Time.time);
                 }

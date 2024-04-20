@@ -127,7 +127,7 @@ namespace Character
         public void GiveDefaultAbilities()
         {
             // 기본 어빌리티셋 등록
-            if (DefaultAbilities is not null)
+            if (DefaultAbilities != null)
             {
                 foreach (AbilitySpec spec in DefaultAbilities.Abilities)
                 {
@@ -138,7 +138,7 @@ namespace Character
 
         protected void InitAttributes()
         {
-            if (DefaultAttributes is not null)
+            if (DefaultAttributes != null)
             {
                 ASC.ApplyEffect(DefaultAttributes);
             }
@@ -353,12 +353,12 @@ namespace Character
 
             CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
             
-            if (customEvent is not null)
+            if (customEvent != null)
             {
                 eventName = customEvent.EventName;
             }
             
-            if (animEvent.stringParameter is not null)
+            if (animEvent.stringParameter != null)
             {
                 eventName = animEvent.stringParameter;
             }

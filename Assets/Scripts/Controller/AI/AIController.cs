@@ -29,7 +29,7 @@ namespace Controller.AI
         {
             get
             {
-                if (_target is not null && _target.GetComponent<CharacterBase>()?.IsDead == true)
+                if (_target != null && _target.GetComponent<CharacterBase>()?.IsDead == true)
                 {
                     _target = null;
                 }
@@ -50,7 +50,7 @@ namespace Controller.AI
             }
             set
             {
-                if (!_canTick && value == true && _character is not null)
+                if (!_canTick && value == true && _character != null)
                 {
                     _updateAICoroutine = StartCoroutine(CoUpdateAI());
                     _canTick = true;
@@ -109,14 +109,14 @@ namespace Controller.AI
 
             _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar is not null)
+                if (healthBar != null)
                 {
                     healthBar.CurrentValue = currentValue;    
                 }
             };
             _character.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar is not null)
+                if (healthBar != null)
                 {
                     healthBar.MaxValue = currentValue;
                 }
@@ -161,7 +161,7 @@ namespace Controller.AI
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
         public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)
         {
-            if (stopPreviousCoroutine && CachedWaitCoroutine is not null)
+            if (stopPreviousCoroutine && CachedWaitCoroutine != null)
             {
                 StopCoroutine(CachedWaitCoroutine);
             }
@@ -200,7 +200,7 @@ namespace Controller.AI
             }
             
             // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
-            if (Target is not null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
+            if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
             {
                 DestX = Target.transform.position.x;
                 CharacterState = ECharacterState.Walk;
@@ -252,12 +252,12 @@ namespace Controller.AI
         
         public bool IsCloseToAttack()
         {
-            return Target is not null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            return Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
         }
 
         public void FacingToTarget()
         {
-            if (Target is not null)
+            if (Target != null)
             {
                 _character.ForwardDirection = Target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
             }
@@ -265,7 +265,7 @@ namespace Controller.AI
 
         public void ShowDropGoldAnimation()
         {
-            if (GoldUIPrefab is not null)
+            if (GoldUIPrefab != null)
             {
                 if (_character is IEnemyInterface enemyInterface)
                 {

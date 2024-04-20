@@ -38,7 +38,7 @@ namespace AbilitySystem
             {
                 float oldValue = _value;
                 float newValue = value;
-                if (PreAttributeChanged is not null)
+                if (PreAttributeChanged != null)
                 {
                     newValue = PreAttributeChanged.Invoke(value);
                 }

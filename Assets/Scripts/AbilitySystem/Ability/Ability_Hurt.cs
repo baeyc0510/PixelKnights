@@ -23,7 +23,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
-            if (OwnerCharacter is not null)
+            if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>

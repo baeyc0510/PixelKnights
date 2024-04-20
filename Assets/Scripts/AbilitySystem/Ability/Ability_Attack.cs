@@ -26,7 +26,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-            if (_waitTask is not null)
+            if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);
                 _waitTask = null;

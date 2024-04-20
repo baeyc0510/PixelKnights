@@ -70,7 +70,7 @@ namespace Controller
         private void BindUIInputs()
         {
             // Bind UI Inputs
-            if (UI_InputConfig is not null)
+            if (UI_InputConfig != null)
             {
                 foreach (UIInputInfo uiInputInfo in UI_InputConfig.UIInputInfos)
                 {
@@ -94,7 +94,7 @@ namespace Controller
 
         private void BindAbilityInputs()
         {
-            if (Ability_InputConfig is not null)
+            if (Ability_InputConfig != null)
             {
                 foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
                 {
@@ -102,14 +102,14 @@ namespace Controller
                     
                     Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
                     {
-                        if (CharacterASC is not null)
+                        if (CharacterASC != null)
                         {
                             CharacterASC.AbilityInputTagPressed(abilityTag,context);
                         }
                     });
                     Managers.InputManager.BindActionCanceled(abilityInputInfo.InputAction, (context) =>
                     {
-                        if (CharacterASC is not null)
+                        if (CharacterASC != null)
                         {
                             CharacterASC.AbilityInputTagReleased(abilityTag, context);
                         }
@@ -142,14 +142,14 @@ namespace Controller
 
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar is not null)
+                if (healthBar != null)
                 {
                     healthBar.CurrentValue = currentValue;    
                 }
             };
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar is not null)
+                if (healthBar != null)
                 {
                     healthBar.MaxValue = currentValue;
                 }
@@ -165,7 +165,7 @@ namespace Controller
             IInventoryInterface inventoryInterface = PlayerCharacter;
             InventoryComponent inventory = inventoryInterface?.GetInventory();
 
-            if (inventory is not null)
+            if (inventory != null)
             {
                 goldText.SetText("GOLD : "+ inventory.Gold);
                 inventory.OnGoldChanged += (oldValue, newValue) =>

@@ -32,10 +32,7 @@ namespace AbilitySystem.Ability
             PlayAttackAndWaitEvent(AttackAnimName);
             _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
-                if (controller is not null)
-                {
-                    controller.CharacterState = ECharacterState.Idle;    
-                }
+                controller.CharacterState = ECharacterState.Idle;
                 EndAbility();
             }));
         }

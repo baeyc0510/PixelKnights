@@ -26,7 +26,7 @@ namespace AbilitySystem.Ability
             Transform characterTransform = OwnerCharacter.transform;
             Collider2D interactonObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
 
-            if(interactonObject is not null)
+            if(interactonObject != null)
             {
 
                 if(interactonObject.TryGetComponent<IInteratcionAble>(out var interatcion))

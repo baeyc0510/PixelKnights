@@ -75,7 +75,7 @@ namespace Utils
         {
             ItemData itemData = Managers.AssetManager.GetItemData(itemId);
         
-            if (itemData is not null)
+            if (itemData != null)
             {
                 return Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
             }
@@ -97,7 +97,7 @@ namespace Utils
                 root = new GameObject { name ="VFX_Root"};
             }
         
-            if (vfxPrefab is not null)
+            if (vfxPrefab != null)
             {
                 GameObject go = Object.Instantiate(vfxPrefab, root.transform, true);
                 go.transform.position = position;
@@ -126,7 +126,7 @@ namespace Utils
         /// <returns>소환된 VFXComponent</returns>
         public static VFXComponent SpawnVFX(GameObject vfxPrefab, Transform parent, Vector3 offset = new Vector3())
         {
-            if (vfxPrefab is not null)
+            if (vfxPrefab != null)
             {
                 Transform root = parent.transform.Find("VFX_Root");
                 if (root is null)
