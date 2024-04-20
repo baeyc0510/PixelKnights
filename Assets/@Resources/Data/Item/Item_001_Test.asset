@@ -21,7 +21,8 @@ MonoBehaviour:
     \uBD80\uD65C (\uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 300\uCD08)"
   _sellCost: 0
   _maxStackSize: 1
-  _itemEffect: {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
+  _itemEffects:
+  - {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
   _abilitiesToGrant:
   - AbilityGrantPolicy: 0
     AbilityToGrant:

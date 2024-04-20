@@ -79,7 +79,12 @@ namespace AbilitySystem
             return false;
         }
     }
-
+    public enum EAbilityNotifyType
+    {
+        OnActivate,
+        OnEnd,
+        OnCanceled
+    }
     public class AbilityActivationInfo
     {
         public AbilitySystemComponent Owner { get; private set; }
@@ -192,4 +197,5 @@ namespace AbilitySystem
             return true;
         }
     }
+
 }

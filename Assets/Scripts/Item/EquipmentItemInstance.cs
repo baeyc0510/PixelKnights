@@ -15,7 +15,10 @@ namespace Item
         {
             if (Owner is IAbilitySystemInterface ASI)
             {
-                ASI.GetAbilitySystemComponent().RemoveEffect(ItemEffectHandle);
+                foreach (var effectHandle in ItemEffectHandles)
+                {
+                    ASI.GetAbilitySystemComponent().RemoveEffect(effectHandle);
+                }
             }
         }
 

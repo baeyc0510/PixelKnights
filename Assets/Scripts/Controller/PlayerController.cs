@@ -44,10 +44,14 @@ namespace Controller
         private void OnEnable()
         {
             // Inputs
-            _input.Enable();
-            
-            _input.DefaultContext.Move.performed += OnMove;
-            _input.DefaultContext.Move.canceled += OnCancelMove;
+            //_input.Enable();
+            // _input.DefaultContext.Move.performed += OnMove;
+            // _input.DefaultContext.Move.canceled += OnCancelMove;
+
+            Manager_Input inputManager = Managers.InputManager;
+            inputManager.Enable("DefaultContext");
+            inputManager.BindActionPerformed(EInputAction.Move,OnMove);
+            inputManager.BindActionCanceled(EInputAction.Move,OnCancelMove);
             
             BindUIInputs();
             BindAbilityInputs();
@@ -73,24 +77,20 @@ namespace Controller
             {
                 foreach (var uiInputInfo in UI_InputConfig.UIInputInfos)
                 {
-                    InputAction action = _input.FindAction(uiInputInfo.ActionName);
-                    if (action != null && uiInputInfo.UIPrefab != null)
+                    Managers.UIManager.AddUI(uiInputInfo.UIPrefab);
+                    string uiName = uiInputInfo.UIPrefab.name;
+                    
+                    Managers.InputManager.BindActionPerformed(uiInputInfo.InputAction,(context) =>
                     {
-                        Managers.UIManager.AddUI(uiInputInfo.UIPrefab);
-                        string uiName = uiInputInfo.UIPrefab.name;
-                        
-                        action.performed += (context) =>
+                        if(!Managers.UIManager.IsInScene(uiName))
                         {
-                            if(!Managers.UIManager.IsInScene(uiName))
-                            {
-                                Managers.UIManager.ShowUI(uiInputInfo.UIPrefab);
-                            }
-                            else
-                            {
-                                Managers.UIManager.HideUI(uiName);
-                            }
-                        };
-                    }
+                            Managers.UIManager.ShowUI(uiInputInfo.UIPrefab);
+                        }
+                        else
+                        {
+                            Managers.UIManager.HideUI(uiName);
+                        }
+                    });
                 }
             }
         }
@@ -101,26 +101,22 @@ namespace Controller
             {
                 foreach (var abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
                 {
-                    InputAction action = _input.FindAction(abilityInputInfo.ActionName);
-                    if (action != null)
+                    EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
+                    
+                    Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
                     {
-                        EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
-                        
-                        action.performed += (context) =>
+                        if (CharacterASC != null)
                         {
-                            if (CharacterASC != null)
-                            {
-                                CharacterASC.AbilityInputTagPressed(abilityTag,context);
-                            }
-                        };
-                        action.canceled += (context) =>
+                            CharacterASC.AbilityInputTagPressed(abilityTag,context);
+                        }
+                    });
+                    Managers.InputManager.BindActionCanceled(abilityInputInfo.InputAction, (context) =>
+                    {
+                        if (CharacterASC != null)
                         {
-                            if (CharacterASC != null)
-                            {
-                                CharacterASC.AbilityInputTagReleased(abilityTag, context);
-                            }
-                        };
-                    }
+                            CharacterASC.AbilityInputTagReleased(abilityTag, context);
+                        }
+                    });
                 }
             }
         }
@@ -201,12 +197,19 @@ namespace Controller
                 }
             }
 
-            Transform skillSlot1 = UIRoot.transform.Find("UI_HUD/Skills/SkillSlot1");
-            UI_SkillSlot slot1 = skillSlot1.GetComponent<UI_SkillSlot>();
-
-            AbilitySpec testSpec = CharacterASC.GetFirstSpecByName("TestAbility");
-            slot1.SetSkill(CharacterASC.GetActivationInfo(testSpec));
+            BindSKillSlotUI(1,"TestAbility");
+            BindSKillSlotUI(2,"TestAbility2");
             
+        }
+        
+        //Temp
+        public void BindSKillSlotUI(int slotIndex, string specName)
+        {
+            Transform skillSlot = UIRoot.transform.Find($"UI_HUD/Skills/SkillSlot{slotIndex}");
+            UI_SkillSlot slot = skillSlot.GetComponent<UI_SkillSlot>();
+
+            AbilitySpec testSpec = CharacterASC.GetFirstSpecByName(specName);
+            slot.SetSkill(CharacterASC.GetActivationInfo(testSpec));
         }
     }
 }

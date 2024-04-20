@@ -19,7 +19,7 @@ namespace Item
         public ItemData Data { get { return _data; } }
         public ItemSaveData SaveData = new ItemSaveData();
         public SceneObject Owner;
-        
+        protected List<EffectHandle> ItemEffectHandles = new List<EffectHandle>();
         public int ItemId
         {
             get
@@ -88,19 +88,21 @@ namespace Item
             UseItem_Implement();
         }
 
-        protected EffectHandle ItemEffectHandle = new EffectHandle();
         
         protected virtual void UseItem_Implement()
         {
             if (Owner is IAbilitySystemInterface ASI)
             {
                 AbilitySystemComponent ASC = ASI.GetAbilitySystemComponent();
-                if (Data.ItemEffect != null)
+                if (Data.ItemEffects.Count > 0)
                 {
-                    EffectHandle handle = ASC.ApplyEffect(Data.ItemEffect);
-                    if (Data.ItemEffect.DurationPolicy != EEffectDurationPolicy.Instant)
+                    foreach (var effectData in Data.ItemEffects)
                     {
-                        ItemEffectHandle = handle;
+                        EffectHandle handle = ASC.ApplyEffect(effectData);
+                        if (effectData.DurationPolicy != EEffectDurationPolicy.Instant)
+                        {
+                            ItemEffectHandles.Add(handle);
+                        }
                     }
                 }
 

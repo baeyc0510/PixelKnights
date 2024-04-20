@@ -171,7 +171,6 @@ namespace AbilitySystem
             foreach (var attribute in _attributes.Values)
             {
                 attribute.Value = attribute.CurrentValue;
-                Debug.Log("Value"+attribute.CurrentValue);
             }
         }
     }

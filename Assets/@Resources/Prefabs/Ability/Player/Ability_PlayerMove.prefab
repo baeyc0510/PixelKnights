@@ -45,9 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: PlayerMove
+  AbilityDescription: 
   AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
+  CoolDownDuration: 0
   AbilityTags:
     gameplayTags: 0a000000
   BlockAbilityTags:
@@ -55,3 +57,6 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
+  ShouldNotifyActivation: 0
+  ShouldNotifyEnd: 0
+  InputDelay: 0.05

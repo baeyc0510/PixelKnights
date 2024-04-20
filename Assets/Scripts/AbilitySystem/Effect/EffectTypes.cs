@@ -3,9 +3,7 @@ using UnityEngine;
 
 namespace AbilitySystem.Effect
 {
-    public class EffectTypes
-    {
-            public enum EModifierOp
+    public enum EModifierOp
     {
         Add,
         Multiply,
@@ -140,6 +138,5 @@ namespace AbilitySystem.Effect
         {
             _id = id;
         }
-    }
     }
 }

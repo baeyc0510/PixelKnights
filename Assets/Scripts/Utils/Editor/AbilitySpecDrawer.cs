@@ -29,7 +29,11 @@ namespace Utils.Editor
         {
             if (_allAbilities == null)
             {
-                return;
+                _allAbilities = AssetDatabase.FindAssets("t:Prefab")
+                    .Select(guid => AssetDatabase.GUIDToAssetPath(guid))
+                    .Where(path => System.IO.Path.GetFileNameWithoutExtension(path).StartsWith("Ability_"))
+                    .Select(path => System.IO.Path.GetFileNameWithoutExtension(path))
+                    .ToArray();
             }
             
             _nameProperty = property.FindPropertyRelative("_abilityName");

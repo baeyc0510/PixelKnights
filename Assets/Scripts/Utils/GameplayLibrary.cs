@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using Item;
 using UnityEngine;
 using VFX;
+using Object = UnityEngine.Object;
 
 public static class GameplayLibrary
 {
@@ -123,7 +124,7 @@ public static class GameplayLibrary
     /// <param name="vfxPrefab">소환할 프리팹</param>
     /// <param name="parent">VFX오브젝트의 부모 Transform</param>
     /// <returns></returns>
-    public static VFXComponent SpawnVFX(GameObject vfxPrefab, Transform parent)
+    public static VFXComponent SpawnVFX(GameObject vfxPrefab, Transform parent, Vector3 offset = new Vector3())
     {
         if (vfxPrefab != null)
         {
@@ -135,9 +136,8 @@ public static class GameplayLibrary
                 root.SetParent(parent);
             }
             
-            GameObject go = GameObject.Instantiate(vfxPrefab);
-            go.transform.SetParent(root);
-            go.transform.position = parent.position;
+            GameObject go = Object.Instantiate(vfxPrefab, root, true);
+            go.transform.position = parent.position + offset;
 
             VFXComponent vfxComponent = go.GetComponent<VFXComponent>();
             

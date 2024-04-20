@@ -74,7 +74,7 @@ namespace Utils.GameplayTags
             return _tags.Contains(gameplayTag);
         }
 
-        public bool Contains(EGameplayTag gameplayTag)
+        public bool ContainsAny(EGameplayTag gameplayTag)
         {
             EnsureInit();
             return _familyTags.Contains(gameplayTag);

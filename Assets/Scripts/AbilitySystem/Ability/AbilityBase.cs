@@ -85,12 +85,16 @@ namespace AbilitySystem.Ability
         // 인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.
         public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
 
+        // 어빌리티의 활성과 종료를 알리는 이벤트 발생 여부
+        public bool ShouldNotifyActivation = false;
+        public bool ShouldNotifyEnd = false;
+        
         // 인풋이벤트와 결합을 위한 델리게이트
         public delegate void OnInputActionSignature(InputAction.CallbackContext obj);
-        
         public OnInputActionSignature OnAbilityInputPerformed = null;
         public OnInputActionSignature OnAbilityInputCanceled = null;
-
+        
+        
         protected AbilityActivationInfo ActivationInfo = null;
         
         protected virtual void Awake()
@@ -102,7 +106,7 @@ namespace AbilitySystem.Ability
         private bool _isInitialized = false;
 
         // ASC와 캐릭터 정보를 저장
-        protected virtual void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public virtual void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             _ownerASC = ownerASC;
             _ownerCharacter = _ownerASC.OwnerCharacter;
@@ -163,6 +167,16 @@ namespace AbilitySystem.Ability
             {
                 OwnerASC.GrantTag(AbilityTags);
             }
+
+            if (ShouldNotifyActivation)
+            {
+                AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
+                activationEvent.NotifyType = EAbilityNotifyType.OnActivate;
+                activationEvent.AbilityTags = AbilityTags;
+                activationEvent.BlockAbilityTags = BlockAbilityTags;
+                activationEvent.CancelAbilityTags = CancelAbilityTags;
+                OwnerASC.NotifyEvent(activationEvent);
+            }
             
             OnActivateAbility();
         }
@@ -192,7 +206,7 @@ namespace AbilitySystem.Ability
         /// </summary>
         protected virtual void OnEndAbility()
         {
-
+            
         }
 
         // OnEndAbility 작업 후 호출되어, 정리작업을 수행
@@ -217,6 +231,16 @@ namespace AbilitySystem.Ability
                 
                 OwnerASC.EnableAbilityTag(BlockAbilityTags);
 
+                if (ShouldNotifyEnd)
+                {
+                    AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
+                    activationEvent.NotifyType = EAbilityNotifyType.OnEnd;
+                    activationEvent.AbilityTags = AbilityTags;
+                    activationEvent.BlockAbilityTags = BlockAbilityTags;
+                    activationEvent.CancelAbilityTags = CancelAbilityTags;
+                    OwnerASC.NotifyEvent(activationEvent);
+                }
+                
                 OwnerASC.RemoveActivedAbilityGameObject(this);
                 
                 if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || !OwnerASC.HasAbility(Spec))
@@ -298,6 +322,19 @@ namespace AbilitySystem.Ability
         /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
         /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
+        {
+            if (OwnerASC != null)
+            {
+                _unregisterOps += OwnerASC.RegisterWaitEvent(eventName, callback);
+            }
+        }
+
+        /// <summary>
+        /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행
+        /// </summary>
+        /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
+        /// <param name="callback">이벤트 발생후 실행할 콜백</param>
+        protected void WaitEvent(EEventNames eventName, Action<CustomEvent> callback)
         {
             if (OwnerASC != null)
             {

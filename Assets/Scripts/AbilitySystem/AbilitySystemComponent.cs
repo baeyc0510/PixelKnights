@@ -101,14 +101,35 @@ namespace AbilitySystem
             };
         }
 
+        public Action RegisterWaitEvent(EEventNames eventName, Action<CustomEvent> callback)
+        {
+            return RegisterWaitEvent(eventName.ToString(), callback);
+        }
+
         /// <summary>
         /// EventName을 기다리는 콜백에 CustomEvent를 Broadcast
         /// </summary>
         /// <param name="eventName">이벤트 이름</param>
         /// <param name="customEvent">발생한 이벤트 정보</param>
-        public void BroadcastWaitEvents(string eventName, CustomEvent customEvent)
+        public void NotifyEvent(string eventName, CustomEvent customEvent)
         {
             if (_customEventHandles.TryGetValue(eventName,out var value) && value != null)
+            {
+                value.Invoke(customEvent);
+            }
+        }
+        /// <summary>
+        /// CustomEvent의 eventName에 해당하는 이벤트를 Broadcast
+        /// </summary>
+        /// <param name="customEvent">발생한 이벤트 정보</param>
+        public void NotifyEvent(CustomEvent customEvent)
+        {
+            if (customEvent == null || string.IsNullOrEmpty(customEvent.EventName))
+            {
+                return;
+            }
+            
+            if (_customEventHandles.TryGetValue(customEvent.EventName,out var value) && value != null)
             {
                 value.Invoke(customEvent);
             }
@@ -558,28 +579,28 @@ namespace AbilitySystem
         }
 
         private AttributeSet _attributeSet = null;
-        private Dictionary<EffectTypes.EffectHandle, EffectTypes.EffectExecutionInfo> _appliedEffects = new Dictionary<EffectTypes.EffectHandle, EffectTypes.EffectExecutionInfo>();
+        private Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
         private int _effectCounter = 0;
         
-        public EffectTypes.EffectHandle ApplyEffect(EffectData effect, SceneObject source = null)
+        public EffectHandle ApplyEffect(EffectData effect, SceneObject source = null)
         {
-            EffectTypes.EffectExecutionInfo executionInfo = new EffectTypes.EffectExecutionInfo(effect);
+            EffectExecutionInfo executionInfo = new EffectExecutionInfo(effect);
             
-            if (effect.DurationPolicy == EffectTypes.EEffectDurationPolicy.Instant)
+            if (effect.DurationPolicy == EEffectDurationPolicy.Instant)
             {
                 ExecuteInstantEffect(effect);
             }
             else
             {
-                EffectTypes.EffectHandle handle = new EffectTypes.EffectHandle(++_effectCounter);
+                EffectHandle handle = new EffectHandle(++_effectCounter);
                 _appliedEffects.Add(handle,executionInfo);
                 return handle;
             }
 
-            return new EffectTypes.EffectHandle(-1);
+            return new EffectHandle(-1);
         }
 
-        public void RemoveEffect(EffectTypes.EffectHandle handle)
+        public void RemoveEffect(EffectHandle handle)
         {
             _appliedEffects.Remove(handle);
         }
@@ -592,22 +613,22 @@ namespace AbilitySystem
 
                 switch (modifier.ModifierOp)
                 {
-                    case EffectTypes.EModifierOp.Add :
+                    case EModifierOp.Add :
                         attribute.BaseValue += modifier.GetMagnitude(_attributeSet);
                         attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
                         break;
-                    case EffectTypes.EModifierOp.Multiply :
+                    case EModifierOp.Multiply :
                         attribute.BaseValue *= modifier.GetMagnitude(_attributeSet);
                         attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
                         break;
-                    case EffectTypes.EModifierOp.Override :
+                    case EModifierOp.Override :
                         attribute.BaseValue = modifier.GetMagnitude(_attributeSet);
                         attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         break;
                 }
             }
         }
-        private void ExecuteEffect(EffectTypes.EffectExecutionInfo executionInfo,EffectTypes.EModifierOp modifierOp)
+        private void ExecuteEffect(EffectExecutionInfo executionInfo,EModifierOp modifierOp)
         {
             if (executionInfo.IsPeriodic)
             {
@@ -619,7 +640,7 @@ namespace AbilitySystem
             
             switch (modifierOp)
             {
-                case EffectTypes.EModifierOp.Add :
+                case EModifierOp.Add :
                     foreach (var modifier in executionInfo.AddModifiers)
                     {
                         Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
@@ -634,7 +655,7 @@ namespace AbilitySystem
                         }
                     }
                     break;
-                case EffectTypes.EModifierOp.Multiply :
+                case EModifierOp.Multiply :
                     
                     foreach (var modifier in executionInfo.MultiplyModifiers)
                     {
@@ -650,7 +671,7 @@ namespace AbilitySystem
                         }
                     }
                     break;
-                case EffectTypes.EModifierOp.Override :
+                case EModifierOp.Override :
                     
                     foreach (var modifier in executionInfo.OverrideModifiers)
                     {
@@ -671,17 +692,17 @@ namespace AbilitySystem
             executionInfo.UpdateExecutionTime();
         }
 
-        private List<EffectTypes.EffectHandle> _effectsToFinish = new List<EffectTypes.EffectHandle>();
-        private void ProcessEffects(EffectTypes.EModifierOp op, bool checkDuration = false)
+        private List<EffectHandle> _effectsToFinish = new List<EffectHandle>();
+        private void ProcessEffects(EModifierOp op, bool checkDuration = false)
         {
             foreach (var kvp in _appliedEffects)
             {
-                EffectTypes.EffectHandle handle = kvp.Key;
-                EffectTypes.EffectExecutionInfo executionInfo = kvp.Value;
+                EffectHandle handle = kvp.Key;
+                EffectExecutionInfo executionInfo = kvp.Value;
                 
                 ExecuteEffect(executionInfo,op);
                 
-                if (checkDuration == true && executionInfo.DurationPolicy == EffectTypes.EEffectDurationPolicy.HasDuration)
+                if (checkDuration == true && executionInfo.DurationPolicy == EEffectDurationPolicy.HasDuration)
                 {
                     if (executionInfo.FirstExecutionTime + executionInfo.Duration <= Time.time)
                     {
@@ -703,9 +724,9 @@ namespace AbilitySystem
         {
             _attributeSet.InitAttributeCurrentValue();
 
-            ProcessEffects(EffectTypes.EModifierOp.Add);
-            ProcessEffects(EffectTypes.EModifierOp.Multiply);
-            ProcessEffects(EffectTypes.EModifierOp.Override,true);
+            ProcessEffects(EModifierOp.Add);
+            ProcessEffects(EModifierOp.Multiply);
+            ProcessEffects(EModifierOp.Override,true);
             
             _attributeSet.UpdateAttributeCurrentValue();
         }

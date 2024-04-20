@@ -14,7 +14,7 @@ namespace Inputs
     [System.Serializable]
     public struct UIInputInfo
     {
-        public string ActionName;
+        public EInputAction InputAction;
         public GameObject UIPrefab;
     }
     [CreateAssetMenu(fileName = "UIInputConfig", menuName = "Inputs/InputConfig", order = 0)]

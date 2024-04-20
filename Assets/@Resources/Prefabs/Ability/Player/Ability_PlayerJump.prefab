@@ -57,4 +57,6 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
+  ShouldNotifyActivation: 1
+  ShouldNotifyEnd: 1
   MaxJumpCount: 2

@@ -34,7 +34,7 @@ namespace AbilitySystem.Ability
         {
             if (newValue < 0.000001f && ActivationInfo?.CoolTimeRemaining < 0.000001f)
             {
-                _characterAttributes.Health = _characterAttributes.MaxHealth;
+                _characterAttributes.Health = _characterAttributes.MaxHealth * 0.5f;
                 GameplayTagContainer container = new GameplayTagContainer();
                 container.AddTag(EGameplayTag.Ability_Die);
                 OwnerASC.CancelAbilityByTag(container);

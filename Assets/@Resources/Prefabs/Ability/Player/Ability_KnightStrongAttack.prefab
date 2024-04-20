@@ -57,6 +57,8 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
+  ShouldNotifyActivation: 1
+  ShouldNotifyEnd: 1
   AttackAnimName: Attack1
   AttackCoeff: 1.5
   AttackRange: 1

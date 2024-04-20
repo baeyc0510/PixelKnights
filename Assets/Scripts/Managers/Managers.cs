@@ -26,7 +26,9 @@ public class Managers : MonoBehaviour
     private Manager_Asset _assetManager = new Manager_Asset();
     private Manager_File _fileManager = new Manager_File();
     private Manager_Quest _questManager = new Manager_Quest();
+    private Manager_Input _inputManager = new Manager_Input();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
+    
     
     public static Manager_UI UIManager
     {
@@ -53,6 +55,10 @@ public class Managers : MonoBehaviour
         get { return Instance?._questManager; }
     }
 
+    public static Manager_Input InputManager
+    {
+        get { return Instance?._inputManager; }
+    }
     public static void Init()
     {
 
@@ -79,7 +85,8 @@ public class Managers : MonoBehaviour
         QuestManager.Dispose();
 
         Destroyed = true;
-
+        
+        InputManager.Clear();
     }
 
 }

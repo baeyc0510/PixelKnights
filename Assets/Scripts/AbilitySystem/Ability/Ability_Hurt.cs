@@ -14,7 +14,7 @@ namespace AbilitySystem.Ability
     {
         private Coroutine _waitTask = null; 
         
-        protected override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: UIInputConfig
   m_EditorClassIdentifier: 
   UIInputInfos:
-  - ActionName: Inventory
+  - InputAction: 7
     UIPrefab: {fileID: 6817518559343148859, guid: 91f69a8d715754b4daded8decbad85d1, type: 3}
-  - ActionName: Status
+  - InputAction: 8
     UIPrefab: {fileID: 285715369660927350, guid: eb0eb85e8481ad7489ecec45571705f5, type: 3}
-  - ActionName: Equipments
+  - InputAction: 9
     UIPrefab: {fileID: 1022773123769049306, guid: 1f237908d612f7747ade4d0d290f5cc7, type: 3}

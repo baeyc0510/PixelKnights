@@ -1,0 +1,316 @@
+/*
+ * Class: Manager_Input
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 19일 금요일
+ * Description: Input 이벤트 및 키 입력 정보를 관리하는 매니저 클래스 
+ */
+
+
+using Inputs;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Manager_Input
+{
+    private DefaultInputs _inputs;
+    private InputActionMap _actionMap = null;
+    private Dictionary<EInputAction, InputAction> _actions = new Dictionary<EInputAction, InputAction>();
+    private Dictionary<EInputAction, bool> _keyStates = new Dictionary<EInputAction, bool>();
+    private Dictionary<EInputAction, Action<InputAction.CallbackContext>> _performedCallbacks =
+        new Dictionary<EInputAction, Action<InputAction.CallbackContext>>();
+    private Dictionary<EInputAction, Action<InputAction.CallbackContext>> _canceledCallbacks =
+        new Dictionary<EInputAction, Action<InputAction.CallbackContext>>();
+    private EInputAction _currentKey = EInputAction.None;
+    
+    public void Enable(string mappingContext)
+    {
+        _inputs = new DefaultInputs();
+        
+        _keyStates.Clear();
+        _performedCallbacks.Clear();
+        _canceledCallbacks.Clear();
+        
+        foreach (EInputAction action in Enum.GetValues(typeof(EInputAction)))
+        {
+            _keyStates[action] = false;
+            _actions[action] = _inputs.FindAction(action.ToString());
+        }
+        
+        _actionMap = _inputs.asset.FindActionMap(mappingContext);
+        if (_actionMap == null)
+        {
+            return;
+        }
+        
+        _actionMap.Enable();
+        foreach (var action in _actionMap)
+        {
+            action.performed += OnActionPerformed;
+            action.canceled += OnActionCanceled;
+        }
+    }
+
+    private void OnActionPerformed(InputAction.CallbackContext context)
+    {
+        InputAction action = context.action;
+        EInputAction performedKey = EInputAction.None;
+        
+        if (action.expectedControlType.Equals("Button"))
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                performedKey = actionEnum;
+                if (_performedCallbacks.ContainsKey(performedKey))
+                {
+                    _performedCallbacks[performedKey].Invoke(context);    
+                }
+            }
+        }
+        else if (action.expectedControlType.Equals("Axis") && action.type == InputActionType.Value)
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                performedKey = actionEnum;
+                _keyStates[actionEnum] = true;
+                if (_performedCallbacks.ContainsKey(performedKey))
+                {
+                    _performedCallbacks[performedKey].Invoke(context);    
+                }
+            }
+            float value = context.ReadValue<float>();
+            string actionName = action.name + (value < 0 ? "Left" : "Right");
+            
+            if (Enum.TryParse<EInputAction>(actionName, out var actionValueEnum))
+            {
+                performedKey = actionValueEnum;
+                if (_performedCallbacks.ContainsKey(performedKey))
+                {
+                    _performedCallbacks[performedKey].Invoke(context);    
+                }
+            }
+        }
+        else if (action.expectedControlType.Equals("Value") && action.type == InputActionType.Value)
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                performedKey = actionEnum;
+                _keyStates[actionEnum] = true;
+                if (_performedCallbacks.ContainsKey(performedKey))
+                {
+                    _performedCallbacks[performedKey].Invoke(context);    
+                }
+            }
+            float value = context.ReadValue<float>();
+            string actionName = action.name + (value < 0 ? "Left" : "Right");
+            
+            if (Enum.TryParse<EInputAction>(actionName, out var actionValueEnum))
+            {
+                performedKey = actionValueEnum;
+                if (_performedCallbacks.ContainsKey(performedKey))
+                {
+                    _performedCallbacks[performedKey].Invoke(context);    
+                }
+            }
+        }
+
+        _keyStates[performedKey] = true;
+        _currentKey = performedKey;
+    }
+    
+    private void OnActionCanceled(InputAction.CallbackContext context)
+    {
+        InputAction action = context.action;
+        EInputAction canceledKey = EInputAction.None;
+        
+        if (action.expectedControlType.Equals("Button"))
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                canceledKey = actionEnum;
+                if (_canceledCallbacks.ContainsKey(canceledKey))
+                {
+                    _canceledCallbacks[canceledKey].Invoke(context);    
+                }
+            }
+        }
+        else if (action.expectedControlType.Equals("Axis") && action.type == InputActionType.Value)
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                canceledKey = actionEnum;
+                if (_canceledCallbacks.ContainsKey(canceledKey))
+                {
+                    _canceledCallbacks[canceledKey].Invoke(context);    
+                }
+            }
+            
+            string leftActionName = action.name + "Left";
+            string rightActionName = action.name + "Right";
+            
+            if (Enum.TryParse<EInputAction>(leftActionName, out var leftActionEnum))
+            {
+                if (_keyStates[leftActionEnum] == true)
+                {
+                    _keyStates[leftActionEnum] = false;
+                    if (_canceledCallbacks.ContainsKey(leftActionEnum))
+                    {
+                        _canceledCallbacks[leftActionEnum].Invoke(context);    
+                    };    
+                }
+            }
+            if (Enum.TryParse<EInputAction>(rightActionName, out var rightActionEnum))
+            {
+                if (_keyStates[rightActionEnum] == true)
+                {
+                    _keyStates[rightActionEnum] = false;
+                    if (_canceledCallbacks.ContainsKey(rightActionEnum))
+                    {
+                        _canceledCallbacks[rightActionEnum].Invoke(context);    
+                    };  
+                }
+            }
+        }
+        else if (action.expectedControlType.Equals("Value") && action.type == InputActionType.Value)
+        {
+            if (Enum.TryParse<EInputAction>(action.name, out var actionEnum))
+            {
+                canceledKey = actionEnum;
+                _canceledCallbacks[canceledKey]?.Invoke(context);
+            }
+            
+            string leftActionName = action.name + "Left";
+            string rightActionName = action.name + "Right";
+            
+            if (Enum.TryParse<EInputAction>(leftActionName, out var leftActionEnum))
+            {
+                if (_keyStates[leftActionEnum] == true)
+                {
+                    _keyStates[leftActionEnum] = false;
+                    if (_canceledCallbacks.ContainsKey(leftActionEnum))
+                    {
+                        _canceledCallbacks[leftActionEnum].Invoke(context);    
+                    };    
+                }
+            }
+            if (Enum.TryParse<EInputAction>(rightActionName, out var rightActionEnum))
+            {
+                if (_keyStates[rightActionEnum] == true)
+                {
+                    _keyStates[rightActionEnum] = false;
+                    if (_canceledCallbacks.ContainsKey(rightActionEnum))
+                    {
+                        _canceledCallbacks[rightActionEnum].Invoke(context);    
+                    };  
+                }
+            }
+        }
+
+        _keyStates[canceledKey] = false;
+        if (_currentKey == canceledKey)
+        {
+            _currentKey = EInputAction.None;
+        }
+    }
+
+    /// <summary>
+    /// 현재 프레임에서 키가 눌려있는지 반환
+    /// </summary>
+    /// <param name="inputAction">확인을 원하는 InputAction Type</param>
+    /// <returns>현재 프레임에서 키가 눌린 경우 true</returns>
+    public bool GetKeyDown(EInputAction inputAction)
+    {
+        if (_actions.TryGetValue(inputAction, out var action))
+        {
+            return action.WasPerformedThisFrame();
+        }
+        return false;
+    }
+    
+    /// <summary>
+    /// 키가 눌려있는 상태인지 확인하여 반환
+    /// </summary>
+    /// <param name="inputAction">확인을 원하는 InputAction Type</param>
+    /// <returns>키가 눌려있는 상태이면 true</returns>
+    public bool GetKeyPressed(EInputAction inputAction)
+    {
+        return _keyStates[inputAction];
+    }
+
+    /// <summary>
+    /// 가장 최근에 눌려있는 키를 반환
+    /// </summary>
+    /// <returns>가장 최근에 눌려있는 키</returns>
+    public EInputAction GetCurrentKeyPressed()
+    {
+        return _currentKey;
+    }
+    
+    
+    public void BindActionPerformed(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
+    {
+        if (!_performedCallbacks.ContainsKey(inputAction))
+        {
+            _performedCallbacks.Add(inputAction,callback);
+        }
+        else
+        {
+            _performedCallbacks[inputAction] += callback;
+        }
+    }
+    
+    public void BindActionCanceled(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
+    {
+        if (!_canceledCallbacks.ContainsKey(inputAction))
+        {
+            _canceledCallbacks.Add(inputAction,callback);
+        }
+        else
+        {
+            _canceledCallbacks[inputAction] += callback;
+        }
+    }
+
+    public void ReleaseActionPerformed(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
+    {
+        if (_performedCallbacks.ContainsKey(inputAction))
+        {
+            _performedCallbacks[inputAction] -= callback;
+
+            if (_performedCallbacks[inputAction] == null)
+            {
+                _performedCallbacks.Remove(inputAction);
+            }
+        }
+    }
+    public void ReleaseActionCanceled(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
+    {
+        if (_canceledCallbacks.ContainsKey(inputAction))
+        {
+            _canceledCallbacks[inputAction] -= callback;
+
+            if (_canceledCallbacks[inputAction] == null)
+            {
+                _canceledCallbacks.Remove(inputAction);
+            }
+        }
+    }
+    
+    public DefaultInputs GetInputAsset()
+    {
+        return _inputs;
+    }
+
+    public void Clear()
+    {
+        _inputs?.Disable();
+        _actionMap?.Disable();
+        _inputs = null;
+        _actionMap = null;
+        _keyStates.Clear();
+        _performedCallbacks.Clear();
+        _canceledCallbacks.Clear();
+        _currentKey = EInputAction.None;
+    }
+}

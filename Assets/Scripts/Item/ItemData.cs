@@ -23,7 +23,7 @@ namespace Item
         [SerializeField] private string _descriptionText;
         [SerializeField] private int _sellCost;
         [SerializeField] private int _maxStackSize;
-        [SerializeField] private EffectData _itemEffect;
+        [SerializeField] private List<EffectData> _itemEffects = new List<EffectData>();
         [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
         public int ItemId { get { return _itemId;} }
         public EItemType ItemType{ get { return _itemType;}}
@@ -32,7 +32,7 @@ namespace Item
         public string DescriptionText { get { return _descriptionText;} }
         public int SellCost { get { return _sellCost;} }
         public int MaxStackSize { get { return _maxStackSize;} }
-        public EffectData ItemEffect { get { return _itemEffect;} }
+        public List<EffectData> ItemEffects { get { return _itemEffects;} }
         public List<AbilityGrantInfo> AbilitiesToGrant { get { return _abilitiesToGrant; } }
         
         public ItemInstance CreateItemInstance(int stack = 1, int level = 0, SceneObject owner = null ,int slotIndex = -1)

@@ -360,7 +360,7 @@ namespace Character
                 eventName = animEvent.stringParameter;
             }
             
-            ASC.BroadcastWaitEvents(eventName,customEvent);
+            ASC.NotifyEvent(eventName,customEvent);
         }
     }
 }

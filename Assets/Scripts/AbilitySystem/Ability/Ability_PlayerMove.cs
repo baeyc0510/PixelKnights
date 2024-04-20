@@ -9,15 +9,19 @@
 using System;
 using Character;
 using Controller;
+using Inputs;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace AbilitySystem.Ability
 {
     public class Ability_PlayerMove : AbilityBase
     {
+        public float InputDelay = 0.05f;
+        private float _lastPressedTime = 0.0f;
         private float _moveDirection = 0f;
 
-        protected override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
@@ -53,6 +57,7 @@ namespace AbilitySystem.Ability
 
         void OnMove(InputAction.CallbackContext value)
         {
+            _lastPressedTime = Time.time;
             _moveDirection = value.ReadValue<float>();
         }
 
@@ -68,14 +73,18 @@ namespace AbilitySystem.Ability
         protected override void UpdateAbility()
         {
             base.UpdateAbility();
+
+            if (Time.time < _lastPressedTime + InputDelay)
+            {
+                return;
+            }
             
             if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
             {
                 OwnerCharacter.ForwardDirection = _moveDirection;
             }
         
-            OwnerCharacter.UpdateMove(_moveDirection);   
-            
+            OwnerCharacter.UpdateMove(_moveDirection);
         }
         private void OnDestroy()
         {
