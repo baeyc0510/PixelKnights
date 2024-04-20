@@ -4122,21 +4122,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e56f4d8c04b44c99b0ee5f4cf972643d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  layers:
-  - layer: {fileID: 7009025023048696394}
-    speed: -0.15
-  - layer: {fileID: 4055848497290186512}
-    speed: 0
-  - layer: {fileID: 1148238168925651631}
-    speed: -0.05
-  - layer: {fileID: 4315654553945257333}
-    speed: 0
-  - layer: {fileID: 1824918805505137784}
-    speed: 0.05
-  - layer: {fileID: 3432206922004009607}
-    speed: 0.1
-  - layer: {fileID: 4628872833198465244}
-    speed: 0.15
+  Layers:
+  - BackgroundLayer: {fileID: 7009025023048696394}
+    MovingSpeed: -0.15
+  - BackgroundLayer: {fileID: 1148238168925651631}
+    MovingSpeed: -0.05
+  - BackgroundLayer: {fileID: 4055848497290186512}
+    MovingSpeed: 0
+  - BackgroundLayer: {fileID: 4315654553945257333}
+    MovingSpeed: 0
+  - BackgroundLayer: {fileID: 1824918805505137784}
+    MovingSpeed: 0.05
+  - BackgroundLayer: {fileID: 3432206922004009607}
+    MovingSpeed: 0.1
+  - BackgroundLayer: {fileID: 4628872833198465244}
+    MovingSpeed: 0.15
 --- !u!1 &8788000172103680212
 GameObject:
   m_ObjectHideFlags: 0

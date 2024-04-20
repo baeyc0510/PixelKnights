@@ -2,7 +2,7 @@
  * Class: Ability_Attack
  * Author: Yuchan Bae
  * Created: 2024년 4월 4일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: 단순한 기본 공격 어빌리티
  */
 
 using System;

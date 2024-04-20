@@ -2,11 +2,10 @@
  * Class: AbilityTypes
  * Author: Yuchan Bae
  * Created: 2024년 4월 4일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: Ability Data Types
  */
 
 using System;
-using System.Collections.Generic;
 using AbilitySystem.Ability;
 using UnityEngine;
 using Utils.GameplayTags;

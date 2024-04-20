@@ -21,13 +21,17 @@ namespace AbilitySystem.Ability
         OnKeyPressed,
         OnKeyReleased
     }
-    [System.Serializable]
+    [Serializable]
     public struct CommandDef
     {
+        // 이벤트 타입
+        [Tooltip("커맨드 이벤트 타입")]
         public ECommandBufferPolicy BufferPolicy;
         // BufferPolicy가 OnAbilityActivate 혹은 OnAbilityEnd인 경우
+        [Tooltip("BufferPolicy가 OnAbilityActivate 혹은 OnAbilityEnd인 경우, 어떤 어빌리티의 이벤트를 수신할지 선택")]
         public EGameplayTag AbilityTag;
         // BufferPolicy가 KeyPressed 혹은 KeyReleased인 경우
+        [Tooltip("BufferPolicy가 KeyPressed 혹은 KeyReleased인 경우, 어떤 입력 이벤트를 수신할지 선택")]
         public EInputAction InputAction;
 
         public static bool operator ==(CommandDef a, CommandDef b)
@@ -82,17 +86,23 @@ namespace AbilitySystem.Ability
         }
     }
     
-    [System.Serializable]
+    [Serializable]
     public class SkillCommand
     {
+        // 스킬 커맨드 판정에 영향을 주는 커맨드 이벤트 목록
+        [Tooltip("스킬 커맨드 판정에 영향을 주는 커맨드 이벤트 목록")]
         public List<CommandDef> CommandsToCapture = new List<CommandDef>();
         // 커맨드를 입력했을 때 활성화할 어빌리티
+        [Tooltip("커맨드를 입력했을 때 활성화할 어빌리티")]
         public AbilitySpec SkillSpec;
         // 스킬 커맨드의 정의
+        [Tooltip("스킬 커맨드의 정의")]
         public List<CommandDef> CommandSequence = new List<CommandDef>();
         
         private HashSet<CommandDef> _commandsToCapture = new HashSet<CommandDef>();
+        // 판정해야하는 커맨드의 인덱스
         private int _currentIndex = 0;
+        // 커맨드 성공 여부
         private bool _complete = false;
         
         public void Init()
@@ -103,6 +113,10 @@ namespace AbilitySystem.Ability
             }
         }
         
+        /// <summary>
+        /// 커맨드 이벤트를 전달
+        /// </summary>
+        /// <param name="currentCommand">발생한 커맨드 이벤트</param>
         public void InvokeCommand(CommandDef currentCommand)
         {
             if (!_commandsToCapture.Contains(currentCommand))
@@ -114,6 +128,7 @@ namespace AbilitySystem.Ability
             {
                 _currentIndex++;
                 
+                // 커맨드 성공
                 if (_currentIndex == CommandSequence.Count)
                 {
                     _complete = true;
@@ -126,11 +141,18 @@ namespace AbilitySystem.Ability
             }
         }
 
+        /// <summary>
+        /// 커맨드 성공 여부 반환
+        /// </summary>
+        /// <returns>커맨드 성공 상태</returns>
         public bool DoesComplete()
         {
             return _complete;
         }
 
+        /// <summary>
+        /// 커맨드 입력 초기화
+        /// </summary>
         public void Reset()
         {
             _currentIndex = 0;
@@ -148,9 +170,12 @@ namespace AbilitySystem.Ability
     
     public class Ability_SkillCommand : AbilityBase
     {
+        [Tooltip("스킬 커맨드 정의 목록")]
         public List<SkillCommand> SkillCommands;
-        public float BufferTime = 1.5f; // 입력 버퍼 시간
+        [Tooltip("입력 버퍼 시간")]
+        public float BufferTime = 1.5f;
         private float _bufferTimer = 0.0f;
+        [Tooltip("커맨드 입력에 성공한 스킬 활성화 설정")]
         public CommandActivationConfig ActivationConfig;
         private AbilitySpec _waitingAbilitySpec = new AbilitySpec();
         private float _waitActivationTimer = 0.0f;
@@ -171,6 +196,7 @@ namespace AbilitySystem.Ability
                 }
             }
             
+            // 이벤트 콜백 바인딩
             foreach (var commandDef in _defs)
             {
                 if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && commandDef.InputAction != EInputAction.None)
@@ -216,6 +242,7 @@ namespace AbilitySystem.Ability
             }
         }
 
+        // 수신한 커맨드 이벤트를 전달
         private void InvokeCommand(CommandDef commandDef)
         {
             foreach (var skillCommand in SkillCommands)
@@ -316,6 +343,7 @@ namespace AbilitySystem.Ability
         {
             base.OnEndAbility();
             
+            // 콜백 제거
             foreach (var def in _defs)
             {
                 if (def.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && def.InputAction != EInputAction.None)

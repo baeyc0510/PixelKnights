@@ -17,10 +17,13 @@ namespace AbilitySystem.Ability
 {
     public class Ability_PlayerMove : AbilityBase
     {
+        // 입력 지연 시간
         public float InputDelay = 0.05f;
+        // 마지막 입력 시간
         private float _lastPressedTime = 0.0f;
+        // 캐릭터가 이동해야 하는 방향
         private float _moveDirection = 0f;
-
+ 
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -28,8 +31,7 @@ namespace AbilitySystem.Ability
             AbilityType = EAbilityActivationType.Passive;
         }
 
-        private PlayerController _playerController;
-        private DefaultInputs _playerInput;
+
 
         public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
@@ -57,6 +59,11 @@ namespace AbilitySystem.Ability
 
         void OnMove(InputAction.CallbackContext value)
         {
+            // 인풋 지연 시간을 적용
+            if (Time.time < _lastPressedTime + InputDelay)
+            {
+                return;
+            }
             _lastPressedTime = Time.time;
             _moveDirection = value.ReadValue<float>();
         }
@@ -74,25 +81,14 @@ namespace AbilitySystem.Ability
         {
             base.UpdateAbility();
 
-            if (Time.time < _lastPressedTime + InputDelay)
-            {
-                return;
-            }
-            
+            // 캐릭터의 방향 조정
             if (OwnerCharacter.ForwardDirection * _moveDirection < 0)
             {
                 OwnerCharacter.ForwardDirection = _moveDirection;
             }
         
+            // 캐릭터 이동
             OwnerCharacter.UpdateMove(_moveDirection);
-        }
-        private void OnDestroy()
-        {
-            if (_playerController != null)
-            {
-                _playerInput.DefaultContext.Move.performed -= OnMove;
-                _playerInput.DefaultContext.Move.canceled -= OnCancelMove;    
-            }
         }
     }
 }

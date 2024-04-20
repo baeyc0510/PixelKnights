@@ -2,7 +2,7 @@
  * Class: Ability_Resurrection
  * Author: Yuchan Bae
  * Created: 2024년 4월 18일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: 캐릭터 사망시 부활시키는 어빌리티
  */
 
 using UnityEngine;

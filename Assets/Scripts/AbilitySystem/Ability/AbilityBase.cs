@@ -23,16 +23,21 @@ namespace AbilitySystem.Ability
         private static long s_idGenerator = 0;
         public long InstanceId { get; private set; }
         
+        [Tooltip("어빌리티 이름")]
         public string AbilityName = String.Empty;
+        [Tooltip("어빌리티 설명 텍스트")]
         public string AbilityDescription = String.Empty;
         
         // 어빌리티 타입 (Passive 또는 Active)
+        [Tooltip("어빌리티 타입 (Passive 또는 Active)")]
         public EAbilityActivationType AbilityType = EAbilityActivationType.Active;
         
         // 어빌리티 Icon 이미지
+        [Tooltip("어빌리티 Icon 이미지")]
         public Sprite Icon;
 
         // true일 경우 활성화시 ASC에 어빌리티 태그를 부여
+        [Tooltip("true일 경우 활성화시 ASC에 어빌리티 태그를 부여")]
         public bool ShouldGrantAbilityTags = true;
 
         private AbilitySystemComponent _ownerASC;
@@ -64,9 +69,8 @@ namespace AbilitySystem.Ability
 
         private bool _isActived = false;
         
-        /// <summary>
-        /// 쿨타임 설정값
-        /// </summary>
+        // 쿨타임 설정값
+        [Tooltip("쿨타임 설정값")]
         public float CoolDownDuration = 0.0f;
         
         // Activate시 true가 되며, EndAbility에서 false가 된다.
@@ -76,17 +80,24 @@ namespace AbilitySystem.Ability
         }
 
         // 이 어빌리티를 나타내는 태그
+        [Tooltip("이 어빌리티를 나타내는 태그")]
         public GameplayTagContainer AbilityTags = new GameplayTagContainer();
         // 다른 어빌리티의 AbilityTags에 BlockAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 활성을 차단함
+        [Tooltip("다른 어빌리티의 AbilityTags에 BlockAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 활성을 차단함")]
         public GameplayTagContainer BlockAbilityTags = new GameplayTagContainer();
         // 이미 활성중인 다른 어빌리티의 AbilityTags에 CancelAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 캔슬함
+        [Tooltip("이미 활성중인 다른 어빌리티의 AbilityTags에 CancelAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 캔슬함")]
         public GameplayTagContainer CancelAbilityTags = new GameplayTagContainer();
 
         // 인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.
+        [Tooltip("인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.")]
         public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
 
-        // 어빌리티의 활성과 종료를 알리는 이벤트 발생 여부
+        // 어빌리티의 활성을 알리는 이벤트 발생 여부
+        [Tooltip("어빌리티의 활성을 알리는 이벤트 발생 여부")]
         public bool ShouldNotifyActivation = false;
+        // 어빌리티의 종료를 알리는 이벤트 발생 여부
+        [Tooltip("어빌리티의 종료를 알리는 이벤트 발생 여부")]
         public bool ShouldNotifyEnd = false;
         
         // 인풋이벤트와 결합을 위한 델리게이트
@@ -94,7 +105,7 @@ namespace AbilitySystem.Ability
         public OnInputActionSignature OnAbilityInputPerformed = null;
         public OnInputActionSignature OnAbilityInputCanceled = null;
         
-        
+        // 어빌리티 활성 정보
         protected AbilityActivationInfo ActivationInfo = null;
         
         protected virtual void Awake()

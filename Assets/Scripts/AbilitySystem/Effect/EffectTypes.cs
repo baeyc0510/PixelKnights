@@ -1,4 +1,10 @@
-﻿using System.Collections.Generic;
+﻿/*
+ * Class: EffectTypes
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 18일 목요일
+ * Description: Effect의 Data Types
+ */
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace AbilitySystem.Effect
@@ -18,6 +24,7 @@ namespace AbilitySystem.Effect
     [System.Serializable]
     public struct AttributeBasedMagnitudeInfo
     {
+        // Calculated Magnitude = Coefficient * (Base Attribute value + PreMultiplyAdditive ) + PostMultiplyAdditive
         public EAttributeDef BaseAttribute;
         public float Coefficient;
         public float PreMultiplyAdditive;
@@ -29,8 +36,16 @@ namespace AbilitySystem.Effect
         public EAttributeDef AttributeDef;
         public EModifierOp ModifierOp;
         public EEffectCalcType EffectCalcType;
+        // if EffectcalcType == SetFloatMagnitude
         public float FloatMagnitude;
+        // if EffectcalcType == AttributeBased
         public AttributeBasedMagnitudeInfo AttributeBasedMagnitude;
+        
+        /// <summary>
+        /// Modifier의 적용 값
+        /// </summary>
+        /// <param name="attributeSet">Target Attribute Set</param>
+        /// <returns>Calculated Magnitude</returns>
         public float GetMagnitude(AttributeSet attributeSet)
         {
             if (EffectCalcType == EEffectCalcType.SetFloatMagnitude)
@@ -55,6 +70,7 @@ namespace AbilitySystem.Effect
         Infinite
     }
 
+    // Applied Effect의 실행 정보
     public class EffectExecutionInfo
     {
         private EffectData _effectData;

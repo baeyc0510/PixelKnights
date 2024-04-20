@@ -5,6 +5,7 @@
  * Description: 모든 플레이어블 캐릭터의 Base 클래스
  */
 
+using Interaction;
 using Inventory;
 using UnityEngine;
 using Utils;

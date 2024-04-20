@@ -12,6 +12,7 @@ using Character.Player;
 using Inventory;
 using TMPro;
 using Inputs;
+using Interaction;
 using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;

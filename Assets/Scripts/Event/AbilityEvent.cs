@@ -2,7 +2,7 @@
  * Class: AbilityEvent
  * Author: Yuchan Bae
  * Created: 2024년 4월 19일 금요일
- * Description: (Write DESCRIPTION)
+ * Description: 어빌리티와 관련된 커스텀 이벤트 오브젝트
  */
 
 using AbilitySystem;

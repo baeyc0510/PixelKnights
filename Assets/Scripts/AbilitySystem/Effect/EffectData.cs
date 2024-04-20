@@ -1,8 +1,8 @@
 /*
  * Class: Effect
  * Author: Yuchan Bae
- * Created: 오후 6:37:41
- * Description: (Write DESCRIPTION)
+ * Created: 2024년 4월 18일 목요일
+ * Description: 이펙트 효과를 정의하는 스크립터블 오브젝트
  */
 
 using System.Collections.Generic;
@@ -14,9 +14,13 @@ namespace AbilitySystem.Effect
     [CreateAssetMenu(fileName = "Effect", menuName = "AbilitySystem/Effect", order = 0)]
     public class EffectData : ScriptableObject
     {
+        // 이펙트 적용 타입
         public EEffectDurationPolicy DurationPolicy;
+        // DurationPolicy가 Has Duration일 경우 적용되는 지속시간
         public float Duration;
+        // DurationPolicy가 Has Duration 혹은 Infinite일 때 적용되는 시간 간격
         public float Period;
+        // 이펙트 Modifier목록, Modifier하나에 하나의 어트리뷰트 값을 수정 가능
         public List<EffectModifier> Modifiers = new List<EffectModifier>();
 
         public bool IsPeriodic

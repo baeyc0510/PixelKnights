@@ -5,11 +5,9 @@
  * Description: Input 이벤트 및 키 입력 정보를 관리하는 매니저 클래스 
  */
 
-
 using Inputs;
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Manager_Input
@@ -24,6 +22,10 @@ public class Manager_Input
         new Dictionary<EInputAction, Action<InputAction.CallbackContext>>();
     private EInputAction _currentKey = EInputAction.None;
     
+    /// <summary>
+    /// ActionMap을 활성화
+    /// </summary>
+    /// <param name="mappingContext">활성화를 원하는 Mapping Context</param>
     public void Enable(string mappingContext)
     {
         _inputs = new DefaultInputs();
@@ -52,6 +54,7 @@ public class Manager_Input
         }
     }
 
+    // 입력 발생시
     private void OnActionPerformed(InputAction.CallbackContext context)
     {
         InputAction action = context.action;
@@ -119,6 +122,7 @@ public class Manager_Input
         _currentKey = performedKey;
     }
     
+    // 입력 종료시
     private void OnActionCanceled(InputAction.CallbackContext context)
     {
         InputAction action = context.action;
@@ -247,7 +251,11 @@ public class Manager_Input
         return _currentKey;
     }
     
-    
+    /// <summary>
+    /// InputAction 활성 이벤트에 콜백 함수 바인딩
+    /// </summary>
+    /// <param name="inputAction">Target input action</param>
+    /// <param name="callback">Invoked when input action performed</param>
     public void BindActionPerformed(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
     {
         if (!_performedCallbacks.ContainsKey(inputAction))
@@ -259,7 +267,11 @@ public class Manager_Input
             _performedCallbacks[inputAction] += callback;
         }
     }
-    
+    /// <summary>
+    /// InputAction 종료 이벤트에 콜백 함수 바인딩
+    /// </summary>
+    /// <param name="inputAction">Target input action</param>
+    /// <param name="callback">Invoked when input action canceled</param>
     public void BindActionCanceled(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
     {
         if (!_canceledCallbacks.ContainsKey(inputAction))
@@ -272,6 +284,9 @@ public class Manager_Input
         }
     }
 
+    /// <summary>
+    /// InputAction 활성 이벤트에 바인딩 된 콜백 제거
+    /// </summary>
     public void ReleaseActionPerformed(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
     {
         if (_performedCallbacks.ContainsKey(inputAction))
@@ -284,6 +299,9 @@ public class Manager_Input
             }
         }
     }
+    /// <summary>
+    /// InputAction 종료 이벤트에 바인딩 된 콜백 제거
+    /// </summary>
     public void ReleaseActionCanceled(EInputAction inputAction, Action<InputAction.CallbackContext> callback)
     {
         if (_canceledCallbacks.ContainsKey(inputAction))
@@ -297,6 +315,10 @@ public class Manager_Input
         }
     }
     
+    /// <summary>
+    /// Get current input asset
+    /// </summary>
+    /// <returns>Input asset (DefaultInputs)</returns>
     public DefaultInputs GetInputAsset()
     {
         return _inputs;
