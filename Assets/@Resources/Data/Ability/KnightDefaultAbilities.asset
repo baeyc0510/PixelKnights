@@ -29,3 +29,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: Interaction
     AbilityLevel: 0
+  - _abilityName: KnightSkillCommand
+    AbilityLevel: 0
