@@ -9,16 +9,16 @@ namespace Inputs
 {
     public enum EInputAction
     {
-        None,
-        Move,
-        MoveLeft,
-        MoveRight,
-        Jump,
-        Attack1,
-        Attack2,
-        Inventory,
-        Status,
-        Equipments,
-        Test
+        None = 0,
+        Move = 1,
+        MoveLeft = 2,
+        MoveRight = 3,
+        Jump = 4,
+        Attack1 = 5,
+        Attack2 = 6,
+        Inventory = 7,
+        Status = 8,
+        Equipments = 9,
+        Test = 999,
     }
 }
