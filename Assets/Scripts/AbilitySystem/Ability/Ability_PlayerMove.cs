@@ -5,11 +5,6 @@
  * Description: 플레이어 이동 어빌리티
  */
 
-
-using System;
-using Character;
-using Controller;
-using Inputs;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,9 +15,9 @@ namespace AbilitySystem.Ability
         // 입력 지연 시간
         public float InputDelay = 0.05f;
         // 마지막 입력 시간
-        private float _lastPressedTime = 0.0f;
+        private float _lastPressedTime;
         // 캐릭터가 이동해야 하는 방향
-        private float _moveDirection = 0f;
+        private float _moveDirection;
  
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -38,11 +33,6 @@ namespace AbilitySystem.Ability
             base.OnGrantedAbility(ownerASC, spec, activationInfo);
             OnAbilityInputPerformed += OnMove;
             OnAbilityInputCanceled += OnCancelMove;
-        }
-
-        protected override void OnActivateAbility()
-        {
-            base.OnActivateAbility();
         }
 
         protected override void OnEndAbility()

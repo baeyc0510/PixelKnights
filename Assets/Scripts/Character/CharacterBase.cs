@@ -5,11 +5,11 @@
  * Description: 모든 캐릭터의 Base 클래스
  */
 using System;
-using System.Collections;
 using AbilitySystem;
-using AbilitySystem.Ability;
 using AbilitySystem.Effect;
 using Controller;
+using Event;
+using System.Globalization;
 using UI;
 using UnityEngine;
 using Utils;
@@ -21,7 +21,7 @@ namespace Character
         // Appearance
         public SpriteRenderer CharacterSprite { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
-        protected bool _flipped = false;
+        protected bool _flipped;
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -32,7 +32,7 @@ namespace Character
         public float WalkSpeed = 50.0f;
         public float JumpForce = 5.0f;
         private float _forwardDirection = 1f;
-        public bool IsMoving { get; protected set; } = false;
+        public bool IsMoving { get; protected set; }
 
         /// <summary>
         ///  캐릭터가 바라보고 있는 X축 방향 
@@ -71,7 +71,7 @@ namespace Character
         
         
         // Meta
-        public bool IsGrounded { get; private set; } = false;
+        public bool IsGrounded { get; private set; }
         public bool IsDead { get; private set; } = false;
         
         //Ability System
@@ -127,9 +127,9 @@ namespace Character
         public void GiveDefaultAbilities()
         {
             // 기본 어빌리티셋 등록
-            if (DefaultAbilities != null)
+            if (DefaultAbilities is not null)
             {
-                foreach (var spec in DefaultAbilities.Abilities)
+                foreach (AbilitySpec spec in DefaultAbilities.Abilities)
                 {
                     ASC.GiveAbility(spec);
                 }
@@ -138,7 +138,7 @@ namespace Character
 
         protected void InitAttributes()
         {
-            if (DefaultAttributes != null)
+            if (DefaultAttributes is not null)
             {
                 ASC.ApplyEffect(DefaultAttributes);
             }
@@ -146,7 +146,7 @@ namespace Character
         protected virtual void FixedUpdate()
         {
             IsGrounded = CheckIsGround();
-            CharacterAnimator.SetBool("IsGrounded", IsGrounded);
+            CharacterAnimator.SetBool(_groundedId, IsGrounded);
             IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.01;
         }
 
@@ -157,7 +157,8 @@ namespace Character
         protected bool CheckIsGround()
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
-            Vector2 characterColliderBottomCenter = new Vector2(CharacterCollider.bounds.center.x, CharacterCollider.bounds.min.y);
+            Bounds bounds = CharacterCollider.bounds;
+            Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
             // OverlapCircle을 사용하여 지면 체크
             return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
         }
@@ -165,7 +166,7 @@ namespace Character
         private void Update()
         {
           
-            CharacterAnimator.SetBool("IsMoving",IsMoving);
+            CharacterAnimator.SetBool(_movingId,IsMoving);
         }
         /// <summary>
         /// direction 값에 따른 캐릭터 이동
@@ -184,7 +185,7 @@ namespace Character
             }
             else
             {
-                CharacterAnimator.SetBool("IsMoving",false);
+                CharacterAnimator.SetBool(_movingId,false);
             }
         }
         
@@ -255,8 +256,10 @@ namespace Character
         }
         
         public float KnockbackForce = 1f;
-        public GameObject FloatingTextPrefab = null;
-        
+        public GameObject FloatingTextPrefab;
+        private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
+        private static readonly int _movingId = Animator.StringToHash("IsMoving");
+
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
@@ -274,7 +277,7 @@ namespace Character
 
             float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
             CharacterRigidbody.velocity = Vector2.zero;
-            CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) *KnockbackForce * CharacterRigidbody.mass,ForceMode2D.Impulse);
+            CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
 
             if(CurrentHealth > 0)
             {
@@ -282,7 +285,7 @@ namespace Character
             }
             
             GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-            go.GetComponent<UI_FloatingText>().SetTextAndPlay(incomingDamage.ToString());
+            go.GetComponent<UI_FloatingText>().SetTextAndPlay(incomingDamage.ToString(CultureInfo.InvariantCulture));
         }
 
         /// <summary>
@@ -347,15 +350,15 @@ namespace Character
             }
             
             string eventName = String.Empty;
-            CustomEvent customEvent = null;
 
-            if (animEvent.objectReferenceParameter != null)
+            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+            
+            if (customEvent is not null)
             {
-                customEvent = animEvent.objectReferenceParameter as CustomEvent;
-                eventName = customEvent?.EventName;
+                eventName = customEvent.EventName;
             }
             
-            if (animEvent.stringParameter != null)
+            if (animEvent.stringParameter is not null)
             {
                 eventName = animEvent.stringParameter;
             }

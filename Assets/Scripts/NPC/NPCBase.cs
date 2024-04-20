@@ -6,6 +6,7 @@
 */
 
 using AbilitySystem.Ability;
+using Interaction;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

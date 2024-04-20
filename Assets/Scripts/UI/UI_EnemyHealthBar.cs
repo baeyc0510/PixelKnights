@@ -4,26 +4,29 @@
  * Created: 2024년 3월 30일 일요일
  * Description: 몬스터의 데미지 표시를 위한 UI
  */
+
 using UnityEngine;
 
-
-public class UI_EnemyHealthBar : UIBase
+namespace UI
 {
-    private RectTransform _healthBarTransform;
-    public float CurrentValue = 0f;
-    public float MaxValue = 0f;
-    public float CurrentRatio = 0f;
-    private void Awake()
+    public class UI_EnemyHealthBar : UIBase
     {
-        _healthBarTransform = GetComponent<RectTransform>();
-    }
-    
-    void LateUpdate()
-    {
-        if (MaxValue > 0)
+        private RectTransform _healthBarTransform;
+        public float CurrentValue;
+        public float MaxValue;
+        public float CurrentRatio;
+        private void Awake()
         {
-            CurrentRatio = CurrentValue / MaxValue;
+            _healthBarTransform = GetComponent<RectTransform>();
         }
-        _healthBarTransform.localScale = new Vector3(CurrentRatio, 1, 1);
+    
+        void LateUpdate()
+        {
+            if (MaxValue > 0)
+            {
+                CurrentRatio = CurrentValue / MaxValue;
+            }
+            _healthBarTransform.localScale = new Vector3(CurrentRatio, 1, 1);
+        }
     }
 }

@@ -8,6 +8,7 @@
 using System;
 using AbilitySystem.Ability;
 using UnityEngine;
+using Utils;
 using Utils.GameplayTags;
 
 namespace AbilitySystem
@@ -126,7 +127,7 @@ namespace AbilitySystem
         {
             get
             {
-                if (Ability != null)
+                if (Ability is not null)
                 {
                     return Ability.CoolDownDuration;    
                 }
@@ -142,7 +143,7 @@ namespace AbilitySystem
         {
             get
             {
-                if (ActivationCount > 0 && Ability != null)
+                if (ActivationCount > 0 && Ability is not null)
                 {
                     float remain = Mathf.Max(0.0f, Ability.CoolDownDuration + CoolDownFactor - (Time.time - _lastActivateTime));    
                     return remain;
@@ -152,7 +153,7 @@ namespace AbilitySystem
             }
             set
             {
-                if (Ability != null)
+                if (Ability is not null)
                 {
                     _lastActivateTime = Mathf.Max(_lastActivateTime + CoolTimeRemaining - value, Time.time);
                 }

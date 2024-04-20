@@ -5,10 +5,10 @@
  * Description: CustomEvent ScriptableObject, 발생한 이벤트에 대한 정보를 담는다.
  */
 
-using System;
 using UnityEngine;
+using Utils;
 
-namespace Utils
+namespace Event
 {
     [CreateAssetMenu(fileName = "CustomEvent", menuName = "AbilitySystem/CustomEvent", order = 0)]
     public class CustomEvent : ScriptableObject

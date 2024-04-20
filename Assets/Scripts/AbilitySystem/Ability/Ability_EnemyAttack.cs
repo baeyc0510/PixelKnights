@@ -14,13 +14,17 @@ namespace AbilitySystem.Ability
 {
     public class Ability_EnemyAttack : Ability_Attack
     {
-        private Coroutine _waitTask = null;
+        private Coroutine _waitTask;
         protected override void OnActivateAbility()
         {
-            AIController _controller =  OwnerCharacter.GetController<AIController>();
-           _controller?.FacingToTarget();
+            if (!OwnerCharacter.TryGetComponent(out AIController controller))
+            {
+                return;
+            }
+            
+           controller.FacingToTarget();
 
-           if (_waitTask != null)
+           if (_waitTask is not null)
            {
                StopCoroutine(_waitTask);
                _waitTask = null;
@@ -28,9 +32,9 @@ namespace AbilitySystem.Ability
             PlayAttackAndWaitEvent(AttackAnimName);
             _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
-                if (_controller != null)
+                if (controller is not null)
                 {
-                    _controller.CharacterState = ECharacterState.Idle;    
+                    controller.CharacterState = ECharacterState.Idle;    
                 }
                 EndAbility();
             }));

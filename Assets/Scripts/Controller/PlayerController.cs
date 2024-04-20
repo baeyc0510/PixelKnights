@@ -5,15 +5,14 @@
  * Description: 플레이어 캐릭터의 조작을 담당하는 클래스
  */
 
-using System;
 using AbilitySystem;
-using Character;
 using Character.Player;
 using Inventory;
 using TMPro;
 using Inputs;
 using Interaction;
 using UI;
+using UI.Inventory;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,20 +20,17 @@ namespace Controller
 {
     public class PlayerController : ControllerBase
     {
-        protected PlayerBase PlayerCharacter = null;
-        private DefaultInputs _input = null;
-        public DefaultInputs PlayerInput
-        {
-            get { return _input; }
-        }
-        
+        protected PlayerBase PlayerCharacter;
+        private DefaultInputs _input;
+        public DefaultInputs PlayerInput => _input;
+
         // UI
-        public UIInputConfig UI_InputConfig = null;
+        public UIInputConfig UI_InputConfig;
 
         // Ability
-        protected AbilitySystemComponent CharacterASC = null;
+        protected AbilitySystemComponent CharacterASC;
 
-        public AbilityInputConfig Ability_InputConfig = null;
+        public AbilityInputConfig Ability_InputConfig;
         protected override void Awake()
         {
             base.Awake();
@@ -74,9 +70,9 @@ namespace Controller
         private void BindUIInputs()
         {
             // Bind UI Inputs
-            if (UI_InputConfig != null)
+            if (UI_InputConfig is not null)
             {
-                foreach (var uiInputInfo in UI_InputConfig.UIInputInfos)
+                foreach (UIInputInfo uiInputInfo in UI_InputConfig.UIInputInfos)
                 {
                     Managers.UIManager.AddUI(uiInputInfo.UIPrefab);
                     string uiName = uiInputInfo.UIPrefab.name;
@@ -98,22 +94,22 @@ namespace Controller
 
         private void BindAbilityInputs()
         {
-            if (Ability_InputConfig != null)
+            if (Ability_InputConfig is not null)
             {
-                foreach (var abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
+                foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
                 {
                     EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
                     
                     Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
                     {
-                        if (CharacterASC != null)
+                        if (CharacterASC is not null)
                         {
                             CharacterASC.AbilityInputTagPressed(abilityTag,context);
                         }
                     });
                     Managers.InputManager.BindActionCanceled(abilityInputInfo.InputAction, (context) =>
                     {
-                        if (CharacterASC != null)
+                        if (CharacterASC is not null)
                         {
                             CharacterASC.AbilityInputTagReleased(abilityTag, context);
                         }
@@ -146,14 +142,14 @@ namespace Controller
 
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar != null)
+                if (healthBar is not null)
                 {
                     healthBar.CurrentValue = currentValue;    
                 }
             };
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar != null)
+                if (healthBar is not null)
                 {
                     healthBar.MaxValue = currentValue;
                 }
@@ -165,11 +161,11 @@ namespace Controller
             // 골드 UI 바인딩
             Transform goldTransform = UIRoot.transform.Find("UI_HUD/Gold");
             TMP_Text goldText = goldTransform.GetComponent<TMP_Text>();
-
-            IInventoryInterface inventoryInterface = PlayerCharacter as IInventoryInterface;
+            
+            IInventoryInterface inventoryInterface = PlayerCharacter;
             InventoryComponent inventory = inventoryInterface?.GetInventory();
 
-            if (inventory != null)
+            if (inventory is not null)
             {
                 goldText.SetText("GOLD : "+ inventory.Gold);
                 inventory.OnGoldChanged += (oldValue, newValue) =>

@@ -46,7 +46,8 @@ namespace AbilitySystem.Ability
             base.UpdateAbility();
             Move();
         }
-        protected void Move()
+
+        private void Move()
         {
             float destRange = _controller.DestX - OwnerCharacter.transform.position.x;
             

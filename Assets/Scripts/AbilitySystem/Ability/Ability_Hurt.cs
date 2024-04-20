@@ -12,7 +12,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
-        private Coroutine _waitTask = null; 
+        private Coroutine _waitTask; 
         
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -23,7 +23,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
-            if (OwnerCharacter != null)
+            if (OwnerCharacter is not null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
@@ -36,7 +36,7 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
-            if (_waitTask != null)
+            if (_waitTask is not null)
             {
                 StopCoroutine(_waitTask);
                 _waitTask = null;

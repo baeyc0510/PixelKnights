@@ -5,10 +5,9 @@
  * Description: 기본 점프 어빌리티
  */
 
-using AbilitySystem.Ability;
 using UnityEngine;
 
-namespace AbilitySystem
+namespace AbilitySystem.Ability
 {
     public class Ability_Jump : AbilityBase
     {

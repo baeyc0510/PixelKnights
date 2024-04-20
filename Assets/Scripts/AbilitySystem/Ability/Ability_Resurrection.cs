@@ -6,6 +6,7 @@
  */
 
 using UnityEngine;
+using Utils;
 using Utils.GameplayTags;
 using VFX;
 
@@ -14,8 +15,8 @@ namespace AbilitySystem.Ability
     public class Ability_Resurrection : AbilityBase
     {
         public GameObject ResurrectionVFX;
-        private AttributeSet _characterAttributes = null;
-        private Attribute CharacterHealthAttribute = null;
+        private AttributeSet _characterAttributes;
+        private Attribute CharacterHealthAttribute;
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();

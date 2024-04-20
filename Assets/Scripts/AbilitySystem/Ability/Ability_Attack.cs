@@ -5,7 +5,6 @@
  * Description: 단순한 기본 공격 어빌리티
  */
 
-using System;
 using Character;
 using UnityEngine;
 using Utils;
@@ -20,14 +19,14 @@ namespace AbilitySystem.Ability
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
 
     #if UNITY_EDITOR
-        public bool ShowAttackRange = false;
+        public bool ShowAttackRange;
     #endif
         
-        private Coroutine _waitTask = null;
+        private Coroutine _waitTask;
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-            if (_waitTask != null)
+            if (_waitTask is not null)
             {
                 StopCoroutine(_waitTask);
                 _waitTask = null;

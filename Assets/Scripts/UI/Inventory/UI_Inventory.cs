@@ -5,20 +5,20 @@
  * Description: 인벤토리 UI 클래스
  */
 
-using System;
-using System.Collections.Generic;
 using Inventory;
 using Item;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Utils;
-namespace UI
+
+namespace UI.Inventory
 {
     public class UI_Inventory : UIBase
     {
         public GameObject ItemSlotPrefab;
         public int MaxSlotNumber = 20;
-        private InventoryComponent _inventory = null;
+        private InventoryComponent _inventory;
         private List<UI_ItemSlot> _itemSlots = new List<UI_ItemSlot>();
 
         private void Awake()
@@ -79,7 +79,7 @@ namespace UI
 
         public void BindCallbackToInventoryChanged(InventoryComponent inventoryComponent)
         {
-            inventoryComponent.OnInventoryChanged += (int index) =>
+            inventoryComponent.OnInventoryChanged += (index) =>
             {
                 ItemInstance item = inventoryComponent.GetItemInstanceInSlot(index);
                 
@@ -117,14 +117,14 @@ namespace UI
         // ~Begin UI_EventHandler Interface
         public void OnItemSlotClicked(PointerEventData eventData)
         {
-            UI_ItemSlot selectedSlot = eventData.pointerClick?.GetComponent<UI_ItemSlot>();
-            
-            if(selectedSlot != null)
+            if (!eventData.pointerClick.TryGetComponent(out UI_ItemSlot selectedSlot))
             {
-                if (_inventory != null)
-                {
-                    _inventory.UseItemInSlot(selectedSlot.SlotIndex);
-                }
+                return;
+            }
+            
+            if (_inventory != null)
+            {
+                _inventory.UseItemInSlot(selectedSlot.SlotIndex);
             }
         }
 

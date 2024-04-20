@@ -77,9 +77,9 @@ namespace AbilitySystem.Effect
         public List<EffectModifier> AddModifiers = new List<EffectModifier>();
         public List<EffectModifier> MultiplyModifiers = new List<EffectModifier>();
         public List<EffectModifier> OverrideModifiers = new List<EffectModifier>();
-        public long ExecutionCount = 0;
-        public float FirstExecutionTime = 0.0f;
-        public float LastExecutionTime = 0.0f;
+        public long ExecutionCount;
+        public float FirstExecutionTime;
+        public float LastExecutionTime;
 
         public void UpdateExecutionTime()
         {
@@ -93,6 +93,7 @@ namespace AbilitySystem.Effect
         }
         public EffectExecutionInfo(EffectData data)
         {
+            FirstExecutionTime = 0.0f;
             _effectData = data;
             
             foreach (var modifier in _effectData.Modifiers)

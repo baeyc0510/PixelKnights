@@ -16,7 +16,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Die : AbilityBase
     {
-        private Coroutine _dieTask = null;
+        private Coroutine _dieTask;
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
@@ -25,24 +25,28 @@ namespace AbilitySystem.Ability
 
         protected override void OnCanceledAbility(SceneObject instigator)
         {
-            if (_dieTask != null)
+            if (_dieTask is not null)
             {
                 StopCoroutine(_dieTask);
                 _dieTask = null;
             }
         }
 
-        protected void Die()
+        private void Die()
         {
             OwnerCharacter.PlayAnimation("Die");
             
             if (OwnerCharacter.CompareTag("Enemy"))
             {
-                AIController _controller = OwnerCharacter.GetController<AIController>();
-                // 캐릭터 사망시 플레이어에게 골드 지급
-                if (_controller?.Target != null)
+                if (!OwnerCharacter.TryGetComponent(out AIController controller))
                 {
-                    CharacterBase targetCharacter = _controller.Target.GetComponent<CharacterBase>();
+                    return;
+                }
+                
+                // 캐릭터 사망시 플레이어에게 골드 지급
+                if (controller.Target is not null)
+                {
+                    CharacterBase targetCharacter = controller.Target.GetComponent<CharacterBase>();
                 
                     if (targetCharacter is IInventoryInterface inventoryInterface)
                     {

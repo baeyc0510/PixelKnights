@@ -9,7 +9,6 @@ using System.Collections;
 using AbilitySystem;
 using Character;
 using Interaction;
-using Inventory;
 using UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -18,19 +17,19 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        private CharacterBase _character = null;
-        public CharacterBase ControlledCharacter { get { return _character; } }
+        private CharacterBase _character;
+        public CharacterBase ControlledCharacter => _character;
 
         private float _initX;
         public float DestX;
-        public float MoveDirection = 0f;
+        public float MoveDirection;
         private GameObject _target;
 
         public GameObject Target
         {
             get
             {
-                if (_target != null && _target.GetComponent<CharacterBase>()?.IsDead == true)
+                if (_target is not null && _target.GetComponent<CharacterBase>()?.IsDead == true)
                 {
                     _target = null;
                 }
@@ -40,7 +39,7 @@ namespace Controller.AI
         public float SearchRange = 2f;
         private Coroutine _updateAICoroutine;
         public float TickRate = 0.1f;
-        private bool _canTick = false;
+        private bool _canTick;
 
         public float AttackDelay = 1f;
         public bool CanTick
@@ -51,7 +50,7 @@ namespace Controller.AI
             }
             set
             {
-                if (!_canTick && value == true && _character != null)
+                if (!_canTick && value == true && _character is not null)
                 {
                     _updateAICoroutine = StartCoroutine(CoUpdateAI());
                     _canTick = true;
@@ -85,7 +84,7 @@ namespace Controller.AI
         
         protected AbilitySystemComponent CharacterASC;
         
-        public GameObject GoldUIPrefab = null;
+        public GameObject GoldUIPrefab;
         
         protected override void Awake()
         {
@@ -110,14 +109,14 @@ namespace Controller.AI
 
             _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar != null)
+                if (healthBar is not null)
                 {
                     healthBar.CurrentValue = currentValue;    
                 }
             };
             _character.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
-                if (healthBar != null)
+                if (healthBar is not null)
                 {
                     healthBar.MaxValue = currentValue;
                 }
@@ -146,8 +145,6 @@ namespace Controller.AI
                     case ECharacterState.Die :
                         DoDie();
                         break;
-                    default:
-                        break;
                 }
 
                 if (TickRate > 0)
@@ -160,11 +157,11 @@ namespace Controller.AI
                 }
             }
         }
-        protected Coroutine CachedWaitCoroutine = null;
+        protected Coroutine CachedWaitCoroutine;
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
         public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)
         {
-            if (stopPreviousCoroutine && CachedWaitCoroutine != null)
+            if (stopPreviousCoroutine && CachedWaitCoroutine is not null)
             {
                 StopCoroutine(CachedWaitCoroutine);
             }
@@ -203,7 +200,7 @@ namespace Controller.AI
             }
             
             // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
-            if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
+            if (Target is not null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
             {
                 DestX = Target.transform.position.x;
                 CharacterState = ECharacterState.Walk;
@@ -223,7 +220,6 @@ namespace Controller.AI
 
                 DestX = randPos;
                 CharacterState = ECharacterState.Walk;
-                return;
             }
         }
 
@@ -256,12 +252,12 @@ namespace Controller.AI
         
         public bool IsCloseToAttack()
         {
-            return Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            return Target is not null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
         }
 
         public void FacingToTarget()
         {
-            if (Target != null)
+            if (Target is not null)
             {
                 _character.ForwardDirection = Target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
             }
@@ -269,14 +265,14 @@ namespace Controller.AI
 
         public void ShowDropGoldAnimation()
         {
-            if (GoldUIPrefab != null)
+            if (GoldUIPrefab is not null)
             {
                 if (_character is IEnemyInterface enemyInterface)
                 {
                     int droppedGold = enemyInterface.GetDropGold();
                     GameObject go = GameObject.Instantiate(GoldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
                     UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
-                    floatingText.SetTextAndPlay("+"+droppedGold.ToString().ToString(),"DropGoldAnim");
+                    floatingText.SetTextAndPlay("+"+droppedGold.ToString(),"DropGoldAnim");
                 }
             }
         }

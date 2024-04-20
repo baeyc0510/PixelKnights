@@ -1,4 +1,4 @@
-namespace Utils
+namespace Event
 {
     public enum EEventNames
     {

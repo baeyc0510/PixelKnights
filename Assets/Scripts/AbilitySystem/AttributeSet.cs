@@ -22,29 +22,23 @@ namespace AbilitySystem
     public class Attribute
     {
         public EAttributeDef AttributeDef;
-        public float _baseValue = 0.0f;
+        private float _baseValue = 0.0f;
 
         public float BaseValue
         {
-            get
-            {
-                return _baseValue;
-            }
-            set
-            {
-                _baseValue = value;
-            }
+            get => _baseValue;
+            set => _baseValue = value;
         }
         public float CurrentValue = 0.0f;
-        public float _value = 0.0f;
+        private float _value = 0.0f;
         public float Value
         {
-            get { return _value; }
+            get => _value;
             set
             {
                 float oldValue = _value;
                 float newValue = value;
-                if (PreAttributeChanged != null)
+                if (PreAttributeChanged is not null)
                 {
                     newValue = PreAttributeChanged.Invoke(value);
                 }
@@ -73,7 +67,7 @@ namespace AbilitySystem
     
     public class AttributeSet
     {
-        private Dictionary<EAttributeDef, Attribute> _attributes = new Dictionary<EAttributeDef, Attribute>();
+        private readonly Dictionary<EAttributeDef, Attribute> _attributes = new Dictionary<EAttributeDef, Attribute>();
 
         public AttributeSet()
         {
@@ -93,10 +87,7 @@ namespace AbilitySystem
         }
         public float Health
         {
-            get
-            {
-                return GetAttribute(EAttributeDef.Health).Value;
-            }
+            get => GetAttribute(EAttributeDef.Health).Value;
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.Health);
@@ -107,10 +98,7 @@ namespace AbilitySystem
         }
         public float MaxHealth
         {
-            get
-            {
-                return GetAttribute(EAttributeDef.MaxHealth).Value;
-            }
+            get => GetAttribute(EAttributeDef.MaxHealth).Value;
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.MaxHealth);
@@ -121,10 +109,7 @@ namespace AbilitySystem
         }
         public float AttackPower
         {
-            get
-            {
-                return GetAttribute(EAttributeDef.AttackPower).Value;
-            }
+            get => GetAttribute(EAttributeDef.AttackPower).Value;
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.AttackPower);
@@ -136,10 +121,7 @@ namespace AbilitySystem
 
         public float Armor
         {
-            get
-            {
-                return GetAttribute(EAttributeDef.Armor).Value;
-            }
+            get => GetAttribute(EAttributeDef.Armor).Value;
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.Armor);

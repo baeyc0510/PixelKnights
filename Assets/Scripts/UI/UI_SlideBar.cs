@@ -4,28 +4,32 @@
  * Created: 2024년 4월 1일 월요일
  * Description: 체력바 등의 UI를 위한 SlideBar 클래스
  */
+
 using UnityEngine.UI;
 
-public class UI_SlideBar : UIBase
+namespace UI
 {
-    private Image _image;
-    
-    public float CurrentValue = 0f;
-    public float MaxValue = 0f;
-    public float CurrentRatio = 0f;
-    
-    private void Awake()
+    public class UI_SlideBar : UIBase
     {
-        _image = GetComponent<Image>();
-    }
-
-    private void LateUpdate()
-    {
-        if (MaxValue > 0f)
+        private Image _image;
+    
+        public float CurrentValue = 0f;
+        public float MaxValue = 0f;
+        public float CurrentRatio = 0f;
+    
+        private void Awake()
         {
-            CurrentRatio = CurrentValue / MaxValue;
+            _image = GetComponent<Image>();
         }
+
+        private void LateUpdate()
+        {
+            if (MaxValue > 0f)
+            {
+                CurrentRatio = CurrentValue / MaxValue;
+            }
         
-        _image.fillAmount = CurrentRatio;
+            _image.fillAmount = CurrentRatio;
+        }
     }
 }

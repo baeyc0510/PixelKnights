@@ -5,14 +5,14 @@
  * Description: (Write DESCRIPTION)
  */
 
-using System.Collections.Generic;
 using Inventory;
 using Item;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Utils;
 
-namespace UI
+namespace UI.Inventory
 {
     public class UI_Equipments : UIBase
     {

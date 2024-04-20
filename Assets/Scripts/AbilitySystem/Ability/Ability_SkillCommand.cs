@@ -5,6 +5,7 @@
  * Description: 커맨드 입력을 받아 스킬을 활성시키는 패시프 어빌리티
  */
 
+using Event;
 using Inputs;
 using System;
 using System.Collections.Generic;
@@ -101,9 +102,9 @@ namespace AbilitySystem.Ability
         
         private HashSet<CommandDef> _commandsToCapture = new HashSet<CommandDef>();
         // 판정해야하는 커맨드의 인덱스
-        private int _currentIndex = 0;
+        private int _currentIndex;
         // 커맨드 성공 여부
-        private bool _complete = false;
+        private bool _complete;
         
         public void Init()
         {
@@ -159,7 +160,7 @@ namespace AbilitySystem.Ability
             _complete = false;
         }
     }
-    [System.Serializable]
+    [Serializable]
     public struct CommandActivationConfig
     {
         //커맨드 스킬을 활성화할 때 캔슬시킬 어빌리티의 태그 목록
@@ -174,11 +175,11 @@ namespace AbilitySystem.Ability
         public List<SkillCommand> SkillCommands;
         [Tooltip("입력 버퍼 시간")]
         public float BufferTime = 1.5f;
-        private float _bufferTimer = 0.0f;
+        private float _bufferTimer;
         [Tooltip("커맨드 입력에 성공한 스킬 활성화 설정")]
         public CommandActivationConfig ActivationConfig;
-        private AbilitySpec _waitingAbilitySpec = new AbilitySpec();
-        private float _waitActivationTimer = 0.0f;
+        private AbilitySpec _waitingAbilitySpec;
+        private float _waitActivationTimer;
         private HashSet<CommandDef> _defs = new HashSet<CommandDef>();
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -277,7 +278,7 @@ namespace AbilitySystem.Ability
         {
             bool existCompleted = false;
             
-            foreach (var skillCommand in SkillCommands)
+            foreach (SkillCommand skillCommand in SkillCommands)
             {
                 if (skillCommand.DoesComplete())
                 {
@@ -304,7 +305,7 @@ namespace AbilitySystem.Ability
 
             if (existCompleted)
             {
-                foreach (var skillCommand in SkillCommands)
+                foreach (SkillCommand skillCommand in SkillCommands)
                 {
                     skillCommand.Reset();
                 }
@@ -344,7 +345,7 @@ namespace AbilitySystem.Ability
             base.OnEndAbility();
             
             // 콜백 제거
-            foreach (var def in _defs)
+            foreach (CommandDef def in _defs)
             {
                 if (def.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && def.InputAction != EInputAction.None)
                 {

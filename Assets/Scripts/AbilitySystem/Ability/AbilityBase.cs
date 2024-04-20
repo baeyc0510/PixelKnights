@@ -6,21 +6,20 @@
  */
 
 using System;
-using System.Collections;
 using Character;
-using Unity.VisualScripting;
+using Event;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
-using CustomEvent = Utils.CustomEvent;
+using CustomEvent = Event.CustomEvent;
 
 namespace AbilitySystem.Ability
 {
     public class AbilityBase : SceneObject
     {
         // 어빌리티 인스턴스 Id
-        private static long s_idGenerator = 0;
+        private static long s_idGenerator;
         public long InstanceId { get; private set; }
         
         [Tooltip("어빌리티 이름")]
@@ -67,11 +66,11 @@ namespace AbilitySystem.Ability
             get { return _abilitySpec; }
         }
 
-        private bool _isActived = false;
+        private bool _isActived;
         
         // 쿨타임 설정값
         [Tooltip("쿨타임 설정값")]
-        public float CoolDownDuration = 0.0f;
+        public float CoolDownDuration;
         
         // Activate시 true가 되며, EndAbility에서 false가 된다.
         public bool IsActived
@@ -95,10 +94,10 @@ namespace AbilitySystem.Ability
 
         // 어빌리티의 활성을 알리는 이벤트 발생 여부
         [Tooltip("어빌리티의 활성을 알리는 이벤트 발생 여부")]
-        public bool ShouldNotifyActivation = false;
+        public bool ShouldNotifyActivation;
         // 어빌리티의 종료를 알리는 이벤트 발생 여부
         [Tooltip("어빌리티의 종료를 알리는 이벤트 발생 여부")]
-        public bool ShouldNotifyEnd = false;
+        public bool ShouldNotifyEnd;
         
         // 인풋이벤트와 결합을 위한 델리게이트
         public delegate void OnInputActionSignature(InputAction.CallbackContext obj);
@@ -106,7 +105,7 @@ namespace AbilitySystem.Ability
         public OnInputActionSignature OnAbilityInputCanceled = null;
         
         // 어빌리티 활성 정보
-        protected AbilityActivationInfo ActivationInfo = null;
+        protected AbilityActivationInfo ActivationInfo;
         
         protected virtual void Awake()
         {
@@ -114,7 +113,7 @@ namespace AbilitySystem.Ability
             AbilityTags.Init();
         }
 
-        private bool _isInitialized = false;
+        private bool _isInitialized;
 
         // ASC와 캐릭터 정보를 저장
         public virtual void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
@@ -130,6 +129,7 @@ namespace AbilitySystem.Ability
         /// </summary>
         /// <param name="ownerASC">어빌리티를 소유한 ASC</param>
         /// <param name="spec">부여된 어빌리티 Spec</param>
+        /// <param name="activationInfo">활성 정보</param>
         public virtual void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
             if (!_isInitialized)
@@ -232,7 +232,9 @@ namespace AbilitySystem.Ability
                     return;
                 }
 
-                // 정리 작업
+                // ~정리 작업
+                
+                // ASC에서 Wait이벤트로 등록된 콜백 제거
                 UnregisterWaitEvents();
                 
                 if (ShouldGrantAbilityTags)
@@ -252,7 +254,7 @@ namespace AbilitySystem.Ability
                     OwnerASC.NotifyEvent(activationEvent);
                 }
                 
-                OwnerASC.RemoveActivedAbilityGameObject(this);
+                OwnerASC.RemoveActiveAbilityGameObject(this);
                 
                 if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || !OwnerASC.HasAbility(Spec))
                 {
@@ -325,7 +327,7 @@ namespace AbilitySystem.Ability
             EndAbility();
         }
 
-        private Action _unregisterOps = null;
+        private Action _unregisterOps;
         
         /// <summary>
         /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행
@@ -334,20 +336,20 @@ namespace AbilitySystem.Ability
         /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
         {
-            if (OwnerASC != null)
+            if (OwnerASC is not null)
             {
                 _unregisterOps += OwnerASC.RegisterWaitEvent(eventName, callback);
             }
         }
 
         /// <summary>
-        /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행
+        /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행, 어빌리티 종료시 등록된 콜백은 자동으로 제거된다.
         /// </summary>
         /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
         /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(EEventNames eventName, Action<CustomEvent> callback)
         {
-            if (OwnerASC != null)
+            if (OwnerASC is not null)
             {
                 _unregisterOps += OwnerASC.RegisterWaitEvent(eventName, callback);
             }
@@ -356,7 +358,7 @@ namespace AbilitySystem.Ability
         // 이벤트에 대해 등록한 콜백을 제거
         protected void UnregisterWaitEvents()
         {
-            if (_unregisterOps != null)
+            if (_unregisterOps is not null)
             {
                 _unregisterOps.Invoke();
                 _unregisterOps = null;
@@ -369,7 +371,7 @@ namespace AbilitySystem.Ability
         /// <param name="animationName"></param>
         protected Coroutine EndAbilityOnAnimationEnded(string animationName)
         {
-            if (OwnerCharacter != null)
+            if (OwnerCharacter is not null)
             {
                 return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
             }
