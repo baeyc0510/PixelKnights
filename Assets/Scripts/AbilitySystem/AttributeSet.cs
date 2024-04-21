@@ -84,6 +84,11 @@ namespace AbilitySystem
 
                 return 0.0f;
             };
+            GetAttribute(EAttributeDef.MaxHealth).PreAttributeChanged += value =>
+            {
+                Health = Mathf.Clamp(Health, 0.0f, value);
+                return value;
+            };
         }
         public float Health
         {

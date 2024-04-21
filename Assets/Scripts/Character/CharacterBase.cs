@@ -163,9 +163,8 @@ namespace Character
             return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
         }
 
-        private void Update()
+        protected virtual void Update()
         {
-          
             CharacterAnimator.SetBool(_movingId,IsMoving);
         }
         /// <summary>

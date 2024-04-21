@@ -666,6 +666,9 @@ namespace AbilitySystem
                         attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         break;
                 }
+                Debug.Log("Instant Base" + attribute.BaseValue);
+                Debug.Log("Instant Current" + attribute.CurrentValue);
+                Debug.Log("Instant Value" + attribute.Value);
             }
         }
         // HasDuration과 Infinite타입 이펙트를 적용시킴

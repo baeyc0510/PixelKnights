@@ -16,13 +16,14 @@ MonoBehaviour:
   _itemType: 5
   _itemName: TestItem
   _itemSprite: {fileID: 56445137, guid: f4b04873c235844419b3797d3041a28d, type: 3}
-  _descriptionText: "\uCD5C\uB300 \uCCB4\uB825\uC758 50%\uB9CC\uD07C \uCCB4\uB825
-    \uAC10\uC18C, \uCE90\uB9AD\uD130 \uC0AC\uB9DD\uC2DC 50%\uC758 \uCCB4\uB825\uC73C\uB85C
-    \uBD80\uD65C (\uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 300\uCD08)"
+  _descriptionText: "\uCD5C\uB300 \uCCB4\uB825 50% \uC99D\uAC00, \uCE90\uB9AD\uD130
+    \uC0AC\uB9DD\uC2DC 50%\uC758 \uCCB4\uB825\uC73C\uB85C \uBD80\uD65C (\uC7AC\uC0AC\uC6A9
+    \uB300\uAE30\uC2DC\uAC04 300\uCD08)"
   _sellCost: 0
   _maxStackSize: 1
   _itemEffects:
   - {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
+  - {fileID: 11400000, guid: 4e37bd84759d2d54387329934bcf02f6, type: 2}
   _abilitiesToGrant:
   - AbilityGrantPolicy: 0
     AbilityToGrant:

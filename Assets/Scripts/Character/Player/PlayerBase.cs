@@ -26,5 +26,10 @@ namespace Character.Player
         {
             return _inventory;
         }
+
+        protected override void Update()
+        {
+            base.Update();
+        }
     }
 }
