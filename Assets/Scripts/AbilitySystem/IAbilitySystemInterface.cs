@@ -10,12 +10,12 @@ namespace AbilitySystem
 {
     public interface IAbilitySystemInterface
     {
-        public abstract AbilitySystemComponent GetAbilitySystemComponent();
+        public AbilitySystemComponent GetAbilitySystemComponent();
         /// <summary>
         /// ASC의 Init함수를 호출하여 초기화해야 한다.
         /// </summary>
         /// <param name="ownerCharacter">Owner character of ASC</param>
-        public abstract void InitAbilitySystemComponent(CharacterBase ownerCharacter);
-        public abstract AttributeSet GetAttributeSet();
+        public void InitAbilitySystemComponent(CharacterBase ownerCharacter);
+        public AttributeSet GetAttributeSet();
     }
 }

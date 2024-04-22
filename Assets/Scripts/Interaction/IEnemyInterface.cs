@@ -12,6 +12,6 @@ namespace Interaction
         /// Enemy사망시 드랍되는 골드의 양을 반환
         /// </summary>
         /// <returns>골드의 양</returns>
-        public abstract int GetDropGold();
+        public int GetDropGold();
     }
 }

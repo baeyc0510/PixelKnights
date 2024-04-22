@@ -10,6 +10,7 @@ using Inputs;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
 
@@ -181,6 +182,9 @@ namespace AbilitySystem.Ability
         private AbilitySpec _waitingAbilitySpec;
         private float _waitActivationTimer;
         private HashSet<CommandDef> _defs = new HashSet<CommandDef>();
+
+        private Dictionary<CommandDef, Action<InputAction.CallbackContext>> _handles =
+            new Dictionary<CommandDef, Action<InputAction.CallbackContext>>();
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -202,17 +206,15 @@ namespace AbilitySystem.Ability
             {
                 if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.BindActionPerformed(commandDef.InputAction, (context) =>
-                    {
-                        InvokeCommand(commandDef);
-                    });
+                    Action<InputAction.CallbackContext> action = (context) => { InvokeCommand(commandDef); };
+                    _handles.Add(commandDef, action);
+                    Managers.InputManager.BindActionPerformed(commandDef.InputAction, action);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.BindActionCanceled(commandDef.InputAction, (context) =>
-                    {
-                        InvokeCommand(commandDef);
-                    });
+                    Action<InputAction.CallbackContext> action = (context) => { InvokeCommand(commandDef); };
+                    _handles.Add(commandDef, action);
+                    Managers.InputManager.BindActionCanceled(commandDef.InputAction, action);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityActivate)
                 {
@@ -345,21 +347,16 @@ namespace AbilitySystem.Ability
             base.OnEndAbility();
             
             // 콜백 제거
-            foreach (CommandDef def in _defs)
+            foreach ((CommandDef commandDef,Action<InputAction.CallbackContext> callback)in _handles)
             {
-                if (def.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && def.InputAction != EInputAction.None)
+                if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.ReleaseActionPerformed(def.InputAction, (context) =>
-                    {
-                        InvokeCommand(def);
-                    });
+                    Managers.InputManager.ReleaseActionPerformed(commandDef.InputAction, callback);
+
                 }
-                else if (def.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && def.InputAction != EInputAction.None)
+                else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.ReleaseActionCanceled(def.InputAction, (context) =>
-                    {
-                        InvokeCommand(def);
-                    });
+                    Managers.InputManager.ReleaseActionCanceled(commandDef.InputAction, callback);
                 }
             }
         }
