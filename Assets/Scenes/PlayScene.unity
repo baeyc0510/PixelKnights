@@ -1371,7 +1371,7 @@ Transform:
   m_GameObject: {fileID: 1157010094}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.61, y: -0.8, z: 0.023361683}
+  m_LocalPosition: {x: -9.67, y: -0.8, z: 0.023361683}
   m_LocalScale: {x: 1.5, y: 1.54, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2079,7 +2079,7 @@ Transform:
   m_GameObject: {fileID: 1470400788}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.27, y: 0.67, z: 0.023361683}
+  m_LocalPosition: {x: -7.44, y: 0.67, z: 0.023361683}
   m_LocalScale: {x: 1.5, y: 1.54, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2246,7 +2246,7 @@ Transform:
   m_GameObject: {fileID: 1532196562}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.23, y: 1.14, z: 0.023361683}
+  m_LocalPosition: {x: -5.4, y: 1.14, z: 0.023361683}
   m_LocalScale: {x: 1.5, y: 1.54, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3006,7 +3006,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: -0.03349436}
+  m_Offset: {x: 0.0031928718, y: -0.014433749}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3017,7 +3017,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.95, y: 0.26301134}
+  m_Size: {x: 0.8908643, y: 0.2248901}
   m_EdgeRadius: 0
 --- !u!212 &2122846913
 SpriteRenderer:
@@ -3376,12 +3376,20 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5561757070749885981, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
+      propertyPath: m_Size.x
+      value: 0.49493313
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561757070749885981, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
       propertyPath: m_Size.y
-      value: 0.9210529
+      value: 0.895774
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561757070749885981, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.03866124
       objectReference: {fileID: 0}
     - target: {fileID: 5561757070749885981, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
       propertyPath: m_Offset.y
-      value: 0.014210969
+      value: 0.0015715361
       objectReference: {fileID: 0}
     - target: {fileID: 7777893280179043390, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
       propertyPath: AttackPower
