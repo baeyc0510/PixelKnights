@@ -7,14 +7,13 @@
 
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Inputs
 {
     [System.Serializable]
     public struct AbilityInputInfo
     {
-        public string ActionName;
+        public EInputAction InputAction;
         public EGameplayTag AbilityTag;
     }
     [CreateAssetMenu(fileName = "AbilityInputConfig", menuName = "Inputs/Ability", order = 0)]

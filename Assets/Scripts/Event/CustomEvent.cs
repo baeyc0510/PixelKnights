@@ -6,8 +6,9 @@
  */
 
 using UnityEngine;
+using Utils;
 
-namespace Utils
+namespace Event
 {
     [CreateAssetMenu(fileName = "CustomEvent", menuName = "AbilitySystem/CustomEvent", order = 0)]
     public class CustomEvent : ScriptableObject
@@ -17,7 +18,21 @@ namespace Utils
         public float FloatValue;
         public int IntValue;
         public UnityEngine.Object OptionalObject;
+        
+        protected virtual void OnEnable()
+        {
+            
+        }
 
+        public virtual void SetEventName(string eventName)
+        {
+            EventName = eventName;
+        }
+        public virtual void SetEventName(EEventNames eventName)
+        {
+            EventName = eventName.ToString();
+        }
+        
         /// <summary>
         /// 이벤트 처리 로직 구현부
         /// </summary>

@@ -9,7 +9,6 @@ using System.Collections;
 using AbilitySystem;
 using Character;
 using Interaction;
-using Inventory;
 using UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -18,12 +17,12 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        private CharacterBase _character = null;
-        public CharacterBase ControlledCharacter { get { return _character; } }
+        private CharacterBase _character;
+        public CharacterBase ControlledCharacter => _character;
 
         private float _initX;
         public float DestX;
-        public float MoveDirection = 0f;
+        public float MoveDirection;
         private GameObject _target;
 
         public GameObject Target
@@ -40,7 +39,7 @@ namespace Controller.AI
         public float SearchRange = 2f;
         private Coroutine _updateAICoroutine;
         public float TickRate = 0.1f;
-        private bool _canTick = false;
+        private bool _canTick;
 
         public float AttackDelay = 1f;
         public bool CanTick
@@ -85,7 +84,7 @@ namespace Controller.AI
         
         protected AbilitySystemComponent CharacterASC;
         
-        public GameObject GoldUIPrefab = null;
+        public GameObject GoldUIPrefab;
         
         protected override void Awake()
         {
@@ -146,8 +145,6 @@ namespace Controller.AI
                     case ECharacterState.Die :
                         DoDie();
                         break;
-                    default:
-                        break;
                 }
 
                 if (TickRate > 0)
@@ -160,7 +157,7 @@ namespace Controller.AI
                 }
             }
         }
-        protected Coroutine CachedWaitCoroutine = null;
+        protected Coroutine CachedWaitCoroutine;
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
         public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)
         {
@@ -223,7 +220,6 @@ namespace Controller.AI
 
                 DestX = randPos;
                 CharacterState = ECharacterState.Walk;
-                return;
             }
         }
 
@@ -276,7 +272,7 @@ namespace Controller.AI
                     int droppedGold = enemyInterface.GetDropGold();
                     GameObject go = GameObject.Instantiate(GoldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
                     UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
-                    floatingText.SetTextAndPlay("+"+droppedGold.ToString().ToString(),"DropGoldAnim");
+                    floatingText.SetTextAndPlay("+"+droppedGold.ToString(),"DropGoldAnim");
                 }
             }
         }

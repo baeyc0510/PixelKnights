@@ -5,7 +5,6 @@
  * Description: 캐릭터가 소유하는 인벤토리 컴포넌트
  */
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Character;
@@ -16,16 +15,16 @@ namespace Inventory
 {
     public class InventoryComponent : MonoBehaviour
     {
-        private CharacterBase _ownerCharacter = null;
+        private CharacterBase _ownerCharacter;
         public int MaxSlotNumber = 20;
-        private long _gold = 0;
+        private long _gold;
 
         public delegate void OnGoldChangedSignature(float oldValue, float newValue);
         public OnGoldChangedSignature OnGoldChanged = null;
 
         public long Gold
         {
-            get { return _gold; }
+            get => _gold;
             set
             {
                 if (value != _gold)
@@ -112,7 +111,8 @@ namespace Inventory
                 SetSlotEmpty(itemInstance.SlotIndex);
                 
                 // 장착하려는 아이템과 기존 장착된 아이템 바꿔치기
-                if (_itemList.TryGetValue(slotIndex,out var prevItem))
+                
+                if (_itemList.ContainsKey(slotIndex))
                 {
                     UnEquipItem(slotIndex,itemInstance.SlotIndex);
                 }

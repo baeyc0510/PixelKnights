@@ -1,8 +1,6 @@
-﻿using System;
+﻿
 using AbilitySystem;
-using AbilitySystem.Ability;
 using TMPro;
-using UnityEngine;
 using UnityEngine.UI;
 
 namespace UI

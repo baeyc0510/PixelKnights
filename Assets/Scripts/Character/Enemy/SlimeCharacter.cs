@@ -6,11 +6,9 @@
  */
 
 using AbilitySystem;
-using UI;
-using UnityEngine;
 using Utils.GameplayTags;
 
-namespace Character
+namespace Character.Enemy
 {
     public class SlimeCharacter : EnemyBase
     { 

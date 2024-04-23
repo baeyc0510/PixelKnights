@@ -5,14 +5,13 @@
  * Description: 아이템 슬롯 UI 클래스
  */
 
-using System;
 using Item;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Utils;
 
-namespace UI
+namespace UI.Inventory
 {
     public class UI_ItemSlot : UIBase
     {

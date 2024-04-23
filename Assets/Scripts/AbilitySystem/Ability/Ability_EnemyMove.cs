@@ -16,9 +16,9 @@ namespace AbilitySystem.Ability
         private AIController _controller;
         private float _moveDirection = 0;
 
-        protected override void Awake()
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-            base.Awake();
+            base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
         }
 
@@ -46,7 +46,8 @@ namespace AbilitySystem.Ability
             base.UpdateAbility();
             Move();
         }
-        protected void Move()
+
+        private void Move()
         {
             float destRange = _controller.DestX - OwnerCharacter.transform.position.x;
             

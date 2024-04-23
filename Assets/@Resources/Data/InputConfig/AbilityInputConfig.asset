@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: AbilityInputConfig
   m_EditorClassIdentifier: 
   AbilityInputInfos:
-  - ActionName: Jump
+  - InputAction: 4
     AbilityTag: 9
-  - ActionName: Attack1
+  - InputAction: 5
     AbilityTag: 5
-  - ActionName: Attack2
+  - InputAction: 6
     AbilityTag: 4
-  - ActionName: Test
+  - InputAction: 0
     AbilityTag: 16
   - ActionName: Interaction
     AbilityTag: 19

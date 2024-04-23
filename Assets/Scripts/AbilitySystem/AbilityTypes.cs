@@ -2,13 +2,13 @@
  * Class: AbilityTypes
  * Author: Yuchan Bae
  * Created: 2024년 4월 4일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: Ability Data Types
  */
 
 using System;
-using System.Collections.Generic;
 using AbilitySystem.Ability;
 using UnityEngine;
+using Utils;
 using Utils.GameplayTags;
 
 namespace AbilitySystem
@@ -60,7 +60,11 @@ namespace AbilitySystem
             _abilityName = abilityName;
             AbilityLevel = level;
         }
-        
+
+        public bool IsValid()
+        {
+            return (!string.IsNullOrEmpty(_abilityName));
+        }
         public override int GetHashCode()
         {
             return HashCode.Combine(AbilityName);
@@ -75,7 +79,12 @@ namespace AbilitySystem
             return false;
         }
     }
-
+    public enum EAbilityNotifyType
+    {
+        OnActivate,
+        OnEnd,
+        OnCanceled
+    }
     public class AbilityActivationInfo
     {
         public AbilitySystemComponent Owner { get; private set; }
@@ -188,4 +197,5 @@ namespace AbilitySystem
             return true;
         }
     }
+
 }

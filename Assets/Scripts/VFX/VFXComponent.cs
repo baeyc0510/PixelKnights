@@ -18,7 +18,7 @@ namespace VFX
             VFXRenderer = gameObject.GetComponent<SpriteRenderer>();
             VFXAnimator = gameObject.GetComponent<Animator>();
 
-            if (VFXRenderer == null || VFXAnimator == null)
+            if (VFXRenderer is null || VFXAnimator is null)
             {
                 GameplayLibrary.Destroy(gameObject);
             }

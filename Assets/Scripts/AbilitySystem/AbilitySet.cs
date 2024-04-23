@@ -1,7 +1,7 @@
 /*
  * Class: AbilitySet
  * Author: Yuchan Bae
- * Created: 오후 12:06:28
+ * Created: 2024년 4월 4일 목요일
  * Description: 캐릭터에 부여할 어빌리티 목록
  */
 

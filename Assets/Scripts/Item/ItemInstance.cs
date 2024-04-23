@@ -8,6 +8,7 @@
 using System.Collections.Generic;
 using AbilitySystem;
 using AbilitySystem.Effect;
+using Interaction;
 using Inventory;
 using UnityEngine;
 
@@ -19,35 +20,20 @@ namespace Item
         public ItemData Data { get { return _data; } }
         public ItemSaveData SaveData = new ItemSaveData();
         public SceneObject Owner;
-        
+        protected List<EffectHandle> ItemEffectHandles = new List<EffectHandle>();
         public int ItemId
         {
-            get
-            {
-                return SaveData.ItemId;
-            }
-            private set
-            {
-                SaveData.ItemId = value;
-            }
+            get => SaveData.ItemId;
+            private set => SaveData.ItemId = value;
         }
         public int ItemLevel
         {
-            get
-            {
-                return SaveData.ItemLevel;
-            }
-            set
-            {
-                SaveData.ItemLevel = value;
-            }
+            get => SaveData.ItemLevel;
+            set => SaveData.ItemLevel = value;
         }
         public int StackCount
         {
-            get
-            {
-                return SaveData.StackCount;
-            }
+            get => SaveData.StackCount;
             set
             {
                 if (value <= 0 && Owner != null)
@@ -62,14 +48,8 @@ namespace Item
         }
         public int SlotIndex
         {
-            get
-            {
-                return SaveData.SlotIndex;
-            }
-            set
-            {
-                SaveData.SlotIndex = value;
-            }
+            get => SaveData.SlotIndex;
+            set => SaveData.SlotIndex = value;
         }
         
         public void Init(ItemData itemData)
@@ -88,26 +68,30 @@ namespace Item
             UseItem_Implement();
         }
 
-        protected EffectHandle ItemEffectHandle = new EffectHandle();
         
         protected virtual void UseItem_Implement()
         {
-            if (Owner is IAbilitySystemInterface ASI)
+            if (Owner is not IAbilitySystemInterface ASI)
             {
-                AbilitySystemComponent ASC = ASI.GetAbilitySystemComponent();
-                if (Data.ItemEffect != null)
+                return;
+            }
+
+            AbilitySystemComponent ASC = ASI.GetAbilitySystemComponent();
+            if (Data.ItemEffects.Count > 0)
+            {
+                foreach (var effectData in Data.ItemEffects)
                 {
-                    EffectHandle handle = ASC.ApplyEffect(Data.ItemEffect);
-                    if (Data.ItemEffect.DurationPolicy != EEffectDurationPolicy.Instant)
+                    EffectHandle handle = ASC.ApplyEffect(effectData);
+                    if (effectData.DurationPolicy != EEffectDurationPolicy.Instant)
                     {
-                        ItemEffectHandle = handle;
+                        ItemEffectHandles.Add(handle);
                     }
                 }
+            }
 
-                foreach (var abilityGrantInfo in Data.AbilitiesToGrant)
-                {
-                    ASC.GiveAbility(abilityGrantInfo.AbilityToGrant,abilityGrantInfo.AbilityGrantPolicy);
-                }
+            foreach (var abilityGrantInfo in Data.AbilitiesToGrant)
+            {
+                ASC.GiveAbility(abilityGrantInfo.AbilityToGrant,abilityGrantInfo.AbilityGrantPolicy);
             }
         }
     }

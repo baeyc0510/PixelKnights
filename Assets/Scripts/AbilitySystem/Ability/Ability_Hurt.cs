@@ -12,13 +12,14 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
+        private Coroutine _waitTask; 
+        
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-            base.OnGrantedAbility(ownerASC, spec, activationInfo);
+            base.Init(ownerASC, spec);
+            
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
         }
-
-        private Coroutine _waitTask = null; 
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
@@ -35,7 +36,7 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
-            if (_waitTask != null)
+            if (_waitTask is not null)
             {
                 StopCoroutine(_waitTask);
                 _waitTask = null;

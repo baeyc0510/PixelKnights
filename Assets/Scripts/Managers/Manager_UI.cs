@@ -5,6 +5,7 @@
  * Description: UI 매니저 클래스
  */
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 public class Manager_UI
 {

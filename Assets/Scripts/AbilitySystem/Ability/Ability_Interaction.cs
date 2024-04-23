@@ -6,9 +6,11 @@
 */
 
 using AbilitySystem.Ability;
+using Interaction;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 
 namespace AbilitySystem.Ability
 {
@@ -21,7 +23,8 @@ namespace AbilitySystem.Ability
 
             base.OnActivateAbility();
 
-            var interactonObject = Physics2D.OverlapBox(OwnerASC.transform.position, OwnerASC.transform.localScale, 0, GameplayLibrary.InteractionLayer);
+            Transform characterTransform = OwnerCharacter.transform;
+            Collider2D interactonObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
 
             if(interactonObject != null)
             {

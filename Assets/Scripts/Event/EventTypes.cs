@@ -1,0 +1,9 @@
+namespace Event
+{
+    public enum EEventNames
+    {
+        None,
+        AnimNotify,
+        AbilityNotify
+    }
+}

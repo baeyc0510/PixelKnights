@@ -5,12 +5,9 @@
  * Description: 모든 적대 캐릭터의 Base 클래스
  */
 
-using System.Collections.Generic;
-using AbilitySystem;
 using Interaction;
-using UnityEngine;
 
-namespace Character
+namespace Character.Enemy
 {
     public class EnemyBase : CharacterBase, IEnemyInterface
     {

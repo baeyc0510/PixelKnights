@@ -13,9 +13,14 @@ namespace Item
     {
         public virtual void UnEquipItem()
         {
-            if (Owner is IAbilitySystemInterface ASI)
+            if (Owner is not IAbilitySystemInterface ASI)
             {
-                ASI.GetAbilitySystemComponent().RemoveEffect(ItemEffectHandle);
+                return;
+            }
+
+            foreach (var effectHandle in ItemEffectHandles)
+            {
+                ASI.GetAbilitySystemComponent().RemoveEffect(effectHandle);
             }
         }
 

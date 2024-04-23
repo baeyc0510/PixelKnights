@@ -2,10 +2,9 @@
  * Class: Ability_Attack
  * Author: Yuchan Bae
  * Created: 2024년 4월 4일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: 단순한 기본 공격 어빌리티
  */
 
-using System;
 using Character;
 using UnityEngine;
 using Utils;
@@ -20,10 +19,10 @@ namespace AbilitySystem.Ability
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
 
     #if UNITY_EDITOR
-        public bool ShowAttackRange = false;
+        public bool ShowAttackRange;
     #endif
         
-        private Coroutine _waitTask = null;
+        private Coroutine _waitTask;
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);

@@ -5,15 +5,11 @@
  * Description: (Write DESCRIPTION)
  */
 
-using System;
-using System.Collections.Generic;
-using Inventory;
 using Item;
-using UnityEngine.UI;
 using TMPro;
-using Utils;
+using UnityEngine.UI;
 
-namespace UI
+namespace UI.Inventory
 {
     public class UI_ItemDescription : UIBase
     {
