@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-public class ButtonElement : UIElement
+public class ButtonElement : ImageElement
 {
 
     /// <summary>
