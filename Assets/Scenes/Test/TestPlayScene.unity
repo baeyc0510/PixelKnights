@@ -2287,7 +2287,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48ca89505b54f742ab8035bcb693b23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _questName: Test
+  _giveQuestContainer:
+  - Test
+  - Test2
   _talkData: {fileID: 11400000, guid: d763353a93cb0c8418f128e86369a27f, type: 2}
   _questNotify: {fileID: 876444232}
 --- !u!1 &2052086924
@@ -2621,6 +2623,10 @@ PrefabInstance:
     - target: {fileID: 1008090630385683749, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4597205189799796323, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
+      propertyPath: m_FillAmount
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8799588035496523071, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_Name

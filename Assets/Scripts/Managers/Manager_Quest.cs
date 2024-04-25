@@ -54,7 +54,7 @@ public class Manager_Quest : IDisposable
     public void Load() 
     {
 
-        var saveData = Managers.FileManager.FileLoad<QuestSaveData>(_qusetSavePath, _questSaveFileName);
+        var saveData = Managers.FileManager.FileLoadToJson<QuestSaveData>(_qusetSavePath, _questSaveFileName);
 
         _clearQuests.Clear();
         _receiveQuests.Clear();
@@ -280,7 +280,7 @@ public class Manager_Quest : IDisposable
 
         }
 
-        Managers.FileManager.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
+        Managers.FileManager?.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
         _clearQuests.Clear();
         _receiveQuests.Clear();
 

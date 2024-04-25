@@ -112,17 +112,6 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""aedd9653-821c-40a7-aa16-580602ee87ab"",
-                    ""path"": ""<Keyboard>/c"",
-                    ""interactions"": ""Press"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Jump"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""1763939b-feaf-44b6-9667-c400c79581b9"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": ""Press"",
