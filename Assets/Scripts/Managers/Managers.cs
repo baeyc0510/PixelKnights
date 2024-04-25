@@ -32,6 +32,7 @@ public class Managers : MonoBehaviour
     private Manager_Input _inputManager = new Manager_Input();
     private Manager_Sound _soundManager = new Manager_Sound();
     private Manager_Save _saveManager = new Manager_Save();
+    private Manager_Data _dataManager = new Manager_Data();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
     
@@ -55,6 +56,10 @@ public class Managers : MonoBehaviour
         get { return Instance?._fileManager; }
     }
 
+    public static Manager_Data DataManager
+    {
+        get { return Instance?._dataManager; }
+    }
     public static Manager_Quest QuestManager
     {
         get { return Instance?._questManager; }
