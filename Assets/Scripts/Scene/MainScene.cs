@@ -20,8 +20,9 @@ namespace Scene
                         _loaded = true;
 
                         Managers.QuestManager.Load();
+                        Managers.SoundManager.Init();
 
-                        SceneManager.LoadScene("PlayScene");
+                        SceneManager.LoadScene("TestScene");
                     }
                 });
             }
