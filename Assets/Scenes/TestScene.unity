@@ -539,6 +539,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 923549397}
   - {fileID: 1835405596}
   - {fileID: 1823407215}
   m_Father: {fileID: 1566188908}
@@ -762,7 +763,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.x
@@ -770,7 +771,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_SizeDelta.x
@@ -810,11 +811,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 471.65
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -73
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -833,41 +834,9 @@ PrefabInstance:
       value: UI_SoundSetting_Bar
       objectReference: {fileID: 0}
     - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 778333684}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetMainVolume
-      objectReference: {fileID: 0}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SettingUI_Controller, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 7836522552306622500, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_text
-      value: Main
-      objectReference: {fileID: 0}
-    - target: {fileID: 7836522552306622500, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -912,7 +881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.x
@@ -920,7 +889,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_SizeDelta.x
@@ -960,11 +929,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 471.65
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -388.62
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1021,13 +990,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4369141551721649414, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 551761967}
   m_SourcePrefab: {fileID: 100100000, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
 --- !u!224 &551761965 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
   m_PrefabInstance: {fileID: 551761964}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &551761966 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4369141551721649414, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+  m_PrefabInstance: {fileID: 551761964}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &551761967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551761966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5687c2561dcbec64f9b9951cce806014, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _loadType: 1
+  _slider: {fileID: 551761968}
+--- !u!114 &551761968 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+  m_PrefabInstance: {fileID: 551761964}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &575861647
 GameObject:
   m_ObjectHideFlags: 0
@@ -1479,6 +1481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _keyBindingPrefab: {fileID: 1731286380749523194, guid: 6d0140735efc78f478a6c0da1d657172, type: 3}
   _keyBindingParent: {fileID: 1634504050}
+  _sliderParent: {fileID: 1518558685}
   _nonBinding:
   - Move
 --- !u!1 &893545022
@@ -1607,6 +1610,109 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 893545022}
   m_CullTransparentMesh: 1
+--- !u!1 &923549396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 923549397}
+  - component: {fileID: 923549399}
+  - component: {fileID: 923549398}
+  - component: {fileID: 923549400}
+  m_Layer: 5
+  m_Name: ResetBtn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &923549397
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923549396}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 110407840}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -300, y: -330}
+  m_SizeDelta: {x: 180, y: 75}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &923549398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923549396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 1877614940, guid: 5dfdf75e11ef67644a3be09e9aad5f05, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &923549399
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923549396}
+  m_CullTransparentMesh: 1
+--- !u!114 &923549400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923549396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f7a34d764abdb40aaef0681e96ff1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _clickEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 778333684}
+        m_TargetAssemblyTypeName: SettingUI_Controller, Assembly-CSharp
+        m_MethodName: ResetData
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &1020882631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1641,7 +1747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1649,7 +1755,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1689,11 +1795,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 471.65
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -230.81
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1750,13 +1856,46 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4369141551721649414, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1020882634}
   m_SourcePrefab: {fileID: 100100000, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
 --- !u!224 &1020882632 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3331499206812504481, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
   m_PrefabInstance: {fileID: 1020882631}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1020882633 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4369141551721649414, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+  m_PrefabInstance: {fileID: 1020882631}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1020882634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020882633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5687c2561dcbec64f9b9951cce806014, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _loadType: 2
+  _slider: {fileID: 1020882635}
+--- !u!114 &1020882635 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7502411367271928579, guid: 6df83aaabf2cec946b56ca90a533d137, type: 3}
+  m_PrefabInstance: {fileID: 1020882631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1043707208
 GameObject:
   m_ObjectHideFlags: 0
@@ -2795,6 +2934,7 @@ GameObject:
   - component: {fileID: 1518558682}
   - component: {fileID: 1518558684}
   - component: {fileID: 1518558683}
+  - component: {fileID: 1518558685}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -2864,6 +3004,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1518558685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518558681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a89b8bac969eb4428bcd2b7e4b03a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1529800542
 GameObject:
   m_ObjectHideFlags: 0
@@ -3454,6 +3606,7 @@ GameObject:
   - component: {fileID: 1823407215}
   - component: {fileID: 1823407217}
   - component: {fileID: 1823407216}
+  - component: {fileID: 1823407218}
   m_Layer: 5
   m_Name: CancelBtn
   m_TagString: Untagged
@@ -3477,7 +3630,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 220, y: -330}
+  m_AnchoredPosition: {x: 300, y: -330}
   m_SizeDelta: {x: 180, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1823407216
@@ -3518,6 +3671,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1823407214}
   m_CullTransparentMesh: 1
+--- !u!114 &1823407218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1823407214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f7a34d764abdb40aaef0681e96ff1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _clickEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 778333684}
+        m_TargetAssemblyTypeName: SettingUI_Controller, Assembly-CSharp
+        m_MethodName: Cancel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1835405595
 GameObject:
   m_ObjectHideFlags: 0
@@ -3529,6 +3709,7 @@ GameObject:
   - component: {fileID: 1835405596}
   - component: {fileID: 1835405598}
   - component: {fileID: 1835405597}
+  - component: {fileID: 1835405599}
   m_Layer: 5
   m_Name: SaveBtn
   m_TagString: Untagged
@@ -3552,7 +3733,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -220, y: -330}
+  m_AnchoredPosition: {x: 0, y: -330}
   m_SizeDelta: {x: 180, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1835405597
@@ -3593,6 +3774,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1835405595}
   m_CullTransparentMesh: 1
+--- !u!114 &1835405599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835405595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f7a34d764abdb40aaef0681e96ff1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _clickEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 778333684}
+        m_TargetAssemblyTypeName: SettingUI_Controller, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1842451058
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,6 +31,7 @@ public class Managers : MonoBehaviour
     private Manager_Quest _questManager = new Manager_Quest();
     private Manager_Input _inputManager = new Manager_Input();
     private Manager_Sound _soundManager = new Manager_Sound();
+    private Manager_Save _saveManager = new Manager_Save();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
     
@@ -68,6 +69,11 @@ public class Managers : MonoBehaviour
     {
         get { return Instance?._soundManager;}
     }
+
+    public static Manager_Save SaveManager
+    {
+        get { return Instance?._saveManager; }
+    }
     public static void Init()
     {
 
@@ -93,6 +99,7 @@ public class Managers : MonoBehaviour
     {
         
         _questManager.Dispose();
+        _saveManager.Dispose();
         InputManager.Clear();
 
         Destroyed = true;

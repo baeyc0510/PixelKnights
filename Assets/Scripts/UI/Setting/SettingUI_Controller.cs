@@ -9,13 +9,19 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SettingUI_Controller : UIElement
 {
 
     [SerializeField] private SettingUI_KeyBinding _keyBindingPrefab;
     [SerializeField] private UIElement _keyBindingParent;
+    [SerializeField] private UIElement _sliderParent;
     [SerializeField] private List<string> _nonBinding;
+
+    private List<SettingUI_VolumeSlider> _sliders;
+    private DefaultInputs action;
+    private bool _fullScreen;
 
     public bool IsBinding { get; set; }
 
@@ -28,10 +34,26 @@ public class SettingUI_Controller : UIElement
 
     }
 
+    private void Start()
+    {
+        
+        _sliders = _sliderParent.QueryElement<SettingUI_VolumeSlider>();
+
+    }
+
     private void SettingInput()
     {
 
-        DefaultInputs action = new();
+        action = new();
+
+        var json = Managers.SaveManager.LoadInputData();
+
+        if(json != string.Empty)
+        {
+
+            action.LoadBindingOverridesFromJson(json);
+
+        }
 
         foreach (var item in action.DefaultContext.Get())
         {
@@ -56,9 +78,61 @@ public class SettingUI_Controller : UIElement
         int height = Screen.height;
 
         Screen.SetResolution(width, height, value);
+        _fullScreen = value;
 
     }
 
+    public void ResetData()
+    {
+
+        Managers.SaveManager.ResetData();
+        
+        _keyBindingParent.Clear();
+        SettingInput();
+
+        foreach (var item in _sliders)
+        {
+
+            item.LoadVolume();
+
+        }
+
+    }
+
+    public void Save()
+    {
+
+        var data = Managers.SaveManager.Data;
+
+        data.MainVolume = Managers.SoundManager.GetMainVolume();
+        data.BGMVolume = Managers.SoundManager.GetBGMVolume();
+        data.SFXVolume = Managers.SoundManager.GetSFXVolume();
+
+        Managers.SaveManager.SaveData();
+        Managers.SaveManager.SaveInputData(action.SaveBindingOverridesAsJson());
+
+    }
+
+    public void Cancel()
+    {
+
+        var data = Managers.SaveManager.Data;
+
+        SetMainVolume(data.MainVolume);
+        SetBGMVolume(data.BGMVolume);
+        SetSFXVolume(data.SFXVolume);
+
+        _keyBindingParent.Clear();
+        SettingInput();
+
+        foreach (var item in _sliders)
+        {
+
+            item.LoadVolume();
+
+        }
+
+    }
 
     public void SetSFXVolume(float value)
     {

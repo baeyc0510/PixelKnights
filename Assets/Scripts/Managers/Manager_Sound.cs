@@ -4,6 +4,7 @@
 * Created: 2024년 4월 24일 수요일
 * Description: 음향 관리 매니저
 */
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -69,6 +70,12 @@ public class Manager_Sound : MonoBehaviour
         _sfxMixer = _mainMixer.FindMatchingGroups("SFX")[0];
         _bgmMixer = _mainMixer.FindMatchingGroups("BGM")[0];
 
+        var data = Managers.SaveManager.Data;
+
+        SetMainVolume(data.MainVolume);
+        SetBGMVolume(data.BGMVolume);
+        SetSFXVolume(data.SFXVolume);
+
     }
 
     /// <summary>
@@ -123,7 +130,7 @@ public class Manager_Sound : MonoBehaviour
         if(_mainMixer.GetFloat("Volume_SFX", out var value))
         {
 
-            return value;
+            return Mathf.InverseLerp(MIN_VOLUME, MAX_VOLUME, value);
 
         }
 
@@ -152,7 +159,7 @@ public class Manager_Sound : MonoBehaviour
         if (_mainMixer.GetFloat("Volume_BGM", out var value))
         {
 
-            return value;
+            return Mathf.InverseLerp(MIN_VOLUME, MAX_VOLUME, value);
 
         }
 
@@ -181,7 +188,7 @@ public class Manager_Sound : MonoBehaviour
         if (_mainMixer.GetFloat("Volume_Main", out var value))
         {
 
-            return value;
+            return Mathf.InverseLerp(MIN_VOLUME, MAX_VOLUME, value);
 
         }
 
@@ -201,6 +208,18 @@ public class Manager_Sound : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// 볼륨을 재설정
+    /// </summary>
+    public void ResetVolume()
+    {
+
+        SetBGMVolume(1);
+        SetMainVolume(1);
+        SetSFXVolume(1);
+
+    }
+
     private IEnumerator SFXDestroyCo(GameObject obj, float time)
     {
 
@@ -209,5 +228,7 @@ public class Manager_Sound : MonoBehaviour
         Destroy(obj);
 
     }
+
+
 
 }

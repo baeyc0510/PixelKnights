@@ -1,5 +1,5 @@
 /*
-* Class: EnableComponent
+* Class: EnableSpriteChangerComponent
 * Author: 최대원
 * Created: 2024년 4월 24일 수요일
 * Description: 활성화 상태 에 따라 스프라이트를 변환하는 스크립트
