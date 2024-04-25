@@ -24,6 +24,7 @@ public class NPC_Quest : NPCBase
     [SerializeField] private GameObject _questNotify;
 
     private string _currentQuestName;
+    private bool _giveAble = true;
 
     private void Awake()
     {
@@ -31,10 +32,20 @@ public class NPC_Quest : NPCBase
         Managers.QuestManager.OnClearQuestChanged += SetUpNotify;
         Managers.QuestManager.OnReceiveQuestChanged += SetUpNotify;
 
+        SetUpNotify();
+
     }
 
     public override void Interaction(Ability_Interaction interactionAbility)
     {
+
+        if (_currentQuestName == string.Empty || !_giveAble)
+        {
+
+            interactionAbility.EndAbility();
+            return;
+
+        }
 
         StartCoroutine(Talking(interactionAbility));
 
@@ -67,12 +78,22 @@ public class NPC_Quest : NPCBase
         foreach(var item in  _giveQuestContainer)
         {
 
-            bool v = q.CheckReceive(item);
+            bool v = !q.CheckClearOrRecv(item);
+
+            if (q.CheckReceive(item))
+            {
+
+                _currentQuestName = item;
+                _giveAble = false;
+                break;
+
+            } 
 
             if (v)
             {
 
                 _currentQuestName = item;
+                _giveAble = true;
                 break;
 
             }

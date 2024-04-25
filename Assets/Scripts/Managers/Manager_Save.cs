@@ -33,7 +33,7 @@ public class Manager_Save : IDisposable
     public void SaveData()
     {
 
-        Managers.FileManager.SaveToJson(_savePath, _fileName, Data);
+        Managers.FileManager?.SaveToJson(_savePath, _fileName, Data);
 
     }
 
