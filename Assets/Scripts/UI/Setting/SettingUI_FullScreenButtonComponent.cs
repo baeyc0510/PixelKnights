@@ -1,3 +1,9 @@
+/*
+* Class: SettingUI_FullScreenButtonComponent
+* Author: 최대원
+* Created: 2024년 4월 25일 수요일
+* Description: 설정 창 전체화면 버튼 컴포넌트
+*/
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
