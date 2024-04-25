@@ -280,7 +280,7 @@ public class Manager_Quest : IDisposable
 
         }
 
-        Managers.FileManager.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
+        Managers.FileManager?.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
         _clearQuests.Clear();
         _receiveQuests.Clear();
 

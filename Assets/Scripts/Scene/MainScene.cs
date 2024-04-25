@@ -23,7 +23,7 @@ namespace Scene
                         Managers.SaveManager.LoadData();
                         Managers.SoundManager.Init();
 
-                        SceneManager.LoadScene("TestScene");
+                        SceneManager.LoadScene("IntroScene");
                     }
                 });
             }
