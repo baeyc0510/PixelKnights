@@ -10,6 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class SettingUI_Controller : UIElement
 {
@@ -135,6 +136,13 @@ public class SettingUI_Controller : UIElement
             item.LoadVolume();
 
         }
+
+    }
+
+    public void GoToIntro()
+    {
+
+        SceneManager.LoadScene("IntroScene");
 
     }
 
