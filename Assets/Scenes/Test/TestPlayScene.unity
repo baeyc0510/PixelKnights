@@ -2287,7 +2287,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48ca89505b54f742ab8035bcb693b23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _questName: Test
+  _giveQuestContainer:
+  - Test
+  - Test2
   _talkData: {fileID: 11400000, guid: d763353a93cb0c8418f128e86369a27f, type: 2}
   _questNotify: {fileID: 876444232}
 --- !u!1 &2052086924
