@@ -17,11 +17,11 @@ public class SettingUI_Controller : UIElement
     [SerializeField] private SettingUI_KeyBinding _keyBindingPrefab;
     [SerializeField] private UIElement _keyBindingParent;
     [SerializeField] private UIElement _sliderParent;
+    [SerializeField] private EnableComponent _fullScreenBtn;
     [SerializeField] private List<string> _nonBinding;
 
     private List<SettingUI_VolumeSlider> _sliders;
     private DefaultInputs action;
-    private bool _fullScreen;
 
     public bool IsBinding { get; set; }
 
@@ -78,7 +78,6 @@ public class SettingUI_Controller : UIElement
         int height = Screen.height;
 
         Screen.SetResolution(width, height, value);
-        _fullScreen = value;
 
     }
 
@@ -89,6 +88,9 @@ public class SettingUI_Controller : UIElement
         
         _keyBindingParent.Clear();
         SettingInput();
+
+        _fullScreenBtn.Enable = true;
+        SetScreen(true);
 
         foreach (var item in _sliders)
         {
@@ -107,6 +109,7 @@ public class SettingUI_Controller : UIElement
         data.MainVolume = Managers.SoundManager.GetMainVolume();
         data.BGMVolume = Managers.SoundManager.GetBGMVolume();
         data.SFXVolume = Managers.SoundManager.GetSFXVolume();
+        data.FullScreen = _fullScreenBtn.Enable;
 
         Managers.SaveManager.SaveData();
         Managers.SaveManager.SaveInputData(action.SaveBindingOverridesAsJson());
@@ -121,6 +124,7 @@ public class SettingUI_Controller : UIElement
         SetMainVolume(data.MainVolume);
         SetBGMVolume(data.BGMVolume);
         SetSFXVolume(data.SFXVolume);
+        _fullScreenBtn.Enable = data.FullScreen;
 
         _keyBindingParent.Clear();
         SettingInput();
