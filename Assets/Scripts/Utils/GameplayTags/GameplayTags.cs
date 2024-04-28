@@ -31,6 +31,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Active_Hurt = new GameplayTag();
         public static GameplayTag Ability_Active_Hurt => _Ability_Active_Hurt;
 
+        private static GameplayTag _Ability_Active_PickUpItem = new GameplayTag();
+        public static GameplayTag Ability_Active_PickUpItem => _Ability_Active_PickUpItem;
+
         private static GameplayTag _Ability_Die = new GameplayTag();
         public static GameplayTag Ability_Die => _Ability_Die;
 
@@ -74,6 +77,7 @@ namespace Utils.GameplayTags
             Ability_Active_Attack_Strong.Init(EGameplayTag.Ability_Active_Attack_Strong,Ability_Active_Attack);
             Ability_Active_Attack_Weak.Init(EGameplayTag.Ability_Active_Attack_Weak,Ability_Active_Attack);
             Ability_Active_Hurt.Init(EGameplayTag.Ability_Active_Hurt,Ability_Active);
+            Ability_Active_PickUpItem.Init(EGameplayTag.Ability_Active_PickUpItem,Ability_Active);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
             Ability_Interaction.Init(EGameplayTag.Ability_Interaction,Ability);
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
@@ -92,6 +96,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Strong, Ability_Active_Attack_Strong);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Weak, Ability_Active_Attack_Weak);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Hurt, Ability_Active_Hurt);
+            _enumToTagMap.Add(EGameplayTag.Ability_Active_PickUpItem, Ability_Active_PickUpItem);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
             _enumToTagMap.Add(EGameplayTag.Ability_Interaction, Ability_Interaction);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
@@ -116,6 +121,7 @@ public enum EGameplayTag
     Ability_Active_Attack_Strong = 4,
     Ability_Active_Attack_Weak = 5,
     Ability_Active_Hurt = 6,
+    Ability_Active_PickUpItem = 20,
     Ability_Die = 7,
     Ability_Interaction = 19,
     Ability_Movement = 8,

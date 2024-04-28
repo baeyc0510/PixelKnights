@@ -157,23 +157,10 @@ namespace Controller
             
             healthBar.CurrentValue = PlayerCharacter.CurrentHealth;
             healthBar.MaxValue = PlayerCharacter.MaxHealth;
-
-            // 골드 UI 바인딩
-            Transform goldTransform = UIRoot.transform.Find("UI_HUD/Gold");
-            TMP_Text goldText = goldTransform.GetComponent<TMP_Text>();
+            
             
             IInventoryInterface inventoryInterface = PlayerCharacter;
             InventoryComponent inventory = inventoryInterface?.GetInventory();
-
-            if (inventory != null)
-            {
-                goldText.SetText("GOLD : "+ inventory.Gold);
-                inventory.OnGoldChanged += (oldValue, newValue) =>
-                {
-                    goldText.SetText("GOLD : " + newValue);
-                };
-            }
-            
             {
                 if(Managers.UIManager.GetUI("UI_Inventory") is {} go)
                 {
@@ -183,7 +170,6 @@ namespace Controller
                     }
                 }
             }
-                
             {
                 if (Managers.UIManager.GetUI("UI_Equipments") is { } go)
                 {

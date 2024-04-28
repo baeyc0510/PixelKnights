@@ -46,6 +46,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""PickUpItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""be9d9386-e556-4b58-9854-dbec51da1aac"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Attack1"",
                     ""type"": ""Button"",
                     ""id"": ""92687b7f-9350-4281-a2bd-892db29b596c"",
@@ -114,6 +123,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""1763939b-feaf-44b6-9667-c400c79581b9"",
                     ""path"": ""<Keyboard>/space"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Jump"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""00692fab-e521-47c2-9555-c949d91b2cb9"",
+                    ""path"": ""<Keyboard>/c"",
                     ""interactions"": ""Press"",
                     ""processors"": """",
                     ""groups"": """",
@@ -230,6 +250,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Interaction"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c8c8bdfa-a8c6-477e-b18c-780bebedeccb"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PickUpItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -240,6 +271,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext = asset.FindActionMap("DefaultContext", throwIfNotFound: true);
         m_DefaultContext_Move = m_DefaultContext.FindAction("Move", throwIfNotFound: true);
         m_DefaultContext_Jump = m_DefaultContext.FindAction("Jump", throwIfNotFound: true);
+        m_DefaultContext_PickUpItem = m_DefaultContext.FindAction("PickUpItem", throwIfNotFound: true);
         m_DefaultContext_Attack1 = m_DefaultContext.FindAction("Attack1", throwIfNotFound: true);
         m_DefaultContext_Attack2 = m_DefaultContext.FindAction("Attack2", throwIfNotFound: true);
         m_DefaultContext_Test = m_DefaultContext.FindAction("Test", throwIfNotFound: true);
@@ -310,6 +342,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private List<IDefaultContextActions> m_DefaultContextActionsCallbackInterfaces = new List<IDefaultContextActions>();
     private readonly InputAction m_DefaultContext_Move;
     private readonly InputAction m_DefaultContext_Jump;
+    private readonly InputAction m_DefaultContext_PickUpItem;
     private readonly InputAction m_DefaultContext_Attack1;
     private readonly InputAction m_DefaultContext_Attack2;
     private readonly InputAction m_DefaultContext_Test;
@@ -323,6 +356,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public DefaultContextActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_DefaultContext_Move;
         public InputAction @Jump => m_Wrapper.m_DefaultContext_Jump;
+        public InputAction @PickUpItem => m_Wrapper.m_DefaultContext_PickUpItem;
         public InputAction @Attack1 => m_Wrapper.m_DefaultContext_Attack1;
         public InputAction @Attack2 => m_Wrapper.m_DefaultContext_Attack2;
         public InputAction @Test => m_Wrapper.m_DefaultContext_Test;
@@ -345,6 +379,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
+            @PickUpItem.started += instance.OnPickUpItem;
+            @PickUpItem.performed += instance.OnPickUpItem;
+            @PickUpItem.canceled += instance.OnPickUpItem;
             @Attack1.started += instance.OnAttack1;
             @Attack1.performed += instance.OnAttack1;
             @Attack1.canceled += instance.OnAttack1;
@@ -376,6 +413,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
+            @PickUpItem.started -= instance.OnPickUpItem;
+            @PickUpItem.performed -= instance.OnPickUpItem;
+            @PickUpItem.canceled -= instance.OnPickUpItem;
             @Attack1.started -= instance.OnAttack1;
             @Attack1.performed -= instance.OnAttack1;
             @Attack1.canceled -= instance.OnAttack1;
@@ -418,6 +458,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     {
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
+        void OnPickUpItem(InputAction.CallbackContext context);
         void OnAttack1(InputAction.CallbackContext context);
         void OnAttack2(InputAction.CallbackContext context);
         void OnTest(InputAction.CallbackContext context);

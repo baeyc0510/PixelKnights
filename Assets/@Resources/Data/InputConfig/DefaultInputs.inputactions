@@ -24,6 +24,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "PickUpItem",
+                    "type": "Button",
+                    "id": "be9d9386-e556-4b58-9854-dbec51da1aac",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Attack1",
                     "type": "Button",
                     "id": "92687b7f-9350-4281-a2bd-892db29b596c",
@@ -92,6 +101,17 @@
                     "name": "",
                     "id": "1763939b-feaf-44b6-9667-c400c79581b9",
                     "path": "<Keyboard>/space",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "00692fab-e521-47c2-9555-c949d91b2cb9",
+                    "path": "<Keyboard>/c",
                     "interactions": "Press",
                     "processors": "",
                     "groups": "",
@@ -206,6 +226,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interaction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c8c8bdfa-a8c6-477e-b18c-780bebedeccb",
+                    "path": "<Keyboard>/z",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PickUpItem",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

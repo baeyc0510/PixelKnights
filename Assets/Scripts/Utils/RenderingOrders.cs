@@ -14,6 +14,7 @@
     {
         None = 0,
         EnemyCharacter = 100,
+        Item = 150,
         PlayerCharacter = 200
     }
 

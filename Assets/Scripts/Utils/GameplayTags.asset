@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97ac4750940a40b08109d2dd04befae6, type: 3}
   m_Name: GameplayTags
   m_EditorClassIdentifier: 
-  LastTagIndex: 19
+  LastTagIndex: 20
   Tags:
   - Ability.Active.Attack.Strong
   - Ability.Active.Attack.Weak
   - Ability.Active.Hurt
+  - Ability.Active.PickUpItem
   - Ability.Die
   - Ability.Interaction
   - Ability.Movement.Jump

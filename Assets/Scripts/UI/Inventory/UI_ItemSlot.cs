@@ -25,8 +25,8 @@ namespace UI.Inventory
         {
             _rectTransform = gameObject.AddOrGetComponent<RectTransform>();
             _itemImage = GetChildComponent<Image>("Image_ItemIcon");
-            BindEvent(gameObject,OnItemSlotPointerEnter,EUIEventType.PointerEnter);
-            BindEvent(gameObject,OnItemSlotPointerExit,EUIEventType.PointerExit);
+            UI_EventHandler.BindEvent(gameObject,OnItemSlotPointerEnter,EUIEventType.PointerEnter);
+            UI_EventHandler.BindEvent(gameObject,OnItemSlotPointerExit,EUIEventType.PointerExit);
         }
 
         public ItemInstance SlotItem
@@ -51,10 +51,22 @@ namespace UI.Inventory
                 }
             }
         }
-        
+
+        public Image ItemImage
+        {
+            get
+            {
+                if (_itemInstance != null)
+                {
+                    return _itemImage;
+                }
+
+                return null;
+            }
+        }
 
 
-        public void OnItemSlotPointerEnter(PointerEventData eventData)
+        private void OnItemSlotPointerEnter(PointerEventData eventData)
         {
             if (SlotItem != null && _itemDescription == null && ItemDescriptionPrefab != null)
             {
@@ -71,7 +83,7 @@ namespace UI.Inventory
                 rect.localScale = _rectTransform.localScale;
             }
         }
-        public void OnItemSlotPointerExit(PointerEventData eventData)
+        private void OnItemSlotPointerExit(PointerEventData eventData)
         {
             if (_itemDescription != null)
             {

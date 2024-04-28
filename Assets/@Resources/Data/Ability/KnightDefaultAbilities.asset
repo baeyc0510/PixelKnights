@@ -31,3 +31,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: KnightSkillCommand
     AbilityLevel: 0
+  - _abilityName: PickUpItem
+    AbilityLevel: 0

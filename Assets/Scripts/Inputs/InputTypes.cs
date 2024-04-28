@@ -19,6 +19,7 @@ namespace Inputs
         Inventory = 7,
         Status = 8,
         Equipments = 9,
+        PickUpItem = 10,
         Test = 999,
     }
 }

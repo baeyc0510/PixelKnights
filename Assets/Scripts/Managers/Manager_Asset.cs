@@ -85,9 +85,4 @@ public class Manager_Asset
 
         _handles.Clear();
     }
-
-    public ItemData GetItemData(int itemId)
-    {
-        return null;
-    }
 }

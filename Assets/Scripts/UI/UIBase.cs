@@ -54,38 +54,6 @@ namespace UI
             return null;
         }
 
-        public static void BindEvent(GameObject go, Action<PointerEventData> action = null,
-            EUIEventType eventType = EUIEventType.Click)
-        {
-            UI_EventHandler eventHandler = go.AddOrGetComponent<UI_EventHandler>();
         
-            switch (eventType)
-            {
-                case EUIEventType.Click:
-                    eventHandler.OnClickHandler -= action;
-                    eventHandler.OnClickHandler += action;
-                    break;
-                case EUIEventType.PointerDown:
-                    eventHandler.OnPointerDownHandler -= action;
-                    eventHandler.OnPointerDownHandler += action;
-                    break;
-                case EUIEventType.PointerUp:
-                    eventHandler.OnPointerUpHandler -= action;
-                    eventHandler.OnPointerUpHandler += action;
-                    break;
-                case EUIEventType.Drag:
-                    eventHandler.OnDragHandler -= action;
-                    eventHandler.OnDragHandler += action;
-                    break;
-                case EUIEventType.PointerEnter :
-                    eventHandler.OnPointerEnterHandler -= action;
-                    eventHandler.OnPointerEnterHandler += action;
-                    break;
-                case EUIEventType.PointerExit :
-                    eventHandler.OnPointerExitHandler -= action;
-                    eventHandler.OnPointerExitHandler += action;
-                    break;
-            }
-        }
     }
 }

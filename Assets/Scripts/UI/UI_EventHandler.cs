@@ -2,11 +2,13 @@
  * Class: UI_EventHandler
  * Author: Yuchan Bae
  * Created: 2024년 4월 17일 수요일
- * Description: (Write DESCRIPTION)
+ * Description: 마우스 UI 이벤트 핸들러
  */
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Utils;
+
 namespace UI
 {
     public class UI_EventHandler : MonoBehaviour, IPointerClickHandler, IPointerDownHandler, IPointerUpHandler, IDragHandler, IPointerEnterHandler, IPointerExitHandler
@@ -46,6 +48,40 @@ namespace UI
         public void OnPointerExit(PointerEventData eventData)
         {
             OnPointerExitHandler?.Invoke(eventData);
+        }
+        
+        public static void BindEvent(GameObject go, Action<PointerEventData> action = null,
+            EUIEventType eventType = EUIEventType.Click)
+        {
+            UI_EventHandler eventHandler = go.AddOrGetComponent<UI_EventHandler>();
+        
+            switch (eventType)
+            {
+                case EUIEventType.Click:
+                    eventHandler.OnClickHandler -= action;
+                    eventHandler.OnClickHandler += action;
+                    break;
+                case EUIEventType.PointerDown:
+                    eventHandler.OnPointerDownHandler -= action;
+                    eventHandler.OnPointerDownHandler += action;
+                    break;
+                case EUIEventType.PointerUp:
+                    eventHandler.OnPointerUpHandler -= action;
+                    eventHandler.OnPointerUpHandler += action;
+                    break;
+                case EUIEventType.Drag:
+                    eventHandler.OnDragHandler -= action;
+                    eventHandler.OnDragHandler += action;
+                    break;
+                case EUIEventType.PointerEnter :
+                    eventHandler.OnPointerEnterHandler -= action;
+                    eventHandler.OnPointerEnterHandler += action;
+                    break;
+                case EUIEventType.PointerExit :
+                    eventHandler.OnPointerExitHandler -= action;
+                    eventHandler.OnPointerExitHandler += action;
+                    break;
+            }
         }
     }
 }

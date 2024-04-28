@@ -351,12 +351,11 @@ namespace AbilitySystem.Ability
             {
                 if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.ReleaseActionPerformed(commandDef.InputAction, callback);
-
+                    Managers.InputManager?.ReleaseActionPerformed(commandDef.InputAction, callback);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager.ReleaseActionCanceled(commandDef.InputAction, callback);
+                    Managers.InputManager?.ReleaseActionCanceled(commandDef.InputAction, callback);
                 }
             }
         }
