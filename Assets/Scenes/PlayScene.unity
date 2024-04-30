@@ -728,8 +728,9 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 1.7256088, y: 1.1418304}
       - {x: -19.932745, y: 1.3018324}
-      - {x: -20.042242, y: -3.7874632}
-      - {x: 1.6987921, y: -3.8347406}
+      - {x: -19.981369, y: -4.2338653}
+      - {x: -9.170233, y: -4.216837}
+      - {x: 1.7190834, y: -4.22027}
       - {x: 1.7188158, y: -0.2103495}
       - {x: 1.7311249, y: 0.40357107}
   m_UseDelaunayMesh: 0
@@ -1281,7 +1282,7 @@ Transform:
   m_GameObject: {fileID: 932661101}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.83, y: -1.0770762, z: 0.07138827}
+  m_LocalPosition: {x: 14.51, y: -1.0770762, z: 0.07138827}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1333,8 +1334,9 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 1.7256088, y: 1.1418304}
       - {x: -19.932745, y: 1.3018324}
-      - {x: -20.042242, y: -3.7874632}
-      - {x: 1.6987921, y: -3.8347406}
+      - {x: -20.010798, y: -4.196281}
+      - {x: -8.631296, y: -4.1549234}
+      - {x: 1.761685, y: -4.180663}
       - {x: 1.7188158, y: -0.2103495}
       - {x: 1.7311249, y: 0.40357107}
   m_UseDelaunayMesh: 0
@@ -2605,7 +2607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8562128845341786637, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8562128845341786637, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
       propertyPath: m_TagString
