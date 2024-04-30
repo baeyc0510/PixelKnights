@@ -73,11 +73,37 @@ namespace Utils
         /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
         public static SceneItemObject SpawnItem(int itemId,Vector3 position)
         {
-            ItemData itemData = Managers.AssetManager.GetItemData(itemId);
+            ItemData itemData = Managers.DataManager.GetItemData(itemId);
         
             if (itemData != null)
             {
-                return Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
+                SceneItemObject itemObject = Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
+                itemObject.Init(itemData);
+                return itemObject;
+            }
+
+            return null;
+        }
+        /// <summary>
+        /// SceneItemObject를 지정된 위치에 Spawn
+        /// </summary>
+        /// <param name="itemId">해당 아이템 Id</param>
+        /// <param name="position">Spawn 위치</param>
+        /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
+        public static SceneItemObject SpawnItem(ItemInstance itemInstance,Vector3 position)
+        {
+            if (itemInstance == null)
+            {
+                return null;
+            }
+
+            ItemData itemData = itemInstance.Data;
+        
+            if (itemData != null)
+            {
+                SceneItemObject itemObject = Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
+                itemObject.Init(itemInstance);
+                return itemObject;
             }
 
             return null;

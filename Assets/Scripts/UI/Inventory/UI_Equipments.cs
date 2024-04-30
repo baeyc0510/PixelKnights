@@ -61,10 +61,10 @@ namespace UI.Inventory
                 }
                 
                 // Bind Events
-                BindEvent(go,OnItemSlotClicked,EUIEventType.Click);
-                BindEvent(go,OnItemSlotPointerUp, EUIEventType.PointerUp);
-                BindEvent(go,OnItemSlotPointerDown, EUIEventType.PointerDown);
-                BindEvent(go,OnItemSlotDrag, EUIEventType.Drag);
+                UI_EventHandler.BindEvent(go,OnItemSlotClicked,EUIEventType.Click);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerUp, EUIEventType.PointerUp);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerDown, EUIEventType.PointerDown);
+                UI_EventHandler.BindEvent(go,OnItemSlotDrag, EUIEventType.Drag);
                 
                 // Init Slot Instance
                 UI_ItemSlot itemSlot = go.AddOrGetComponent<UI_ItemSlot>();

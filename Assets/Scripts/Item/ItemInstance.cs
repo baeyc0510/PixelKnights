@@ -19,8 +19,26 @@ namespace Item
         private ItemData _data;
         public ItemData Data { get { return _data; } }
         public ItemSaveData SaveData = new ItemSaveData();
-        public SceneObject Owner;
+        private SceneObject _owner;
+        
         protected List<EffectHandle> ItemEffectHandles = new List<EffectHandle>();
+
+        public SceneObject Owner
+        {
+            get => _owner;
+            set
+            {
+                if (_owner != null && _owner != value)
+                {
+                    if (Owner is IInventoryInterface inventoryInterface)
+                    {
+                        inventoryInterface.GetInventory().SetSlotEmpty(SlotIndex);
+                    }
+                }
+
+                _owner = value;
+            }
+        }
         public int ItemId
         {
             get => SaveData.ItemId;

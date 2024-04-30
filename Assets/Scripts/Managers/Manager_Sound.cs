@@ -24,7 +24,7 @@ public class Manager_Sound : MonoBehaviour
     public const float MAX_VOLUME = 0;
     public const float MIN_VOLUME = -80;
 
-    private Dictionary<string, GameObject> _bgmContainer = new();
+    private Dictionary<string, GameObject> _bgmContainer = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
     private AudioMixer _mainMixer;

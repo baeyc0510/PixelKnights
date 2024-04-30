@@ -20,7 +20,7 @@ namespace Inventory
         private long _gold;
 
         public delegate void OnGoldChangedSignature(float oldValue, float newValue);
-        public OnGoldChangedSignature OnGoldChanged = null;
+        public event OnGoldChangedSignature OnGoldChanged = null;
 
         public long Gold
         {
@@ -38,7 +38,7 @@ namespace Inventory
 
         public delegate void OnInventoryChangedSignature(int slotIndex);
 
-        public OnInventoryChangedSignature OnInventoryChanged;
+        public event OnInventoryChangedSignature OnInventoryChanged;
         
         private Dictionary<int, ItemInstance> _itemList = new Dictionary<int, ItemInstance>();
 

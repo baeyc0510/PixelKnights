@@ -24,6 +24,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "79b9548c-f815-4e62-a021-777ecac8a371",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PickUpItem",
+                    "type": "Button",
+                    "id": "be9d9386-e556-4b58-9854-dbec51da1aac",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Attack1",
                     "type": "Button",
                     "id": "92687b7f-9350-4281-a2bd-892db29b596c",
@@ -76,15 +94,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "Interaction",
-                    "type": "Button",
-                    "id": "e598ab79-f5c1-4a73-a11b-1cd28c0f6197",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -92,6 +101,17 @@
                     "name": "",
                     "id": "1763939b-feaf-44b6-9667-c400c79581b9",
                     "path": "<Keyboard>/space",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "00692fab-e521-47c2-9555-c949d91b2cb9",
+                    "path": "<Keyboard>/c",
                     "interactions": "Press",
                     "processors": "",
                     "groups": "",
@@ -200,12 +220,23 @@
                 },
                 {
                     "name": "",
-                    "id": "31154d1f-eff0-46d5-b134-be63c8dbf6a6",
-                    "path": "<Keyboard>/f",
-                    "interactions": "",
+                    "id": "c8c8bdfa-a8c6-477e-b18c-780bebedeccb",
+                    "path": "<Keyboard>/z",
+                    "interactions": "Press",
                     "processors": "",
                     "groups": "",
-                    "action": "Interaction",
+                    "action": "PickUpItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ab0e4455-eef2-4895-b30e-fd0b93d07095",
+                    "path": "<Keyboard>/f",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

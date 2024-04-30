@@ -7,9 +7,12 @@
 
 using Inventory;
 using Item;
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using Utils;
 
 namespace UI.Inventory
@@ -18,12 +21,18 @@ namespace UI.Inventory
     {
         public GameObject ItemSlotPrefab;
         public int MaxSlotNumber = 20;
+        public GameObject GrabbedItemPrefab;
+        
         private InventoryComponent _inventory;
         private List<UI_ItemSlot> _itemSlots = new List<UI_ItemSlot>();
+        private Image _grabbedImage;
 
+        private TMP_Text _goldText;
         private void Awake()
         {
             InitSlots();
+            Transform goldPanel = gameObject.transform.Find("Panel_Gold");
+            _goldText = goldPanel.GetComponentInChildren<TMP_Text>();
         }
 
         public void InitInventory(InventoryComponent inventoryComponent)
@@ -44,16 +53,24 @@ namespace UI.Inventory
             {
                 GameObject go = GameObject.Instantiate(ItemSlotPrefab, slotPanel);
                 // Bind Events
-                BindEvent(go,OnItemSlotClicked,EUIEventType.Click);
-                BindEvent(go,OnItemSlotPointerUp, EUIEventType.PointerUp);
-                BindEvent(go,OnItemSlotPointerDown, EUIEventType.PointerDown);
-                BindEvent(go,OnItemSlotDrag, EUIEventType.Drag);
+                UI_EventHandler.BindEvent(go,OnItemSlotClicked,EUIEventType.Click);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerUp, EUIEventType.PointerUp);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerDown, EUIEventType.PointerDown);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerEnter, EUIEventType.PointerEnter);
+                UI_EventHandler.BindEvent(go,OnItemSlotPointerExit, EUIEventType.PointerExit);
                 
                 // Init Slot Instance
                 UI_ItemSlot itemSlot = go.AddOrGetComponent<UI_ItemSlot>();
                 itemSlot.SlotIndex = i;
                 itemSlot.SlotItem = null;
                 _itemSlots.Add(itemSlot);
+            }
+
+            {
+                GameObject go = Instantiate(GrabbedItemPrefab, gameObject.transform);
+                go.name = "Grabbed Item";
+                _grabbedImage = go.AddOrGetComponent<Image>();
+                go.SetActive(false);
             }
         }
         public bool IsValidSlot(int slotIndex)
@@ -77,6 +94,16 @@ namespace UI.Inventory
             }
         }
 
+        private bool HasItem(int slotIndex)
+        {
+            if (!IsValidSlot(slotIndex))
+            {
+                return false;
+            }
+
+            return _itemSlots[slotIndex].SlotItem != null;
+        }
+        
         public void BindCallbackToInventoryChanged(InventoryComponent inventoryComponent)
         {
             inventoryComponent.OnInventoryChanged += (index) =>
@@ -91,6 +118,11 @@ namespace UI.Inventory
                 {
                     SetSlotEmpty(index);
                 }
+            };
+
+            inventoryComponent.OnGoldChanged += (oldValue, newValue) =>
+            {
+                _goldText.text = newValue.ToString();
             };
         }
 
@@ -113,34 +145,137 @@ namespace UI.Inventory
                 }
             }
         }
+
+        public float DoubleClickTimeLimit = 0.3f;
+        private float _lastClickedTime;
+        private int _grabbedSlot = -1;
+        private int _slotUnderMouse = -1;
         
         // ~Begin UI_EventHandler Interface
         public void OnItemSlotClicked(PointerEventData eventData)
         {
-            if (!eventData.pointerClick.TryGetComponent(out UI_ItemSlot selectedSlot))
-            {
-                return;
-            }
-            
-            if (_inventory != null)
-            {
-                _inventory.UseItemInSlot(selectedSlot.SlotIndex);
-            }
+
         }
 
         public void OnItemSlotPointerUp(PointerEventData eventData)
         {
+            if (!eventData.pointerClick.TryGetComponent(out UI_ItemSlot selectedSlot) || _inventory == null)
+            {
+                return;
+            }
+            int selectedSlotIndex = selectedSlot.SlotIndex;
             
+            if (HasItem(_grabbedSlot))
+            {
+                List<RaycastResult> results = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(eventData, results);
+                
+                if (results.Count == 0)
+                {
+                    //맵에 아이템을 버림
+                    Debug.Log("DropItem");
+                    ItemInstance itemToDrop = _itemSlots[_grabbedSlot].SlotItem;
+                    itemToDrop.Owner = null;
+                    SceneItemObject droppedItem = GameplayLibrary.SpawnItem(itemToDrop, _inventory.transform.position + new Vector3(0.0f,0.1f,0.0f));
+                    droppedItem.ItemRigidbody.AddForce(new Vector2(0,1),ForceMode2D.Impulse);
+                    
+                    _grabbedSlot = -1;
+                    _grabbedImage.sprite = null;
+                    _grabbedImage.gameObject.SetActive(false);
+                    return;
+                }
+                
+                if (_grabbedSlot != _slotUnderMouse && IsValidSlot(_slotUnderMouse))
+                {
+                    // 그랩된 아이템을 _slotUnderMouse 슬롯에 놓는다.
+                    ItemInstance grabbed = _itemSlots[_grabbedSlot].SlotItem;
+                    ItemInstance underMouse = _itemSlots[_slotUnderMouse].SlotItem;
+                    if (grabbed != null)
+                    {
+                        grabbed.SlotIndex = _slotUnderMouse;
+                    }
+
+                    if (underMouse != null)
+                    {
+                        underMouse.SlotIndex = _grabbedSlot;
+                    }
+                    
+                    _inventory.SetSlotEmpty(_grabbedSlot);
+                    _inventory.SetSlotEmpty(_slotUnderMouse);
+
+                    _inventory.TryAddItem(grabbed);
+                    _inventory.TryAddItem(underMouse);
+                    
+                    _grabbedSlot = -1;
+                    _grabbedImage.sprite = null;
+                    _grabbedImage.gameObject.SetActive(false);
+                }
+                else if (_grabbedSlot == selectedSlotIndex)
+                {
+                    if (Time.time - _lastClickedTime <= DoubleClickTimeLimit)
+                    {
+                        // 아이템 더블 클릭
+                        _inventory.UseItemInSlot(selectedSlotIndex);
+                    }
+                    _grabbedSlot = -1;
+                        _grabbedImage.sprite = null;
+                        _grabbedImage.gameObject.SetActive(false);
+                }
+            }
         }
         public void OnItemSlotPointerDown(PointerEventData eventData)
         {
+            if (_inventory == null)
+            {
+                return;
+            }
+            GameObject pressed = eventData.pointerPressRaycast.gameObject;
+            UI_ItemSlot selectedSlot = pressed?.GetComponentInParent<UI_ItemSlot>();
             
+            if (selectedSlot == null)
+            {
+                return;
+            }
+
+            int selectedSlotIndex = selectedSlot.SlotIndex;
+            
+            if (HasItem(selectedSlotIndex))
+            {
+                // 아이템 그랩
+                _grabbedSlot = selectedSlotIndex;
+                _grabbedImage.sprite = _itemSlots[selectedSlotIndex].ItemImage.sprite;
+            }
+            _lastClickedTime = Time.time;
         }
 
-        public void OnItemSlotDrag(PointerEventData eventData)
+        private void OnItemSlotPointerEnter(PointerEventData eventData)
         {
-            
+            if (!eventData.pointerEnter.transform.parent.TryGetComponent(out UI_ItemSlot enteredSlot))
+            {
+                return;
+            }
+            _slotUnderMouse = enteredSlot.SlotIndex;
+        }
+
+        private void OnItemSlotPointerExit(PointerEventData eventData)
+        {
+            _slotUnderMouse = -1;
         }
         // ~End UI_EventHandler Interface
+
+        private void Update()
+        {
+            if (HasItem(_grabbedSlot))
+            {
+                if (_grabbedImage.IsActive())
+                {
+                    _grabbedImage.transform.position = Input.mousePosition;
+                }
+                else if(_grabbedSlot != _slotUnderMouse)
+                {
+                    _grabbedImage.gameObject.SetActive(true);
+                }
+            }
+        }
     }
 }
