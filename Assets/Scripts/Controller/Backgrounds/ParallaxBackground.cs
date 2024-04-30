@@ -6,6 +6,7 @@
  */
 
 
+using Stages;
 using UnityEngine;
 namespace Controller.Backgrounds
 {
@@ -20,14 +21,27 @@ namespace Controller.Backgrounds
     {
         public ParallaxLayer[] Layers;
         private Vector3 _previousCamPos; // 이전 프레임의 카메라 위치
-
+        private CameraController _cameraController;
+        private StageBase _ownerStage;
+        
         void Start()
         {
+            _cameraController = Camera.main.gameObject.GetComponent<CameraController>();
+            _ownerStage = GetComponentInParent<StageBase>();
+            
             // 카메라의 초기 위치
             _previousCamPos = Camera.main.transform.position;
         }
 
         void Update()
+        {
+            if (_cameraController.FocusedStage == _ownerStage)
+            {
+                UpdateBackgroundPosition();
+            }
+        }
+
+        void UpdateBackgroundPosition()
         {
             foreach (ParallaxLayer layer in Layers)
             {

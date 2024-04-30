@@ -13,6 +13,7 @@
     public enum EDefaultOrders
     {
         None = 0,
+        Props = 50,
         EnemyCharacter = 100,
         Item = 150,
         PlayerCharacter = 200

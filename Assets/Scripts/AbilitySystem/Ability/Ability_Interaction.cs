@@ -17,27 +17,23 @@ namespace AbilitySystem.Ability
 
     public class Ability_Interaction : AbilityBase
     {
-
         protected override void OnActivateAbility()
         {
 
             base.OnActivateAbility();
 
             Transform characterTransform = OwnerCharacter.transform;
-            Collider2D interactonObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
+            Collider2D interactableObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
 
-            if(interactonObject != null)
+            if(interactableObject != null)
             {
 
-                if(interactonObject.TryGetComponent<IInteratcionAble>(out var interatcion))
+                if(interactableObject.TryGetComponent<IInteractable>(out var interaction))
                 {
-
-                    interatcion.Interaction(this);
-
+                    interaction.Interact(OwnerCharacter);
                 }
-
             }
-
+            EndAbility();
         }
 
     }

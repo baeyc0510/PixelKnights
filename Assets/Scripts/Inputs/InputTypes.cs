@@ -20,6 +20,7 @@ namespace Inputs
         Status = 8,
         Equipments = 9,
         PickUpItem = 10,
+        Interact = 11,
         Test = 999,
     }
 }
