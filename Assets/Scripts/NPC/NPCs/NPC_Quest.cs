@@ -36,22 +36,22 @@ public class NPC_Quest : NPCBase
 
     }
 
-    public override void Interaction(Ability_Interaction interactionAbility)
+    public override void Interact(SceneObject target, AbilityBase ability)
     {
 
         if (_currentQuestName == string.Empty || !_giveAble)
         {
 
-            interactionAbility.EndAbility();
+            ability.EndAbility();
             return;
 
         }
 
-        StartCoroutine(Talking(interactionAbility));
+        StartCoroutine(Talking(ability));
 
     }
 
-    private IEnumerator Talking(Ability_Interaction ablty)
+    private IEnumerator Talking(AbilityBase ablty)
     {
 
         yield return StartCoroutine(TalkSystem.Instance.StartTalking(_talkData));

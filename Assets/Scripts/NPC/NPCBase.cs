@@ -11,8 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class NPCBase : MonoBehaviour, IInteratcionAble
+public abstract class NPCBase : MonoBehaviour, IInteractable
 {
-    public abstract void Interaction(Ability_Interaction interactionAbility);
-
+    public abstract void Interact(SceneObject target, AbilityBase ability);
 }

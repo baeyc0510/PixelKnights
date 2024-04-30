@@ -5,6 +5,7 @@
  * Description: (Write DESCRIPTION)
  */
 
+using AbilitySystem.Ability;
 using Character.Player;
 using Controller;
 using Interaction;
@@ -24,13 +25,14 @@ namespace Props
             OwnerStage = GetComponentInParent<StageBase>();
         }
 
-        public void Interact(SceneObject target)
+        public void Interact(SceneObject target, AbilityBase ability)
         {
             if (TargetPortal == null || !TargetPortal.TryGetComponent<Portal>(out Portal targetPortal))
             {
+                ability.EndAbility();
                 return;
             }
-            
+
             if (target is PlayerBase player)
             {
                 StageBase targetStage = targetPortal.OwnerStage;
@@ -38,9 +40,12 @@ namespace Props
                 {
                     cameraController.FocusStage(targetStage);
                     player.CharacterRigidbody.velocity = Vector2.zero;
-                    player.transform.position = TargetPortal.transform.position + 0.5f*Vector3.up;
+                    player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
                 }
             }
+
+            ability.EndAbility();
+
         }
     }
 }

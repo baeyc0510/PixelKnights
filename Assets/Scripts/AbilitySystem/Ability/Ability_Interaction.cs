@@ -30,10 +30,9 @@ namespace AbilitySystem.Ability
 
                 if(interactableObject.TryGetComponent<IInteractable>(out var interaction))
                 {
-                    interaction.Interact(OwnerCharacter);
+                    interaction.Interact(OwnerCharacter, this);
                 }
             }
-            EndAbility();
         }
 
     }
