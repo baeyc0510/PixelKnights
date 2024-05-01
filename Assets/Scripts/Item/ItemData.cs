@@ -84,7 +84,39 @@ namespace Item
 
             return ret;
         }
+
+        private EItemType GetItemType(string type)
+        {
+
+            return type switch
+            {
+
+                "무기" => EItemType.Weapon,
+                "방어구" => EItemType.Armor,
+                "힘의 유물" => EItemType.ForceArtifact,
+                "수호의 유물" => EItemType.ProtectionArtifact,
+                "활력의 유물" => EItemType.VigorArtifact,
+                "소비 아이템" => EItemType.Consumable,
+                _ => EItemType.None
+
+            };
+
+        }
+
+        public void SetItemData(string[] data)
+        {
+
+            _itemId = int.Parse(data[0]);
+            _itemType = GetItemType(data[1]);
+            _itemName = data[2];
+            _descriptionText = data[3];
+            _sellCost = int.Parse(data[4]);
+            _maxStackSize = int.Parse(data[5]);
+
+        }
+
     }
+
 
     public class ItemSaveData
     {
