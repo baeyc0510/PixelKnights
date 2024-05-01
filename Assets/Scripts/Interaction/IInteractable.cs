@@ -11,6 +11,6 @@ namespace Interaction
 {
     public interface IInteractable
     {
-        public void Interact(SceneObject target, AbilityBase ability);
+        public void Interact(SceneObject target);
     }
 }

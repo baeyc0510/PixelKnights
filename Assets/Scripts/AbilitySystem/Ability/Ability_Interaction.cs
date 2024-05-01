@@ -6,6 +6,7 @@
 */
 
 using AbilitySystem.Ability;
+using Event;
 using Interaction;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,6 +23,12 @@ namespace AbilitySystem.Ability
 
             base.OnActivateAbility();
 
+            WaitEvent(EEventNames.EndInteraction, (evt) =>
+            {
+                Debug.Log("Event Received");
+                EndAbility();
+            });
+            
             Transform characterTransform = OwnerCharacter.transform;
             Collider2D interactableObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
 
@@ -30,7 +37,7 @@ namespace AbilitySystem.Ability
 
                 if(interactableObject.TryGetComponent<IInteractable>(out var interaction))
                 {
-                    interaction.Interact(OwnerCharacter, this);
+                    interaction.Interact(OwnerCharacter);
                 }
             }
         }
