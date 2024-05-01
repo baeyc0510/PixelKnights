@@ -118,13 +118,22 @@ namespace AbilitySystem
         /// EventName을 기다리는 콜백에 CustomEvent를 Broadcast
         /// </summary>
         /// <param name="eventName">이벤트 이름</param>
-        /// <param name="customEvent">발생한 이벤트 정보</param>
-        public void NotifyEvent(string eventName, CustomEvent customEvent)
+        /// <param name="customEvent">발생한 이벤트 정보, null값 가능</param>
+        public void NotifyEvent(string eventName, CustomEvent customEvent = null)
         {
             if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> value) && value != null)
             {
                 value.Invoke(customEvent);
             }
+        }
+        /// <summary>
+        /// EventName을 기다리는 콜백에 CustomEvent를 Broadcast
+        /// </summary>
+        /// <param name="eventName">이벤트 이름</param>
+        /// <param name="customEvent">발생한 이벤트 정보, null값 가능</param>
+        public void NotifyEvent(EEventNames eventName, CustomEvent customEvent = null)
+        {
+            NotifyEvent(eventName.ToString(),customEvent);
         }
         /// <summary>
         /// CustomEvent의 eventName에 해당하는 이벤트를 Broadcast
@@ -137,12 +146,10 @@ namespace AbilitySystem
                 return;
             }
             
-            if (_customEventHandles.TryGetValue(customEvent.EventName,out Action<CustomEvent> value) && value != null)
-            {
-                value.Invoke(customEvent);
-            }
+            NotifyEvent(customEvent.EventName,customEvent);
         }
 
+        
         /// <summary>
         /// 어빌리티를 부여함. 부여할 AbilitySpec을 목록에 추가
         /// </summary>
@@ -666,9 +673,6 @@ namespace AbilitySystem
                         attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         break;
                 }
-                Debug.Log("Instant Base" + attribute.BaseValue);
-                Debug.Log("Instant Current" + attribute.CurrentValue);
-                Debug.Log("Instant Value" + attribute.Value);
             }
         }
         // HasDuration과 Infinite타입 이펙트를 적용시킴

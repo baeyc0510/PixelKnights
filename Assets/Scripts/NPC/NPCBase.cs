@@ -13,5 +13,5 @@ using UnityEngine;
 
 public abstract class NPCBase : MonoBehaviour, IInteractable
 {
-    public abstract void Interact(SceneObject target, AbilityBase ability);
+    public abstract void Interact(SceneObject target);
 }

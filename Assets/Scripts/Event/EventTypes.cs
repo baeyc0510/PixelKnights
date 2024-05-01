@@ -4,6 +4,7 @@ namespace Event
     {
         None,
         AnimNotify,
-        AbilityNotify
+        AbilityNotify,
+        EndInteraction
     }
 }

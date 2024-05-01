@@ -1,14 +1,17 @@
 /*
-* Class: NPC_Quest
-* Author: 최대원
-* Created: 2024년 4월 19일 금요일
-* Description: 퀘스트를 주는 NPC
-*/
+ * Class: NPC_Quest
+ * Author: 최대원
+ * Created: 2024년 4월 19일 금요일
+ * Description: 퀘스트를 주는 NPC
+ */
 
+using AbilitySystem;
 using AbilitySystem.Ability;
+using Event;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 
 public class NPC_Quest : NPCBase
 {
@@ -36,32 +39,42 @@ public class NPC_Quest : NPCBase
 
     }
 
-    public override void Interact(SceneObject target, AbilityBase ability)
+    public override void Interact(SceneObject target)
     {
-
         if (_currentQuestName == string.Empty || !_giveAble)
         {
-
-            ability.EndAbility();
+            EndInteraction(target);
             return;
-
         }
 
-        StartCoroutine(Talking(ability));
-
+        StartCoroutine(Talking(target));
     }
 
-    private IEnumerator Talking(AbilityBase ablty)
+    private IEnumerator Talking(SceneObject target)
     {
-
         yield return StartCoroutine(TalkSystem.Instance.StartTalking(_talkData));
 
         Managers.QuestManager.ReceiveQuest(_currentQuestName);
-
-        ablty.EndAbility();
-
+        
+        EndInteraction(target);
     }
 
+    protected void EndInteraction(SceneObject target)
+    {
+        // GameplayLibrary.EndInteraction(target);
+        
+        // // 방법 1 : CancelAbility사용
+        // if (target is IAbilitySystemInterface ASI)
+        // {
+        //     ASI.GetAbilitySystemComponent().CancelAbilityByTag(EGameplayTag.Ability_Interaction);
+        // }
+        
+        // 방법 2 : 이벤트 방식
+        if (target is IAbilitySystemInterface ASI)
+        {
+            ASI.GetAbilitySystemComponent()?.NotifyEvent(EEventNames.EndInteraction); 
+        }
+    }
     private void SetUpNotify()
     {
 

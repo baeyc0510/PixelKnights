@@ -5,12 +5,15 @@
  * Description: (Write DESCRIPTION)
  */
 
+using AbilitySystem;
 using AbilitySystem.Ability;
 using Character.Player;
 using Controller;
+using Event;
 using Interaction;
 using Stages;
 using UnityEngine;
+using Utils;
 
 namespace Props
 {
@@ -25,11 +28,11 @@ namespace Props
             OwnerStage = GetComponentInParent<StageBase>();
         }
 
-        public void Interact(SceneObject target, AbilityBase ability)
+        public void Interact(SceneObject target)
         {
             if (TargetPortal == null || !TargetPortal.TryGetComponent<Portal>(out Portal targetPortal))
             {
-                ability.EndAbility();
+                GameplayLibrary.EndInteraction(target);
                 return;
             }
 
@@ -44,8 +47,7 @@ namespace Props
                 }
             }
 
-            ability.EndAbility();
-
+            GameplayLibrary.EndInteraction(target);
         }
     }
 }

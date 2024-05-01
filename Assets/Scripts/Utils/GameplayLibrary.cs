@@ -5,6 +5,8 @@
  * Description: Gameplay 관련 유틸 함수 라이브러리
  */
 
+using AbilitySystem;
+using Event;
 using Item;
 using UnityEngine;
 using VFX;
@@ -179,6 +181,17 @@ namespace Utils
             return null;
         }
 
+        // Interaction
+
+        public static void EndInteraction(SceneObject target)
+        {
+            if (target is IAbilitySystemInterface ASI)
+            {
+                ASI.GetAbilitySystemComponent()?.NotifyEvent(EEventNames.EndInteraction);
+            }
+        }
+        
+        // Meta
         public static LayerMask GroundLayer => LayerMask.GetMask("Ground");
 
         public static LayerMask CreatureLayer => LayerMask.GetMask("Creature");
