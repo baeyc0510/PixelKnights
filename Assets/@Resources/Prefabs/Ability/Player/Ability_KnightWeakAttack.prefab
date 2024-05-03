@@ -55,7 +55,7 @@ MonoBehaviour:
   BlockAbilityTags:
     gameplayTags: 0800000003000000
   CancelAbilityTags:
-    gameplayTags: 
+    gameplayTags: 15000000
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 1
