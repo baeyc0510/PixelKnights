@@ -28,6 +28,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Active_Attack_Weak = new GameplayTag();
         public static GameplayTag Ability_Active_Attack_Weak => _Ability_Active_Attack_Weak;
 
+        private static GameplayTag _Ability_Active_Guard = new GameplayTag();
+        public static GameplayTag Ability_Active_Guard => _Ability_Active_Guard;
+
         private static GameplayTag _Ability_Active_Hurt = new GameplayTag();
         public static GameplayTag Ability_Active_Hurt => _Ability_Active_Hurt;
 
@@ -76,6 +79,7 @@ namespace Utils.GameplayTags
             Ability_Active_Attack.Init(EGameplayTag.Ability_Active_Attack,Ability_Active);
             Ability_Active_Attack_Strong.Init(EGameplayTag.Ability_Active_Attack_Strong,Ability_Active_Attack);
             Ability_Active_Attack_Weak.Init(EGameplayTag.Ability_Active_Attack_Weak,Ability_Active_Attack);
+            Ability_Active_Guard.Init(EGameplayTag.Ability_Active_Guard,Ability_Active);
             Ability_Active_Hurt.Init(EGameplayTag.Ability_Active_Hurt,Ability_Active);
             Ability_Active_PickUpItem.Init(EGameplayTag.Ability_Active_PickUpItem,Ability_Active);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
@@ -95,6 +99,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack, Ability_Active_Attack);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Strong, Ability_Active_Attack_Strong);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Weak, Ability_Active_Attack_Weak);
+            _enumToTagMap.Add(EGameplayTag.Ability_Active_Guard, Ability_Active_Guard);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Hurt, Ability_Active_Hurt);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_PickUpItem, Ability_Active_PickUpItem);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
@@ -120,6 +125,7 @@ public enum EGameplayTag
     Ability_Active_Attack = 3,
     Ability_Active_Attack_Strong = 4,
     Ability_Active_Attack_Weak = 5,
+    Ability_Active_Guard = 21,
     Ability_Active_Hurt = 6,
     Ability_Active_PickUpItem = 20,
     Ability_Die = 7,

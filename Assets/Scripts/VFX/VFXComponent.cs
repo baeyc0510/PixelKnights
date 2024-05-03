@@ -22,7 +22,8 @@ namespace VFX
             {
                 GameplayLibrary.Destroy(gameObject);
             }
-            
+
+            VFXRenderer.sortingOrder = (int)EDefaultOrders.VFX;
             gameObject.SetActive(false);
         }
 

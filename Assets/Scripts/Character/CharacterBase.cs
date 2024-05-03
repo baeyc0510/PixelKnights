@@ -266,25 +266,32 @@ namespace Character
         /// <param name="incomingDamage">데미지 크기</param>
         public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
         {
-            Debug.Log(Attributes.Health);
             if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
             {
                 return;
             }
+
+            CustomEvent hitEvent = ScriptableObject.CreateInstance<CustomEvent>();
+            hitEvent.OptionalObject = sourceObject;
+            ASC.NotifyEvent(EEventNames.Hit,hitEvent);
             
-            CurrentHealth -= incomingDamage;
-
-            float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
-            CharacterRigidbody.velocity = Vector2.zero;
-            CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
-
-            if(CurrentHealth > 0)
+            float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
+            CurrentHealth -= totalDamage;
+            
+            Debug.Log($"Armor : {Attributes.Armor}");
+            Debug.Log($"Damage : {totalDamage}");
+            
+            if(CurrentHealth > 0 && totalDamage > 0.1f)
             {
+                float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+                CharacterRigidbody.velocity = Vector2.zero;
+                CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
+                
                 ASC.ActivateAbility(new AbilitySpec("Hurt"));
+                
+                GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                go.GetComponent<UI_FloatingText>().SetTextAndPlay(totalDamage.ToString(CultureInfo.InvariantCulture));
             }
-            
-            GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-            go.GetComponent<UI_FloatingText>().SetTextAndPlay(incomingDamage.ToString(CultureInfo.InvariantCulture));
         }
 
         /// <summary>
