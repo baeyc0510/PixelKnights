@@ -22,23 +22,21 @@ namespace AbilitySystem.Ability
         {
 
             base.OnActivateAbility();
-
-            WaitEvent(EEventNames.EndInteraction, (evt) =>
-            {
-                Debug.Log("Event Received");
-                EndAbility();
-            });
             
             Transform characterTransform = OwnerCharacter.transform;
             Collider2D interactableObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
 
-            if(interactableObject != null)
+            if(interactableObject != null && interactableObject.TryGetComponent<IInteractable>(out var interaction))
             {
-
-                if(interactableObject.TryGetComponent<IInteractable>(out var interaction))
+                WaitEvent(EEventNames.EndInteraction, (evt) =>
                 {
-                    interaction.Interact(OwnerCharacter);
-                }
+                    EndAbility();
+                });
+                interaction.Interact(OwnerCharacter);
+            }
+            else
+            {
+                EndAbility();
             }
         }
 
