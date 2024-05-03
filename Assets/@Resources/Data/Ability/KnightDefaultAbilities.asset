@@ -33,3 +33,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: PickUpItem
     AbilityLevel: 0
+  - _abilityName: Guard
+    AbilityLevel: 0

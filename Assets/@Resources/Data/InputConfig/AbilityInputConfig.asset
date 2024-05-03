@@ -25,3 +25,5 @@ MonoBehaviour:
     AbilityTag: 19
   - InputAction: 10
     AbilityTag: 20
+  - InputAction: 13
+    AbilityTag: 21

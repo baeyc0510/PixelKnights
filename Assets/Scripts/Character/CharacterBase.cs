@@ -270,10 +270,16 @@ namespace Character
             {
                 return;
             }
+
+            CustomEvent hitEvent = ScriptableObject.CreateInstance<CustomEvent>();
+            hitEvent.OptionalObject = sourceObject;
+            ASC.NotifyEvent(EEventNames.Hit,hitEvent);
             
-            ASC.NotifyEvent(EEventNames.Hit);
             float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
             CurrentHealth -= totalDamage;
+            
+            Debug.Log($"Armor : {Attributes.Armor}");
+            Debug.Log($"Damage : {totalDamage}");
             
             if(CurrentHealth > 0 && totalDamage > 0.1f)
             {

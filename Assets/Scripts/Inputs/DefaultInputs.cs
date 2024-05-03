@@ -55,6 +55,33 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Skill1"",
+                    ""type"": ""Button"",
+                    ""id"": ""230885ae-be28-45b1-a6b1-6ca5783addef"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Skill2"",
+                    ""type"": ""Button"",
+                    ""id"": ""f2c9e72f-c384-4786-812a-b108ecf90e79"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Skill3"",
+                    ""type"": ""Button"",
+                    ""id"": ""dfc0983f-50c7-4291-b544-bef585bd50ff"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""PickUpItem"",
                     ""type"": ""Button"",
                     ""id"": ""be9d9386-e556-4b58-9854-dbec51da1aac"",
@@ -261,6 +288,39 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Interact"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""982f1d32-ea2d-4dd0-90a7-587b1451d5ab"",
+                    ""path"": ""<Keyboard>/leftShift"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Skill1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a9f7ef6c-329d-440b-993a-b4d46add4d57"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Skill2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a79501a3-6836-42c4-999c-78946d6fc31c"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Skill3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -272,6 +332,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext_Move = m_DefaultContext.FindAction("Move", throwIfNotFound: true);
         m_DefaultContext_Jump = m_DefaultContext.FindAction("Jump", throwIfNotFound: true);
         m_DefaultContext_Interact = m_DefaultContext.FindAction("Interact", throwIfNotFound: true);
+        m_DefaultContext_Skill1 = m_DefaultContext.FindAction("Skill1", throwIfNotFound: true);
+        m_DefaultContext_Skill2 = m_DefaultContext.FindAction("Skill2", throwIfNotFound: true);
+        m_DefaultContext_Skill3 = m_DefaultContext.FindAction("Skill3", throwIfNotFound: true);
         m_DefaultContext_PickUpItem = m_DefaultContext.FindAction("PickUpItem", throwIfNotFound: true);
         m_DefaultContext_Attack1 = m_DefaultContext.FindAction("Attack1", throwIfNotFound: true);
         m_DefaultContext_Attack2 = m_DefaultContext.FindAction("Attack2", throwIfNotFound: true);
@@ -343,6 +406,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_DefaultContext_Move;
     private readonly InputAction m_DefaultContext_Jump;
     private readonly InputAction m_DefaultContext_Interact;
+    private readonly InputAction m_DefaultContext_Skill1;
+    private readonly InputAction m_DefaultContext_Skill2;
+    private readonly InputAction m_DefaultContext_Skill3;
     private readonly InputAction m_DefaultContext_PickUpItem;
     private readonly InputAction m_DefaultContext_Attack1;
     private readonly InputAction m_DefaultContext_Attack2;
@@ -357,6 +423,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Move => m_Wrapper.m_DefaultContext_Move;
         public InputAction @Jump => m_Wrapper.m_DefaultContext_Jump;
         public InputAction @Interact => m_Wrapper.m_DefaultContext_Interact;
+        public InputAction @Skill1 => m_Wrapper.m_DefaultContext_Skill1;
+        public InputAction @Skill2 => m_Wrapper.m_DefaultContext_Skill2;
+        public InputAction @Skill3 => m_Wrapper.m_DefaultContext_Skill3;
         public InputAction @PickUpItem => m_Wrapper.m_DefaultContext_PickUpItem;
         public InputAction @Attack1 => m_Wrapper.m_DefaultContext_Attack1;
         public InputAction @Attack2 => m_Wrapper.m_DefaultContext_Attack2;
@@ -382,6 +451,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Interact.started += instance.OnInteract;
             @Interact.performed += instance.OnInteract;
             @Interact.canceled += instance.OnInteract;
+            @Skill1.started += instance.OnSkill1;
+            @Skill1.performed += instance.OnSkill1;
+            @Skill1.canceled += instance.OnSkill1;
+            @Skill2.started += instance.OnSkill2;
+            @Skill2.performed += instance.OnSkill2;
+            @Skill2.canceled += instance.OnSkill2;
+            @Skill3.started += instance.OnSkill3;
+            @Skill3.performed += instance.OnSkill3;
+            @Skill3.canceled += instance.OnSkill3;
             @PickUpItem.started += instance.OnPickUpItem;
             @PickUpItem.performed += instance.OnPickUpItem;
             @PickUpItem.canceled += instance.OnPickUpItem;
@@ -416,6 +494,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Interact.started -= instance.OnInteract;
             @Interact.performed -= instance.OnInteract;
             @Interact.canceled -= instance.OnInteract;
+            @Skill1.started -= instance.OnSkill1;
+            @Skill1.performed -= instance.OnSkill1;
+            @Skill1.canceled -= instance.OnSkill1;
+            @Skill2.started -= instance.OnSkill2;
+            @Skill2.performed -= instance.OnSkill2;
+            @Skill2.canceled -= instance.OnSkill2;
+            @Skill3.started -= instance.OnSkill3;
+            @Skill3.performed -= instance.OnSkill3;
+            @Skill3.canceled -= instance.OnSkill3;
             @PickUpItem.started -= instance.OnPickUpItem;
             @PickUpItem.performed -= instance.OnPickUpItem;
             @PickUpItem.canceled -= instance.OnPickUpItem;
@@ -459,6 +546,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
         void OnInteract(InputAction.CallbackContext context);
+        void OnSkill1(InputAction.CallbackContext context);
+        void OnSkill2(InputAction.CallbackContext context);
+        void OnSkill3(InputAction.CallbackContext context);
         void OnPickUpItem(InputAction.CallbackContext context);
         void OnAttack1(InputAction.CallbackContext context);
         void OnAttack2(InputAction.CallbackContext context);

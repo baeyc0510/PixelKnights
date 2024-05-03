@@ -1,0 +1,132 @@
+using AbilitySystem.Effect;
+using Event;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Utils;
+using VFX;
+
+namespace AbilitySystem.Ability
+{
+    public class Ability_Guard : AbilityBase
+    {
+        public float ParryingDuration = 0.1f;
+        public EffectData GuardEffect;
+        public EffectData ParryEffect;
+        public GameObject ParryVFX;
+        
+        private float _guradStartTime;
+        private EffectHandle _guardEffectHandle;
+        private EffectHandle _parryEffectHandle;
+
+        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
+        {
+            base.OnGrantedAbility(ownerASC, spec, activationInfo);
+            
+            // 가드키를 떼면 어빌리티 종료
+            OnAbilityInputCanceled += GuardCanceled;
+        }
+
+        protected override void OnActivateAbility()
+        {
+            base.OnActivateAbility();
+            Guard();
+            
+            WaitEvent(EEventNames.Hit, (evt) =>
+            {
+                if (evt.OptionalObject is not SceneObject enemy)
+                {
+                    EndAbility();
+                    return;
+                }
+
+                float enemyDirection = enemy.transform.position.x - OwnerCharacter.transform.position.x;
+                    
+                // 피격 발생시 내가 적을 바라보고 있지 않으면 가드 종료
+                if (enemyDirection * OwnerCharacter.ForwardDirection < 0.0f)
+                {
+                    EndAbility();
+                }
+                else
+                {
+                    // 가드 중 피격시 Guard_hit 애니메이션 재생
+                    OwnerCharacter.PlayAnimation("Guard_Hit");
+                    EndAbilityOnAnimationEnded("Guard_Hit");
+            
+                    // 가드 시작 후 ParryingDuration 안에 피격시 패링 발동
+                    if (Time.time <= _guradStartTime + ParryingDuration)
+                    {
+                        Parry();
+                    }
+                }
+            });
+        }
+
+        private void Guard()
+        {
+            Debug.Log("Guard Start");
+            
+            _guradStartTime = Time.time;
+            
+            // Guard Damage
+            if (GuardEffect != null)
+            {
+                _guardEffectHandle = OwnerASC.ApplyEffect(GuardEffect);
+            }
+            
+            // Guard 애니메이션 재생
+            OwnerCharacter.PlayAnimation("Guard");
+        }
+
+        private void EndGuard()
+        {
+            OwnerCharacter.PlayAnimation("Idle");
+            
+            if (_guardEffectHandle.IsValid())
+            {
+                OwnerASC.RemoveEffect(_guardEffectHandle);
+            }
+        }
+        
+        private void Parry()
+        {
+            Debug.Log("Parrying");
+            
+            if (ParryEffect != null)
+            {
+               _parryEffectHandle = OwnerASC.ApplyEffect(ParryEffect);
+            }
+
+            if (ParryVFX != null)
+            {
+                VFXComponent vfx = GameplayLibrary.SpawnVFX(ParryVFX, OwnerCharacter.transform);
+                bool flip = vfx.VFXRenderer.flipX;
+                vfx.VFXRenderer.flipX = OwnerCharacter.ForwardDirection > 0.0f ? flip : !flip;
+                
+                //Temp
+                vfx.transform.position += new Vector3(OwnerCharacter.ForwardDirection * 0.1f, 0.4f, 0.0f);
+                
+                vfx.Activate(true);
+            }
+        }
+
+        private void EndParry()
+        {
+            if (_parryEffectHandle.IsValid())
+            {
+                OwnerASC.RemoveEffect(_parryEffectHandle);    
+            }
+        }
+
+        private void GuardCanceled(InputAction.CallbackContext context)
+        {
+            EndAbility();
+        }
+        
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+            EndGuard();
+            EndParry();
+        }
+    }
+}
