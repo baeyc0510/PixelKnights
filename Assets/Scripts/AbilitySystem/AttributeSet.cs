@@ -71,7 +71,7 @@ namespace AbilitySystem
 
         public AttributeSet()
         {
-            GetAttribute(EAttributeDef.Health).PreAttributeChanged += value =>
+            GetAttribute(EAttributeDef.Health).PreAttributeChanged = value =>
             {
                 if (MaxHealth > 0.000001f)
                 {
@@ -84,11 +84,12 @@ namespace AbilitySystem
 
                 return 0.0f;
             };
-            GetAttribute(EAttributeDef.MaxHealth).PreAttributeChanged += value =>
+            GetAttribute(EAttributeDef.MaxHealth).PreAttributeChanged = value =>
             {
                 Health = Mathf.Clamp(Health, 0.0f, value);
                 return value;
             };
+            GetAttribute(EAttributeDef.Armor).PreAttributeChanged = (value) => Mathf.Clamp(value, 0.0f, 100.0f);
         }
         public float Health
         {

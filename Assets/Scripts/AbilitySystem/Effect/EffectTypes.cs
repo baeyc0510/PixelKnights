@@ -155,5 +155,10 @@ namespace AbilitySystem.Effect
         {
             _id = id;
         }
+
+        public bool IsValid()
+        {
+            return _id > -1;
+        }
     }
 }

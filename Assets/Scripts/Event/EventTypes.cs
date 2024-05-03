@@ -5,6 +5,7 @@ namespace Event
         None,
         AnimNotify,
         AbilityNotify,
-        EndInteraction
+        EndInteraction,
+        Hit
     }
 }
