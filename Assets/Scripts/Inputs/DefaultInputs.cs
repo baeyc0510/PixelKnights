@@ -143,6 +143,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""b89d1928-a545-4642-a93d-e27bfa83e69f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -321,6 +330,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Skill3"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d7db6e87-4b9d-4c02-b33a-aa47f2e8a541"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -342,6 +362,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_DefaultContext_Inventory = m_DefaultContext.FindAction("Inventory", throwIfNotFound: true);
         m_DefaultContext_Status = m_DefaultContext.FindAction("Status", throwIfNotFound: true);
         m_DefaultContext_Equipments = m_DefaultContext.FindAction("Equipments", throwIfNotFound: true);
+        m_DefaultContext_Pause = m_DefaultContext.FindAction("Pause", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -416,6 +437,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_DefaultContext_Inventory;
     private readonly InputAction m_DefaultContext_Status;
     private readonly InputAction m_DefaultContext_Equipments;
+    private readonly InputAction m_DefaultContext_Pause;
     public struct DefaultContextActions
     {
         private @DefaultInputs m_Wrapper;
@@ -433,6 +455,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Inventory => m_Wrapper.m_DefaultContext_Inventory;
         public InputAction @Status => m_Wrapper.m_DefaultContext_Status;
         public InputAction @Equipments => m_Wrapper.m_DefaultContext_Equipments;
+        public InputAction @Pause => m_Wrapper.m_DefaultContext_Pause;
         public InputActionMap Get() { return m_Wrapper.m_DefaultContext; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -481,6 +504,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Equipments.started += instance.OnEquipments;
             @Equipments.performed += instance.OnEquipments;
             @Equipments.canceled += instance.OnEquipments;
+            @Pause.started += instance.OnPause;
+            @Pause.performed += instance.OnPause;
+            @Pause.canceled += instance.OnPause;
         }
 
         private void UnregisterCallbacks(IDefaultContextActions instance)
@@ -524,6 +550,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Equipments.started -= instance.OnEquipments;
             @Equipments.performed -= instance.OnEquipments;
             @Equipments.canceled -= instance.OnEquipments;
+            @Pause.started -= instance.OnPause;
+            @Pause.performed -= instance.OnPause;
+            @Pause.canceled -= instance.OnPause;
         }
 
         public void RemoveCallbacks(IDefaultContextActions instance)
@@ -556,5 +585,6 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnInventory(InputAction.CallbackContext context);
         void OnStatus(InputAction.CallbackContext context);
         void OnEquipments(InputAction.CallbackContext context);
+        void OnPause(InputAction.CallbackContext context);
     }
 }

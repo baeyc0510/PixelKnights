@@ -24,6 +24,7 @@ namespace Inputs
         Skill1 = 12,
         Skill2 = 13,
         Skill3 = 14,
+        Pause = 15,
         Test = 999,
     }
 }
