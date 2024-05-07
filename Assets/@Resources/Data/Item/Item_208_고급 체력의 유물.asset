@@ -21,4 +21,5 @@ MonoBehaviour:
   _maxStackSize: 1
   _itemEffects: []
   _abilitiesToGrant: []
-  _sellItem: 00000000
+  _sellItem: 0000000000000000
+  _maxBuyCount: 1
