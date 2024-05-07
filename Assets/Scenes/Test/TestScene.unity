@@ -1385,10 +1385,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1401658369591220125, guid: 2c89a24015ff87a42bc5cbef31562972, type: 3}
-      propertyPath: m_HorizontalScrollbar
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 4155227434350974569, guid: 2c89a24015ff87a42bc5cbef31562972, type: 3}
       propertyPath: m_Name
       value: UI_Pause

@@ -1,8 +1,16 @@
+/*
+* Class: PauseUI_Controller
+* Author: 최대원
+* Created: 2024년 5월 07일 화요일
+* Description: 일시정지 UI
+*/
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseUI_Controller : UIElement
 {
@@ -18,14 +26,17 @@ public class PauseUI_Controller : UIElement
         
         base.Awake();
 
-        Managers.InputManager.BindActionPerformed(Inputs.EInputAction.Pause, HandlePauseKeyPress);
-
     }
 
-    private void HandlePauseKeyPress(InputAction.CallbackContext context)
+    private void Update()
     {
+        
+        if(Managers.InputManager.GetKeyDown(Inputs.EInputAction.Pause))
+        {
 
-        Pause();
+            Pause();
+
+        }
 
     }
 
@@ -33,6 +44,8 @@ public class PauseUI_Controller : UIElement
     {
 
         if (_isPause) return;
+
+        Managers.InputManager.Disable();
 
         _isPause = true;
         _panel.gameObject.SetActive(true);
@@ -58,10 +71,19 @@ public class PauseUI_Controller : UIElement
 
         if (!_isPause) return;
 
+        Managers.InputManager.Enable();
+
         _isPause = false;
         _panel.gameObject.SetActive(false);
 
         Time.timeScale = 1;
+
+    }
+
+    public void Exit()
+    {
+
+        SceneManager.LoadScene("IntroScene");
 
     }
 

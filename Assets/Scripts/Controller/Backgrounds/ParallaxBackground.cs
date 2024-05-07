@@ -35,6 +35,9 @@ namespace Controller.Backgrounds
 
         void Update()
         {
+
+            return;
+
             if (_cameraController.FocusedStage == _ownerStage)
             {
                 UpdateBackgroundPosition();
