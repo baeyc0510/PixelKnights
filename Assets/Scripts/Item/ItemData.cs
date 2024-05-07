@@ -26,6 +26,7 @@ namespace Item
         [SerializeField] private List<EffectData> _itemEffects = new List<EffectData>();
         [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
         [SerializeField] private List<int> _sellItem = new(); //아이템을 구매하기 위하여 필요한 아이템의 코드
+        [SerializeField] private int _maxBuyCount;
 
         public int ItemId { get { return _itemId;} }
         public EItemType ItemType{ get { return _itemType;}}
@@ -38,6 +39,7 @@ namespace Item
         public List<AbilityGrantInfo> AbilitiesToGrant { get { return _abilitiesToGrant; } }
 
         public List<int> SellItem => _sellItem;
+        public int MaxBuyCount => _maxBuyCount;
 
         public ItemInstance CreateItemInstance(int stack = 1, int level = 0, SceneObject owner = null ,int slotIndex = -1)
         {
@@ -130,6 +132,7 @@ namespace Item
             }
 
             _maxStackSize = int.Parse(data[6]);
+            _maxBuyCount = int.Parse(data[7]);
 
         }
 
