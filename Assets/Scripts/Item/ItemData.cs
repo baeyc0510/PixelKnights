@@ -25,6 +25,8 @@ namespace Item
         [SerializeField] private int _maxStackSize;
         [SerializeField] private List<EffectData> _itemEffects = new List<EffectData>();
         [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
+        [SerializeField] private List<int> _sellItem = new(); //아이템을 구매하기 위하여 필요한 아이템의 코드
+
         public int ItemId { get { return _itemId;} }
         public EItemType ItemType{ get { return _itemType;}}
         public string ItemName { get { return _itemName;} }
@@ -110,8 +112,24 @@ namespace Item
             _itemType = GetItemType(data[1]);
             _itemName = data[2];
             _descriptionText = data[3];
-            _sellCost = int.Parse(data[4]);
-            _maxStackSize = int.Parse(data[5]);
+
+            var costData = data[4].Replace("₩", "");
+            costData = costData.Replace(",", "");
+
+            Debug.Log(costData);
+
+            _sellCost = int.Parse(costData);
+
+            var len = data[5].Split(',');
+
+            foreach(var item in len)
+            {
+
+                _sellItem.Add(int.Parse(item));
+
+            }
+
+            _maxStackSize = int.Parse(data[6]);
 
         }
 
