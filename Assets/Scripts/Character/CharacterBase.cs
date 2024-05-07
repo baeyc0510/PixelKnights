@@ -29,7 +29,7 @@ namespace Character
         // Movement
         [HideInInspector]
         public bool CanMove = true;
-        public float WalkSpeed = 50.0f;
+        public float WalkSpeed = 3.0f;
         public float JumpForce = 5.0f;
         private float _forwardDirection = 1f;
         public bool IsMoving { get; protected set; }
@@ -180,7 +180,9 @@ namespace Character
             
             if (!Mathf.Approximately(direction, 0f))
             {
-                CharacterRigidbody.velocity = new Vector2(direction * WalkSpeed * Time.fixedDeltaTime, CharacterRigidbody.velocity.y);
+                var velocity = CharacterRigidbody.velocity;
+                CharacterRigidbody.velocity = Vector2.Lerp(velocity, new Vector2(direction * WalkSpeed, velocity.y),
+                    0.3f / Time.fixedDeltaTime * Time.smoothDeltaTime);
             }
             else
             {
