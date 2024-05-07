@@ -36,7 +36,9 @@ namespace Item
         public int MaxStackSize { get { return _maxStackSize;} }
         public List<EffectData> ItemEffects { get { return _itemEffects;} }
         public List<AbilityGrantInfo> AbilitiesToGrant { get { return _abilitiesToGrant; } }
-        
+
+        public List<int> SellItem => _sellItem;
+
         public ItemInstance CreateItemInstance(int stack = 1, int level = 0, SceneObject owner = null ,int slotIndex = -1)
         {
             EItemGroup itemGroup = GetItemGroup();
@@ -115,8 +117,6 @@ namespace Item
 
             var costData = data[4].Replace("₩", "");
             costData = costData.Replace(",", "");
-
-            Debug.Log(costData);
 
             _sellCost = int.Parse(costData);
 
