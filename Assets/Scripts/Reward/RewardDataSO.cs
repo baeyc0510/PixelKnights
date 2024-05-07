@@ -7,23 +7,26 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
 /// 보상 데이터 구조체
 /// </summary>
+[System.Serializable]
 public struct RewardData
 {
 
-    public RewardType Type;
     public float Percentage;
+    public ERewardType Type;
+    public int Value;
 
 }
 
 /// <summary>
 /// 보상 타입
 /// </summary>
-public enum RewardType
+public enum ERewardType
 {
 
     Item,
@@ -34,6 +37,15 @@ public enum RewardType
 public class RewardDataSO : ScriptableObject
 {
     
-    public int RewardDataID { get; private set; }
+    [field:SerializeField] public int RewardDataID { get; private set; }
+    [field:SerializeField] public List<RewardData> RewardDataList { get; private set; }
+
+    public void SetUpData(int rewardDataID, List<RewardData> rewardDataList)
+    {
+
+        RewardDataID = rewardDataID;
+        RewardDataList = rewardDataList.ToList(); //복사하기
+
+    }
 
 }
