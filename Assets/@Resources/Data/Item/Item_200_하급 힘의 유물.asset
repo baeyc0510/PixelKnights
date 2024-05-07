@@ -10,14 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
-  m_Name: Item_999_Example
+  m_Name: "Item_200_\uD558\uAE09 \uD798\uC758 \uC720\uBB3C"
   m_EditorClassIdentifier: 
-  _itemId: 999
-  _itemType: 1
-  _itemName: Example
+  _itemId: 200
+  _itemType: 3
+  _itemName: "\uD558\uAE09 \uD798\uC758 \uC720\uBB3C"
   _itemSprite: {fileID: 0}
-  _descriptionText: "\uC544\uC774\uD15C"
-  _sellCost: 99999
-  _maxStackSize: 99999
+  _descriptionText: "\uD50C\uB808\uC774\uC5B4\uC758 \uB370\uBBF8\uC9C0 10% \uC99D\uAC00\uC2DC\uD0A8\uB2E4"
+  _sellCost: 500
+  _maxStackSize: 1
   _itemEffects: []
-  _abilitiesToGrant: []
+  _abilitiesToGrant:
+  - AbilityGrantPolicy: 0
+    AbilityToGrant:
+      _abilityName: Interaction
+      AbilityLevel: 0
+  _sellItem: 
