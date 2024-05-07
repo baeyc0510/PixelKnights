@@ -16,7 +16,8 @@
         Props = 50,
         EnemyCharacter = 100,
         Item = 150,
-        PlayerCharacter = 200
+        PlayerCharacter = 200,
+        VFX = 300
     }
 
     public enum EUIOrders

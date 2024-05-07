@@ -21,6 +21,9 @@ namespace Inputs
         Equipments = 9,
         PickUpItem = 10,
         Interact = 11,
+        Skill1 = 12,
+        Skill2 = 13,
+        Skill3 = 14,
         Test = 999,
     }
 }

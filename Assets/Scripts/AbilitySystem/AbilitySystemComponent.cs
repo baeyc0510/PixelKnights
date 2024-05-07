@@ -636,6 +636,7 @@ namespace AbilitySystem
             {
                 EffectHandle handle = new EffectHandle(++_effectCounter);
                 _appliedEffects.Add(handle,executionInfo);
+                UpdateEffects();
                 return handle;
             }
 

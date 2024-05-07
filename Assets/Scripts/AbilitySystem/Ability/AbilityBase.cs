@@ -203,7 +203,7 @@ namespace AbilitySystem.Ability
         /// <summary>
         /// 어빌리티를 종료, 명시적으로 호출되어야 함
         /// </summary>
-        public void EndAbility()
+        protected void EndAbility()
         {
             if (_isActived)
             {
