@@ -16,7 +16,7 @@ namespace Controller
     {
         public CinemachineVirtualCamera virtualCamera;
         private CinemachineConfiner2D _cameraConfiner;
-        public StageBase FocusedStage {get; private set;}
+        public StageBase FocusedStage;
 
         private void Awake()
         {
