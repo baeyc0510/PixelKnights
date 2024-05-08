@@ -5,6 +5,7 @@
 * Description: RewardData를 이용한 보상 지급방법
 */
 
+using Inventory;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,31 +15,27 @@ public class Reward_RewardData : QuestReward
 
     [SerializeField] private int _rewardDataID;
 
-    private RewardDataSO _data;
-
-    private void Init()
-    {
-
-        if(_data == null)
-        {
-
-            _data = Managers.RewardManager.GetRewardData(_rewardDataID);
-
-        }
-
-    }
 
     public override void GiveReward()
     {
 
-        Init();
+        var compo = FindObjectOfType<InventoryComponent>();
+
+        if(compo != null)
+        {
+
+
+            Managers.RewardManager.GiveReward(_rewardDataID, compo);
+
+        }
+
 
     }
 
     public override void SetRewardUI(UIElement rootElement)
     {
 
-        Init();
+
 
     }
 
