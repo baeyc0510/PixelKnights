@@ -36,7 +36,7 @@ namespace Controller.Backgrounds
         void Update()
         {
 
-            return;
+            return; //나중에 없애기
 
             if (_cameraController.FocusedStage == _ownerStage)
             {
