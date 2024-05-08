@@ -14,6 +14,7 @@ public class Reward_RewardData : QuestReward
 {
 
     [SerializeField] private int _rewardDataID;
+    [SerializeField] private RewardUI_Data _uiPrefab;
 
 
     public override void GiveReward()
@@ -35,7 +36,11 @@ public class Reward_RewardData : QuestReward
     public override void SetRewardUI(UIElement rootElement)
     {
 
+        rootElement.Clear();
 
+        rootElement
+            .CloneElement(_uiPrefab)
+            .SetUpUI(Managers.RewardManager.GetRewardData(_rewardDataID));
 
     }
 
