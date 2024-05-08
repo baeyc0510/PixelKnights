@@ -96,6 +96,7 @@ public class Managers : MonoBehaviour
     {
 
         Destroyed = false;
+        Initialized = true;
 
         if (_instance == null)
         {
@@ -121,6 +122,7 @@ public class Managers : MonoBehaviour
         InputManager.Clear();
 
         Destroyed = true;
+        Initialized = false;
 
     }
 
