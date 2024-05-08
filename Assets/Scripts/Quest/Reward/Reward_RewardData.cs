@@ -10,6 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[CreateAssetMenu(menuName = "SO/Reward/Data")]
 public class Reward_RewardData : QuestReward
 {
 
@@ -38,9 +39,10 @@ public class Reward_RewardData : QuestReward
 
         rootElement.Clear();
 
-        rootElement
-            .CloneElement(_uiPrefab)
-            .SetUpUI(Managers.RewardManager.GetRewardData(_rewardDataID));
+        var elem = rootElement.CloneElement(_uiPrefab);
+        elem.SetUpUI(Managers.RewardManager.GetRewardData(_rewardDataID));
+        elem.transform.localPosition = Vector3.zero;
+
 
     }
 

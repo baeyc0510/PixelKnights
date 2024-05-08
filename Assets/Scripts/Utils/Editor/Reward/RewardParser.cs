@@ -169,7 +169,9 @@ public class RewardParser : ParserBase
                 entry.address = data.name;
 
                 settings.AddLabel("Reward", true);
+                settings.AddLabel("PreLoad", true);
                 entry.labels.Add("Reward");
+                entry.labels.Add("PreLoad");
 
                 settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryMoved, entry, true);
                 AssetDatabase.SaveAssets();

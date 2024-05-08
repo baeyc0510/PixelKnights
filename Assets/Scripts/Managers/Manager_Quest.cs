@@ -47,6 +47,8 @@ public class Manager_Quest : IDisposable
     /// 수주 한 퀘스트
     /// </summary>
     private Dictionary<string, Quest> _receiveQuests = new();
+
+    private bool _isDisposed;
     
     /// <summary>
     /// 파일에서 저장 데이터를 읽어옴
@@ -58,6 +60,7 @@ public class Manager_Quest : IDisposable
 
         _clearQuests.Clear();
         _receiveQuests.Clear();
+        _isDisposed = false;
 
         if(saveData.SaveDatas != null)
         {
@@ -263,6 +266,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     public void Dispose()
     {
+
+        if (_isDisposed) return;
+
+        _isDisposed = true;
 
         var saveData = new QuestSaveData();
 
