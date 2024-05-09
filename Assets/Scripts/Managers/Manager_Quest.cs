@@ -84,9 +84,11 @@ public class Manager_Quest : IDisposable
     private void LoadQuestData(QuestSaveData.SaveData data)
     {
 
-        var quset = Managers.AssetManager.GetLoadedAsset<QuestData>(data.QuestName);
+        // var quset = Managers.AssetManager.GetLoadedAsset<QuestData>(data.QuestName);
+        //
+        // quset = UnityEngine.Object.Instantiate(quset);
 
-        quset = UnityEngine.Object.Instantiate(quset);
+        var quset = Managers.ObjectManager.Instantiate<QuestData>(data.QuestName);
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);

@@ -18,15 +18,11 @@ public class InitializeManager : MonoBehaviour
 
         Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
         {
-
-            Debug.Log(key);
-
             if (count == totalCount)
             {
 
                 Managers.SaveManager.LoadData();
                 Managers.SoundManager.Init();
-                Managers.ItemManager.Init();
                 Managers.DataManager.LoadAllData((_, _, _) =>
                 {
 

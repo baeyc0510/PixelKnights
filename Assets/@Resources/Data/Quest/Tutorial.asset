@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 374af1a0b822cee459759494099d20ee, type: 3}
-  m_Name: Test
+  m_Script: {fileID: 11500000, guid: fb63d91ac5990eb49a26d714ddbffeca, type: 3}
+  m_Name: Tutorial
   m_EditorClassIdentifier: 
   <Data>k__BackingField:
-    <QuestName>k__BackingField: Test
-    <QuestDescription>k__BackingField: Test
+    <QuestId>k__BackingField: 0
+    <QuestName>k__BackingField: 
+    <QuestDescription>k__BackingField: 
     IsClear: 0
-  <Reward>k__BackingField: {fileID: 11400000, guid: 1600c2244d7b0ca438c440a26705a4d5, type: 2}
+  <Reward>k__BackingField: {fileID: 0}

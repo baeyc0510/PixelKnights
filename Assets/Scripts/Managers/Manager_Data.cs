@@ -9,6 +9,8 @@
 using Item;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class Manager_Data
 {
@@ -21,7 +23,7 @@ public class Manager_Data
     public void LoadAllData(Action<string, int, int> progress)
     {
         int loadCount = 0;
-        int totalCount = 4; 
+        int totalCount = 2; 
         
         LoadItemData(() => { loadCount++; progress.Invoke("Load Item Data", loadCount, totalCount);});
         LoadQuestData(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);});
@@ -29,21 +31,41 @@ public class Manager_Data
 
     private void LoadItemData(Action onCompleted)
     {
-        
+        Managers.AssetManager.LoadAllAsync<ItemData>("Item", (key, count, totalCount) =>
+        {
+            ItemData loaded = Managers.AssetManager.GetLoadedAsset<ItemData>(key);
+            ItemData data = Object.Instantiate(loaded);
+            
+            if (data != null)
+            {
+                _itemDatas.TryAdd(data.ItemId, data);
+            }
+
+            if (count == totalCount)
+            {
+                onCompleted.Invoke();
+            }
+            
+            Debug.Log("Item "+data.ItemId+$" {count}/{totalCount}");
+        });
     }
 
     private void LoadQuestData(Action onCompleted)
     {
 
         //디버그
-        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, _, _) =>
+        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, count, totalCount) =>
         {
 
             var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
             _questDatas.Add(data.Data.QuestId, data);
 
-            onCompleted?.Invoke();
-
+            if (count == totalCount)
+            {
+                onCompleted.Invoke();
+            }
+            
+            Debug.Log("Quset "+data.Data.QuestId+$" {count}/{totalCount}");
         });
 
     }
@@ -54,8 +76,11 @@ public class Manager_Data
         {
             return found;
         }
-
-        return null;
+        else
+        {
+            ItemData secondTry = Managers.ObjectManager.Instantiate<ItemData>($"Item_{itemId.ToString("D3")}");
+            return secondTry;
+        }
     }
 
     public QuestData GetQuestData(int questId)
@@ -64,7 +89,10 @@ public class Manager_Data
         {
             return found;
         }
-
-        return null;
+        else
+        {
+            QuestData secondTry = Managers.ObjectManager.Instantiate<QuestData>($"Quest_{questId.ToString("D3")}");
+            return secondTry;
+        }
     }
 }

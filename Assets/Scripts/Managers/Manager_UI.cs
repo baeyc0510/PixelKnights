@@ -23,10 +23,11 @@ public class Manager_UI
     {
         if (parent != null && parent.root == UIBase.Root.transform)
         {
-            return parent.GetComponentInChildren<T>();
+            return parent.GetComponentInChildren<T>(true);
         }
 
-        return UIBase.Root.GetComponentInChildren<T>();
+        T ret = UIBase.Root.GetComponentInChildren<T>(true);
+        return ret;
     }
 
     public void AddUI(GameObject go, bool isActive = false)

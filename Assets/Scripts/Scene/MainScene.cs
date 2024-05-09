@@ -19,20 +19,17 @@ namespace Scene
                     {
                         _loaded = true;
 
-                        
+                        Managers.QuestManager.Load();
                         Managers.SaveManager.LoadData();
                         Managers.SoundManager.Init();
-                        Managers.ItemManager.Init();
 
-                        Managers.DataManager.LoadAllData((_, _, _) =>
+                        Managers.DataManager.LoadAllData(((loaded, current, total) =>
                         {
-
-                            Managers.QuestManager.Load();
-
-                            SceneManager.LoadScene("IntroScene");
-
-                        });
-
+                            if (current == total)
+                            {
+                                SceneManager.LoadScene("IntroScene");        
+                            }
+                        }));
                     }
                 });
 
