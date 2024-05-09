@@ -22,9 +22,14 @@ namespace Scene
                         Managers.QuestManager.Load();
                         Managers.SaveManager.LoadData();
                         Managers.SoundManager.Init();
-                        Managers.ItemManager.Init();
 
-                        SceneManager.LoadScene("IntroScene");
+                        Managers.DataManager.LoadAllData(((loaded, current, total) =>
+                        {
+                            if (current == total)
+                            {
+                                SceneManager.LoadScene("IntroScene");        
+                            }
+                        }));
                     }
                 });
 

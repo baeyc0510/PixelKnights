@@ -160,8 +160,25 @@ namespace Character
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
             Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
-            // OverlapCircle을 사용하여 지면 체크
-            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
+            // 아래로 향하는 레이캐스트
+            RaycastHit2D hit = Physics2D.Raycast(characterColliderBottomCenter, Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+
+            if (hit.collider != null)
+            {
+                // 지면의 Collider의 상단 경계
+                float groundMaxY = hit.collider.bounds.max.y;
+                // 캐릭터의 Collider 하단 경계
+                float characterMinY = bounds.min.y;
+
+                // 캐릭터의 min y가 지면의 max y보다 낮으면 false 반환
+                if (characterMinY+0.05f < groundMaxY)
+                {
+                    return false;
+                }
+                return true;
+            }
+
+            return false; // 레이캐스트가 아무것도 감지하지 못하면 false 반환
         }
 
         protected virtual void Update()

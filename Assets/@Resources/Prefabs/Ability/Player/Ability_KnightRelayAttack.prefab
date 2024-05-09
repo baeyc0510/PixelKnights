@@ -60,7 +60,7 @@ MonoBehaviour:
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
   AttackAnimName: Attack1
-  AttackCoeff: 0.2
+  AttackCoeff: 1
   AttackKnockbackForce: 0.5
   AttackRange: 1
   AttackOffset: {x: 0.5, y: 0, z: 0}

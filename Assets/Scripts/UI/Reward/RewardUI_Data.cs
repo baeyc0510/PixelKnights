@@ -32,7 +32,7 @@ public class RewardUI_Data : UIElement
 
                 _slotParent
                     .CloneElement(_slotPrefab)
-                    .SetUp(Managers.ItemManager.GetItemData(item.Value));
+                    .SetUp(Managers.DataManager.GetItemData(item.Value));
 
             }
 

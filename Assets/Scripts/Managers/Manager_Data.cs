@@ -23,7 +23,7 @@ public class Manager_Data
     public void LoadAllData(Action<string, int, int> progress)
     {
         int loadCount = 0;
-        int totalCount = 4; 
+        int totalCount = 2; 
         
         LoadItemData(() => { loadCount++; progress.Invoke("Load Item Data", loadCount, totalCount);});
         LoadQuestData(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);});
@@ -45,6 +45,8 @@ public class Manager_Data
             {
                 onCompleted.Invoke();
             }
+            
+            Debug.Log("Item "+data.ItemId+$" {count}/{totalCount}");
         });
     }
 
@@ -52,12 +54,18 @@ public class Manager_Data
     {
 
         //디버그
-        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, _, _) =>
+        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, count, totalCount) =>
         {
 
             var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
             _questDatas.Add(data.Data.QuestId, data);
 
+            if (count == totalCount)
+            {
+                onCompleted.Invoke();
+            }
+            
+            Debug.Log("Quset "+data.Data.QuestId+$" {count}/{totalCount}");
         });
 
     }
@@ -81,7 +89,10 @@ public class Manager_Data
         {
             return found;
         }
-
-        return null;
+        else
+        {
+            QuestData secondTry = Managers.ObjectManager.Instantiate<QuestData>($"Quest_{questId.ToString("D3")}");
+            return secondTry;
+        }
     }
 }

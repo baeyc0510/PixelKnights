@@ -33,8 +33,13 @@ namespace UI.Inventory
 
             ItemData itemData = itemInstance.Data;
             _itemImage.sprite = itemData.ItemSprite;
+            _itemImage.raycastTarget = false;
+            
             _itemNameText.text = itemData.ItemName;
+            _itemNameText.raycastTarget = false;
+            
             _descriptionText.text = itemData.DescriptionText;
+            _descriptionText.raycastTarget = false;
         }
     }
 }
