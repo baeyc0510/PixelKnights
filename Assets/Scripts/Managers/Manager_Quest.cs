@@ -41,12 +41,12 @@ public class Manager_Quest : IDisposable
     /// <summary>
     /// 클리어 한 퀘스트
     /// </summary>
-    private Dictionary<string, Quest> _clearQuests = new();
+    private Dictionary<string, QuestData> _clearQuests = new();
 
     /// <summary>
     /// 수주 한 퀘스트
     /// </summary>
-    private Dictionary<string, Quest> _receiveQuests = new();
+    private Dictionary<string, QuestData> _receiveQuests = new();
 
     private bool _isDisposed;
     
@@ -84,7 +84,7 @@ public class Manager_Quest : IDisposable
     private void LoadQuestData(QuestSaveData.SaveData data)
     {
 
-        var quset = Managers.AssetManager.GetLoadedAsset<Quest>(data.QuestName);
+        var quset = Managers.AssetManager.GetLoadedAsset<QuestData>(data.QuestName);
 
         quset = UnityEngine.Object.Instantiate(quset);
 
@@ -130,7 +130,9 @@ public class Manager_Quest : IDisposable
         //var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
         //var quest = Managers.DataManager.GetQuestData(0); // Temp, 퀘스트를 string tupe name이 아닌 int type ID로 관리할 것
         
-        var quest = Managers.ObjectManager.Instantiate<Quest>(questName); 
+        var quest = Managers.ObjectManager.Instantiate<QuestData>(questName); 
+
+        quest = UnityEngine.Object.Instantiate(quest);
 
         if (quest == null) return false;
 
@@ -233,7 +235,7 @@ public class Manager_Quest : IDisposable
     /// 수주중인 퀘스트를 가져온다
     /// </summary>
     /// <returns>수주중인 퀘스트</returns>
-    public List<Quest> GetReceiveQuest()
+    public List<QuestData> GetReceiveQuest()
     {
 
         return _receiveQuests.Values.ToList();
@@ -244,7 +246,7 @@ public class Manager_Quest : IDisposable
     /// 클리어한 퀘스트를 가져온다
     /// </summary>
     /// <returns>클리어한 퀘스트</returns>
-    public List<Quest> GetClearQuest()
+    public List<QuestData> GetClearQuest()
     {
 
         return _clearQuests.Values.ToList();
