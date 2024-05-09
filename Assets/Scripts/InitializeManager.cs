@@ -24,10 +24,15 @@ public class InitializeManager : MonoBehaviour
             if (count == totalCount)
             {
 
-                Managers.QuestManager.Load();
                 Managers.SaveManager.LoadData();
                 Managers.SoundManager.Init();
                 Managers.ItemManager.Init();
+                Managers.DataManager.LoadAllData((_, _, _) =>
+                {
+
+                    Managers.QuestManager.Load();
+
+                });
 
             }
 

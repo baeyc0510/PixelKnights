@@ -34,7 +34,16 @@ public class Manager_Data
 
     private void LoadQuestData(Action onCompleted)
     {
-        
+
+        //디버그
+        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, _, _) =>
+        {
+
+            var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
+            _questDatas.Add(data.Data.QuestId, data);
+
+        });
+
     }
 
     public ItemData GetItemData(int itemId)
