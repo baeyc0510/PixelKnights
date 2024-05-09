@@ -16,6 +16,11 @@ public class QuestInstance
     private float _questProgress;
 
     /// <summary>
+    /// 퀘스트의 Id
+    /// </summary>
+    [field:SerializeField] public int QuestId { get; private set; }
+
+    /// <summary>
     /// 퀘스트의 이름(중복 불가)
     /// </summary>
     [field:SerializeField] public string QuestName { get; private set; }

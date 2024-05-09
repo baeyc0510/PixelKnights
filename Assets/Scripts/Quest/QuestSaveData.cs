@@ -16,6 +16,7 @@ public struct QuestSaveData
     public struct SaveData
     {
 
+        public int QuestId;
         public string QuestName;
         public float QuestProgress;
         public bool IsClear;
@@ -36,6 +37,7 @@ public struct QuestSaveData
         var saveData = new SaveData()
         {
 
+            QuestId = data.QuestId,
             QuestName = data.QuestName,
             QuestProgress = data.QuestProgress,
             IsClear = data.IsClear

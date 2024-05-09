@@ -73,7 +73,7 @@ public class QuestUI_QuestDataPanel : UIElement
     public void ClearQuest()
     {
 
-        if (Managers.QuestManager.ClearQuest(_quest.Data.QuestName))
+        if (Managers.QuestManager.ClearQuest(_quest.Data.QuestId))
         {
 
             _panel.gameObject.SetActive(false);

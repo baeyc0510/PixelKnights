@@ -12,14 +12,14 @@ using UnityEngine;
 public abstract class QuestClearCondition : MonoBehaviour
 {
 
-    [SerializeField] private string _checkQuestName;
+    [SerializeField] private int _checkQuestId;
 
     protected bool _checkAble;
 
     protected virtual void Awake()
     {
 
-        _checkAble = Managers.QuestManager.CheckClear(_checkQuestName) || !Managers.QuestManager.CheckReceive(_checkQuestName);
+        _checkAble = Managers.QuestManager.CheckClear(_checkQuestId) || !Managers.QuestManager.CheckReceive(_checkQuestId);
 
     }
 
@@ -30,7 +30,7 @@ public abstract class QuestClearCondition : MonoBehaviour
 
         _checkAble = false;
 
-        Managers.QuestManager.SetProgress(_checkQuestName, 100);
+        Managers.QuestManager.SetProgress(_checkQuestId, 100);
 
     }
 

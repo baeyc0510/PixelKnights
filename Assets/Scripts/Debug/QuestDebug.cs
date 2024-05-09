@@ -12,19 +12,19 @@ public class QuestDebug : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q))
         {
 
-            Managers.QuestManager.ReceiveQuest("Test");
+            Managers.QuestManager.ReceiveQuest(0);
 
         }
         else if (Input.GetKeyDown(KeyCode.W))
         {
 
-            Managers.QuestManager.SetProgress("Test", 100);
+            Managers.QuestManager.SetProgress(0, 100);
 
         }
         else if(Input.GetKeyDown(KeyCode.E))
         {
 
-            Managers.QuestManager.ClearQuest("Test");
+            Managers.QuestManager.ClearQuest(0);
 
         }
 

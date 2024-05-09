@@ -17,7 +17,7 @@ public class NPC_Quest : NPCBase
 {
 
     //주는 퀘스트 이름, 나중에 여러 퀘스트도 받을 수 있도록 수정하기 
-    [SerializeField] private List<string> _giveQuestContainer;
+    [SerializeField] private List<int> _giveQuestContainer;
 
     /// <summary>
     /// 대화 데이터
@@ -26,7 +26,7 @@ public class NPC_Quest : NPCBase
 
     [SerializeField] private GameObject _questNotify;
 
-    private string _currentQuestName;
+    private int _currentQuestId;
     private bool _giveAble = true;
 
     private void Awake()
@@ -41,7 +41,7 @@ public class NPC_Quest : NPCBase
 
     public override void Interact(SceneObject target)
     {
-        if (_currentQuestName == string.Empty || !_giveAble)
+        if (_currentQuestId == 0 || !_giveAble)
         {
             EndInteraction(target);
             return;
@@ -54,7 +54,7 @@ public class NPC_Quest : NPCBase
     {
         yield return StartCoroutine(TalkSystem.Instance.StartTalking(_talkData));
 
-        Managers.QuestManager.ReceiveQuest(_currentQuestName);
+        Managers.QuestManager.ReceiveQuest(_currentQuestId);
         
         EndInteraction(target);
     }
@@ -79,7 +79,7 @@ public class NPC_Quest : NPCBase
     {
 
         CheckClearQuest();
-        _questNotify.SetActive(!Managers.QuestManager.CheckClearOrRecv(_currentQuestName));
+        _questNotify.SetActive(!Managers.QuestManager.CheckClearOrRecv(_currentQuestId));
 
     }
 
@@ -96,7 +96,7 @@ public class NPC_Quest : NPCBase
             if (q.CheckReceive(item))
             {
 
-                _currentQuestName = item;
+                _currentQuestId = item;
                 _giveAble = false;
                 break;
 
@@ -105,7 +105,7 @@ public class NPC_Quest : NPCBase
             if (v)
             {
 
-                _currentQuestName = item;
+                _currentQuestId = item;
                 _giveAble = true;
                 break;
 

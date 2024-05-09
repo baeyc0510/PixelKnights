@@ -2278,7 +2278,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3843f86433b6ee478f1a80ef4cf4613, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _checkQuestName: "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1_1"
+  _checkQuestId: 1
   _targets:
   - {fileID: 307305324}
 --- !u!1 &857372921
@@ -4614,8 +4614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d48ca89505b54f742ab8035bcb693b23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _giveQuestContainer:
-  - "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1_1"
+  _giveQuestContainer: 01000000
   _talkData: {fileID: 11400000, guid: d763353a93cb0c8418f128e86369a27f, type: 2}
   _questNotify: {fileID: 1224690958}
 --- !u!212 &1812175326
