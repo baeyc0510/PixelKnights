@@ -1,42 +1,109 @@
 
 
+using Character;
+using Inputs;
 using UnityEngine;
+using Utils;
 
 namespace AbilitySystem.Ability
 {
     public class Ability_Dash : AbilityBase
     {
         public float DashDistance = 5.0f;
+        [Tooltip("대시 종료시간 (0~1)")]
+        public float DashEndTime = 0.8f;
+        [Tooltip("Damage = DamageCoeff x Character Atk power")]
+        public float DashDamageCoeff = 0.5f;
         
-        private float _direction = 0.0f;
         private float _velocity = 0.0f;
-
+        private Vector3 _startPosition;
+        private float _startTime;
+        private float _dashAnimationLength;
+        private float _dashTime;
+        private bool _didAttack;
+        
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             
             OwnerCharacter.PlayAnimation("Dash");
             EndAbilityOnAnimationEnded("Dash");
-
-            _direction = OwnerCharacter.ForwardDirection;
+            
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 
-            float animLength = OwnerCharacter.GetAnimationLength("Dash");
-            if (animLength > 0.0f)
+            _startPosition = OwnerCharacter.transform.position;
+            _startTime = Time.time;
+            
+            _dashAnimationLength = OwnerCharacter.GetAnimationLength("Dash");
+            
+            if (_dashAnimationLength > 0.0f)
             {
-                _velocity = DashDistance / animLength;
+                _dashTime = _dashAnimationLength * DashEndTime;
+                _velocity = OwnerCharacter.ForwardDirection * (DashDistance / _dashTime);
             }
             
-            Debug.Log("Dash");
+            WaitEvent("Attack", (evt) =>
+            {
+                _didAttack = true;
+            });
         }
 
         protected override void UpdateAbility()
         {
             base.UpdateAbility();
-            
+
+            if (Managers.InputManager.GetKeyDown(EInputAction.CancelAbility))
+            {
+                EndAbility();
+            }
+            else if (Time.time <= _startTime + _dashTime)
+            {
+                OwnerCharacter.CharacterRigidbody.velocity = new Vector2(_velocity, 0.0f);    
+            }
+        }
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
-            OwnerCharacter.CharacterRigidbody.velocity = new Vector2(_velocity * Time.deltaTime, velocity.y);
+            OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
+
+            if (_didAttack)
+            {
+                Vector3 endPosition = OwnerCharacter.transform.position;
+                float distance = Vector2.Distance(_startPosition, endPosition);
+                Vector2 direction = endPosition - _startPosition;
+            
+                // Raycast를 사용하여 두 점 사이에 있는 적 검출
+                RaycastHit2D[] hits = Physics2D.RaycastAll(_startPosition, direction.normalized, distance, GameplayLibrary.CreatureLayer);
+            
+                if (hits.Length > 0)
+                {
+                    foreach (RaycastHit2D hit in hits)
+                    {
+                        GameObject enemy = hit.collider.gameObject;
+                    
+                        if (enemy.CompareTag("Enemy"))
+                        {
+                            enemy.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, OwnerCharacter.AttackPower * DashDamageCoeff);
+                        }
+                    }
+                }
+            }
+
+            if ((Time.time - _startTime) < _dashAnimationLength * 0.5f)
+            {
+                ReduceCoolTime();
+            }
+
+            _didAttack = false;
+        }
+
+        private void ReduceCoolTime()
+        {
+            OwnerASC.GetActivationInfo(Spec).CoolTimeRemaining *= 0.5f;
         }
     }
 }

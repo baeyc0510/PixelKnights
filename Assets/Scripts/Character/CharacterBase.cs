@@ -9,6 +9,7 @@ using AbilitySystem;
 using AbilitySystem.Effect;
 using Controller;
 using Event;
+using System.Collections.Generic;
 using System.Globalization;
 using UI;
 using UnityEngine;
@@ -261,6 +262,7 @@ namespace Character
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
+        private KeyValuePair<float, GameObject> _cachedDamageText; 
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
@@ -272,16 +274,13 @@ namespace Character
             {
                 return;
             }
-
+            
             CustomEvent hitEvent = ScriptableObject.CreateInstance<CustomEvent>();
             hitEvent.OptionalObject = sourceObject;
             ASC.NotifyEvent(EEventNames.Hit,hitEvent);
             
             float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
             CurrentHealth -= totalDamage;
-            
-            Debug.Log($"Armor : {Attributes.Armor}");
-            Debug.Log($"Damage : {totalDamage}");
             
             if(CurrentHealth > 0 && totalDamage > 0.1f)
             {
@@ -290,9 +289,15 @@ namespace Character
                 CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
                 
                 ASC.ActivateAbility(new AbilitySpec("Hurt"));
-                
+
+                if (Mathf.Approximately(_cachedDamageText.Key, Time.time) && _cachedDamageText.Value != null)
+                {
+                    _cachedDamageText.Value.transform.position += new Vector3(0, 0.3f, 0);
+                }
                 GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
                 go.GetComponent<UI_FloatingText>().SetTextAndPlay(totalDamage.ToString(CultureInfo.InvariantCulture));
+
+                _cachedDamageText = new KeyValuePair<float, GameObject>(Time.time, go);
             }
         }
 

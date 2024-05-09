@@ -19,6 +19,16 @@ public class Manager_UI
         return null;
     }
 
+    public T GetUI<T>(Transform parent = null) where T : UIBase
+    {
+        if (parent != null && parent.root == UIBase.Root.transform)
+        {
+            return parent.GetComponentInChildren<T>();
+        }
+
+        return UIBase.Root.GetComponentInChildren<T>();
+    }
+
     public void AddUI(GameObject go, bool isActive = false)
     {
         if (UIBase.Root.transform.Find(go.name) == null)

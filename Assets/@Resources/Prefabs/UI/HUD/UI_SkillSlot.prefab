@@ -52,6 +52,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a070ea85af4682b577a7c9195a8548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SlotImage: {fileID: 8305816811214894266}
+  SkillImage: {fileID: 8832194164062993471}
+  CoolDownImage: {fileID: 676230065814844279}
+  CoolTimeText: {fileID: 1383027163969345703}
 --- !u!1 &5108955339166426571
 GameObject:
   m_ObjectHideFlags: 0

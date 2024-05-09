@@ -222,7 +222,7 @@ namespace AbilitySystem.Ability
                     {
                         if (evt is AbilityEvent abilityEvent && abilityEvent.NotifyType == EAbilityNotifyType.OnActivate)
                         {
-                            if (abilityEvent.AbilityTags.ContainsExact(commandDef.AbilityTag))
+                            if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
                             {
                                 InvokeCommand(commandDef);
                             }
@@ -235,7 +235,7 @@ namespace AbilitySystem.Ability
                     {
                         if (evt is AbilityEvent abilityEvent && abilityEvent.NotifyType == EAbilityNotifyType.OnEnd)
                         {
-                            if (abilityEvent.AbilityTags.ContainsExact(commandDef.AbilityTag))
+                            if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
                             {
                                 InvokeCommand(commandDef);
                             }

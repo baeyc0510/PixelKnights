@@ -277,7 +277,7 @@ namespace AbilitySystem
         {
             foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
             {
-                if (activationInfo.AbilityTags.ContainsExact(gameplayTag))
+                if (activationInfo.AbilityTags.MatchesExact(gameplayTag))
                 {
                     ActivateAbility(spec);
                 }
@@ -344,7 +344,7 @@ namespace AbilitySystem
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags != null && abilityTags.ContainsAny(abilityTagToCancel))
+                if (abilityTags != null && abilityTags.MatchesAny(abilityTagToCancel))
                 {
                     specsToCancel.Add(spec);
                 }
@@ -365,7 +365,7 @@ namespace AbilitySystem
         {
             foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
             {
-                if (activationInfo.AbilityTags.ContainsExact(abilityTag))
+                if (activationInfo.AbilityTags.MatchesExact(abilityTag))
                 {
                     ActivateAbility(spec);
                     AbilityInputPerformed(spec,context);
@@ -383,7 +383,7 @@ namespace AbilitySystem
         {
             foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
             {
-                if (activationInfo.AbilityTags.ContainsExact(abilityTag))
+                if (activationInfo.AbilityTags.MatchesExact(abilityTag))
                 {
                     AbilityInputCanceled(spec,context);
                 }
@@ -432,6 +432,17 @@ namespace AbilitySystem
         public AbilitySpec GetFirstSpecByName(string abilityName)
         {
             KeyValuePair<AbilitySpec, AbilityActivationInfo> found = _grantedAbilities.FirstOrDefault((ability => ability.Key.AbilityName == abilityName));
+            return !found.Equals(default(KeyValuePair<AbilitySpec,AbilityActivationInfo>)) ? found.Key : new AbilitySpec();
+        }
+
+        /// <summary>
+        /// // 어빌리티 태그를 통해 grantedAbilities의 첫 번째로 발견되는 spec을 반환
+        /// </summary>
+        /// <param name="gameplayTag">tag to find</param>
+        /// <returns>발견된 AbilitySpec, 검색에 실패한 경우 반환된 Spec의 AbilityName은 Null String이 된다.</returns>
+        public AbilitySpec GetFirstSpecByTag(EGameplayTag gameplayTag)
+        {
+            KeyValuePair<AbilitySpec, AbilityActivationInfo> found = _grantedAbilities.FirstOrDefault((ability => ability.Value.AbilityTags.MatchesExact(gameplayTag)));
             return !found.Equals(default(KeyValuePair<AbilitySpec,AbilityActivationInfo>)) ? found.Key : new AbilitySpec();
         }
 

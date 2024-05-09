@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Utils
@@ -72,5 +73,10 @@ namespace Utils
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             return stateInfo.IsName(animationName);
         }
+        
+        public static bool IsValidIndex<T>(this List<T> list, int index)
+        {
+            return index >= 0 && index < list.Count;
+        }   
     }
 }

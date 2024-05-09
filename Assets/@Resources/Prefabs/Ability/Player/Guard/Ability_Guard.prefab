@@ -47,9 +47,9 @@ MonoBehaviour:
   AbilityName: Guard
   AbilityDescription: 
   AbilityType: 0
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 4b89d052a2b35a74c9aecf1f1cbd3482, type: 3}
   ShouldGrantAbilityTags: 1
-  CoolDownDuration: 0
+  CoolDownDuration: 5
   AbilityTags:
     gameplayTags: 15000000
   BlockAbilityTags:
@@ -60,6 +60,7 @@ MonoBehaviour:
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
   ParryingDuration: 0.3
+  ParryingDamage: 10
   GuardEffect: {fileID: 11400000, guid: c39a995553c801c488d7d4c00dfa3c68, type: 2}
   ParryEffect: {fileID: 11400000, guid: 9cbbe596020783f4f94cc1b84bfcb803, type: 2}
   ParryVFX: {fileID: 180308496390581964, guid: c8abdb3f25ea3c64695226403a665473, type: 3}

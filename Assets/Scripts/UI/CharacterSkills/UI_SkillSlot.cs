@@ -1,6 +1,7 @@
 ﻿
 using AbilitySystem;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace UI
@@ -8,25 +9,23 @@ namespace UI
     public class UI_SkillSlot : UIBase
     {
         private AbilityActivationInfo _skillInfo;
-        private Image _slotImage;
-        private Image _skillImage;
-        private Image _coolDownImage;
-        private TMP_Text _coolTimeText;
+        public Image SlotImage;
+        public Image SkillImage;
+        public Image CoolDownImage;
+        public TMP_Text CoolTimeText;
 
         private void Awake()
         {
-            _slotImage = GetChildComponent<Image>("Image_SkillSlot");
-            _skillImage = GetChildComponent<Image>("Image_Skill");
-            _coolDownImage = GetChildComponent<Image>("Image_CoolDown");
-            _coolTimeText = GetChildComponent<TMP_Text>("Text_CoolTime");
+            
         }
 
         public void SetSkill(AbilityActivationInfo skillInfo)
         {
             if (skillInfo != null)
             {
+                Debug.Log(skillInfo.Ability.AbilityName);
                 _skillInfo = skillInfo;
-                _skillImage.sprite = skillInfo.Ability?.Icon;
+                SkillImage.sprite = skillInfo.Ability?.Icon;
             }
         }
 
@@ -36,16 +35,16 @@ namespace UI
             {
                 if (_skillInfo.CoolDownDuration > 0)
                 {
-                    _coolDownImage.fillAmount = _skillInfo.CoolTimeRemaining / _skillInfo.CoolDownDuration;
+                    CoolDownImage.fillAmount = _skillInfo.CoolTimeRemaining / _skillInfo.CoolDownDuration;
                 }
 
                 if (_skillInfo.CoolTimeRemaining > 0.000001f)
                 {
-                    _coolTimeText.text = ((int)_skillInfo.CoolTimeRemaining).ToString();
+                    CoolTimeText.text = ((int)_skillInfo.CoolTimeRemaining).ToString();
                 }
                 else
                 {
-                    _coolTimeText.text = string.Empty;
+                    CoolTimeText.text = string.Empty;
                 }
             }
         }

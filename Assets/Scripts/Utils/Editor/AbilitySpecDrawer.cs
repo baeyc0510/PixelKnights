@@ -42,7 +42,6 @@ namespace Utils.Editor
             _rect =  new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight);
             
             EditorGUI.BeginProperty(position, label, property);
-            
             int currentIndex = Mathf.Max(0, System.Array.IndexOf(_allAbilities, $"Ability_{_nameProperty.stringValue}"));
             int selectedIndex = EditorGUI.Popup(position,"Ability", currentIndex, _allAbilities);
             
