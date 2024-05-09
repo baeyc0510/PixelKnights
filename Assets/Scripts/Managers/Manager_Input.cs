@@ -29,7 +29,8 @@ public class Manager_Input
     public void Enable(string mappingContext)
     {
         _inputs = new DefaultInputs();
-        
+        LoadOverride();
+
         _keyStates.Clear();
         _performedCallbacks.Clear();
         _canceledCallbacks.Clear();
@@ -216,6 +217,37 @@ public class Manager_Input
         {
             _currentKey = EInputAction.None;
         }
+    }
+
+    /// <summary>
+    /// InputAction을 활성화
+    /// </summary>
+    public void Enable()
+    {
+
+        LoadOverride();
+        _inputs.Enable();
+
+    }
+
+    /// <summary>
+    /// InputAction을 비활성화
+    /// </summary>
+    public void Disable()
+    {
+
+        _inputs.Disable();
+
+    }
+
+    /// <summary>
+    /// 키 재설정 데이터를 불러오기
+    /// </summary>
+    private void LoadOverride()
+    {
+
+        _inputs.LoadBindingOverridesFromJson(Managers.SaveManager.LoadInputData());
+
     }
 
     /// <summary>

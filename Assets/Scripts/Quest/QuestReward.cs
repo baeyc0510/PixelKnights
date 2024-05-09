@@ -1,8 +1,8 @@
 /*
 * Class: QuestReward
-* Author: �ִ��
-* Created: 2024�� 4�� 14�� �Ͽ���
-* Description: ����Ʈ�� ���� ���� ����
+* Author: 최대원
+* Created: 2024년 4월 14일
+* Description: 퀘스트 보상 지급
 */
 using System.Collections;
 using System.Collections.Generic;

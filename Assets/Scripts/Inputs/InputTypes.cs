@@ -24,7 +24,8 @@ namespace Inputs
         Skill1 = 12,
         Skill2 = 13,
         Skill3 = 14,
-        CancelAbility = 15,
+        Pause = 15,
+        CancelAbility = 16,
         Test = 999,
     }
 }

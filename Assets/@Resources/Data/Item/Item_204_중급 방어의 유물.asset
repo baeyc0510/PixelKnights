@@ -10,17 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
-  m_Name: "Item_001_\uB4C0\uB780\uB2EC (\uBB34\uAE30)"
+  m_Name: "Item_204_\uC911\uAE09 \uBC29\uC5B4\uC758 \uC720\uBB3C"
   m_EditorClassIdentifier: 
-  _itemId: 1
-  _itemType: 1
-  _itemName: "\uB4C0\uB780\uB2EC (\uBB34\uAE30)"
+  _itemId: 204
+  _itemType: 4
+  _itemName: "\uC911\uAE09 \uBC29\uC5B4\uC758 \uC720\uBB3C"
   _itemSprite: {fileID: 0}
-  _descriptionText: "\uC804\uC124 \uC18D \uC601\uC6C5\uC774 \uC0AC\uC6A9\uD588\uB2E4\uACE0
-    \uC804\uD574\uC9C0\uB294 \uAC80\uC774\uB2E4. \uC138\uC0C1\uC758 \uBAA8\uB4E0
-    \uBB3C\uC9C8\uC744 \uBCA8 \uC218 \uC788\uB2E4."
-  _sellCost: 5000
+  _descriptionText: "\uD50C\uB808\uC774\uC5B4\uC758 \uBC1B\uB294 \uB370\uBBF8\uC9C0\uB97C
+    5% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
+  _sellCost: 1000
   _maxStackSize: 1
   _itemEffects: []
   _abilitiesToGrant: []
-  _sellItem: 0100000002000000
+  _sellItem: 

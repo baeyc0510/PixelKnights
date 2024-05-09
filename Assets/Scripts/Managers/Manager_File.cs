@@ -8,7 +8,7 @@
 using System.IO;
 using System.Text;
 using UnityEngine;
-using Directory = UnityEngine.Windows.Directory;
+using Directory = System.IO.Directory;
 using File = System.IO.File;
 
 public class Manager_File
