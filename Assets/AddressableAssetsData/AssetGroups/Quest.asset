@@ -12,11 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
   m_Name: Quest
   m_EditorClassIdentifier: 
-  m_GroupName: Packed Assets
+  m_GroupName: Quest
   m_Data:
     m_SerializedData: []
   m_GUID: 3b4430629724f6140bcd6b126b82d15e
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 6bdce48202bdfee418098c98ffe250da
+    m_Address: "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1_1"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Quest
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:
