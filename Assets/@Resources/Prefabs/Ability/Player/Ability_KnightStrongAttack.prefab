@@ -61,6 +61,7 @@ MonoBehaviour:
   ShouldNotifyEnd: 1
   AttackAnimName: Attack1
   AttackCoeff: 1.5
+  AttackKnockbackForce: 2
   AttackRange: 1
   AttackOffset: {x: 0.4, y: 0, z: 0}
   ShowAttackRange: 1

@@ -11,23 +11,18 @@ namespace UI
 {
     public class UI_FloatingText : MonoBehaviour
     {
-        private TMP_Text _floatingText = null;
+        public TMP_Text FloatingText { get; private set; }
         private Animator _textAnimator = null;
         private MeshRenderer _meshRenderer = null;
-        private RectTransform _rectTransform = null;
         private void Awake()
         {
-            _floatingText = GetComponent<TMP_Text>();
+            FloatingText = GetComponentInChildren<TMP_Text>();
         
-            _meshRenderer = GetComponent<MeshRenderer>();
+            _meshRenderer = GetComponentInChildren<MeshRenderer>();
             _meshRenderer.enabled = false;
         
-            _textAnimator = GetComponent<Animator>();
+            _textAnimator = GetComponentInChildren<Animator>();
             _textAnimator.enabled = false;
-            
-
-            _rectTransform = GetComponent<RectTransform>();
-            
         }
         
         public void SetTextAndPlay(string text, string animationName = "FloatingTextAnim")
@@ -40,15 +35,20 @@ namespace UI
             float animLength = _textAnimator.GetAnimLength(animationName);
             Destroy(gameObject,animLength);
         }
+
+        public void PlayAnimation(string animationName = "FloatingTextAnim")
+        {
+            _textAnimator.Play(animationName);
+        }
     
         public void SetText(string text)
         {
-            _floatingText.text = text;
+            FloatingText.text = text;
         }
         
         public void SetColor(Color newColor)
         {
-            _floatingText.faceColor = newColor;
+            FloatingText.faceColor = newColor;
         }
     }
 }

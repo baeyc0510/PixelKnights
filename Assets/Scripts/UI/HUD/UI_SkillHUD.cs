@@ -15,8 +15,6 @@ namespace UI
             {
                 if (SkillSlots.IsValidIndex(i) && skillInfos[i] != null)
                 {
-                    Debug.Log("SetSkill"+i);
-                    Debug.Log(skillInfos[i].Ability.AbilityName);
                     SkillSlots[i].SetSkill(skillInfos[i]);
                 }
             }

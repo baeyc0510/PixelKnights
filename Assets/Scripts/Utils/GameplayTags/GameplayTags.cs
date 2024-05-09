@@ -22,6 +22,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Active_Attack = new GameplayTag();
         public static GameplayTag Ability_Active_Attack => _Ability_Active_Attack;
 
+        private static GameplayTag _Ability_Active_Attack_Relay = new GameplayTag();
+        public static GameplayTag Ability_Active_Attack_Relay => _Ability_Active_Attack_Relay;
+
         private static GameplayTag _Ability_Active_Attack_Strong = new GameplayTag();
         public static GameplayTag Ability_Active_Attack_Strong => _Ability_Active_Attack_Strong;
 
@@ -80,6 +83,7 @@ namespace Utils.GameplayTags
             Ability.Init(EGameplayTag.Ability,EmptyTag);
             Ability_Active.Init(EGameplayTag.Ability_Active,Ability);
             Ability_Active_Attack.Init(EGameplayTag.Ability_Active_Attack,Ability_Active);
+            Ability_Active_Attack_Relay.Init(EGameplayTag.Ability_Active_Attack_Relay,Ability_Active_Attack);
             Ability_Active_Attack_Strong.Init(EGameplayTag.Ability_Active_Attack_Strong,Ability_Active_Attack);
             Ability_Active_Attack_Weak.Init(EGameplayTag.Ability_Active_Attack_Weak,Ability_Active_Attack);
             Ability_Active_Dash.Init(EGameplayTag.Ability_Active_Dash,Ability_Active);
@@ -101,6 +105,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability, Ability);
             _enumToTagMap.Add(EGameplayTag.Ability_Active, Ability_Active);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack, Ability_Active_Attack);
+            _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Relay, Ability_Active_Attack_Relay);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Strong, Ability_Active_Attack_Strong);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Attack_Weak, Ability_Active_Attack_Weak);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Dash, Ability_Active_Dash);
@@ -128,6 +133,7 @@ public enum EGameplayTag
     Ability = 1,
     Ability_Active = 2,
     Ability_Active_Attack = 3,
+    Ability_Active_Attack_Relay = 23,
     Ability_Active_Attack_Strong = 4,
     Ability_Active_Attack_Weak = 5,
     Ability_Active_Dash = 22,

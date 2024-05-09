@@ -225,7 +225,7 @@ public class Manager_Input
     /// <returns>현재 프레임에서 키가 눌린 경우 true</returns>
     public bool GetKeyDown(EInputAction inputAction)
     {
-        if (_actions.TryGetValue(inputAction, out var action))
+        if (_actions.TryGetValue(inputAction, out var action) && action != null)
         {
             return action.WasPerformedThisFrame();
         }

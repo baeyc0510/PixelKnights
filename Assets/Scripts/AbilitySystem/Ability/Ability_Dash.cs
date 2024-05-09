@@ -10,8 +10,7 @@ namespace AbilitySystem.Ability
     public class Ability_Dash : AbilityBase
     {
         public float DashDistance = 5.0f;
-        [Tooltip("대시 종료시간 (0~1)")]
-        public float DashEndTime = 0.8f;
+        public float DashSpeed = 30.0f;
         [Tooltip("Damage = DamageCoeff x Character Atk power")]
         public float DashDamageCoeff = 0.5f;
         
@@ -19,7 +18,6 @@ namespace AbilitySystem.Ability
         private Vector3 _startPosition;
         private float _startTime;
         private float _dashAnimationLength;
-        private float _dashTime;
         private bool _didAttack;
         
         protected override void OnActivateAbility()
@@ -39,8 +37,8 @@ namespace AbilitySystem.Ability
             
             if (_dashAnimationLength > 0.0f)
             {
-                _dashTime = _dashAnimationLength * DashEndTime;
-                _velocity = OwnerCharacter.ForwardDirection * (DashDistance / _dashTime);
+                float direciton = OwnerCharacter.ForwardDirection > 0.0f ? 1.0f : -1.0f;
+                _velocity = direciton * DashSpeed;
             }
             
             WaitEvent("Attack", (evt) =>
@@ -57,9 +55,14 @@ namespace AbilitySystem.Ability
             {
                 EndAbility();
             }
-            else if (Time.time <= _startTime + _dashTime)
+            else if (Mathf.Abs(_startPosition.x - OwnerCharacter.transform.position.x) < DashDistance)
             {
-                OwnerCharacter.CharacterRigidbody.velocity = new Vector2(_velocity, 0.0f);    
+                OwnerCharacter.CharacterRigidbody.velocity = new Vector2(_velocity, 0.0f);
+            }
+            else
+            {
+                _didAttack = true;
+                EndAbility();
             }
         }
 

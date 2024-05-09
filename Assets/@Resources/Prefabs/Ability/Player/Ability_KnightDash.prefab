@@ -59,4 +59,6 @@ MonoBehaviour:
   InstancingPolicy: 0
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
-  DashDistance: 5
+  DashDistance: 3
+  DashSpeed: 30
+  DashDamageCoeff: 0.5

@@ -157,7 +157,7 @@ MonoBehaviour:
   DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
   AttackRange: 0.5
   KnockbackForce: 2
-  FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
+  FloatingTextPrefab: {fileID: 4384010337998221475, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
   DropGoldAmount: 50
 --- !u!61 &2033776356032609832
 BoxCollider2D:
@@ -221,7 +221,7 @@ MonoBehaviour:
   SearchRange: 1.5
   TickRate: 0.1
   AttackDelay: 1
-  GoldUIPrefab: {fileID: 0}
+  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -187,7 +187,7 @@ namespace Controller.AI
         #region Behavior
         protected virtual void DoIdle()
         {
-            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die) && _character.IsGrounded)
+            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die)&&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");
             }

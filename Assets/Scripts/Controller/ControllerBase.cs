@@ -21,7 +21,6 @@ namespace Controller
             Character = gameObject.GetComponent<CharacterBase>();
             if (Character == null)
             {
-                Debug.Log("Character is null");
                 return;
             }
             Character.SetController(this);

@@ -215,4 +215,4 @@ MonoBehaviour:
   DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
   AttackRange: 1
   KnockbackForce: 1
-  FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
+  FloatingTextPrefab: {fileID: 4384010337998221475, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}

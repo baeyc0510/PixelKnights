@@ -262,13 +262,15 @@ namespace Character
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
-        private KeyValuePair<float, GameObject> _cachedDamageText; 
+        private float _lastDamagedTime;
+        private List<GameObject> _cachedDamageText = new List<GameObject>();
+
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
         /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
         /// <param name="incomingDamage">데미지 크기</param>
-        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
+        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
             if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
             {
@@ -284,20 +286,38 @@ namespace Character
             
             if(CurrentHealth > 0 && totalDamage > 0.1f)
             {
-                float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
-                CharacterRigidbody.velocity = Vector2.zero;
-                CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
-                
-                ASC.ActivateAbility(new AbilitySpec("Hurt"));
-
-                if (Mathf.Approximately(_cachedDamageText.Key, Time.time) && _cachedDamageText.Value != null)
+                if (knockbackForce > 0.01f)
                 {
-                    _cachedDamageText.Value.transform.position += new Vector3(0, 0.3f, 0);
+                    float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+                    CharacterRigidbody.velocity = Vector2.zero;
+                    CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
+                }
+                
+                ASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
+
+                if (Mathf.Approximately(_lastDamagedTime, Time.time))
+                {
+                    foreach (GameObject textObj in _cachedDamageText)
+                    {
+                        if (textObj != null)
+                        {
+                            textObj.transform.position += new Vector3(0, 0.2f, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    _cachedDamageText.Clear();
                 }
                 GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-                go.GetComponent<UI_FloatingText>().SetTextAndPlay(totalDamage.ToString(CultureInfo.InvariantCulture));
+                
+                if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+                {
+                    floatingText.SetTextAndPlay(((int)totalDamage).ToString());
+                }
 
-                _cachedDamageText = new KeyValuePair<float, GameObject>(Time.time, go);
+                _lastDamagedTime = Time.time;
+                _cachedDamageText.Add(go);
             }
         }
 

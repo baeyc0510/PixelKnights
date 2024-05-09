@@ -15,6 +15,7 @@ namespace AbilitySystem.Ability
     {
         public string AttackAnimName = "Attack1";
         public float AttackCoeff = 1.0f;
+        public float AttackKnockbackForce = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
 
@@ -38,11 +39,11 @@ namespace AbilitySystem.Ability
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
-                (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset); }));
+                (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
             WaitEvent("End Attack",(@event => {EndAbility();}));
         }
 
-        protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset)
+        protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
         {
             // 공격 판정
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
@@ -53,7 +54,7 @@ namespace AbilitySystem.Ability
             {
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower);
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower,knockbackForce);
                 }
             }
             
