@@ -42,6 +42,8 @@ public class Manager_Data
             var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
             _questDatas.Add(data.Data.QuestId, data);
 
+            onCompleted?.Invoke();
+
         });
 
     }
