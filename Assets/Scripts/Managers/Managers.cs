@@ -119,7 +119,6 @@ public class Managers : MonoBehaviour
         
         _questManager.Dispose();
         _saveManager.Dispose();
-        InputManager.Clear();
 
         Destroyed = true;
         Initialized = false;

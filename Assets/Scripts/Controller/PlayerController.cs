@@ -101,10 +101,12 @@ namespace Controller
             {
                 foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
                 {
+                    Debug.Log($"input {abilityInputInfo.InputAction.ToString()}, ability {abilityInputInfo.AbilityTag.ToString()}");
                     EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
                     
                     Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
                     {
+                        Debug.Log(abilityInputInfo.InputAction.ToString());
                         if (CharacterASC != null)
                         {
                             CharacterASC.AbilityInputTagPressed(abilityTag,context);

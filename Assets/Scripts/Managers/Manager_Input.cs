@@ -8,6 +8,7 @@
 using Inputs;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Manager_Input
@@ -293,6 +294,7 @@ public class Manager_Input
         if (!_performedCallbacks.ContainsKey(inputAction))
         {
             _performedCallbacks.Add(inputAction,callback);
+            Debug.Log($"bind {inputAction.ToString()}");
         }
         else
         {

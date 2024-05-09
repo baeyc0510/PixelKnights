@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a09762fba0b4b72bbe1980d1af3925b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AbilityName: Ability_KnightStrongAttack
+  AbilityName: KnightStrongAttack
   AbilityDescription: 
   AbilityType: 0
   Icon: {fileID: 0}

@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cda1a3e0fa964b2a8742d14d1581479f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AbilityName: 
+  AbilityName: KnightRelayAttack
   AbilityDescription: 
   AbilityType: 0
   Icon: {fileID: 0}

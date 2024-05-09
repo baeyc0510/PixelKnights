@@ -127,9 +127,10 @@ public class Manager_Quest : IDisposable
 
         }
 
-        var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
-
-        quest = UnityEngine.Object.Instantiate(quest);
+        //var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
+        //var quest = Managers.DataManager.GetQuestData(0); // Temp, 퀘스트를 string tupe name이 아닌 int type ID로 관리할 것
+        
+        var quest = Managers.ObjectManager.Instantiate<Quest>(questName); 
 
         if (quest == null) return false;
 

@@ -93,7 +93,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Attack1"",
                     ""type"": ""Button"",
-                    ""id"": ""92687b7f-9350-4281-a2bd-892db29b596c"",
+                    ""id"": ""e9ee4c50-5254-40af-91ca-543b2eeb2b82"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -174,17 +174,6 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Jump"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""37a4bd8c-ee8b-49e7-b80c-7df531404a5d"",
-                    ""path"": ""<Keyboard>/a"",
-                    ""interactions"": ""Press"",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Attack1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -339,6 +328,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ca832929-012d-4c8f-b96a-65adaf068413"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Attack1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }

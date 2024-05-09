@@ -15,7 +15,7 @@ public class Manager_Data
     // ItemId,ItemData
     private Dictionary<int, ItemData> _itemDatas = new Dictionary<int, ItemData>();
     // QuestId,QuestData 
-    private Dictionary<int, QuestData> _questDatas = new Dictionary<int, QuestData>();
+    private Dictionary<int, Quest> _questDatas = new Dictionary<int, Quest>();
     
         
     public void LoadAllData(Action<string, int, int> progress)
@@ -34,7 +34,22 @@ public class Manager_Data
 
     private void LoadQuestData(Action onCompleted)
     {
+        //temp
+        int qId = 0;
         
+        Managers.AssetManager.LoadAllAsync<Quest>("Quest", (key, count, totalCount) =>
+        {
+            Quest loaded = Managers.AssetManager.GetLoadedAsset<Quest>(key);
+            if (loaded != null)
+            {
+                _questDatas.TryAdd(qId++, loaded);
+            }
+
+            if (count == totalCount)
+            {
+                onCompleted.Invoke();
+            }
+        });
     }
 
     public ItemData GetItemData(int itemId)
@@ -47,9 +62,9 @@ public class Manager_Data
         return null;
     }
 
-    public QuestData GetQuestData(int questId)
+    public Quest GetQuestData(int questId)
     {
-        if (_questDatas.TryGetValue(questId, out QuestData found))
+        if (_questDatas.TryGetValue(questId, out Quest found))
         {
             return found;
         }
