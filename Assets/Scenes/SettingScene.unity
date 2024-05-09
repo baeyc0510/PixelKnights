@@ -794,7 +794,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Back_Moning
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 655943772156830012, guid: fa7670cc655eab1479e587ebcf72b272, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
