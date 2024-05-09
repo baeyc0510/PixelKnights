@@ -78,7 +78,7 @@ public class Manager_Reward
                 else
                 {
 
-                    var itemData = Managers.ItemManager.GetItemData(item.Value);
+                    var itemData = Managers.DataManager.GetItemData(item.Value);
                     inv.TryAddItem(itemData.CreateItemInstance());
 
                 }

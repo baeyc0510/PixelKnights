@@ -9,6 +9,8 @@
 using Item;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class Manager_Data
 {
@@ -29,7 +31,21 @@ public class Manager_Data
 
     private void LoadItemData(Action onCompleted)
     {
-        
+        Managers.AssetManager.LoadAllAsync<ItemData>("Item", (key, count, totalCount) =>
+        {
+            ItemData loaded = Managers.AssetManager.GetLoadedAsset<ItemData>(key);
+            ItemData data = Object.Instantiate(loaded);
+            
+            if (data != null)
+            {
+                _itemDatas.TryAdd(data.ItemId, data);
+            }
+
+            if (count == totalCount)
+            {
+                onCompleted.Invoke();
+            }
+        });
     }
 
     private void LoadQuestData(Action onCompleted)
@@ -58,8 +74,11 @@ public class Manager_Data
         {
             return found;
         }
-
-        return null;
+        else
+        {
+            ItemData secondTry = Managers.ObjectManager.Instantiate<ItemData>($"Item_{itemId.ToString("D3")}");
+            return secondTry;
+        }
     }
 
     public Quest GetQuestData(int questId)
