@@ -16,26 +16,28 @@ public class InitializeManager : MonoBehaviour
     private void Awake()
     {
 
-        if(Managers.Initialized == false)
+        Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
         {
 
-            Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
+            Debug.Log(key);
+
+            if (count == totalCount)
             {
 
-                if (count == totalCount)
+                Managers.SaveManager.LoadData();
+                Managers.SoundManager.Init();
+                Managers.ItemManager.Init();
+                Managers.DataManager.LoadAllData((_, _, _) =>
                 {
 
                     Managers.QuestManager.Load();
-                    Managers.SaveManager.LoadData();
-                    Managers.SoundManager.Init();
-                    Managers.ItemManager.Init();
 
-                }
+                });
 
-            });
+            }
 
+        });
 
-        }
 
 
     }

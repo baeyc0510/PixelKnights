@@ -15,8 +15,8 @@ public class QuestUI_QuestPanel : UIElement
 {
 
     private TextElement _questText;
-    private Quest _quest;
-    private Action<Quest> _buttonClicked;
+    private QuestData _quest;
+    private Action<QuestData> _buttonClicked;
 
     protected override void Awake()
     {
@@ -46,7 +46,7 @@ public class QuestUI_QuestPanel : UIElement
     /// </summary>
     /// <param name="quest">설정 할 퀘스트</param>
     /// <param name="panelClickCallback">클릭시 실행할 이밴트</param>
-    public void SetUpData(Quest quest, Action<Quest> panelClickCallback)
+    public void SetUpData(QuestData quest, Action<QuestData> panelClickCallback)
     {
 
         _buttonClicked = panelClickCallback;
