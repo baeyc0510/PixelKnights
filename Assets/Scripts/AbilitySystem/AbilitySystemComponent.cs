@@ -363,7 +363,6 @@ namespace AbilitySystem
         /// <param name="context">InputCallbackContext</param>
         public void AbilityInputTagPressed(EGameplayTag abilityTag, InputAction.CallbackContext context)
         {
-            Debug.Log(abilityTag.ToString());
             foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
             {
                 if (activationInfo.AbilityTags.MatchesExact(abilityTag))

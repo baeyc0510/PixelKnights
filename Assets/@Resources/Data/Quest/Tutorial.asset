@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <Data>k__BackingField:
     <QuestId>k__BackingField: 0
-    <QuestName>k__BackingField: 
-    <QuestDescription>k__BackingField: 
+    <QuestName>k__BackingField: "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1"
+    <QuestDescription>k__BackingField: blabla
     IsClear: 0
-  <Reward>k__BackingField: {fileID: 0}
+  <Reward>k__BackingField: {fileID: 11400000, guid: 0cfe99ec90c88124690923f47c1212b9, type: 2}

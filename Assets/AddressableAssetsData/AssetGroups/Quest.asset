@@ -17,8 +17,8 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 3b4430629724f6140bcd6b126b82d15e
   m_SerializeEntries:
-  - m_GUID: 6bdce48202bdfee418098c98ffe250da
-    m_Address: "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1_1"
+  - m_GUID: 433a0870266d3fa4aa86137d533c4e41
+    m_Address: Tutorial
     m_ReadOnly: 0
     m_SerializedLabels:
     - Quest

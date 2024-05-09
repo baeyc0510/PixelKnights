@@ -8,6 +8,7 @@
 using System.Collections;
 using AbilitySystem;
 using Character;
+using Character.Enemy;
 using Interaction;
 using UI;
 using UnityEngine;
@@ -17,8 +18,8 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        private CharacterBase _character;
-        public CharacterBase ControlledCharacter => _character;
+        private EnemyBase _character;
+        public EnemyBase ControlledCharacter => _character;
 
         private float _initX;
         public float DestX;
@@ -89,7 +90,7 @@ namespace Controller.AI
         protected override void Awake()
         {
             base.Awake();
-            _character = GetComponent<CharacterBase>();
+            _character = GetComponent<EnemyBase>();
             _initX = transform.position.x;
             
         }
@@ -202,23 +203,25 @@ namespace Controller.AI
             // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
             if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
             {
-                DestX = Target.transform.position.x;
-                CharacterState = ECharacterState.Walk;
-                return;
+                if (!ControlledCharacter.IsOverGroundLimit(Target.transform.position))
+                {
+                    DestX = Target.transform.position.x; 
+                    CharacterState = ECharacterState.Walk;
+                    return;
+                }
             }
+            
             
             // 일정 확률로 정찰 수행 
             int patrolChance = 5;
             int rand = Random.Range(0, 100);
             if (rand <= patrolChance)
             {
-                float randPos =_initX + Random.Range(-2f, 2f);
-                if (Mathf.Abs(DestX - randPos) < 0.5)
-                {
-                    return;
-                }
+                float randPos = Mathf.Clamp(_initX + Random.Range(-2f, 2f),ControlledCharacter.GroundBound.min.x+0.1f,ControlledCharacter.GroundBound.max.x-0.1f) ;
 
                 DestX = randPos;
+                
+                Debug.Log($"Dest : {DestX}, Current : {ControlledCharacter.CharacterRigidbody.position.x}, Min : {ControlledCharacter.GroundBound.min.x}, Max : {ControlledCharacter.GroundBound.max.x}");
                 CharacterState = ECharacterState.Walk;
             }
         }

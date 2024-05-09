@@ -159,10 +159,12 @@ namespace Character
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
-            Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
+            
             // 아래로 향하는 레이캐스트
-            RaycastHit2D hit = Physics2D.Raycast(characterColliderBottomCenter, Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
-
+            RaycastHit2D hitLeft = Physics2D.Raycast(new Vector2(bounds.min.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hitRight = Physics2D.Raycast(new Vector2(bounds.max.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hit = hitLeft ? hitLeft : hitRight;
+            
             if (hit.collider != null)
             {
                 // 지면의 Collider의 상단 경계

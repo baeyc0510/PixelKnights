@@ -24,20 +24,24 @@ public class ClearAllEnemyDie : QuestClearCondition
         foreach(var item in _targets)
         {
 
-            var compo = item.GetComponent<AbilitySystemComponent>();
+            var targetAsc = item.GetComponent<AbilitySystemComponent>();
 
-            var handle = compo.RegisterWaitEvent(Event.EEventNames.Die, (evt) =>
+            if (targetAsc == null)
             {
-
-                _releaseHandle[compo].Invoke();
-                _releaseHandle.Remove(compo);
+                continue;
+            }
+            
+            var handle = targetAsc.RegisterWaitEvent(Event.EEventNames.Die, (evt) =>
+            {
+                _releaseHandle[targetAsc].Invoke();
+                _releaseHandle.Remove(targetAsc);
                 _targets.Remove(item);
 
                 CheckClear();
 
             });
 
-            _releaseHandle.Add(compo, handle);
+            _releaseHandle.Add(targetAsc, handle);
 
         }
 
