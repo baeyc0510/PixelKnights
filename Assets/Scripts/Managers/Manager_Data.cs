@@ -15,7 +15,7 @@ public class Manager_Data
     // ItemId,ItemData
     private Dictionary<int, ItemData> _itemDatas = new Dictionary<int, ItemData>();
     // QuestId,QuestData 
-    private Dictionary<int, QuestData> _questDatas = new Dictionary<int, QuestData>();
+    private Dictionary<int, QuestInstance> _questDatas = new Dictionary<int, QuestInstance>();
     
         
     public void LoadAllData(Action<string, int, int> progress)
@@ -47,9 +47,9 @@ public class Manager_Data
         return null;
     }
 
-    public QuestData GetQuestData(int questId)
+    public QuestInstance GetQuestData(int questId)
     {
-        if (_questDatas.TryGetValue(questId, out QuestData found))
+        if (_questDatas.TryGetValue(questId, out QuestInstance found))
         {
             return found;
         }

@@ -28,7 +28,7 @@ public struct QuestSaveData
     /// 퀘스트 데이터를 저장
     /// </summary>
     /// <param name="data">저장 할 데이터</param>
-    public void SaveQuest(QuestData data)
+    public void SaveQuest(QuestInstance data)
     {
 
         if(SaveDatas == null) SaveDatas = new List<SaveData>();

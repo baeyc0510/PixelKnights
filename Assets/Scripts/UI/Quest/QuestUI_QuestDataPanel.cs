@@ -41,7 +41,7 @@ public class QuestUI_QuestDataPanel : UIElement
     /// <summary>
     /// 현재 표시중인 퀘스트
     /// </summary>
-    private Quest _quest;
+    private QuestData _quest;
 
     protected override void Awake()
     {
@@ -56,7 +56,7 @@ public class QuestUI_QuestDataPanel : UIElement
     /// 퀘스트 패널이 클릭 되었을 때
     /// </summary>
     /// <param name="quest"></param>
-    private void HandleQuestPanelClick(Quest quest)
+    private void HandleQuestPanelClick(QuestData quest)
     {
 
         _quest = quest;

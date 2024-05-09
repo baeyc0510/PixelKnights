@@ -1,55 +1,66 @@
 /*
-* Class: QuestData
-* Author: 최대원
-* Created: 2024년 4월 14일 일요일
-* Description: 퀘스트의 데이터
-*/
+ * Class: Quest
+ * Author: 최대원
+ * Created: 2024년 4월 14일 일요일
+ * Description: 퀘스트
+ */
 
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class QuestData
+[CreateAssetMenu(menuName = "SO/Quest")]
+public class QuestData : ScriptableObject
 {
 
-    private float _questProgress;
+    public const float MAX_QUEST_PROGRESS = 100f;
+
+    [field: SerializeField] public QuestInstance Data { get; private set; }
+    [field: SerializeField] public QuestReward Reward { get; private set; }
 
     /// <summary>
-    /// 퀘스트의 이름(중복 불가)
+    /// 퀘스트 클리어 처리
     /// </summary>
-    [field:SerializeField] public string QuestName { get; private set; }
-
-    /// <summary>
-    /// 퀘스트의 설명
-    /// </summary>
-    [field:SerializeField, TextArea] public string QuestDescription { get; private set; }
-
-    /// <summary>
-    /// 퀘스트의 진행도
-    /// </summary>
-    public float QuestProgress
+    /// <returns>성공 여부</returns>
+    public bool QuestClear()
     {
 
-        get
+        if (Data.QuestProgress < MAX_QUEST_PROGRESS) return false;
+
+        if(Reward != null)
         {
 
-            return _questProgress;
+            Reward.GiveReward();
 
         }
 
-        set
-        {
+        Data.IsClear = true;
 
-            _questProgress = Mathf.Clamp(value, 0, Quest.MAX_QUEST_PROGRESS);
-
-        }
+        return true;
 
     }
 
     /// <summary>
-    /// 클리어 여부
+    /// 진척도 더하기
     /// </summary>
-    [HideInInspector] public bool IsClear = false;
+    /// <param name="value">더할 값</param>
+    public void AddProgress(float value)
+    {
+
+        Data.QuestProgress += value;
+
+    }
+
+
+    /// <summary>
+    /// 진척도 설정하기
+    /// </summary>
+    /// <param name="value">설정할 값</param>
+    public void SetProgress(float value)
+    {
+
+        Data.QuestProgress = value;
+
+    }
 
 }
