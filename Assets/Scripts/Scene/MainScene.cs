@@ -30,6 +30,10 @@ namespace Scene
                                 SceneManager.LoadScene("IntroScene");        
                             }
                         }));
+
+                        //디버그
+                        SceneManager.LoadScene("IntroScene");
+
                     }
                 });
 

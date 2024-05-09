@@ -22,7 +22,8 @@ public class SettingUI_Controller : UIElement
     [SerializeField] private List<string> _nonBinding;
 
     private List<SettingUI_VolumeSlider> _sliders;
-    private DefaultInputs action;
+    private DefaultInputs _action;
+    private PopUpUI_Controller _popUp;
 
     public bool IsBinding { get; set; }
 
@@ -32,6 +33,7 @@ public class SettingUI_Controller : UIElement
         base.Awake();
 
         SettingInput();
+        _popUp = FindObjectOfType<PopUpUI_Controller>();
 
     }
 
@@ -45,18 +47,18 @@ public class SettingUI_Controller : UIElement
     private void SettingInput()
     {
 
-        action = new();
+        _action = new();
 
         var json = Managers.SaveManager.LoadInputData();
 
         if(json != string.Empty)
         {
 
-            action.LoadBindingOverridesFromJson(json);
+            _action.LoadBindingOverridesFromJson(json);
 
         }
 
-        foreach (var item in action.DefaultContext.Get())
+        foreach (var item in _action.DefaultContext.Get())
         {
 
             if (_nonBinding.Contains(item.name)) continue;
@@ -85,18 +87,25 @@ public class SettingUI_Controller : UIElement
     public void ResetData()
     {
 
-        Managers.SaveManager.ResetData();
-        
-        _keyBindingParent.Clear();
-        SettingInput();
+        _popUp.PopUp("재설정합니까?", Accept, null);
 
-        _fullScreenBtn.Enable = true;
-        SetScreen(true);
-
-        foreach (var item in _sliders)
+        void Accept()
         {
 
-            item.LoadVolume();
+            Managers.SaveManager.ResetData();
+
+            _keyBindingParent.Clear();
+            SettingInput();
+
+            _fullScreenBtn.Enable = true;
+            SetScreen(true);
+
+            foreach (var item in _sliders)
+            {
+
+                item.LoadVolume();
+
+            }
 
         }
 
@@ -113,7 +122,7 @@ public class SettingUI_Controller : UIElement
         data.FullScreen = _fullScreenBtn.Enable;
 
         Managers.SaveManager.SaveData();
-        Managers.SaveManager.SaveInputData(action.SaveBindingOverridesAsJson());
+        Managers.SaveManager.SaveInputData(_action.SaveBindingOverridesAsJson());
 
     }
 
