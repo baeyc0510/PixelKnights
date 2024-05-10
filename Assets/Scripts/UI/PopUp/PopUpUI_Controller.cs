@@ -30,10 +30,10 @@ public class PopUpUI_Controller : MonoBehaviour
     public void PopUp(string text, Action accept, Action cancel)
     {
 
+        _panel.gameObject.SetActive(true);
         _text.Text = text;
         _acceptCallBack = accept;
         _cancelCallBack = cancel;
-        _panel.gameObject.SetActive(true);
 
     }
 

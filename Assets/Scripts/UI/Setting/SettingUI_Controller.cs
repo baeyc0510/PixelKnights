@@ -114,35 +114,50 @@ public class SettingUI_Controller : UIElement
     public void Save()
     {
 
-        var data = Managers.SaveManager.Data;
+        _popUp.PopUp("저장합니까?", Accept, null);
 
-        data.MainVolume = Managers.SoundManager.GetMainVolume();
-        data.BGMVolume = Managers.SoundManager.GetBGMVolume();
-        data.SFXVolume = Managers.SoundManager.GetSFXVolume();
-        data.FullScreen = _fullScreenBtn.Enable;
+        void Accept()
+        {
 
-        Managers.SaveManager.SaveData();
-        Managers.SaveManager.SaveInputData(_action.SaveBindingOverridesAsJson());
+            var data = Managers.SaveManager.Data;
+
+            data.MainVolume = Managers.SoundManager.GetMainVolume();
+            data.BGMVolume = Managers.SoundManager.GetBGMVolume();
+            data.SFXVolume = Managers.SoundManager.GetSFXVolume();
+            data.FullScreen = _fullScreenBtn.Enable;
+
+            Managers.SaveManager.SaveData();
+            Managers.SaveManager.SaveInputData(_action.SaveBindingOverridesAsJson());
+
+        }
 
     }
 
     public void Cancel()
     {
 
-        var data = Managers.SaveManager.Data;
+        _popUp.PopUp("변경사항을 취소합니까?", Accept, null);
 
-        SetMainVolume(data.MainVolume);
-        SetBGMVolume(data.BGMVolume);
-        SetSFXVolume(data.SFXVolume);
-        _fullScreenBtn.Enable = data.FullScreen;
-
-        _keyBindingParent.Clear();
-        SettingInput();
-
-        foreach (var item in _sliders)
+        void Accept()
         {
 
-            item.LoadVolume();
+
+            var data = Managers.SaveManager.Data;
+
+            SetMainVolume(data.MainVolume);
+            SetBGMVolume(data.BGMVolume);
+            SetSFXVolume(data.SFXVolume);
+            _fullScreenBtn.Enable = data.FullScreen;
+
+            _keyBindingParent.Clear();
+            SettingInput();
+
+            foreach (var item in _sliders)
+            {
+
+                item.LoadVolume();
+
+            }
 
         }
 
