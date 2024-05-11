@@ -111,7 +111,14 @@ AnimationClip:
   m_Events:
   - time: 0.7
     functionName: RouteAnimEventToASC
-    data: Attack
+    data: Breath
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1
+    functionName: RouteAnimEventToASC
+    data: Poison
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
