@@ -35,6 +35,25 @@ public class ImageElement : UIElement
 
     }
 
+    public Color Color
+    {
+
+        get
+        {
+
+            return _image.color;
+
+        }
+
+        set
+        {
+
+            _image.color = value;
+
+        }
+
+    }
+
     protected override void Awake()
     {
 
