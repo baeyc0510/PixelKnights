@@ -1,4 +1,9 @@
-
+/*
+ * Class: Ability_MushroomAttack
+ * Author: Yuchan Bae
+ * Created: 2024년 5월 11일 토요일
+ * Description: Dash 어빌리티 (전방으로 빠르게 이동)
+ */
 
 using Character;
 using Inputs;

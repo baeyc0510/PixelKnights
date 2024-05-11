@@ -2,7 +2,7 @@
  * Class: Ability_MushroomAttack
  * Author: Yuchan Bae
  * Created: 2024년 5월 11일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: 버섯 몬스터 기본 어택 어빌리티 (독 장판 소환)
  */
 
 using Character;
@@ -16,6 +16,7 @@ namespace AbilitySystem.Ability
     public class Ability_MushroomAttack :AbilityBase
     {
         public string AttackAnimName = "Attack1";
+        public GameObject PoisonBreathPrefab;
         public GameObject PoisonPrefab;
         public float PoisonDuration;
         public Vector2 PoisonSpawnOffset = new Vector2(0.5f, 0.0f);
@@ -35,13 +36,20 @@ namespace AbilitySystem.Ability
             OwnerCharacter.PlayAnimation(AttackAnimName);
             EndAbilityOnAnimationEnded(AttackAnimName);
             
-            WaitEvent("Attack", (evt) =>
+            WaitEvent("Breath", (evt) =>
             {
-                VFXComponent vfx = GameplayLibrary.SpawnVFX(PoisonPrefab,
+                VFXComponent breathVfx = GameplayLibrary.SpawnVFX(PoisonBreathPrefab, OwnerCharacter.transform, new Vector3(0.2f,0.0f,0.0f) * OwnerCharacter.ForwardDirection);
+                breathVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
+                breathVfx.Activate(true);
+            });
+            
+            WaitEvent("Poison", (evt) =>
+            {
+                VFXComponent poisonVfx = GameplayLibrary.SpawnVFX(PoisonPrefab,
                     OwnerCharacter.transform.position + (Vector3)PoisonSpawnOffset * OwnerCharacter.ForwardDirection);
                 
-                vfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
-                vfx.Activate(false,true,PoisonDuration);
+                poisonVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
+                poisonVfx.Activate(false,true,PoisonDuration);
             });
         }
 
