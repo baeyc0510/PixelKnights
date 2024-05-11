@@ -23,9 +23,20 @@ namespace Scene
                         Managers.SaveManager.LoadData();
                         Managers.SoundManager.Init();
 
+                        Managers.DataManager.LoadAllData(((loaded, current, total) =>
+                        {
+                            if (current == total)
+                            {
+                                SceneManager.LoadScene("IntroScene");        
+                            }
+                        }));
+
+                        //디버그
                         SceneManager.LoadScene("IntroScene");
+
                     }
                 });
+
             }
         }
 

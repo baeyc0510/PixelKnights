@@ -9,6 +9,7 @@ using AbilitySystem;
 using AbilitySystem.Effect;
 using Controller;
 using Event;
+using System.Collections.Generic;
 using System.Globalization;
 using UI;
 using UnityEngine;
@@ -29,7 +30,7 @@ namespace Character
         // Movement
         [HideInInspector]
         public bool CanMove = true;
-        public float WalkSpeed = 50.0f;
+        public float WalkSpeed = 3.0f;
         public float JumpForce = 5.0f;
         private float _forwardDirection = 1f;
         public bool IsMoving { get; protected set; }
@@ -158,9 +159,28 @@ namespace Character
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
-            Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
-            // OverlapCircle을 사용하여 지면 체크
-            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
+            
+            // 아래로 향하는 레이캐스트
+            RaycastHit2D hitLeft = Physics2D.Raycast(new Vector2(bounds.min.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hitRight = Physics2D.Raycast(new Vector2(bounds.max.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hit = hitLeft ? hitLeft : hitRight;
+            
+            if (hit.collider != null)
+            {
+                // 지면의 Collider의 상단 경계
+                float groundMaxY = hit.collider.bounds.max.y;
+                // 캐릭터의 Collider 하단 경계
+                float characterMinY = bounds.min.y;
+
+                // 캐릭터의 min y가 지면의 max y보다 낮으면 false 반환
+                if (characterMinY+0.05f < groundMaxY)
+                {
+                    return false;
+                }
+                return true;
+            }
+
+            return false; // 레이캐스트가 아무것도 감지하지 못하면 false 반환
         }
 
         protected virtual void Update()
@@ -180,7 +200,9 @@ namespace Character
             
             if (!Mathf.Approximately(direction, 0f))
             {
-                CharacterRigidbody.velocity = new Vector2(direction * WalkSpeed * Time.fixedDeltaTime, CharacterRigidbody.velocity.y);
+                var velocity = CharacterRigidbody.velocity;
+                CharacterRigidbody.velocity = Vector2.Lerp(velocity, new Vector2(direction * WalkSpeed, velocity.y),
+                    0.3f / Time.fixedDeltaTime * Time.smoothDeltaTime);
             }
             else
             {
@@ -259,18 +281,21 @@ namespace Character
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
+        private float _lastDamagedTime;
+        private List<GameObject> _cachedDamageText = new List<GameObject>();
+
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
         /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
         /// <param name="incomingDamage">데미지 크기</param>
-        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
+        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
             if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
             {
                 return;
             }
-
+            
             CustomEvent hitEvent = ScriptableObject.CreateInstance<CustomEvent>();
             hitEvent.OptionalObject = sourceObject;
             ASC.NotifyEvent(EEventNames.Hit,hitEvent);
@@ -278,19 +303,40 @@ namespace Character
             float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
             CurrentHealth -= totalDamage;
             
-            Debug.Log($"Armor : {Attributes.Armor}");
-            Debug.Log($"Damage : {totalDamage}");
-            
             if(CurrentHealth > 0 && totalDamage > 0.1f)
             {
-                float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
-                CharacterRigidbody.velocity = Vector2.zero;
-                CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
+                if (knockbackForce > 0.01f)
+                {
+                    float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+                    CharacterRigidbody.velocity = Vector2.zero;
+                    CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
+                }
                 
-                ASC.ActivateAbility(new AbilitySpec("Hurt"));
-                
+                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
+
+                if (Mathf.Approximately(_lastDamagedTime, Time.time))
+                {
+                    foreach (GameObject textObj in _cachedDamageText)
+                    {
+                        if (textObj != null)
+                        {
+                            textObj.transform.position += new Vector3(0, 0.2f, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    _cachedDamageText.Clear();
+                }
                 GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-                go.GetComponent<UI_FloatingText>().SetTextAndPlay(totalDamage.ToString(CultureInfo.InvariantCulture));
+                
+                if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+                {
+                    floatingText.SetTextAndPlay(((int)totalDamage).ToString());
+                }
+
+                _lastDamagedTime = Time.time;
+                _cachedDamageText.Add(go);
             }
         }
 
@@ -304,7 +350,7 @@ namespace Character
                 return;
             }
             
-            ASC.ActivateAbility(new AbilitySpec("Die"));
+            ASC.TryActivateAbility(new AbilitySpec("Die"));
         }
 
         // ~ Begin AbilitySystemInterface

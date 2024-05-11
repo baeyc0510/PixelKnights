@@ -131,4 +131,26 @@ public class Manager_Object
         
         return go;
     }
+
+    public T Instantiate<T>(string key) where T : Object
+    {
+        Object obj = Managers.AssetManager.GetLoadedAsset<Object>(key);
+        
+        if (obj == null)
+        {
+            Managers.AssetManager.LoadSynchronous<Object>(key);
+            obj = Managers.AssetManager.GetLoadedAsset<Object>(key);
+            
+            if (obj == null)
+            {
+                Debug.LogError($"Failed to load prefab : {key}");
+                return null;
+            }
+        }
+
+        Object instance = Object.Instantiate(obj);
+        instance.name = obj.name;
+        
+        return instance as T;
+    }
 }

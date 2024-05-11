@@ -16,7 +16,10 @@ namespace UI.Inventory
 {
     public class UI_Equipments : UIBase
     {
-        public GameObject ItemSlotPrefab;
+
+        [SerializeField] private GameObject _equipmentPrefab;
+        [SerializeField] private GameObject _artifactPrefab;
+
         private InventoryComponent _inventory = null;
         private List<UI_ItemSlot> _equipmentSlots = new List<UI_ItemSlot>();
         private UI_ItemSlot _forceArtifactSlot
@@ -53,11 +56,11 @@ namespace UI.Inventory
                 
                 if (i < 104)
                 {
-                    go = GameObject.Instantiate(ItemSlotPrefab, equipmentSlotPanel);
+                    go = GameObject.Instantiate(_equipmentPrefab, equipmentSlotPanel);
                 }
                 else
                 {
-                    go = GameObject.Instantiate(ItemSlotPrefab, artifactSlotPanel);
+                    go = GameObject.Instantiate(_artifactPrefab, artifactSlotPanel);
                 }
                 
                 // Bind Events

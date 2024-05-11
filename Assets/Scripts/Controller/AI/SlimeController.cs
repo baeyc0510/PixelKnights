@@ -5,6 +5,8 @@
  * Description: 슬라임 AI 클래스
  */
 
+using Character;
+
 namespace Controller.AI
 {
     public class SlimeController : AIController
@@ -16,7 +18,11 @@ namespace Controller.AI
             {
                 return;
             }
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
+
+            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Movement_Move))
+            {
+                CharacterState = ECharacterState.Idle;
+            }
         }
     }
 }

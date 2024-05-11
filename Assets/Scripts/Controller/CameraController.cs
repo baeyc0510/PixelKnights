@@ -16,11 +16,19 @@ namespace Controller
     {
         public CinemachineVirtualCamera virtualCamera;
         private CinemachineConfiner2D _cameraConfiner;
-        public StageBase FocusedStage {get; private set;}
+        public StageBase FocusedStage;
 
         private void Awake()
         {
             _cameraConfiner = virtualCamera.gameObject.AddOrGetComponent<CinemachineConfiner2D>();
+        }
+
+        private void Start()
+        {
+            if (FocusedStage != null)
+            {
+                FocusStage(FocusedStage);
+            }
         }
 
         public void FocusStage(StageBase target)

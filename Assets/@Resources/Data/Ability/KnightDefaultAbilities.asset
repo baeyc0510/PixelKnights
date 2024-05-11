@@ -25,13 +25,13 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: KnightStrongAttack
     AbilityLevel: 0
-  - _abilityName: TestAbility
-    AbilityLevel: 0
   - _abilityName: Interaction
-    AbilityLevel: 0
-  - _abilityName: KnightSkillCommand
     AbilityLevel: 0
   - _abilityName: PickUpItem
     AbilityLevel: 0
   - _abilityName: Guard
+    AbilityLevel: 0
+  - _abilityName: KnightDash
+    AbilityLevel: 0
+  - _abilityName: KnightRelayAttack
     AbilityLevel: 0

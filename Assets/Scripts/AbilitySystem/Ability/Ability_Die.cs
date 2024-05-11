@@ -35,6 +35,8 @@ namespace AbilitySystem.Ability
         private void Die()
         {
             OwnerCharacter.PlayAnimation("Die");
+
+            OwnerASC.NotifyEvent(Event.EEventNames.Die);
             
             if (OwnerCharacter.CompareTag("Enemy"))
             {

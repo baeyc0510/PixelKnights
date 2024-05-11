@@ -11,6 +11,18 @@ using UnityEngine.SceneManagement;
 
 public class TitleUI_Controller : UIElement
 {
+
+    private PopUpUI_Controller _popUp;
+
+    protected override void Awake()
+    {
+
+        base.Awake();
+
+        _popUp = FindObjectOfType<PopUpUI_Controller>();
+
+    }
+
     /// <summary>
     /// 씬을 바꾼다
     /// </summary>
@@ -25,7 +37,15 @@ public class TitleUI_Controller : UIElement
     public void ExitGame()
     {
 
-        Application.Quit();
+        _popUp.PopUp("종료하시겠습니까?", Accept, null);
+
+        void Accept()
+        {
+
+            Application.Quit();
+
+        }
+
 
     }
 

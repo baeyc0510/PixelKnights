@@ -17,32 +17,14 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 2a1847c1fb4864b40ba21875c9f15b7c
   m_SerializeEntries:
-  - m_GUID: 45904e68b35a54142a114f1c0aa378c5
-    m_Address: UI_DropGold
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b9e29e6265e416d47952fb1f760701e7
     m_Address: UI_EnemyHealthBar
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d9f3cf21ab39cab48b223fc720b67931
-    m_Address: UI_FloatingText
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb0eb85e8481ad7489ecec45571705f5
     m_Address: UI_Status
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7705930375c04c240a52598215565898
-    m_Address: UI_HUD
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

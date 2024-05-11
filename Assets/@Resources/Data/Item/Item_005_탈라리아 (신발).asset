@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
+  m_Name: "Item_005_\uD0C8\uB77C\uB9AC\uC544 (\uC2E0\uBC1C)"
+  m_EditorClassIdentifier: 
+  _itemId: 5
+  _itemType: 2
+  _itemName: "\uD0C8\uB77C\uB9AC\uC544 (\uC2E0\uBC1C)"
+  _itemSprite: {fileID: 0}
+  _descriptionText: "\uC804\uC124\uC758 \uC2E0 \uD5E4\uB974\uBA54\uC2A4\uAC00 \uC2E0\uC5C8\uB2E4\uACE0
+    \uC804\uD574\uC9C4\uB2E4. \uCCB4\uB825\uC774 100\uC99D\uAC00\uD55C\uB2E4."
+  _sellCost: 10000
+  _maxStackSize: 1
+  _itemEffects:
+  - {fileID: 11400000, guid: 7236a551e50605e49a9e1eeeb8a39801, type: 2}
+  - {fileID: 11400000, guid: 8398cedef85aa6444bd5cfc270b9bb3a, type: 2}
+  _abilitiesToGrant: []
+  _sellItem: 
+  _maxBuyCount: 0

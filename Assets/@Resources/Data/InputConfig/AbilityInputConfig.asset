@@ -19,11 +19,13 @@ MonoBehaviour:
     AbilityTag: 5
   - InputAction: 6
     AbilityTag: 4
-  - InputAction: 0
-    AbilityTag: 16
   - InputAction: 11
     AbilityTag: 19
   - InputAction: 10
     AbilityTag: 20
   - InputAction: 13
     AbilityTag: 21
+  - InputAction: 12
+    AbilityTag: 22
+  - InputAction: 14
+    AbilityTag: 23

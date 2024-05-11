@@ -1,4 +1,5 @@
 using AbilitySystem.Effect;
+using Character.Enemy;
 using Event;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,7 @@ namespace AbilitySystem.Ability
     public class Ability_Guard : AbilityBase
     {
         public float ParryingDuration = 0.1f;
+        public float ParryingDamage = 10.0f;
         public EffectData GuardEffect;
         public EffectData ParryEffect;
         public GameObject ParryVFX;
@@ -33,7 +35,7 @@ namespace AbilitySystem.Ability
             
             WaitEvent(EEventNames.Hit, (evt) =>
             {
-                if (evt.OptionalObject is not SceneObject enemy)
+                if (evt.OptionalObject is not EnemyBase enemy)
                 {
                     EndAbility();
                     return;
@@ -56,6 +58,7 @@ namespace AbilitySystem.Ability
                     if (Time.time <= _guradStartTime + ParryingDuration)
                     {
                         Parry();
+                        enemy.TakeDamage(OwnerCharacter,ParryingDamage);
                     }
                 }
             });
@@ -101,9 +104,6 @@ namespace AbilitySystem.Ability
                 VFXComponent vfx = GameplayLibrary.SpawnVFX(ParryVFX, OwnerCharacter.transform);
                 bool flip = vfx.VFXRenderer.flipX;
                 vfx.VFXRenderer.flipX = OwnerCharacter.ForwardDirection > 0.0f ? flip : !flip;
-                
-                //Temp
-                vfx.transform.position += new Vector3(OwnerCharacter.ForwardDirection * 0.1f, 0.4f, 0.0f);
                 
                 vfx.Activate(true);
             }

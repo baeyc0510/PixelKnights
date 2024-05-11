@@ -68,13 +68,13 @@ namespace Utils.GameplayTags
             _familyTags.UnionWith(familyTags);
         }
         
-        public bool ContainsExact(EGameplayTag gameplayTag)
+        public bool MatchesExact(EGameplayTag gameplayTag)
         {
             EnsureInit();
             return _tags.Contains(gameplayTag);
         }
 
-        public bool ContainsAny(EGameplayTag gameplayTag)
+        public bool MatchesAny(EGameplayTag gameplayTag)
         {
             EnsureInit();
             return _familyTags.Contains(gameplayTag);

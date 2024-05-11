@@ -8,6 +8,7 @@
 using AbilitySystem;
 using Event;
 using Item;
+using UI;
 using UnityEngine;
 using VFX;
 using Object = UnityEngine.Object;
@@ -176,6 +177,31 @@ namespace Utils
                 }
 
                 return vfxComponent;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Floating Text를 소환하고 UI_FloatingText 컴포넌트 반환
+        /// </summary>
+        /// <param name="floatingTextPrefab">텍스트 프리팹</param>
+        /// <param name="target">소환할 타겟 위치</param>
+        /// <param name="text">텍스트 내용</param>
+        /// <returns>소환된 UI_FloatingText 컴포넌트</returns>
+        public static UI_FloatingText SpawnFloatingText(GameObject floatingTextPrefab, Vector3 position, string text)
+        {
+            if (floatingTextPrefab == null)
+            {
+                return null;
+            }
+            
+            GameObject go = Object.Instantiate(floatingTextPrefab, position, Quaternion.identity);
+                
+            if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+            {
+                floatingText.SetTextAndPlay(text);
+                return floatingText;
             }
 
             return null;

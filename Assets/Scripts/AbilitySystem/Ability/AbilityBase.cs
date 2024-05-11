@@ -142,7 +142,7 @@ namespace AbilitySystem.Ability
             // Passive 어빌리티인 경우 부여 즉시 활성화
             if (AbilityType == EAbilityActivationType.Passive)
             {
-                ownerASC.ActivateAbility(Spec);
+                ownerASC.TryActivateAbility(Spec);
             }
         }
 

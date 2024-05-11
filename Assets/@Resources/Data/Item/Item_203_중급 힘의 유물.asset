@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
+  m_Name: "Item_203_\uC911\uAE09 \uD798\uC758 \uC720\uBB3C"
+  m_EditorClassIdentifier: 
+  _itemId: 203
+  _itemType: 3
+  _itemName: "\uC911\uAE09 \uD798\uC758 \uC720\uBB3C"
+  _itemSprite: {fileID: 21300000, guid: a4ec6be3487f4d440b9fac397dad4c3d, type: 3}
+  _descriptionText: "\uD50C\uB808\uC774\uC5B4\uC758 \uB370\uBBF8\uC9C0 25% \uC99D\uAC00\uC2DC\uD0A8\uB2E4"
+  _sellCost: 1000
+  _maxStackSize: 1
+  _itemEffects:
+  - {fileID: 11400000, guid: d58d3f5a37cf4404989be2859d23e255, type: 2}
+  _abilitiesToGrant: []
+  _sellItem: 
+  _maxBuyCount: 0

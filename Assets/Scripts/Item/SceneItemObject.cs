@@ -25,7 +25,7 @@ namespace Item
 
             ItemSpriteRenderer.sortingOrder = (int)EDefaultOrders.Item;
             ItemRigidbody.bodyType = RigidbodyType2D.Dynamic;
-            ItemBoxCollider.isTrigger = true;
+            
             ItemBoxCollider.size = new Vector2(0.5f, 0.5f);
             transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
             if (ItemDef != null)
@@ -68,7 +68,13 @@ namespace Item
             {
                 if (newOwner.TryAddItem(_itemInstance))
                 {
-                    GameplayLibrary.Destroy(gameObject);
+                    float direction = newOwner.transform.position.x - transform.position.x;
+                    float velocityX = Mathf.Clamp(direction, -1.0f, 1.0f);
+                    
+                    ItemRigidbody.AddForce(new Vector2(velocityX,1.0f)*ItemRigidbody.mass*2.5f,ForceMode2D.Impulse);
+                    this.WaitSeconds(0.1f, () => { ItemSpriteRenderer.color = new Color(1.0f, 1.0f, 1.0f, 0.5f); });
+                    this.WaitSeconds(0.3f, () => { GameplayLibrary.Destroy(gameObject);});
+                    
                     return true;
                 }
             }
@@ -78,17 +84,17 @@ namespace Item
 
         private void FixedUpdate()
         {
-            if (ItemRigidbody.bodyType == RigidbodyType2D.Dynamic)
-            {
-                Bounds bounds = ItemBoxCollider.bounds;
-                Vector2 colliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
-                // OverlapCircle을 사용하여 지면 체크
-                if (Physics2D.OverlapCircle(colliderBottomCenter, 0.0001f, GameplayLibrary.GroundLayer))
-                {
-                    ItemRigidbody.bodyType = RigidbodyType2D.Kinematic;
-                    ItemRigidbody.velocity = Vector2.zero;
-                }
-            }
+            // if (ItemRigidbody.bodyType == RigidbodyType2D.Dynamic)
+            // {
+            //     Bounds bounds = ItemBoxCollider.bounds;
+            //     Vector2 colliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
+            //     // OverlapCircle을 사용하여 지면 체크
+            //     if (Physics2D.OverlapCircle(colliderBottomCenter, 0.0001f, GameplayLibrary.GroundLayer))
+            //     {
+            //         ItemRigidbody.bodyType = RigidbodyType2D.Kinematic;
+            //         ItemRigidbody.velocity = Vector2.zero;
+            //     }
+            // }
         }
     }
 }

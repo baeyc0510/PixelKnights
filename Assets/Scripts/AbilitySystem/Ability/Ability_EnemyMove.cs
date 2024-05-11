@@ -49,7 +49,7 @@ namespace AbilitySystem.Ability
 
         private void Move()
         {
-            float destRange = _controller.DestX - OwnerCharacter.transform.position.x;
+            float destRange = _controller.DestX - OwnerCharacter.CharacterRigidbody.position.x;
             
             if (destRange > 0) // 타겟이 오른쪽에 있을 경우
             {
@@ -61,7 +61,7 @@ namespace AbilitySystem.Ability
             }
             
             // 이동 방향을 바라보도록 방향 조정
-            if (_moveDirection * OwnerCharacter.ForwardDirection < 0)
+            if (_moveDirection * OwnerCharacter.ForwardDirection < 0 && OwnerCharacter.IsGrounded)
             {
                 OwnerCharacter.ForwardDirection = _moveDirection;
             }
@@ -77,7 +77,7 @@ namespace AbilitySystem.Ability
             // 캐릭터 이동을 업데이트
             OwnerCharacter.UpdateMove(_moveDirection);
             
-            if (Mathf.Abs(_controller.DestX - OwnerCharacter.transform.position.x) < 0.01)
+            if (Mathf.Abs(_controller.DestX - OwnerCharacter.CharacterRigidbody.position.x) < 0.01)
             {
                 _controller.CharacterState = ECharacterState.Idle;
                 EndAbility();

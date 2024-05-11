@@ -19,10 +19,12 @@ namespace UI.Inventory
 {
     public class UI_Inventory : UIBase
     {
+        public UI_GrabPoint GrabPoint;
         public GameObject ItemSlotPrefab;
         public int MaxSlotNumber = 20;
         public GameObject GrabbedItemPrefab;
-        
+
+        private RectTransform _rectTransform;
         private InventoryComponent _inventory;
         private List<UI_ItemSlot> _itemSlots = new List<UI_ItemSlot>();
         private Image _grabbedImage;
@@ -30,9 +32,12 @@ namespace UI.Inventory
         private TMP_Text _goldText;
         private void Awake()
         {
+            _rectTransform = GetComponent<RectTransform>();
+            
             InitSlots();
             Transform goldPanel = gameObject.transform.Find("Panel_Gold");
             _goldText = goldPanel.GetComponentInChildren<TMP_Text>();
+            
         }
 
         public void InitInventory(InventoryComponent inventoryComponent)

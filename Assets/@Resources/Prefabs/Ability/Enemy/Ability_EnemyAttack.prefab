@@ -57,8 +57,11 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
+  ShouldNotifyActivation: 0
+  ShouldNotifyEnd: 0
   AttackAnimName: Attack1
   AttackCoeff: 1
+  AttackKnockbackForce: 2
   AttackRange: 1
   AttackOffset: {x: 0.2, y: 0, z: 0}
   ShowAttackRange: 1

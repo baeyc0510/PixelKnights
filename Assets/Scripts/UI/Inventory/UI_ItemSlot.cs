@@ -6,6 +6,7 @@
  */
 
 using Item;
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,11 +18,24 @@ namespace UI.Inventory
     {
         public GameObject ItemDescriptionPrefab = null;
         private GameObject _itemDescription;
-        public int SlotIndex { get; set; }= -1;
+        private int _slotIdx;
+        public int SlotIndex
+        {
+
+            get { return _slotIdx; }
+            set 
+            {
+                OnSlotIdxChanged(value);
+                _slotIdx = value;
+            }
+
+        }
         private RectTransform _rectTransform = null;
         private ItemInstance _itemInstance = null;
         private Image _itemImage = null;
-        private void Awake()
+
+
+        protected virtual void Awake()
         {
             _rectTransform = gameObject.AddOrGetComponent<RectTransform>();
             _itemImage = GetChildComponent<Image>("Image_ItemIcon");
@@ -65,22 +79,29 @@ namespace UI.Inventory
             }
         }
 
+        protected virtual void OnSlotIdxChanged(int idx)
+        {
 
+        }
         private void OnItemSlotPointerEnter(PointerEventData eventData)
         {
             if (SlotItem != null && _itemDescription == null && ItemDescriptionPrefab != null)
             {
-                GameObject root = new GameObject("ItemDescription_Root");
-                root.transform.SetParent(gameObject.transform);
-                Canvas canvas = root.AddComponent<Canvas>();
-                canvas.sortingOrder = Root.AddOrGetComponent<Canvas>().sortingOrder + 1;
-                canvas.overrideSorting = true;
-                
-                _itemDescription = Instantiate(ItemDescriptionPrefab, root.transform);
+                _itemDescription = Instantiate(ItemDescriptionPrefab, transform.root);
                 _itemDescription.AddOrGetComponent<UI_ItemDescription>().SetContents(SlotItem);
-                RectTransform rect = _itemDescription.AddOrGetComponent<RectTransform>();
-                rect.position = _rectTransform.position;
-                rect.localScale = _rectTransform.localScale;
+                RectTransform  descriptionRect = _itemDescription.GetComponent<RectTransform>();
+               
+                // _rectTransform의 월드 좌표를 스크린 좌표로 변환
+                Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(null, _rectTransform.position);
+                
+                // 아이템 슬롯의 월드 좌표를 스크린 좌표로 변환하여 UI를 해당 위치에 표시
+                Vector2 anchoredPosition;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    CanvasRectTransform, screenPoint, RootCanvas.worldCamera, out anchoredPosition);
+                
+                // 아이템 설명 UI 위치 설정
+                anchoredPosition += new Vector2(descriptionRect.rect.width/2.0f, -descriptionRect.rect.height / 2.0f);
+                descriptionRect.anchoredPosition = ClampToCanvas(anchoredPosition,descriptionRect);
             }
         }
         private void OnItemSlotPointerExit(PointerEventData eventData)
