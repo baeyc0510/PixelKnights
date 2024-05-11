@@ -15,12 +15,19 @@ MonoBehaviour:
   _itemId: 4
   _itemType: 2
   _itemName: "\uCE74\uBC14\uB098 (\uC0C1\uC758)"
-  _itemSprite: {fileID: 0}
+  _itemSprite: {fileID: 21300000, guid: 36c2d0bea31c1f74b94397831057a221, type: 3}
   _descriptionText: "\uBD88\uC0AC\uC2E0\uC758 \uC601\uC6C5 \uCE74\uB974\uB098\uAC00
     \uC785\uC5C8\uB2E4\uACE0 \uC804\uD574\uC9C4\uB2E4. \uCCB4\uB825\uC774 100\uC99D\uAC00\uD558\uACE0
     1\uD68C \uBD80\uD65C\uD55C\uB2E4."
   _sellCost: 10000
   _maxStackSize: 1
-  _itemEffects: []
-  _abilitiesToGrant: []
+  _itemEffects:
+  - {fileID: 11400000, guid: 6b48baf557236bd458e158dde9b7f3e6, type: 2}
+  - {fileID: 11400000, guid: 482c48c370625124894198c67b907d8d, type: 2}
+  _abilitiesToGrant:
+  - AbilityGrantPolicy: 0
+    AbilityToGrant:
+      _abilityName: Resurrection
+      AbilityLevel: 0
   _sellItem: 
+  _maxBuyCount: 0

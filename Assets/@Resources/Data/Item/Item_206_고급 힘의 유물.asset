@@ -19,6 +19,8 @@ MonoBehaviour:
   _descriptionText: "\uD50C\uB808\uC774\uC5B4\uC758 \uB370\uBBF8\uC9C0 50% \uC99D\uAC00\uC2DC\uD0A8\uB2E4"
   _sellCost: 1000
   _maxStackSize: 1
-  _itemEffects: []
+  _itemEffects:
+  - {fileID: 11400000, guid: 10bec860f0ae591488d1b694e168a3b4, type: 2}
   _abilitiesToGrant: []
   _sellItem: 
+  _maxBuyCount: 0

@@ -101,7 +101,6 @@ namespace Controller
             {
                 foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
                 {
-                    Debug.Log($"input {abilityInputInfo.InputAction.ToString()}, ability {abilityInputInfo.AbilityTag.ToString()}");
                     EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
                     
                     Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
@@ -190,7 +189,8 @@ namespace Controller
                 List<AbilityActivationInfo> skills = new List<AbilityActivationInfo>
                 {
                     CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Dash)),
-                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Guard))
+                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Guard)),
+                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Attack_Ultimate))
                 };
                 
                 skillHUD.Init(skills);

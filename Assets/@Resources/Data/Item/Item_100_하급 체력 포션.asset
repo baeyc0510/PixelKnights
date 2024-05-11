@@ -15,10 +15,12 @@ MonoBehaviour:
   _itemId: 100
   _itemType: 6
   _itemName: "\uD558\uAE09 \uCCB4\uB825 \uD3EC\uC158"
-  _itemSprite: {fileID: 0}
+  _itemSprite: {fileID: 21300000, guid: 41f6e3d5c40b77d4699e8893efa683be, type: 3}
   _descriptionText: "\uCCB4\uB825 50\uC744 \uD68C\uBCF5\uD55C\uB2E4."
   _sellCost: 300
   _maxStackSize: 50
-  _itemEffects: []
+  _itemEffects:
+  - {fileID: 11400000, guid: fc8ff321f5ba068469536c5d1d6d5989, type: 2}
   _abilitiesToGrant: []
   _sellItem: 
+  _maxBuyCount: 0

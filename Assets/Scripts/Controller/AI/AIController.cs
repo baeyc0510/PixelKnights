@@ -18,14 +18,17 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        private EnemyBase _character;
+        
+        
+        public float TickRate = 0.1f;
+        public float SearchRange = 2f;
+        public float AttackDelay = 1f;
+        public GameObject GoldUIPrefab;
+        
         public EnemyBase ControlledCharacter => _character;
-
-        private float _initX;
-        public float DestX;
-        public float MoveDirection;
-        private GameObject _target;
-
+        public float DestX { get; set; }
+        public float MoveDirection { get; set; }
+        
         public GameObject Target
         {
             get
@@ -37,12 +40,6 @@ namespace Controller.AI
                 return _target;
             }
         }
-        public float SearchRange = 2f;
-        private Coroutine _updateAICoroutine;
-        public float TickRate = 0.1f;
-        private bool _canTick;
-
-        public float AttackDelay = 1f;
         public bool CanTick
         {
             get
@@ -66,8 +63,6 @@ namespace Controller.AI
             }
         }
         
-        // State
-        private ECharacterState _characterState = ECharacterState.None;
         public virtual ECharacterState CharacterState
         {
             get
@@ -85,7 +80,14 @@ namespace Controller.AI
         
         protected AbilitySystemComponent CharacterASC;
         
-        public GameObject GoldUIPrefab;
+        private EnemyBase _character;
+        private float _initX;
+        private GameObject _target;
+        private Coroutine _updateAICoroutine;
+        private bool _canTick;
+        
+        // State
+        private ECharacterState _characterState = ECharacterState.None;
         
         protected override void Awake()
         {
@@ -220,8 +222,6 @@ namespace Controller.AI
                 float randPos = Mathf.Clamp(_initX + Random.Range(-2f, 2f),ControlledCharacter.GroundBound.min.x+0.1f,ControlledCharacter.GroundBound.max.x-0.1f) ;
 
                 DestX = randPos;
-                
-                Debug.Log($"Dest : {DestX}, Current : {ControlledCharacter.CharacterRigidbody.position.x}, Min : {ControlledCharacter.GroundBound.min.x}, Max : {ControlledCharacter.GroundBound.max.x}");
                 CharacterState = ECharacterState.Walk;
             }
         }
@@ -232,7 +232,12 @@ namespace Controller.AI
             {
                 return;
             }
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
+
+            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Movement_Move))
+            {
+                CharacterState = ECharacterState.Idle;
+            }
+            
         }
 
         protected virtual void DoAttack()
@@ -241,13 +246,16 @@ namespace Controller.AI
             {
                 return;
             }
-            
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack);
+
+            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack))
+            {
+                CharacterState = ECharacterState.Idle;
+            }
         }
         
         protected virtual void DoDie()
         {
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Die);
+            CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
             CanTick = false;
         }
         
@@ -255,7 +263,14 @@ namespace Controller.AI
         
         public bool IsCloseToAttack()
         {
-            return Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            if (Target == null)
+            {
+                return false;
+            }
+            
+            bool isCloseX = Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            bool isCloseY = Mathf.Abs(Target.transform.position.y - transform.position.y) <= _character.AttackRange;
+            return isCloseX && isCloseY;
         }
 
         public void FacingToTarget()

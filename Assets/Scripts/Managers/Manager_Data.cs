@@ -45,8 +45,6 @@ public class Manager_Data
             {
                 onCompleted.Invoke();
             }
-            
-            Debug.Log("Item "+data.ItemId+$" {count}/{totalCount}");
         });
     }
 
@@ -64,8 +62,6 @@ public class Manager_Data
             {
                 onCompleted.Invoke();
             }
-            
-            Debug.Log("Quset "+data.Data.QuestId+$" {count}/{totalCount}");
         });
 
     }

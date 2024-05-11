@@ -20,6 +20,8 @@ MonoBehaviour:
     10% \uAC10\uC18C\uC2DC\uD0A8\uB2E4"
   _sellCost: 0
   _maxStackSize: 1
-  _itemEffects: []
+  _itemEffects:
+  - {fileID: 11400000, guid: 552c1ba7eb806cb4fa357efdb8d653aa, type: 2}
   _abilitiesToGrant: []
   _sellItem: 00000000
+  _maxBuyCount: 0

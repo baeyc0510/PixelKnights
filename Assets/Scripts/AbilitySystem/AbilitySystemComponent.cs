@@ -56,6 +56,11 @@ namespace AbilitySystem
                 return root;
             }
         }
+
+        public AttributeSet GetAttributeSet()
+        {
+            return _attributeSet;
+        }
         
         /// <summary>
         /// IAbilitySystemInterface의 InitAbilitySystemComponent에서 호출되어야 하는 초기화 함수
@@ -176,7 +181,7 @@ namespace AbilitySystem
 
                 if (abilityGrantPolicy == EAbilityGrantPolicy.GiveAndActivateOnce)
                 {
-                    ActivateAbility(abilitySpec);
+                    TryActivateAbility(abilitySpec);
                     _grantedAbilities.Remove(abilitySpec);
                     
                     AbilityBase ability = activationInfo.Ability;
@@ -217,7 +222,7 @@ namespace AbilitySystem
         /// </summary>
         /// <param name="abilitySpec">활성을 원하는 어빌리티 스펙</param>
         /// <returns>활성화 성공 여부</returns>
-        public bool ActivateAbility(AbilitySpec abilitySpec)
+        public bool TryActivateAbility(AbilitySpec abilitySpec)
         {
             if (!IsActivatable(abilitySpec))
             {
@@ -273,15 +278,17 @@ namespace AbilitySystem
         /// Tag를 통해 어빌리티를 활성화
         /// </summary>
         /// <param name="gameplayTag">활성을 원하는 어빌리티 태그</param>
-        public void ActivateAbilityByTag(EGameplayTag gameplayTag)
+        public bool TryActivateAbilityByTag(EGameplayTag gameplayTag)
         {
             foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
             {
                 if (activationInfo.AbilityTags.MatchesExact(gameplayTag))
                 {
-                    ActivateAbility(spec);
+                    return TryActivateAbility(spec);
                 }
             }
+
+            return false;
         }
         
         /// <summary>
@@ -367,7 +374,7 @@ namespace AbilitySystem
             {
                 if (activationInfo.AbilityTags.MatchesExact(abilityTag))
                 {
-                    ActivateAbility(spec);
+                    TryActivateAbility(spec);
                     AbilityInputPerformed(spec,context);
                 }
             }
@@ -663,6 +670,19 @@ namespace AbilitySystem
             _appliedEffects.Remove(handle);
         }
 
+        /// <summary>
+        /// 이펙트 적용(갱신)시 호출할 콜백을 등록
+        /// </summary>
+        /// <param name="handle">콜백을 등록 하려는 이펙트의 핸들</param>
+        /// <param name="callback">콜백</param>
+        public void BindCallbackToEffectExecute(EffectHandle handle, EffectExecutionInfo.OnEffectExecuteSignature callback)
+        {
+            if (_appliedEffects.TryGetValue(handle, out EffectExecutionInfo executionInfo))
+            {
+                executionInfo.OnEffectExecute += callback;
+            }
+        }
+        
         // Instant타입 이펙트의 효과를 적용
         private void ExecuteInstantEffect(EffectData effectData)
         {
@@ -713,6 +733,8 @@ namespace AbilitySystem
                         {
                             attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
                         }
+                        
+                        executionInfo.OnEffectExecute?.Invoke(modifier);
                     }
                     break;
                 case EModifierOp.Multiply :
@@ -729,6 +751,8 @@ namespace AbilitySystem
                         {
                             attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
                         }
+                        
+                        executionInfo.OnEffectExecute?.Invoke(modifier);
                     }
                     break;
                 case EModifierOp.Override :
@@ -745,6 +769,8 @@ namespace AbilitySystem
                         {
                             attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
                         }
+                        
+                        executionInfo.OnEffectExecute?.Invoke(modifier);
                     }
                     break;
             }

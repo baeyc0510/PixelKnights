@@ -44,15 +44,32 @@ namespace AbilitySystem.Ability
             Collider2D[] items = Physics2D.OverlapCircleAll(OwnerCharacter.transform.position, PickUpRange / 2,
                 GameplayLibrary.ItemLayer);
 
+            SceneItemObject closestItem = null;
+            
             foreach (var itemCollider in items)
             {
                 if (itemCollider.gameObject.TryGetComponent<SceneItemObject>(out SceneItemObject item))
                 {
-                    if (item.TryPickUpItem(_inventory))
+                    if (closestItem == null)
                     {
-                        break;
+                        closestItem = item;
+                    }
+                    else
+                    {
+                        float prev = Mathf.Abs(closestItem.transform.position.x - OwnerCharacter.transform.position.x);
+                        float current = Mathf.Abs(item.transform.position.x - OwnerCharacter.transform.position.x);
+
+                        if (current < prev)
+                        {
+                            closestItem = item;
+                        }
                     }
                 }
+            }
+
+            if (closestItem != null)
+            {
+                closestItem.TryPickUpItem(_inventory);
             }
         }
     }

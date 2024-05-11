@@ -37,7 +37,6 @@ namespace AbilitySystem.Ability
 
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)
         {
-            Debug.Log("Attack");
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
                 (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));

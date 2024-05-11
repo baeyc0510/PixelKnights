@@ -294,7 +294,6 @@ public class Manager_Input
         if (!_performedCallbacks.ContainsKey(inputAction))
         {
             _performedCallbacks.Add(inputAction,callback);
-            Debug.Log($"bind {inputAction.ToString()}");
         }
         else
         {

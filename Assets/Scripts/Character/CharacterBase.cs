@@ -312,7 +312,7 @@ namespace Character
                     CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
                 }
                 
-                ASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
+                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
 
                 if (Mathf.Approximately(_lastDamagedTime, Time.time))
                 {
@@ -350,7 +350,7 @@ namespace Character
                 return;
             }
             
-            ASC.ActivateAbility(new AbilitySpec("Die"));
+            ASC.TryActivateAbility(new AbilitySpec("Die"));
         }
 
         // ~ Begin AbilitySystemInterface

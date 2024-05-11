@@ -14,7 +14,7 @@ namespace Character.Enemy
     { 
         public void Jump()
         {
-            ASC.ActivateAbility(new AbilitySpec("Jump"));
+            ASC.TryActivateAbility(new AbilitySpec("Jump"));
         }
 
         public override void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce)

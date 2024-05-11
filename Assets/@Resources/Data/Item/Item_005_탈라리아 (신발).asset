@@ -20,6 +20,9 @@ MonoBehaviour:
     \uC804\uD574\uC9C4\uB2E4. \uCCB4\uB825\uC774 100\uC99D\uAC00\uD55C\uB2E4."
   _sellCost: 10000
   _maxStackSize: 1
-  _itemEffects: []
+  _itemEffects:
+  - {fileID: 11400000, guid: 7236a551e50605e49a9e1eeeb8a39801, type: 2}
+  - {fileID: 11400000, guid: 8398cedef85aa6444bd5cfc270b9bb3a, type: 2}
   _abilitiesToGrant: []
   _sellItem: 
+  _maxBuyCount: 0

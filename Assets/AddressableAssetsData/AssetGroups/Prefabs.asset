@@ -23,12 +23,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4d74439fae7a2a742a81a7f16be68c6c
-    m_Address: BaseCharacter
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 17dd42684b779824bbb15d2c17b493ed
     m_Address: SlimeCharacter
     m_ReadOnly: 0
