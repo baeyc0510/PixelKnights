@@ -39,6 +39,8 @@ public class EnableSpriteChangerComponent : UIElementComponent
 
         var targetSprite = value ? _enableSprite : _disableSprite;
 
+        _imageElement.Color = targetSprite == null ? new Color(1, 1, 1, 0) : Color.white;
+
         _imageElement.Sprite = targetSprite;
 
     }

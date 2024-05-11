@@ -53,7 +53,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dabe8dc02f846a5856f41decb98e2f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ItemSlotPrefab: {fileID: 1303076857573475488, guid: d523245722cb7394bad0ea76c543697b, type: 3}
+  _equipmentPrefab: {fileID: 1303076857573475488, guid: 6f3850ad2272d6f4fb3c126dcf4610a6, type: 3}
+  _artifactPrefab: {fileID: 1303076857573475488, guid: addbddee0bf44d64fa37543dfb8a53e6, type: 3}
 --- !u!1 &1882773968912769084
 GameObject:
   m_ObjectHideFlags: 0

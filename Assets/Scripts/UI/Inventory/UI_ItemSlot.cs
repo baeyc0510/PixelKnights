@@ -6,6 +6,7 @@
  */
 
 using Item;
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,11 +18,24 @@ namespace UI.Inventory
     {
         public GameObject ItemDescriptionPrefab = null;
         private GameObject _itemDescription;
-        public int SlotIndex { get; set; }= -1;
+        private int _slotIdx;
+        public int SlotIndex
+        {
+
+            get { return _slotIdx; }
+            set 
+            {
+                OnSlotIdxChanged(value);
+                _slotIdx = value;
+            }
+
+        }
         private RectTransform _rectTransform = null;
         private ItemInstance _itemInstance = null;
         private Image _itemImage = null;
-        private void Awake()
+
+
+        protected virtual void Awake()
         {
             _rectTransform = gameObject.AddOrGetComponent<RectTransform>();
             _itemImage = GetChildComponent<Image>("Image_ItemIcon");
@@ -65,7 +79,10 @@ namespace UI.Inventory
             }
         }
 
+        protected virtual void OnSlotIdxChanged(int idx)
+        {
 
+        }
         private void OnItemSlotPointerEnter(PointerEventData eventData)
         {
             if (SlotItem != null && _itemDescription == null && ItemDescriptionPrefab != null)
