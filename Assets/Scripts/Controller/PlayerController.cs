@@ -21,13 +21,13 @@ namespace Controller
 {
     public class PlayerController : ControllerBase
     {
-        protected PlayerBase PlayerCharacter;
+        public PlayerBase PlayerCharacter { get; protected set; }
         private DefaultInputs _input;
         public DefaultInputs PlayerInput => _input;
 
         // UI
         public UIInputConfig UI_InputConfig;
-
+        public GameObject FloatingDamagePrefab;
         private UI_HUD _hud;
         
         // Ability
@@ -40,6 +40,8 @@ namespace Controller
             PlayerCharacter = Character as PlayerBase;
             _input = new DefaultInputs();
             CharacterASC = Character.GetAbilitySystemComponent();
+            
+            Managers.GameState.SetPlayer(this);
         }
         private void OnEnable()
         {
@@ -105,7 +107,6 @@ namespace Controller
                     
                     Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
                     {
-                        Debug.Log(abilityInputInfo.InputAction.ToString());
                         if (CharacterASC != null)
                         {
                             CharacterASC.AbilityInputTagPressed(abilityTag,context);

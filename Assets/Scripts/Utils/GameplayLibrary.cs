@@ -6,6 +6,7 @@
  */
 
 using AbilitySystem;
+using Controller;
 using Event;
 using Item;
 using UI;
@@ -17,9 +18,15 @@ namespace Utils
 {
     public static class GameplayLibrary
     {
-   
-    
-        // ~ Begin Object Manager Interface
+        /// <summary>
+        /// 현재 GameState에 등록된 Player Controller 반환
+        /// </summary>
+        /// <returns>현재 Player Controller</returns>
+        public static PlayerController GetPlayerController()
+        {
+            return Managers.GameState.GetPlayerController();
+        }
+    // ~ Begin Object Manager Interface
         public static void Destroy(GameObject go)
         {
             Managers.ObjectManager.DestroyObject(go);
@@ -121,7 +128,7 @@ namespace Utils
         public static VFXComponent SpawnVFX(GameObject vfxPrefab, Vector3 position)
         {
             GameObject root = GameObject.Find("VFX_Root"); 
-            if (root is null)
+            if (root is null || root.transform.root != root.transform)
             {
                 root = new GameObject { name ="VFX_Root"};
             }

@@ -74,7 +74,9 @@ namespace Item
             switch (itemType)
             {
                 case EItemType.Weapon :
-                case EItemType.Armor :
+                case EItemType.Armor_Head :
+                case EItemType.Armor_Top :
+                case EItemType.Armor_Shoes :
                 case EItemType.ForceArtifact :
                 case EItemType.ProtectionArtifact :
                 case EItemType.VigorArtifact :
@@ -98,7 +100,9 @@ namespace Item
             {
 
                 "무기" => EItemType.Weapon,
-                "방어구" => EItemType.Armor,
+                "방어구 머리" => EItemType.Armor_Head,
+                "방어구 상의" => EItemType.Armor_Top,
+                "방어구 신발" => EItemType.Armor_Shoes,
                 "힘의 유물" => EItemType.ForceArtifact,
                 "수호의 유물" => EItemType.ProtectionArtifact,
                 "활력의 유물" => EItemType.VigorArtifact,

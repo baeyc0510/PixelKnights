@@ -141,7 +141,7 @@ namespace UI.Inventory
         }
         
         // ~Begin UI_EventHandler Interface
-        public void OnItemSlotClicked(PointerEventData eventData)
+        private void OnItemSlotClicked(PointerEventData eventData)
         {
             UI_ItemSlot selectedSlot = eventData.pointerClick?.GetComponent<UI_ItemSlot>();
             
@@ -154,16 +154,16 @@ namespace UI.Inventory
             }
         }
 
-        public void OnItemSlotPointerUp(PointerEventData eventData)
+        private void OnItemSlotPointerUp(PointerEventData eventData)
         {
             
         }
-        public void OnItemSlotPointerDown(PointerEventData eventData)
+        private void OnItemSlotPointerDown(PointerEventData eventData)
         {
             
         }
 
-        public void OnItemSlotDrag(PointerEventData eventData)
+        private void OnItemSlotDrag(PointerEventData eventData)
         {
             
         }

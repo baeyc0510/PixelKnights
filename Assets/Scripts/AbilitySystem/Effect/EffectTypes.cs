@@ -148,6 +148,14 @@ namespace AbilitySystem.Effect
             }
         }
 
+        public bool ExecutePeriodicOnApplication
+        {
+            get
+            {
+                return _effectData.ExecutePeriodicOnApplication;
+            }
+        }
+
         public SceneObject SourceObject = null;
     }
 

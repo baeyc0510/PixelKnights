@@ -238,9 +238,6 @@ namespace Character
         {
             return CharacterAnimator.IsAnimPlaying(animationName);
         }
-        
-        // Attribute System 추가시 삭제
-        public float AttackRange = 1f;
 
         public float AttackPower
         {
@@ -277,7 +274,6 @@ namespace Character
         }
         
         public float KnockbackForce = 1f;
-        public GameObject FloatingTextPrefab;
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
@@ -291,7 +287,7 @@ namespace Character
         /// <param name="incomingDamage">데미지 크기</param>
         public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
-            if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
+            if (incomingDamage <= 0 || CurrentHealth < 0.000001f)
             {
                 return;
             }
@@ -303,7 +299,7 @@ namespace Character
             float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
             CurrentHealth -= totalDamage;
             
-            if(CurrentHealth > 0 && totalDamage > 0.1f)
+            if(totalDamage > 0.1f)
             {
                 if (knockbackForce > 0.01f)
                 {
@@ -328,7 +324,7 @@ namespace Character
                 {
                     _cachedDamageText.Clear();
                 }
-                GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                GameObject go = Instantiate (GameplayLibrary.GetPlayerController().FloatingDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
                 
                 if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
                 {
