@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-public class Manager_Data
+public class Manager_Data : IDisposable
 {
     // ItemId,ItemData
     private Dictionary<int, ItemData> _itemDatas = new Dictionary<int, ItemData>();
@@ -91,4 +91,13 @@ public class Manager_Data
             return secondTry;
         }
     }
+
+    public void Dispose()
+    {
+
+        _itemDatas.Clear();
+        _questDatas.Clear();
+
+    }
+
 }
