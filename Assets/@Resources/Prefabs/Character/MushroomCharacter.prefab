@@ -116,7 +116,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!95 &4148264724835094590
 Animator:
   serializedVersion: 5
@@ -216,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TickRate: 0.1
   SearchRange: 2
+  MaxMoveRange: 2
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
