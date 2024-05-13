@@ -2411,11 +2411,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8746687773532380347, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
   m_PrefabInstance: {fileID: 307305322}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &307305324 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8562128845341786637, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
-  m_PrefabInstance: {fileID: 307305322}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &330022428
 GameObject:
   m_ObjectHideFlags: 0
@@ -2774,6 +2769,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
+--- !u!1 &371914128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8562128845341786637, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
+  m_PrefabInstance: {fileID: 371914127}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &373274233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6765,7 +6765,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _checkQuestId: 1
   _targets:
-  - {fileID: 307305324}
+  - {fileID: 371914128}
 --- !u!1 &857372921
 GameObject:
   m_ObjectHideFlags: 0
