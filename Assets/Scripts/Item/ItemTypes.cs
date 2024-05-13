@@ -18,7 +18,9 @@ namespace Item
     {
         None,
         Weapon,
-        Armor,
+        Armor_Head,
+        Armor_Top,
+        Armor_Shoes,
         ForceArtifact,
         ProtectionArtifact,
         VigorArtifact,

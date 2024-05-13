@@ -49,7 +49,7 @@ MonoBehaviour:
   AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
-  CoolDownDuration: 3
+  CoolDownDuration: 4
   AbilityTags:
     gameplayTags: 03000000
   BlockAbilityTags:

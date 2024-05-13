@@ -654,6 +654,11 @@ namespace AbilitySystem
             {
                 EffectHandle handle = new EffectHandle(++_effectCounter);
                 _appliedEffects.Add(handle,executionInfo);
+
+                if (executionInfo.IsPeriodic && executionInfo.ExecutePeriodicOnApplication)
+                {
+                    executionInfo.UpdateExecutionTime();
+                }
                 UpdateEffects();
                 return handle;
             }

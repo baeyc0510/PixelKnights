@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingOrder: 20
   m_Sprite: {fileID: 41939277, guid: 937ffe2a7bbca5842b66d6c464431477, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.28, y: 1.28}
@@ -200,9 +200,7 @@ MonoBehaviour:
   JumpForce: 2
   DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
-  AttackRange: 0.5
   KnockbackForce: 2
-  FloatingTextPrefab: {fileID: 4384010337998221475, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
   DropGoldAmount: 50
 --- !u!114 &6560875937783920597
 MonoBehaviour:
@@ -218,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TickRate: 0.1
   SearchRange: 1.5
+  MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!1001 &2019844377606889115

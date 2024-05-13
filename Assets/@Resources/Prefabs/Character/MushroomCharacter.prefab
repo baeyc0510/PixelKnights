@@ -200,9 +200,7 @@ MonoBehaviour:
   JumpForce: 5
   DefaultAbilities: {fileID: 11400000, guid: 30a03974593d40441b377806477c5e9f, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
-  AttackRange: 1
   KnockbackForce: 1
-  FloatingTextPrefab: {fileID: 4384010337998221475, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
   DropGoldAmount: 0
 --- !u!114 &1004317264886491032
 MonoBehaviour:
@@ -218,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TickRate: 0.1
   SearchRange: 2
+  MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!1001 &2019844377606889115

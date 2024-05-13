@@ -5,6 +5,7 @@
  * Description: 모든 적대 캐릭터의 Base 클래스
  */
 
+using Controller.AI;
 using Interaction;
 using System;
 using UnityEngine;
@@ -66,6 +67,15 @@ namespace Character.Enemy
 
             return false;
         }
-        
+
+        public override void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
+        {
+            base.TakeDamage(sourceObject, incomingDamage, knockbackForce);
+
+            if (CharacterController is AIController aic)
+            {
+                aic.OnHit();
+            }
+        }
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "Item_206_\uACE0\uAE09 \uD798\uC758 \uC720\uBB3C"
   m_EditorClassIdentifier: 
   _itemId: 206
-  _itemType: 3
+  _itemType: 5
   _itemName: "\uACE0\uAE09 \uD798\uC758 \uC720\uBB3C"
   _itemSprite: {fileID: 0}
   _descriptionText: "\uD50C\uB808\uC774\uC5B4\uC758 \uB370\uBBF8\uC9C0 50% \uC99D\uAC00\uC2DC\uD0A8\uB2E4"

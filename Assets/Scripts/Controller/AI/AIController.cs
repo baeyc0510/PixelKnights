@@ -18,16 +18,18 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        
-        
         public float TickRate = 0.1f;
         public float SearchRange = 2f;
+        public float MaxMoveRange = 2.0f;
+        public float MinAttackRange = 1.0f;
         public float AttackDelay = 1f;
         public GameObject GoldUIPrefab;
         
         public EnemyBase ControlledCharacter => _character;
-        public float DestX { get; set; }
+        public float DestX { get; set;}
         public float MoveDirection { get; set; }
+
+        private bool isFollowingTarget = false;
         
         public GameObject Target
         {
@@ -134,6 +136,19 @@ namespace Controller.AI
         {
             while (true)
             {
+                if (Target != null && isFollowingTarget)
+                {
+                    DestX = Target.transform.position.x;
+                    
+                    // MaxMoveRange를 넘어 이동한 경우 initX로 복귀
+                    if (Mathf.Abs(transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(Target.transform.position.x - transform.position.x) > SearchRange)
+                    {
+                        isFollowingTarget = false;
+                        DestX = _initX;
+                        CharacterState = ECharacterState.Walk;
+                    }
+                }
+                
                 switch (CharacterState)
                 {
                     case ECharacterState.Idle :
@@ -202,17 +217,20 @@ namespace Controller.AI
                 return;
             }
             
-            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
+            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어 추적
             if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
             {
                 if (!ControlledCharacter.IsOverGroundLimit(Target.transform.position))
                 {
-                    DestX = Target.transform.position.x; 
+                    isFollowingTarget = true;
                     CharacterState = ECharacterState.Walk;
                     return;
                 }
+                else
+                {
+                    isFollowingTarget = false;
+                }
             }
-            
             
             // 일정 확률로 정찰 수행 
             int patrolChance = 5;
@@ -220,7 +238,7 @@ namespace Controller.AI
             if (rand <= patrolChance)
             {
                 float randPos = Mathf.Clamp(_initX + Random.Range(-2f, 2f),ControlledCharacter.GroundBound.min.x+0.1f,ControlledCharacter.GroundBound.max.x-0.1f) ;
-
+            
                 DestX = randPos;
                 CharacterState = ECharacterState.Walk;
             }
@@ -268,8 +286,8 @@ namespace Controller.AI
                 return false;
             }
             
-            bool isCloseX = Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
-            bool isCloseY = Mathf.Abs(Target.transform.position.y - transform.position.y) <= _character.AttackRange;
+            bool isCloseX = Mathf.Abs(Target.transform.position.x - transform.position.x) <= MinAttackRange;
+            bool isCloseY = Mathf.Abs(Target.transform.position.y - transform.position.y) <= MinAttackRange;
             return isCloseX && isCloseY;
         }
 
@@ -281,6 +299,11 @@ namespace Controller.AI
             }
         }
 
+        public void OnHit()
+        {
+            isFollowingTarget = true;
+        }
+        
         public void ShowDropGoldAnimation()
         {
             if (GoldUIPrefab != null)
@@ -294,5 +317,7 @@ namespace Controller.AI
                 }
             }
         }
+
+        
     }
 }

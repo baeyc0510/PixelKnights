@@ -90,7 +90,14 @@ namespace Inventory
                     case EItemType.Weapon :
                         slotIndex = 100;
                         break;
-                    case EItemType.Armor :
+                    case EItemType.Armor_Head :
+                        slotIndex = 101;
+                        break;
+                    case EItemType.Armor_Top :
+                        slotIndex = 102;
+                        break;
+                    case EItemType.Armor_Shoes :
+                        slotIndex = 103;
                         break;
                     case EItemType.ForceArtifact :
                         slotIndex = 104;
