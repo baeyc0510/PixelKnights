@@ -51,7 +51,7 @@ public class QuestUI_RecvQuestUI : UIElement
     /// <summary>
     /// 퀘스트 패널을 클릭하였을 때
     /// </summary>
-    public event Action<QuestData> OnQuestPanelClick;
+    public event Action<QuestDataSO> OnQuestPanelClick;
 
     private void OnEnable()
     {
@@ -84,7 +84,7 @@ public class QuestUI_RecvQuestUI : UIElement
 
     }
 
-    private void HandlePanelClick(QuestData quest)
+    private void HandlePanelClick(QuestDataSO quest)
     {
 
         OnQuestPanelClick?.Invoke(quest);

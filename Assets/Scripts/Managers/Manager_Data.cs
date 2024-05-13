@@ -17,7 +17,7 @@ public class Manager_Data : IDisposable
     // ItemId,ItemData
     private Dictionary<int, ItemData> _itemDatas = new Dictionary<int, ItemData>();
     // QuestId,QuestData 
-    private Dictionary<int, QuestData> _questDatas = new Dictionary<int, QuestData>();
+    private Dictionary<int, QuestDataSO> _questDatas = new Dictionary<int, QuestDataSO>();
     
         
     public void LoadAllData(Action<string, int, int> progress)
@@ -52,10 +52,10 @@ public class Manager_Data : IDisposable
     {
 
         //디버그
-        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, count, totalCount) =>
+        Managers.AssetManager.LoadAllAsync<QuestDataSO>("Quest", (key, count, totalCount) =>
         {
 
-            var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
+            var data = Managers.AssetManager.GetLoadedAsset<QuestDataSO>(key);
             _questDatas.Add(data.Data.QuestId, data);
 
             if (count == totalCount)
@@ -79,9 +79,9 @@ public class Manager_Data : IDisposable
         }
     }
 
-    public QuestData GetQuestData(int questId)
+    public QuestDataSO GetQuestData(int questId)
     {
-        if (_questDatas.TryGetValue(questId, out QuestData found))
+        if (_questDatas.TryGetValue(questId, out QuestDataSO found))
         {
             return found;
         }
