@@ -7416,7 +7416,7 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 11.110096, y: 3.0282764}
-      - {x: -25.580221, y: 3.1295407}
+      - {x: -25.650253, y: 2.9194458}
       - {x: -25.559565, y: -4.134977}
       - {x: -8.631296, y: -4.1549234}
       - {x: 1.761685, y: -4.180663}
@@ -8020,6 +8020,14 @@ PrefabInstance:
     - target: {fileID: 2226505477040302972, guid: 4eb6cc92974a71445a948f0d2a650cb6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2721643575485019993, guid: 4eb6cc92974a71445a948f0d2a650cb6, type: 3}
+      propertyPath: Layers.Array.data[0].MovingSpeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2721643575485019993, guid: 4eb6cc92974a71445a948f0d2a650cb6, type: 3}
+      propertyPath: Layers.Array.data[1].MovingSpeed
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7228860286399171355, guid: 4eb6cc92974a71445a948f0d2a650cb6, type: 3}
       propertyPath: m_Name
@@ -13303,15 +13311,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8725521022557017802, guid: 62a4427a40150c74a8d8d2f362f5cac6, type: 3}
       propertyPath: m_Size.y
-      value: 0.66
+      value: 0.5940959
       objectReference: {fileID: 0}
     - target: {fileID: 8725521022557017802, guid: 62a4427a40150c74a8d8d2f362f5cac6, type: 3}
       propertyPath: m_Offset.x
-      value: -0.03
+      value: -0.029999971
       objectReference: {fileID: 0}
     - target: {fileID: 8725521022557017802, guid: 62a4427a40150c74a8d8d2f362f5cac6, type: 3}
       propertyPath: m_Offset.y
-      value: -0.16
+      value: -0.19295207
       objectReference: {fileID: 0}
     - target: {fileID: 8725521022557017802, guid: 62a4427a40150c74a8d8d2f362f5cac6, type: 3}
       propertyPath: m_SpriteTilingProperty.drawMode
