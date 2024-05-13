@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 2531ef3a3a230f3459573c32d81c4ed6
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 6b050a716ee7d96a78cbaf854069292a
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -52,6 +52,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 82a22258c0199374191218ceef7ffd9e, type: 2}
   - {fileID: 11400000, guid: 47c874ab152032c4c9fa5e59591a0435, type: 2}
   - {fileID: 11400000, guid: 30f4cef7a358c554abd4608146f5f2ef, type: 2}
+  - {fileID: 11400000, guid: a53bcac505398614fb6484c5170f03a1, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -96,6 +97,7 @@ MonoBehaviour:
     - Ability
     - Item
     - Reward
+    - Quest
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 0c61bdfc3b3f38e439c2705a893240c9, type: 2}

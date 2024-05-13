@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 5098786055196794200}
   - component: {fileID: 9214670664700972774}
   - component: {fileID: 4148264724835094590}
-  - component: {fileID: 2961251752944162056}
   - component: {fileID: 2033776356032609832}
+  - component: {fileID: 2961251752944162056}
   - component: {fileID: 6560875937783920597}
   m_Layer: 6
   m_Name: SlimeCharacter
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingOrder: 20
   m_Sprite: {fileID: 41939277, guid: 937ffe2a7bbca5842b66d6c464431477, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.28, y: 1.28}
@@ -138,27 +138,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &2961251752944162056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6052bf6acf4ebd04dbefdd7fdcb697ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CanMove: 1
-  WalkSpeed: 1
-  JumpForce: 2
-  DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
-  DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
-  AttackRange: 0.5
-  KnockbackForce: 2
-  FloatingTextPrefab: {fileID: 5013997552930973314, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
-  DropGoldAmount: 50
 --- !u!61 &2033776356032609832
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -204,6 +183,25 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.7151823, y: 0.46547484}
   m_EdgeRadius: 0
+--- !u!114 &2961251752944162056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6052bf6acf4ebd04dbefdd7fdcb697ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CanMove: 1
+  WalkSpeed: 1
+  JumpForce: 2
+  DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
+  DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
+  KnockbackForce: 2
+  DropGoldAmount: 50
 --- !u!114 &6560875937783920597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,12 +214,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ab471757290a54d994609e47004262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DestX: 0
-  MoveDirection: 0
-  SearchRange: 1.5
   TickRate: 0.1
+  SearchRange: 1.5
+  MinAttackRange: 1
   AttackDelay: 1
-  GoldUIPrefab: {fileID: 0}
+  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

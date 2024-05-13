@@ -8,6 +8,7 @@
 using System.Collections;
 using AbilitySystem;
 using Character;
+using Character.Enemy;
 using Interaction;
 using UI;
 using UnityEngine;
@@ -17,14 +18,19 @@ namespace Controller.AI
 {
     public class AIController : ControllerBase
     {
-        private CharacterBase _character;
-        public CharacterBase ControlledCharacter => _character;
+        public float TickRate = 0.1f;
+        public float SearchRange = 2f;
+        public float MaxMoveRange = 2.0f;
+        public float MinAttackRange = 1.0f;
+        public float AttackDelay = 1f;
+        public GameObject GoldUIPrefab;
+        
+        public EnemyBase ControlledCharacter => _character;
+        public float DestX { get; set;}
+        public float MoveDirection { get; set; }
 
-        private float _initX;
-        public float DestX;
-        public float MoveDirection;
-        private GameObject _target;
-
+        private bool isFollowingTarget = false;
+        
         public GameObject Target
         {
             get
@@ -36,12 +42,6 @@ namespace Controller.AI
                 return _target;
             }
         }
-        public float SearchRange = 2f;
-        private Coroutine _updateAICoroutine;
-        public float TickRate = 0.1f;
-        private bool _canTick;
-
-        public float AttackDelay = 1f;
         public bool CanTick
         {
             get
@@ -65,8 +65,6 @@ namespace Controller.AI
             }
         }
         
-        // State
-        private ECharacterState _characterState = ECharacterState.None;
         public virtual ECharacterState CharacterState
         {
             get
@@ -84,12 +82,19 @@ namespace Controller.AI
         
         protected AbilitySystemComponent CharacterASC;
         
-        public GameObject GoldUIPrefab;
+        private EnemyBase _character;
+        private float _initX;
+        private GameObject _target;
+        private Coroutine _updateAICoroutine;
+        private bool _canTick;
+        
+        // State
+        private ECharacterState _characterState = ECharacterState.None;
         
         protected override void Awake()
         {
             base.Awake();
-            _character = GetComponent<CharacterBase>();
+            _character = GetComponent<EnemyBase>();
             _initX = transform.position.x;
             
         }
@@ -131,6 +136,19 @@ namespace Controller.AI
         {
             while (true)
             {
+                if (Target != null && isFollowingTarget)
+                {
+                    DestX = Target.transform.position.x;
+                    
+                    // MaxMoveRange를 넘어 이동한 경우 initX로 복귀
+                    if (Mathf.Abs(transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(Target.transform.position.x - transform.position.x) > SearchRange)
+                    {
+                        isFollowingTarget = false;
+                        DestX = _initX;
+                        CharacterState = ECharacterState.Walk;
+                    }
+                }
+                
                 switch (CharacterState)
                 {
                     case ECharacterState.Idle :
@@ -187,7 +205,7 @@ namespace Controller.AI
         #region Behavior
         protected virtual void DoIdle()
         {
-            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die) && _character.IsGrounded)
+            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die)&&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");
             }
@@ -199,12 +217,19 @@ namespace Controller.AI
                 return;
             }
             
-            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어를 향해 이동
+            // 탐색 범위 안에 플레이어가 들어온 경우 플레이어 추적
             if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
             {
-                DestX = Target.transform.position.x;
-                CharacterState = ECharacterState.Walk;
-                return;
+                if (!ControlledCharacter.IsOverGroundLimit(Target.transform.position))
+                {
+                    isFollowingTarget = true;
+                    CharacterState = ECharacterState.Walk;
+                    return;
+                }
+                else
+                {
+                    isFollowingTarget = false;
+                }
             }
             
             // 일정 확률로 정찰 수행 
@@ -212,12 +237,8 @@ namespace Controller.AI
             int rand = Random.Range(0, 100);
             if (rand <= patrolChance)
             {
-                float randPos =_initX + Random.Range(-2f, 2f);
-                if (Mathf.Abs(DestX - randPos) < 0.5)
-                {
-                    return;
-                }
-
+                float randPos = Mathf.Clamp(_initX + Random.Range(-2f, 2f),ControlledCharacter.GroundBound.min.x+0.1f,ControlledCharacter.GroundBound.max.x-0.1f) ;
+            
                 DestX = randPos;
                 CharacterState = ECharacterState.Walk;
             }
@@ -229,7 +250,12 @@ namespace Controller.AI
             {
                 return;
             }
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Movement_Move);
+
+            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Movement_Move))
+            {
+                CharacterState = ECharacterState.Idle;
+            }
+            
         }
 
         protected virtual void DoAttack()
@@ -238,13 +264,16 @@ namespace Controller.AI
             {
                 return;
             }
-            
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Active_Attack);
+
+            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack))
+            {
+                CharacterState = ECharacterState.Idle;
+            }
         }
         
         protected virtual void DoDie()
         {
-            CharacterASC.ActivateAbilityByTag(EGameplayTag.Ability_Die);
+            CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
             CanTick = false;
         }
         
@@ -252,7 +281,14 @@ namespace Controller.AI
         
         public bool IsCloseToAttack()
         {
-            return Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= _character.AttackRange;
+            if (Target == null)
+            {
+                return false;
+            }
+            
+            bool isCloseX = Mathf.Abs(Target.transform.position.x - transform.position.x) <= MinAttackRange;
+            bool isCloseY = Mathf.Abs(Target.transform.position.y - transform.position.y) <= MinAttackRange;
+            return isCloseX && isCloseY;
         }
 
         public void FacingToTarget()
@@ -263,6 +299,11 @@ namespace Controller.AI
             }
         }
 
+        public void OnHit()
+        {
+            isFollowingTarget = true;
+        }
+        
         public void ShowDropGoldAnimation()
         {
             if (GoldUIPrefab != null)
@@ -276,5 +317,7 @@ namespace Controller.AI
                 }
             }
         }
+
+        
     }
 }

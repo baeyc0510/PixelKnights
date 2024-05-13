@@ -292,7 +292,7 @@ namespace AbilitySystem.Ability
                     if(OwnerASC.IsActivatable(skillCommand.SkillSpec))
                     {
                         OwnerASC.CancelAbilityByTag(ActivationConfig.AbilityTagsToCancel);
-                        OwnerASC.ActivateAbility(skillCommand.SkillSpec);
+                        OwnerASC.TryActivateAbility(skillCommand.SkillSpec);
                     }
                     else
                     {
@@ -326,7 +326,7 @@ namespace AbilitySystem.Ability
                     if(OwnerASC.IsActivatable(_waitingAbilitySpec))
                     {
                         OwnerASC.CancelAbilityByTag(ActivationConfig.AbilityTagsToCancel);
-                        OwnerASC.ActivateAbility(_waitingAbilitySpec);
+                        OwnerASC.TryActivateAbility(_waitingAbilitySpec);
 
                         return true;
                     }

@@ -52,7 +52,7 @@ namespace AbilitySystem.Effect
             {
                 return FloatMagnitude;
             }
-            else if (EffectCalcType == EEffectCalcType.AttributeBased)
+            else if (EffectCalcType == EEffectCalcType.AttributeBased && attributeSet != null)
             {
                 AttributeBasedMagnitudeInfo info = AttributeBasedMagnitude;
                 Attribute attribute = attributeSet.GetAttribute(info.BaseAttribute);
@@ -81,6 +81,9 @@ namespace AbilitySystem.Effect
         public float FirstExecutionTime;
         public float LastExecutionTime;
 
+        public delegate void OnEffectExecuteSignature(EffectModifier modifier);
+        public OnEffectExecuteSignature OnEffectExecute = null;
+        
         public void UpdateExecutionTime()
         {
             if (ExecutionCount == 0)
@@ -142,6 +145,14 @@ namespace AbilitySystem.Effect
             get
             {
                 return _effectData.Period;
+            }
+        }
+
+        public bool ExecutePeriodicOnApplication
+        {
+            get
+            {
+                return _effectData.ExecutePeriodicOnApplication;
             }
         }
 

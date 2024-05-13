@@ -23,7 +23,6 @@ namespace UI
         {
             if (skillInfo != null)
             {
-                Debug.Log(skillInfo.Ability.AbilityName);
                 _skillInfo = skillInfo;
                 SkillImage.sprite = skillInfo.Ability?.Icon;
             }

@@ -136,6 +136,34 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c85ca406051e55c49b9dac43512bd68f
+    m_Address: Ability_KnightRelayAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb76f0edf51f22c4e9fdbbb396fe1ad8
+    m_Address: Ability_EnemyHurt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ac70e58b70a9dd4883e9bdccfe38577
+    m_Address: Ability_MushroomAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c247aabe77b742f4aaec5a21f4de9940
+    m_Address: Ability_GoblinAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

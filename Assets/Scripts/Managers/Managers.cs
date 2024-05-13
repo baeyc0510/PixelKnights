@@ -4,6 +4,10 @@
  * Created: 2024년 4월 1일 월요일
  * Description: 여러 매니저 인스턴스를 소유하는 전역 매니저 클래스
  */
+
+using Character.Player;
+using Controller;
+using Stages;
 using UnityEngine;
 using Utils.GameplayTags;
 
@@ -33,6 +37,8 @@ public class Managers : MonoBehaviour
     private Manager_Sound _soundManager = new Manager_Sound();
     private Manager_Save _saveManager = new Manager_Save();
     private Manager_Data _dataManager = new Manager_Data();
+    private Manager_Reward _rewardManager = new Manager_Reward();
+    private GameState _gameState = new GameState();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     
     
@@ -79,10 +85,22 @@ public class Managers : MonoBehaviour
     {
         get { return Instance?._saveManager; }
     }
+
+    public static Manager_Reward RewardManager
+    {
+        get { return Instance?._rewardManager; }
+    }
+
+    public static GameState GameState
+    {
+        get { return Instance?._gameState; }
+    }
+
     public static void Init()
     {
 
         Destroyed = false;
+        Initialized = true;
 
         if (_instance == null)
         {
@@ -102,12 +120,12 @@ public class Managers : MonoBehaviour
     //2024-4-16 : 최대원
     private void OnDestroy()
     {
-        
+
         _questManager.Dispose();
         _saveManager.Dispose();
-        InputManager.Clear();
 
         Destroyed = true;
+        Initialized = false;
 
     }
 

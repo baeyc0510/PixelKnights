@@ -16,7 +16,10 @@ namespace UI.Inventory
 {
     public class UI_Equipments : UIBase
     {
-        public GameObject ItemSlotPrefab;
+
+        [SerializeField] private GameObject _equipmentPrefab;
+        [SerializeField] private GameObject _artifactPrefab;
+
         private InventoryComponent _inventory = null;
         private List<UI_ItemSlot> _equipmentSlots = new List<UI_ItemSlot>();
         private UI_ItemSlot _forceArtifactSlot
@@ -53,11 +56,11 @@ namespace UI.Inventory
                 
                 if (i < 104)
                 {
-                    go = GameObject.Instantiate(ItemSlotPrefab, equipmentSlotPanel);
+                    go = GameObject.Instantiate(_equipmentPrefab, equipmentSlotPanel);
                 }
                 else
                 {
-                    go = GameObject.Instantiate(ItemSlotPrefab, artifactSlotPanel);
+                    go = GameObject.Instantiate(_artifactPrefab, artifactSlotPanel);
                 }
                 
                 // Bind Events
@@ -138,7 +141,7 @@ namespace UI.Inventory
         }
         
         // ~Begin UI_EventHandler Interface
-        public void OnItemSlotClicked(PointerEventData eventData)
+        private void OnItemSlotClicked(PointerEventData eventData)
         {
             UI_ItemSlot selectedSlot = eventData.pointerClick?.GetComponent<UI_ItemSlot>();
             
@@ -151,16 +154,16 @@ namespace UI.Inventory
             }
         }
 
-        public void OnItemSlotPointerUp(PointerEventData eventData)
+        private void OnItemSlotPointerUp(PointerEventData eventData)
         {
             
         }
-        public void OnItemSlotPointerDown(PointerEventData eventData)
+        private void OnItemSlotPointerDown(PointerEventData eventData)
         {
             
         }
 
-        public void OnItemSlotDrag(PointerEventData eventData)
+        private void OnItemSlotDrag(PointerEventData eventData)
         {
             
         }

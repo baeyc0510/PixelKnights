@@ -162,9 +162,28 @@ namespace Character
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
-            Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
-            // OverlapCircle을 사용하여 지면 체크
-            return Physics2D.OverlapCircle(characterColliderBottomCenter, 0.1f, GameplayLibrary.GroundLayer);
+            
+            // 아래로 향하는 레이캐스트
+            RaycastHit2D hitLeft = Physics2D.Raycast(new Vector2(bounds.min.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hitRight = Physics2D.Raycast(new Vector2(bounds.max.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hit = hitLeft ? hitLeft : hitRight;
+            
+            if (hit.collider != null)
+            {
+                // 지면의 Collider의 상단 경계
+                float groundMaxY = hit.collider.bounds.max.y;
+                // 캐릭터의 Collider 하단 경계
+                float characterMinY = bounds.min.y;
+
+                // 캐릭터의 min y가 지면의 max y보다 낮으면 false 반환
+                if (characterMinY+0.05f < groundMaxY)
+                {
+                    return false;
+                }
+                return true;
+            }
+
+            return false; // 레이캐스트가 아무것도 감지하지 못하면 false 반환
         }
 
         protected virtual void Update()
@@ -222,9 +241,6 @@ namespace Character
         {
             return CharacterAnimator.IsAnimPlaying(animationName);
         }
-        
-        // Attribute System 추가시 삭제
-        public float AttackRange = 1f;
 
         public float AttackPower
         {
@@ -261,19 +277,20 @@ namespace Character
         }
         
         public float KnockbackForce = 1f;
-        public GameObject FloatingTextPrefab;
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
-        private KeyValuePair<float, GameObject> _cachedDamageText; 
+        private float _lastDamagedTime;
+        private List<GameObject> _cachedDamageText = new List<GameObject>();
+
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
         /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
         /// <param name="incomingDamage">데미지 크기</param>
-        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage)
+        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
-            if (incomingDamage <= 0 || ASC.HasTag(EGameplayTag.Ability_Die))
+            if (incomingDamage <= 0 || CurrentHealth < 0.000001f)
             {
                 return;
             }
@@ -285,22 +302,40 @@ namespace Character
             float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
             CurrentHealth -= totalDamage;
             
-            if(CurrentHealth > 0 && totalDamage > 0.1f)
+            if(totalDamage > 0.1f)
             {
-                float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
-                CharacterRigidbody.velocity = Vector2.zero;
-                CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (KnockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);
-                
-                ASC.ActivateAbility(new AbilitySpec("Hurt"));
-
-                if (Mathf.Approximately(_cachedDamageText.Key, Time.time) && _cachedDamageText.Value != null)
+                if (knockbackForce > 0.01f)
                 {
-                    _cachedDamageText.Value.transform.position += new Vector3(0, 0.3f, 0);
+                    float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+                    CharacterRigidbody.velocity = Vector2.zero;
+                    CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
                 }
-                GameObject go = Instantiate (FloatingTextPrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
-                go.GetComponent<UI_FloatingText>().SetTextAndPlay(totalDamage.ToString(CultureInfo.InvariantCulture));
+                
+                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
 
-                _cachedDamageText = new KeyValuePair<float, GameObject>(Time.time, go);
+                if (Mathf.Approximately(_lastDamagedTime, Time.time))
+                {
+                    foreach (GameObject textObj in _cachedDamageText)
+                    {
+                        if (textObj != null)
+                        {
+                            textObj.transform.position += new Vector3(0, 0.2f, 0);
+                        }
+                    }
+                }
+                else
+                {
+                    _cachedDamageText.Clear();
+                }
+                GameObject go = Instantiate (GameplayLibrary.GetPlayerController().FloatingDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+                
+                if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+                {
+                    floatingText.SetTextAndPlay(((int)totalDamage).ToString());
+                }
+
+                _lastDamagedTime = Time.time;
+                _cachedDamageText.Add(go);
             }
         }
 
@@ -314,7 +349,7 @@ namespace Character
                 return;
             }
             
-            ASC.ActivateAbility(new AbilitySpec("Die"));
+            ASC.TryActivateAbility(new AbilitySpec("Die"));
         }
 
         // ~ Begin AbilitySystemInterface

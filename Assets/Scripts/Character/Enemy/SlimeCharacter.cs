@@ -14,12 +14,12 @@ namespace Character.Enemy
     { 
         public void Jump()
         {
-            ASC.ActivateAbility(new AbilitySpec("Jump"));
+            ASC.TryActivateAbility(new AbilitySpec("Jump"));
         }
 
-        public override void TakeDamage(SceneObject sourceObject, float incomingDamage)
+        public override void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce)
         {
-            base.TakeDamage(sourceObject, incomingDamage);
+            base.TakeDamage(sourceObject, incomingDamage,knockbackForce);
             if (incomingDamage > 0)
             {
                 GameplayTagContainer container = new GameplayTagContainer();

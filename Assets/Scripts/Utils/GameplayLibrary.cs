@@ -6,8 +6,10 @@
  */
 
 using AbilitySystem;
+using Controller;
 using Event;
 using Item;
+using UI;
 using UnityEngine;
 using VFX;
 using Object = UnityEngine.Object;
@@ -16,9 +18,15 @@ namespace Utils
 {
     public static class GameplayLibrary
     {
-   
-    
-        // ~ Begin Object Manager Interface
+        /// <summary>
+        /// 현재 GameState에 등록된 Player Controller 반환
+        /// </summary>
+        /// <returns>현재 Player Controller</returns>
+        public static PlayerController GetPlayerController()
+        {
+            return Managers.GameState.GetPlayerController();
+        }
+    // ~ Begin Object Manager Interface
         public static void Destroy(GameObject go)
         {
             Managers.ObjectManager.DestroyObject(go);
@@ -120,7 +128,7 @@ namespace Utils
         public static VFXComponent SpawnVFX(GameObject vfxPrefab, Vector3 position)
         {
             GameObject root = GameObject.Find("VFX_Root"); 
-            if (root is null)
+            if (root is null || root.transform.root != root.transform)
             {
                 root = new GameObject { name ="VFX_Root"};
             }
@@ -176,6 +184,31 @@ namespace Utils
                 }
 
                 return vfxComponent;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Floating Text를 소환하고 UI_FloatingText 컴포넌트 반환
+        /// </summary>
+        /// <param name="floatingTextPrefab">텍스트 프리팹</param>
+        /// <param name="target">소환할 타겟 위치</param>
+        /// <param name="text">텍스트 내용</param>
+        /// <returns>소환된 UI_FloatingText 컴포넌트</returns>
+        public static UI_FloatingText SpawnFloatingText(GameObject floatingTextPrefab, Vector3 position, string text)
+        {
+            if (floatingTextPrefab == null)
+            {
+                return null;
+            }
+            
+            GameObject go = Object.Instantiate(floatingTextPrefab, position, Quaternion.identity);
+                
+            if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+            {
+                floatingText.SetTextAndPlay(text);
+                return floatingText;
             }
 
             return null;

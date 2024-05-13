@@ -15,21 +15,11 @@ MonoBehaviour:
   Abilities:
   - _abilityName: EnemyAttack
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
   - _abilityName: EnemyMove
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
-  - _abilityName: Hurt
+  - _abilityName: EnemyHurt
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
   - _abilityName: Die
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 
   - _abilityName: Jump
     AbilityLevel: 0
-    _abilityTags:
-      gameplayTags: 

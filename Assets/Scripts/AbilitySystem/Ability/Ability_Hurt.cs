@@ -23,6 +23,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
+            Debug.Log("Hurt");
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");

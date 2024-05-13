@@ -19,10 +19,12 @@ namespace UI.Inventory
 {
     public class UI_Inventory : UIBase
     {
+        public UI_GrabPoint GrabPoint;
         public GameObject ItemSlotPrefab;
         public int MaxSlotNumber = 20;
         public GameObject GrabbedItemPrefab;
-        
+
+        private RectTransform _rectTransform;
         private InventoryComponent _inventory;
         private List<UI_ItemSlot> _itemSlots = new List<UI_ItemSlot>();
         private Image _grabbedImage;
@@ -30,9 +32,12 @@ namespace UI.Inventory
         private TMP_Text _goldText;
         private void Awake()
         {
+            _rectTransform = GetComponent<RectTransform>();
+            
             InitSlots();
             Transform goldPanel = gameObject.transform.Find("Panel_Gold");
             _goldText = goldPanel.GetComponentInChildren<TMP_Text>();
+            
         }
 
         public void InitInventory(InventoryComponent inventoryComponent)
@@ -73,12 +78,13 @@ namespace UI.Inventory
                 go.SetActive(false);
             }
         }
-        public bool IsValidSlot(int slotIndex)
+
+        private bool IsValidSlot(int slotIndex)
         {
             return (slotIndex >= 0 && slotIndex < MaxSlotNumber);
         }
         
-        public void SetSlotItem(ItemInstance itemInstance)
+        private void SetSlotItem(ItemInstance itemInstance)
         {
             if (IsValidSlot(itemInstance.SlotIndex))
             {
@@ -86,7 +92,7 @@ namespace UI.Inventory
             }
         }
 
-        public void SetSlotEmpty(int slotIndex)
+        private void SetSlotEmpty(int slotIndex)
         {
             if (IsValidSlot(slotIndex))
             {
@@ -104,7 +110,7 @@ namespace UI.Inventory
             return _itemSlots[slotIndex].SlotItem != null;
         }
         
-        public void BindCallbackToInventoryChanged(InventoryComponent inventoryComponent)
+        private void BindCallbackToInventoryChanged(InventoryComponent inventoryComponent)
         {
             inventoryComponent.OnInventoryChanged += (index) =>
             {
@@ -152,12 +158,12 @@ namespace UI.Inventory
         private int _slotUnderMouse = -1;
         
         // ~Begin UI_EventHandler Interface
-        public void OnItemSlotClicked(PointerEventData eventData)
+        private void OnItemSlotClicked(PointerEventData eventData)
         {
 
         }
 
-        public void OnItemSlotPointerUp(PointerEventData eventData)
+        private void OnItemSlotPointerUp(PointerEventData eventData)
         {
             if (!eventData.pointerClick.TryGetComponent(out UI_ItemSlot selectedSlot) || _inventory == null)
             {
@@ -223,14 +229,14 @@ namespace UI.Inventory
                 }
             }
         }
-        public void OnItemSlotPointerDown(PointerEventData eventData)
+        private void OnItemSlotPointerDown(PointerEventData eventData)
         {
             if (_inventory == null)
             {
                 return;
             }
             GameObject pressed = eventData.pointerPressRaycast.gameObject;
-            UI_ItemSlot selectedSlot = pressed?.GetComponentInParent<UI_ItemSlot>();
+            UI_ItemSlot selectedSlot = pressed != null ? pressed.GetComponentInParent<UI_ItemSlot>() : null;
             
             if (selectedSlot == null)
             {

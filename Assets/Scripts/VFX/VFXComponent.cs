@@ -23,6 +23,7 @@ namespace VFX
                 GameplayLibrary.Destroy(gameObject);
             }
 
+            gameObject.layer = LayerMask.NameToLayer("VFX");
             VFXRenderer.sortingOrder = (int)EDefaultOrders.VFX;
             gameObject.SetActive(false);
         }

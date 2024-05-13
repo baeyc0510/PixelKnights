@@ -17,20 +17,8 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 2531ef3a3a230f3459573c32d81c4ed6
   m_SerializeEntries:
-  - m_GUID: f8c4b6c8716c4974e8f909a1ce93d708
-    m_Address: Test
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3ee47fac0aacb9f42bd76162073214ff
     m_Address: MainMixer
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e0154e865e76d624aaa8ef929106e899
-    m_Address: Test2
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

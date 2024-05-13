@@ -8,6 +8,7 @@
 using Inputs;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Manager_Input
@@ -29,7 +30,8 @@ public class Manager_Input
     public void Enable(string mappingContext)
     {
         _inputs = new DefaultInputs();
-        
+        LoadOverride();
+
         _keyStates.Clear();
         _performedCallbacks.Clear();
         _canceledCallbacks.Clear();
@@ -219,13 +221,44 @@ public class Manager_Input
     }
 
     /// <summary>
+    /// InputAction을 활성화
+    /// </summary>
+    public void Enable()
+    {
+
+        LoadOverride();
+        _inputs.Enable();
+
+    }
+
+    /// <summary>
+    /// InputAction을 비활성화
+    /// </summary>
+    public void Disable()
+    {
+
+        _inputs.Disable();
+
+    }
+
+    /// <summary>
+    /// 키 재설정 데이터를 불러오기
+    /// </summary>
+    private void LoadOverride()
+    {
+
+        _inputs.LoadBindingOverridesFromJson(Managers.SaveManager.LoadInputData());
+
+    }
+
+    /// <summary>
     /// 현재 프레임에서 키가 눌려있는지 반환
     /// </summary>
     /// <param name="inputAction">확인을 원하는 InputAction Type</param>
     /// <returns>현재 프레임에서 키가 눌린 경우 true</returns>
     public bool GetKeyDown(EInputAction inputAction)
     {
-        if (_actions.TryGetValue(inputAction, out var action))
+        if (_actions.TryGetValue(inputAction, out var action) && action != null)
         {
             return action.WasPerformedThisFrame();
         }

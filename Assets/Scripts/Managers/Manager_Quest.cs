@@ -41,12 +41,14 @@ public class Manager_Quest : IDisposable
     /// <summary>
     /// 클리어 한 퀘스트
     /// </summary>
-    private Dictionary<string, Quest> _clearQuests = new();
+    private Dictionary<int, QuestData> _clearQuests = new();
 
     /// <summary>
     /// 수주 한 퀘스트
     /// </summary>
-    private Dictionary<string, Quest> _receiveQuests = new();
+    private Dictionary<int, QuestData> _receiveQuests = new();
+
+    private bool _isDisposed;
     
     /// <summary>
     /// 파일에서 저장 데이터를 읽어옴
@@ -58,6 +60,7 @@ public class Manager_Quest : IDisposable
 
         _clearQuests.Clear();
         _receiveQuests.Clear();
+        _isDisposed = false;
 
         if(saveData.SaveDatas != null)
         {
@@ -81,9 +84,11 @@ public class Manager_Quest : IDisposable
     private void LoadQuestData(QuestSaveData.SaveData data)
     {
 
-        var quset = Managers.AssetManager.GetLoadedAsset<Quest>(data.QuestName);
+        // var quset = Managers.AssetManager.GetLoadedAsset<QuestData>(data.QuestName);
+        //
+        // quset = UnityEngine.Object.Instantiate(quset);
 
-        quset = UnityEngine.Object.Instantiate(quset);
+        var quset = Managers.ObjectManager.Instantiate<QuestData>(data.QuestName);
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
@@ -97,13 +102,13 @@ public class Manager_Quest : IDisposable
         if (quset.Data.IsClear)
         {
 
-            _clearQuests.Add(data.QuestName, quset);
+            _clearQuests.Add(data.QuestId, quset);
 
         }
         else
         {
 
-            _receiveQuests.Add(data.QuestName, quset);
+            _receiveQuests.Add(data.QuestId, quset);
 
         }
 
@@ -114,23 +119,26 @@ public class Manager_Quest : IDisposable
     /// </summary>
     /// <param name="questName">�퀘스트 이름</param>
     /// <returns>수주 성공여부</returns>
-    public bool ReceiveQuest(string questName)
+    public bool ReceiveQuest(int questId)
     {
 
-        if(_receiveQuests.ContainsKey(questName) || _clearQuests.ContainsKey(questName))
+        if(_receiveQuests.ContainsKey(questId) || _clearQuests.ContainsKey(questId))
         {
 
             return false;
 
         }
 
-        var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
+        //var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
+        var quest = Managers.DataManager.GetQuestData(questId); // Temp, 퀘스트를 string tupe name이 아닌 int type ID로 관리할 것
+
+        //var quest = Managers.ObjectManager.Instantiate<QuestData>(questName); 
 
         quest = UnityEngine.Object.Instantiate(quest);
 
         if (quest == null) return false;
 
-        _receiveQuests.Add(questName, quest);
+        _receiveQuests.Add(questId, quest);
         OnReceiveQuestChanged?.Invoke();
 
         return true;
@@ -141,17 +149,17 @@ public class Manager_Quest : IDisposable
     /// 퀘스트 클리어
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
-    public bool ClearQuest(string questName)
+    public bool ClearQuest(int questId)
     {
 
-        if (_receiveQuests.TryGetValue(questName, out var quest))
+        if (_receiveQuests.TryGetValue(questId, out var quest))
         {
 
             if (quest.QuestClear())
             {
 
-                _receiveQuests.Remove(questName);
-                _clearQuests.Add(questName, quest);
+                _receiveQuests.Remove(questId);
+                _clearQuests.Add(questId, quest);
 
                 OnReceiveQuestChanged?.Invoke();
                 OnClearQuestChanged?.Invoke();
@@ -172,10 +180,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
     /// <param name="value">더할 값</param>
-    public void AddProgress(string questName, float value)
+    public void AddProgress(int questId, float value)
     {
 
-        if(_receiveQuests.TryGetValue(questName, out var quest))
+        if(_receiveQuests.TryGetValue(questId, out var quest))
         {
 
             quest.AddProgress(value);
@@ -189,10 +197,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
     /// <param name="value">설정할 값</param>
-    public void SetProgress(string questName, float value)
+    public void SetProgress(int questId, float value)
     {
 
-        if (_receiveQuests.TryGetValue(questName, out var quest))
+        if (_receiveQuests.TryGetValue(questId, out var quest))
         {
 
             quest.SetProgress(value);
@@ -206,10 +214,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
     /// <returns>클리어 여부</returns>
-    public bool CheckClear(string questName)
+    public bool CheckClear(int questId)
     {
 
-        return _clearQuests.ContainsKey(questName);
+        return _clearQuests.ContainsKey(questId);
 
     }
 
@@ -218,10 +226,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     /// <param name="questName">퀘스트 이름</param>
     /// <returns>수주 여부</returns>
-    public bool CheckReceive(string questName)
+    public bool CheckReceive(int questId)
     {
 
-        return _receiveQuests.ContainsKey(questName);
+        return _receiveQuests.ContainsKey(questId);
 
     }
 
@@ -229,7 +237,7 @@ public class Manager_Quest : IDisposable
     /// 수주중인 퀘스트를 가져온다
     /// </summary>
     /// <returns>수주중인 퀘스트</returns>
-    public List<Quest> GetReceiveQuest()
+    public List<QuestData> GetReceiveQuest()
     {
 
         return _receiveQuests.Values.ToList();
@@ -240,7 +248,7 @@ public class Manager_Quest : IDisposable
     /// 클리어한 퀘스트를 가져온다
     /// </summary>
     /// <returns>클리어한 퀘스트</returns>
-    public List<Quest> GetClearQuest()
+    public List<QuestData> GetClearQuest()
     {
 
         return _clearQuests.Values.ToList();
@@ -251,10 +259,10 @@ public class Manager_Quest : IDisposable
     /// 클리어나 수주중인지 확인
     /// </summary>
     /// <returns></returns>
-    public bool CheckClearOrRecv(string questName)
+    public bool CheckClearOrRecv(int questId)
     {
 
-        return _clearQuests.ContainsKey(questName) || _receiveQuests.ContainsKey(questName);
+        return CheckClear(questId) || CheckReceive(questId);
 
     }
 
@@ -263,6 +271,10 @@ public class Manager_Quest : IDisposable
     /// </summary>
     public void Dispose()
     {
+
+        if (_isDisposed) return;
+
+        _isDisposed = true;
 
         var saveData = new QuestSaveData();
 
