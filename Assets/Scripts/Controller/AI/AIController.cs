@@ -10,6 +10,7 @@ using AbilitySystem;
 using Character;
 using Character.Enemy;
 using Interaction;
+using System;
 using UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -87,30 +88,32 @@ namespace Controller.AI
         private GameObject _target;
         private Coroutine _updateAICoroutine;
         private bool _canTick;
+        private bool _initialized = false;
         
         // State
         private ECharacterState _characterState = ECharacterState.None;
-        
-        protected override void Awake()
-        {
-            base.Awake();
-            _character = GetComponent<EnemyBase>();
-            _initX = transform.position.x;
-            
-        }
 
-        protected override void Start()
+        protected virtual void Init()
         {
-            base.Start();
+            if (_initialized)
+            {
+                return;
+            }
+            
             _target = GameObject.FindGameObjectWithTag("Player");
             CanTick = true;
             CharacterState = ECharacterState.Idle;
             
             CharacterASC = _character.GetAbilitySystemComponent();
-            
+            CharacterASC.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged +=
+                (value, currentValue) =>
+                {
+                    if (currentValue < 0.000001f) CharacterState = ECharacterState.Die;
+                };
+
             // Temp
             Transform healthBarTransform = transform.Find("HealthBar/Image_HealthBar");
-            UI_EnemyHealthBar healthBar = healthBarTransform.GetComponent<UI_EnemyHealthBar>();
+            UI_EnemyHealthBar healthBar = healthBarTransform?.GetComponent<UI_EnemyHealthBar>();
 
             _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -126,13 +129,15 @@ namespace Controller.AI
                     healthBar.MaxValue = currentValue;
                 }
             };
-            
-            healthBar.CurrentValue = _character.CurrentHealth;
-            healthBar.MaxValue = _character.MaxHealth;
-            
-        }
 
-        protected IEnumerator CoUpdateAI()
+            if (healthBar != null)
+            {
+                healthBar.CurrentValue = _character.CurrentHealth;
+                healthBar.MaxValue = _character.MaxHealth;    
+            }
+        }
+        
+        protected virtual IEnumerator CoUpdateAI()
         {
             while (true)
             {
@@ -175,6 +180,22 @@ namespace Controller.AI
                 }
             }
         }
+        
+        protected override void Awake()
+        {
+            base.Awake();
+            _character = GetComponent<EnemyBase>();
+            _initX = transform.position.x;
+            
+        }
+
+        protected override void Start()
+        {
+            base.Start();
+            Init();
+        }
+
+        
         protected Coroutine CachedWaitCoroutine;
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
         public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)
@@ -203,6 +224,12 @@ namespace Controller.AI
         }
         
         #region Behavior
+
+        protected virtual void DoIntro()
+        {
+            
+        }
+        
         protected virtual void DoIdle()
         {
             if (!CharacterASC.HasTag(EGameplayTag.Ability_Die)&&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
@@ -318,6 +345,9 @@ namespace Controller.AI
             }
         }
 
-        
+        private void OnDisable()
+        {
+            CanTick = false;
+        }
     }
 }

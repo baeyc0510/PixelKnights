@@ -41,9 +41,11 @@ namespace Props
                 StageBase targetStage = targetPortal.OwnerStage;
                 if (Camera.main.gameObject.TryGetComponent<CameraController>(out CameraController cameraController))
                 {
-                    cameraController.FocusStage(targetStage);
                     player.CharacterRigidbody.velocity = Vector2.zero;
                     player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
+                    cameraController.FocusStage(targetStage);
+                    
+                    cameraController.virtualCamera.OnTargetObjectWarped(player.transform,player.transform.position-transform.position);
                 }
             }
 

@@ -15,7 +15,7 @@ namespace Controller
     public class CameraController : MonoBehaviour
     {
         public CinemachineVirtualCamera virtualCamera;
-        private CinemachineConfiner2D _cameraConfiner;
+        public CinemachineConfiner2D _cameraConfiner;
         public StageBase FocusedStage;
 
         private void Awake()
@@ -31,10 +31,49 @@ namespace Controller
             }
         }
 
+        
         public void FocusStage(StageBase target)
         {
+            if (target == null)
+            {
+                return;
+            }
+            
             FocusedStage = target;
+            _cameraConfiner.InvalidateCache();
             _cameraConfiner.m_BoundingShape2D = FocusedStage.CameraConfinerShape;
+            Collider2D confinerBounds = _cameraConfiner.m_BoundingShape2D;
+            
+            // 카메라의 화면 너비를 계산
+            float cameraHeight = 2f * virtualCamera.m_Lens.OrthographicSize;
+            float cameraWidth = cameraHeight * virtualCamera.m_Lens.Aspect;
+
+            // 카메라의 현재 위치
+            Vector3 cameraPosition = virtualCamera.transform.position;
+            
+            // 경계 너비보다 카메라 너비가 큰 경우 중앙에 위치시킵니다.
+            if (cameraWidth > confinerBounds.bounds.size.x)
+            {
+                cameraPosition.x = confinerBounds.bounds.center.x;
+            }
+            else
+            {
+                // 카메라가 왼쪽 혹은 오른쪽 경계를 벗어난 경우 조정
+                if (cameraPosition.x - cameraWidth / 2 < confinerBounds.bounds.min.x)
+                {
+                    cameraPosition.x = confinerBounds.bounds.min.x + cameraWidth / 2;
+                }
+                else if (cameraPosition.x + cameraWidth / 2 > confinerBounds.bounds.max.x)
+                {
+                    cameraPosition.x = confinerBounds.bounds.max.x - cameraWidth / 2;
+                }
+            }
+            
+            virtualCamera.PreviousStateIsValid = false;  // 이전 상태 무효화
+            virtualCamera.UpdateCameraState(Vector3.up, Time.deltaTime);  // 강제 상태 업데이트
+            
+            virtualCamera.transform.position = cameraPosition;  // 새 위치로 카메라 위치 설정
+
         }
     }
 }

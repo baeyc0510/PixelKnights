@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4080458312603047709}
   - component: {fileID: 5769375446240345347}
   - component: {fileID: 7828915555612041605}
+  - component: {fileID: -1195717216860533363}
   m_Layer: 3
   m_Name: Morning_Grass_RightWall
   m_TagString: Untagged
@@ -115,7 +116,7 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_UsedByComposite: 0
   m_Offset: {x: -0.013742156, y: -0.0010639429}
   m_SpriteTilingProperty:
@@ -130,3 +131,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.2925157, y: 0.32764596}
   m_EdgeRadius: 0
+--- !u!251 &-1195717216860533363
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7957192125630057029}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 160
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
