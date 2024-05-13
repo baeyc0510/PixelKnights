@@ -9,7 +9,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "SO/Quest")]
+[CreateAssetMenu(menuName = "Contents/QuestData")]
 public class QuestData : ScriptableObject
 {
 

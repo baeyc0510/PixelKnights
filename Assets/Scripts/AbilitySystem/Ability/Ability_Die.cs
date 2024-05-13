@@ -6,6 +6,7 @@
  */
 
 using Character;
+using Controller;
 using Controller.AI;
 using Interaction;
 using Inventory;
@@ -17,6 +18,13 @@ namespace AbilitySystem.Ability
     public class Ability_Die : AbilityBase
     {
         private Coroutine _dieTask;
+        private ControllerBase _controller;
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+            base.Init(ownerASC, spec);
+            _controller = OwnerCharacter.GetController<ControllerBase>();
+        }
+
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
@@ -34,6 +42,11 @@ namespace AbilitySystem.Ability
 
         private void Die()
         {
+            if (_controller is AIController aiController)
+            {
+                aiController.CharacterState = ECharacterState.Die;
+            }
+            
             OwnerCharacter.PlayAnimation("Die");
 
             OwnerASC.NotifyEvent(Event.EEventNames.Die);
