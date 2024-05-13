@@ -16,26 +16,17 @@ namespace Item
     [CreateAssetMenu(fileName = "ItemData", menuName = "Contents/Item", order = 0)]
     public class ItemData : ScriptableObject
     {
-        [SerializeField] private int _itemId;
-        [SerializeField] private EItemType _itemType;
-        [SerializeField] private string _itemName;
-        [SerializeField] private Sprite _itemSprite;
-        [SerializeField] private string _descriptionText;
-        [SerializeField] private int _sellCost;
-        [SerializeField] private int _maxStackSize;
-        [SerializeField] private List<EffectData> _itemEffects = new List<EffectData>();
-        [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
-        [SerializeField] private List<int> _sellItem = new(); //아이템을 구매하기 위하여 필요한 아이템의 코드
+        [SerializeField] private ItemProperties _properties;
 
-        public int ItemId { get { return _itemId;} }
-        public EItemType ItemType{ get { return _itemType;}}
-        public string ItemName { get { return _itemName;} }
-        public Sprite ItemSprite { get { return _itemSprite; } }
-        public string DescriptionText { get { return _descriptionText;} }
-        public int SellCost { get { return _sellCost;} }
-        public int MaxStackSize { get { return _maxStackSize;} }
-        public List<EffectData> ItemEffects { get { return _itemEffects;} }
-        public List<AbilityGrantInfo> AbilitiesToGrant { get { return _abilitiesToGrant; } }
+        public int ItemId { get { return _properties.ItemId;} }
+        public EItemType ItemType{ get { return _properties.ItemType;}}
+        public string ItemName { get { return _properties.ItemName;} }
+        public Sprite ItemSprite { get { return _properties.ItemSprite; } }
+        public string DescriptionText { get { return _properties.DescriptionText;} }
+        public int SellCost { get { return _properties.SellCost;} }
+        public int MaxStackSize { get { return _properties.MaxStackSize;} }
+        public List<EffectData> ItemEffects { get { return _properties.ItemEffects;} }
+        public List<AbilityGrantInfo> AbilitiesToGrant { get { return _properties.AbilitiesToGrant; } }
         
         public ItemInstance CreateItemInstance(int stack = 1, int level = 0, SceneObject owner = null ,int slotIndex = -1)
         {
@@ -104,35 +95,11 @@ namespace Item
             };
 
         }
-
-        public void SetItemData(string[] data)
+        
+        public void SetItemProperties(ItemProperties props)
         {
-
-            _itemId = int.Parse(data[0]);
-            _itemType = GetItemType(data[1]);
-            _itemName = data[2];
-            _descriptionText = data[3];
-
-            var costData = data[4].Replace("₩", "");
-            costData = costData.Replace(",", "");
-
-            Debug.Log(costData);
-
-            _sellCost = int.Parse(costData);
-
-            var len = data[5].Split(',');
-
-            foreach(var item in len)
-            {
-
-                _sellItem.Add(int.Parse(item));
-
-            }
-
-            _maxStackSize = int.Parse(data[6]);
-
+            _properties = props;
         }
-
     }
 
 
@@ -143,4 +110,7 @@ namespace Item
         public int StackCount;
         public int SlotIndex;
     }
+    
+    
 }
+

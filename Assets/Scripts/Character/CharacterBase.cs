@@ -19,6 +19,9 @@ namespace Character
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
+        [SerializeField] private int _characterId;
+
+        public int CharacterID => _characterId;
         // Appearance
         public SpriteRenderer CharacterSprite { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
