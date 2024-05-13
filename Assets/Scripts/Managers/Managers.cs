@@ -123,6 +123,7 @@ public class Managers : MonoBehaviour
 
         _questManager.Dispose();
         _saveManager.Dispose();
+        _dataManager.Dispose();
 
         Destroyed = true;
         Initialized = false;
