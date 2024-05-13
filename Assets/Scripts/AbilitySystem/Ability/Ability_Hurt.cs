@@ -5,6 +5,9 @@
  * Description: 캐릭터 피격 이벤트를 처리하는 어빌리티
  */
 
+using Character;
+using Controller;
+using Controller.AI;
 using UnityEngine;
 using Utils;
 
@@ -12,13 +15,15 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
-        private Coroutine _waitTask; 
+        private Coroutine _waitTask;
+        private ControllerBase _controller;
         
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
+            _controller = OwnerCharacter.GetController<ControllerBase>();
         }
         protected override void OnActivateAbility()
         {
@@ -31,6 +36,11 @@ namespace AbilitySystem.Ability
                 {
                     EndAbility();
                 });
+
+                if (_controller is AIController aiController)
+                {
+                    aiController.CharacterState = ECharacterState.Idle;
+                }
             }
         }
 

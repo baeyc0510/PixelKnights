@@ -232,7 +232,7 @@ namespace Controller.AI
         
         protected virtual void DoIdle()
         {
-            if (!CharacterASC.HasTag(EGameplayTag.Ability_Die)&&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
+            if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");
             }

@@ -40,7 +40,6 @@ namespace AbilitySystem.Ability
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
                 (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
-            WaitEvent("End Attack",(@event => {EndAbility();}));
         }
 
         protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
@@ -83,5 +82,15 @@ namespace AbilitySystem.Ability
         }
         
     #endif
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+            if (_waitTask != null)
+            {
+                StopCoroutine(_waitTask);
+                _waitTask = null;
+            }
+        }
     }
 }
