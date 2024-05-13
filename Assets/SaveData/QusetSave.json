@@ -1,3 +1,10 @@
 {
-    "SaveDatas": []
+    "SaveDatas": [
+        {
+            "QuestId": 1,
+            "QuestName": "기사단장의 부탁",
+            "QuestProgress": 0.0,
+            "IsClear": false
+        }
+    ]
 }
