@@ -1,3 +1,10 @@
 {
-    "SaveDatas": []
+    "SaveDatas": [
+        {
+            "QuestId": 1,
+            "QuestName": "",
+            "QuestProgress": 100.0,
+            "IsClear": true
+        }
+    ]
 }

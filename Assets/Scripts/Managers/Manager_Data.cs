@@ -85,11 +85,8 @@ public class Manager_Data : IDisposable
         {
             return found;
         }
-        else
-        {
-            QuestData secondTry = Managers.ObjectManager.Instantiate<QuestData>($"Quest_{questId.ToString("D3")}");
-            return secondTry;
-        }
+
+        return null;
     }
 
     public void Dispose()
