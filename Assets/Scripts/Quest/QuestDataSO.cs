@@ -9,8 +9,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Contents/QuestData")]
-public class QuestData : ScriptableObject
+[CreateAssetMenu(menuName = "SO/Quest")]
+public class QuestDataSO : ScriptableObject
 {
 
     public const float MAX_QUEST_PROGRESS = 100f;
