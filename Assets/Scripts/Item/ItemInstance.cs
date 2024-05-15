@@ -2,7 +2,7 @@
  * Class: ItemInstance
  * Author: Yuchan Bae
  * Created: 2024년 4월 8일 월요일
- * Description: (Write DESCRIPTION)
+ * Description: 아이템 인스턴스의 최상위 클래스
  */
 
 using System.Collections.Generic;

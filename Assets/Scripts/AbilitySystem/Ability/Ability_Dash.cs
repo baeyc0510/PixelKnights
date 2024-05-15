@@ -1,5 +1,5 @@
 /*
- * Class: Ability_MushroomAttack
+ * Class: Ability_Dash
  * Author: Yuchan Bae
  * Created: 2024년 5월 11일 토요일
  * Description: Dash 어빌리티 (전방으로 빠르게 이동)
@@ -101,6 +101,7 @@ namespace AbilitySystem.Ability
                 }
             }
 
+            // Dash 시간의 절반 이전에 캔슬한 경우 쿨타임 감소
             if ((Time.time - _startTime) < _dashAnimationLength * 0.5f)
             {
                 ReduceCoolTime();

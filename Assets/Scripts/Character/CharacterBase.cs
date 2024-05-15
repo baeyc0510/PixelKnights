@@ -20,7 +20,7 @@ namespace Character
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
         // Appearance
-        public SpriteRenderer CharacterSprite { get; private set; }
+        public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
         protected bool _flipped;
         
@@ -57,11 +57,11 @@ namespace Character
             
                 if (value > 0f)
                 {
-                    CharacterSprite.flipX = _flipped;
+                    CharacterSpriteRenderer.flipX = _flipped;
                 }
                 else if (value < 0f)
                 {
-                    CharacterSprite.flipX = !_flipped;
+                    CharacterSpriteRenderer.flipX = !_flipped;
                 }
             }
         }
@@ -96,13 +96,13 @@ namespace Character
         
         protected virtual void Awake()
         {
-            CharacterSprite = GetComponent<SpriteRenderer>();
+            CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
             CharacterAnimator = GetComponent<Animator>();
 
             CharacterRigidbody = GetComponent<Rigidbody2D>();
             CharacterCollider = GetComponent<BoxCollider2D>();
             
-            _flipped = CharacterSprite.flipX;
+            _flipped = CharacterSpriteRenderer.flipX;
 
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
             InitAbilitySystemComponent(this);

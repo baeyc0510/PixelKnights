@@ -1,3 +1,10 @@
+/*
+ * Class: Ability_Guard
+ * Author: Yuchan Bae
+ * Created: 2024년 5월 11일 토요일
+ * Description: 가드 및 패링 어빌리티
+ */
+
 using AbilitySystem.Effect;
 using Character.Enemy;
 using Event;

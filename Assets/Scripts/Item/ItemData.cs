@@ -1,8 +1,8 @@
 /*
  * Class: ItemData
  * Author: Yuchan Bae
- * Created: 오후 5:48:06
- * Description: (Write DESCRIPTION)
+ * Created: 2024년 4월 18일 목요일
+ * Description: 아이템 정의 ScriptalbeObject
  */
 
 using System.Collections.Generic;

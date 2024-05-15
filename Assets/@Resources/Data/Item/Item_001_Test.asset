@@ -22,10 +22,11 @@ MonoBehaviour:
   _sellCost: 0
   _maxStackSize: 1
   _itemEffects:
-  - {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
   - {fileID: 11400000, guid: 4e37bd84759d2d54387329934bcf02f6, type: 2}
   _abilitiesToGrant:
   - AbilityGrantPolicy: 0
     AbilityToGrant:
       _abilityName: Resurrection
       AbilityLevel: 0
+  _sellItem: 
+  _maxBuyCount: 0

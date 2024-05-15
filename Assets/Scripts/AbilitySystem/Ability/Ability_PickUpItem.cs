@@ -1,8 +1,8 @@
 /*
- * Class: Ability_Attack
+ * Class: Ability_PickUpItem
  * Author: Yuchan Bae
  * Created: 2024년 4월 4일 목요일
- * Description: 단순한 기본 공격 어빌리티
+ * Description: 아이템 줍기 어빌리티
  */
 
 using Character;

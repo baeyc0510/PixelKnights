@@ -1,9 +1,13 @@
+/*
+ * Class: Ability_KnightRelayAttack
+ * Author: Yuchan Bae
+ * Created: 2024년 5월 11일 토요일
+ * Description: 기사의 연속 공격(궁극기) 어빌리티
+ */
+
 using AbilitySystem.Effect;
-using Character;
-using Event;
 using Inputs;
 using UnityEngine;
-using Utils;
 
 namespace AbilitySystem.Ability
 {
