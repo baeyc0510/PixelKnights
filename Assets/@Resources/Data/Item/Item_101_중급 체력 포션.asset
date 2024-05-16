@@ -20,7 +20,7 @@ MonoBehaviour:
   _sellCost: 500
   _maxStackSize: 30
   _itemEffects:
-  - {fileID: 11400000, guid: d3d9b7683b5dd8a46b1bab2e25932733, type: 2}
+  - {fileID: 11400000, guid: ebd5f90e25d1fc4419cb3ca0e683e0fe, type: 2}
   _abilitiesToGrant: []
   _sellItem: 
   _maxBuyCount: 0

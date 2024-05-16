@@ -2,7 +2,7 @@
     "name": "DefaultInputs",
     "maps": [
         {
-            "name": "DefaultContext",
+            "name": "Gameplay",
             "id": "87a99a1c-1a10-475b-9e7a-950f56ba7c62",
             "actions": [
                 {
@@ -126,6 +126,15 @@
                     "name": "Pause",
                     "type": "Button",
                     "id": "b89d1928-a545-4642-a93d-e27bfa83e69f",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Console",
+                    "type": "Button",
+                    "id": "8b6b804c-c762-45a9-89ce-ceffc6066201",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -317,6 +326,45 @@
                     "processors": "",
                     "groups": "",
                     "action": "Attack1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0328d085-384e-442e-a1a8-3f831f22c422",
+                    "path": "<Keyboard>/backquote",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Console",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Debug",
+            "id": "a991aac6-0528-4fa9-a8b4-2f5ccdaabb31",
+            "actions": [
+                {
+                    "name": "Return",
+                    "type": "Button",
+                    "id": "b6501626-a858-4be7-bf2e-5d4c0d17a181",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "4671fc21-dc1b-4727-854f-0e2960dff522",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Return",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -2,7 +2,7 @@
  * Class: EquipmentItemInstance
  * Author: Yuchan Bae
  * Created: 2024년 4월 18일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: 장비 아이템 인스턴스
  */
 
 using AbilitySystem;

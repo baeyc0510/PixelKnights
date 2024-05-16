@@ -2,12 +2,11 @@
  * Class: CameraController
  * Author: Yuchan Bae
  * Created: 오후 6:40:04
- * Description: (Write DESCRIPTION)
+ * Description: Virtual Camera의 위치와 Confiner를 설정
  */
 
 using Cinemachine;
 using Stages;
-using System;
 using UnityEngine;
 using Utils;
 namespace Controller
@@ -51,14 +50,13 @@ namespace Controller
             // 카메라의 현재 위치
             Vector3 cameraPosition = virtualCamera.transform.position;
             
-            // 경계 너비보다 카메라 너비가 큰 경우 중앙에 위치시킵니다.
+            //경계를 벗어난 경우 조정
             if (cameraWidth > confinerBounds.bounds.size.x)
             {
                 cameraPosition.x = confinerBounds.bounds.center.x;
             }
             else
             {
-                // 카메라가 왼쪽 혹은 오른쪽 경계를 벗어난 경우 조정
                 if (cameraPosition.x - cameraWidth / 2 < confinerBounds.bounds.min.x)
                 {
                     cameraPosition.x = confinerBounds.bounds.min.x + cameraWidth / 2;

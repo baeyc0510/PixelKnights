@@ -2,7 +2,7 @@
  * Class: Ability_EnemyAttack
  * Author: Yuchan Bae
  * Created: 2024년 4월 7일 일요일
- * Description: (Write DESCRIPTION)
+ * Description: AI의 기본 공격 어빌리티
  */
 
 using Character;

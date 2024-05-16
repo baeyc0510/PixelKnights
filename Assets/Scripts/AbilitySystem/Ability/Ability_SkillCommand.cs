@@ -5,7 +5,7 @@
  * Description: 커맨드 입력을 받아 스킬을 활성시키는 패시프 어빌리티
  */
 
-using Event;
+using CustomEvents;
 using Inputs;
 using System;
 using System.Collections.Generic;
@@ -208,13 +208,13 @@ namespace AbilitySystem.Ability
                 {
                     Action<InputAction.CallbackContext> action = (context) => { InvokeCommand(commandDef); };
                     _handles.Add(commandDef, action);
-                    Managers.InputManager.BindActionPerformed(commandDef.InputAction, action);
+                    Managers.InputManager.BindActionPerformed("Gameplay",commandDef.InputAction, action);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && commandDef.InputAction != EInputAction.None)
                 {
                     Action<InputAction.CallbackContext> action = (context) => { InvokeCommand(commandDef); };
                     _handles.Add(commandDef, action);
-                    Managers.InputManager.BindActionCanceled(commandDef.InputAction, action);
+                    Managers.InputManager.BindActionCanceled("Gameplay",commandDef.InputAction, action);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityActivate)
                 {
@@ -351,11 +351,11 @@ namespace AbilitySystem.Ability
             {
                 if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyPressed && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager?.ReleaseActionPerformed(commandDef.InputAction, callback);
+                    Managers.InputManager?.ReleaseActionPerformed("Gameplay",commandDef.InputAction, callback);
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnKeyReleased && commandDef.InputAction != EInputAction.None)
                 {
-                    Managers.InputManager?.ReleaseActionCanceled(commandDef.InputAction, callback);
+                    Managers.InputManager?.ReleaseActionCanceled("Gameplay",commandDef.InputAction, callback);
                 }
             }
         }

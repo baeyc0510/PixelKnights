@@ -6,9 +6,8 @@
  */
 
 using UnityEngine;
-using Utils;
 
-namespace Event
+namespace CustomEvents
 {
     [CreateAssetMenu(fileName = "CustomEvent", menuName = "AbilitySystem/CustomEvent", order = 0)]
     public class CustomEvent : ScriptableObject

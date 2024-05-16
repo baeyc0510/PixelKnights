@@ -6,6 +6,7 @@
 */
 
 using AbilitySystem;
+using CustomEvents;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,7 +32,7 @@ public class ClearAllEnemyDie : QuestClearCondition
                 continue;
             }
             
-            var handle = targetAsc.RegisterWaitEvent(Event.EEventNames.Die, (evt) =>
+            var handle = targetAsc.RegisterWaitEvent(EEventNames.Die, (evt) =>
             {
                 _releaseHandle[targetAsc].Invoke();
                 _releaseHandle.Remove(targetAsc);

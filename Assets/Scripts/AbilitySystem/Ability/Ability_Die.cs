@@ -8,6 +8,7 @@
 using Character;
 using Controller;
 using Controller.AI;
+using CustomEvents;
 using Interaction;
 using Inventory;
 using UnityEngine;
@@ -49,7 +50,7 @@ namespace AbilitySystem.Ability
             
             OwnerCharacter.PlayAnimation("Die");
 
-            OwnerASC.NotifyEvent(Event.EEventNames.Die);
+            OwnerASC.NotifyEvent(EEventNames.Die);
             
             if (OwnerCharacter.CompareTag("Enemy"))
             {

@@ -45,9 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityName: Hurt
+  AbilityDescription: 
   AbilityType: 0
   Icon: {fileID: 0}
   ShouldGrantAbilityTags: 1
+  CoolDownDuration: 0
   AbilityTags:
     gameplayTags: 06000000
   BlockAbilityTags:
@@ -55,3 +57,9 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0
+  ShouldNotifyActivation: 0
+  ShouldNotifyEnd: 0
+  BlinkOnHit: 1
+  BlinkBrightness: 1.7
+  BlinkAlpha: 0.7
+  _blinkDuration: 0

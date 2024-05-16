@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8490ecca40584dae9040006e692469fc, type: 3}
   m_Name: Item_001_Test
   m_EditorClassIdentifier: 
-  _itemId: 0
+  _itemId: 1
   _itemType: 5
   _itemName: TestItem
   _itemSprite: {fileID: 56445137, guid: f4b04873c235844419b3797d3041a28d, type: 3}
@@ -22,10 +22,11 @@ MonoBehaviour:
   _sellCost: 0
   _maxStackSize: 1
   _itemEffects:
-  - {fileID: 11400000, guid: 2f7bde953400f65419dd29827733f2a0, type: 2}
   - {fileID: 11400000, guid: 4e37bd84759d2d54387329934bcf02f6, type: 2}
   _abilitiesToGrant:
   - AbilityGrantPolicy: 0
     AbilityToGrant:
       _abilityName: Resurrection
       AbilityLevel: 0
+  _sellItem: 
+  _maxBuyCount: 0

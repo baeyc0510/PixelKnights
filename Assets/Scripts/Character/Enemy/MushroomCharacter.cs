@@ -1,8 +1,8 @@
 /*
- * Class: MushrromCharacter
+ * Class: MushroomCharacter
  * Author: Yuchan Bae
  * Created: 2024년 5월 11일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: Base Class of MushroomCharacter
  */
 
 namespace Character.Enemy

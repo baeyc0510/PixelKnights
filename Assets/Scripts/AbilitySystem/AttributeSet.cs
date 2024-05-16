@@ -2,7 +2,7 @@
  * Class: AttributeSet
  * Author: Yuchan Bae
  * Created: 2024년 4월 17일 수요일
- * Description: (Write DESCRIPTION)
+ * Description: AbilitySystem Attributes
  */
 
 using System.Collections.Generic;
