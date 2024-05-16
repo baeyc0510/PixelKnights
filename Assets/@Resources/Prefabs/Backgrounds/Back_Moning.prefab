@@ -2567,7 +2567,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Layers:
   - BackgroundLayer: {fileID: 107961518147135738}
-    MovingSpeed: 0.3
+    MovingSpeed: 0
   - BackgroundLayer: {fileID: 2065184586175905328}
     MovingSpeed: 0
   - BackgroundLayer: {fileID: 3648986881048036930}
