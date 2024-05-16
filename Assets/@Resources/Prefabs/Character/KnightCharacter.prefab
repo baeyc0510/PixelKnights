@@ -210,7 +210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CanMove: 1
-  WalkSpeed: 2.5
+  WalkSpeed: 4
   JumpForce: 5
   DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
