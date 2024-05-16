@@ -7,7 +7,7 @@
 
 using AbilitySystem;
 using Controller;
-using Event;
+using CustomEvents;
 using Item;
 using UI;
 using UnityEngine;

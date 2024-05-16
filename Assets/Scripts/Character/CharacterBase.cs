@@ -8,7 +8,7 @@ using System;
 using AbilitySystem;
 using AbilitySystem.Effect;
 using Controller;
-using Event;
+using CustomEvents;
 using System.Collections.Generic;
 using System.Globalization;
 using UI;

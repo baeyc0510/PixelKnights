@@ -24,7 +24,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     ""name"": ""DefaultInputs"",
     ""maps"": [
         {
-            ""name"": ""DefaultContext"",
+            ""name"": ""Gameplay"",
             ""id"": ""87a99a1c-1a10-475b-9e7a-950f56ba7c62"",
             ""actions"": [
                 {
@@ -148,6 +148,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""name"": ""Pause"",
                     ""type"": ""Button"",
                     ""id"": ""b89d1928-a545-4642-a93d-e27bfa83e69f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Console"",
+                    ""type"": ""Button"",
+                    ""id"": ""8b6b804c-c762-45a9-89ce-ceffc6066201"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -341,28 +350,71 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Attack1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0328d085-384e-442e-a1a8-3f831f22c422"",
+                    ""path"": ""<Keyboard>/backquote"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Console"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""Debug"",
+            ""id"": ""a991aac6-0528-4fa9-a8b4-2f5ccdaabb31"",
+            ""actions"": [
+                {
+                    ""name"": ""Return"",
+                    ""type"": ""Button"",
+                    ""id"": ""b6501626-a858-4be7-bf2e-5d4c0d17a181"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""4671fc21-dc1b-4727-854f-0e2960dff522"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Return"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
     ],
     ""controlSchemes"": []
 }");
-        // DefaultContext
-        m_DefaultContext = asset.FindActionMap("DefaultContext", throwIfNotFound: true);
-        m_DefaultContext_Move = m_DefaultContext.FindAction("Move", throwIfNotFound: true);
-        m_DefaultContext_Jump = m_DefaultContext.FindAction("Jump", throwIfNotFound: true);
-        m_DefaultContext_Interact = m_DefaultContext.FindAction("Interact", throwIfNotFound: true);
-        m_DefaultContext_Skill1 = m_DefaultContext.FindAction("Skill1", throwIfNotFound: true);
-        m_DefaultContext_Skill2 = m_DefaultContext.FindAction("Skill2", throwIfNotFound: true);
-        m_DefaultContext_Skill3 = m_DefaultContext.FindAction("Skill3", throwIfNotFound: true);
-        m_DefaultContext_PickUpItem = m_DefaultContext.FindAction("PickUpItem", throwIfNotFound: true);
-        m_DefaultContext_Attack1 = m_DefaultContext.FindAction("Attack1", throwIfNotFound: true);
-        m_DefaultContext_Attack2 = m_DefaultContext.FindAction("Attack2", throwIfNotFound: true);
-        m_DefaultContext_Test = m_DefaultContext.FindAction("Test", throwIfNotFound: true);
-        m_DefaultContext_Inventory = m_DefaultContext.FindAction("Inventory", throwIfNotFound: true);
-        m_DefaultContext_Status = m_DefaultContext.FindAction("Status", throwIfNotFound: true);
-        m_DefaultContext_Equipments = m_DefaultContext.FindAction("Equipments", throwIfNotFound: true);
-        m_DefaultContext_Pause = m_DefaultContext.FindAction("Pause", throwIfNotFound: true);
+        // Gameplay
+        m_Gameplay = asset.FindActionMap("Gameplay", throwIfNotFound: true);
+        m_Gameplay_Move = m_Gameplay.FindAction("Move", throwIfNotFound: true);
+        m_Gameplay_Jump = m_Gameplay.FindAction("Jump", throwIfNotFound: true);
+        m_Gameplay_Interact = m_Gameplay.FindAction("Interact", throwIfNotFound: true);
+        m_Gameplay_Skill1 = m_Gameplay.FindAction("Skill1", throwIfNotFound: true);
+        m_Gameplay_Skill2 = m_Gameplay.FindAction("Skill2", throwIfNotFound: true);
+        m_Gameplay_Skill3 = m_Gameplay.FindAction("Skill3", throwIfNotFound: true);
+        m_Gameplay_PickUpItem = m_Gameplay.FindAction("PickUpItem", throwIfNotFound: true);
+        m_Gameplay_Attack1 = m_Gameplay.FindAction("Attack1", throwIfNotFound: true);
+        m_Gameplay_Attack2 = m_Gameplay.FindAction("Attack2", throwIfNotFound: true);
+        m_Gameplay_Test = m_Gameplay.FindAction("Test", throwIfNotFound: true);
+        m_Gameplay_Inventory = m_Gameplay.FindAction("Inventory", throwIfNotFound: true);
+        m_Gameplay_Status = m_Gameplay.FindAction("Status", throwIfNotFound: true);
+        m_Gameplay_Equipments = m_Gameplay.FindAction("Equipments", throwIfNotFound: true);
+        m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
+        m_Gameplay_Console = m_Gameplay.FindAction("Console", throwIfNotFound: true);
+        // Debug
+        m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
+        m_Debug_Return = m_Debug.FindAction("Return", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -421,50 +473,52 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         return asset.FindBinding(bindingMask, out action);
     }
 
-    // DefaultContext
-    private readonly InputActionMap m_DefaultContext;
-    private List<IDefaultContextActions> m_DefaultContextActionsCallbackInterfaces = new List<IDefaultContextActions>();
-    private readonly InputAction m_DefaultContext_Move;
-    private readonly InputAction m_DefaultContext_Jump;
-    private readonly InputAction m_DefaultContext_Interact;
-    private readonly InputAction m_DefaultContext_Skill1;
-    private readonly InputAction m_DefaultContext_Skill2;
-    private readonly InputAction m_DefaultContext_Skill3;
-    private readonly InputAction m_DefaultContext_PickUpItem;
-    private readonly InputAction m_DefaultContext_Attack1;
-    private readonly InputAction m_DefaultContext_Attack2;
-    private readonly InputAction m_DefaultContext_Test;
-    private readonly InputAction m_DefaultContext_Inventory;
-    private readonly InputAction m_DefaultContext_Status;
-    private readonly InputAction m_DefaultContext_Equipments;
-    private readonly InputAction m_DefaultContext_Pause;
-    public struct DefaultContextActions
+    // Gameplay
+    private readonly InputActionMap m_Gameplay;
+    private List<IGameplayActions> m_GameplayActionsCallbackInterfaces = new List<IGameplayActions>();
+    private readonly InputAction m_Gameplay_Move;
+    private readonly InputAction m_Gameplay_Jump;
+    private readonly InputAction m_Gameplay_Interact;
+    private readonly InputAction m_Gameplay_Skill1;
+    private readonly InputAction m_Gameplay_Skill2;
+    private readonly InputAction m_Gameplay_Skill3;
+    private readonly InputAction m_Gameplay_PickUpItem;
+    private readonly InputAction m_Gameplay_Attack1;
+    private readonly InputAction m_Gameplay_Attack2;
+    private readonly InputAction m_Gameplay_Test;
+    private readonly InputAction m_Gameplay_Inventory;
+    private readonly InputAction m_Gameplay_Status;
+    private readonly InputAction m_Gameplay_Equipments;
+    private readonly InputAction m_Gameplay_Pause;
+    private readonly InputAction m_Gameplay_Console;
+    public struct GameplayActions
     {
         private @DefaultInputs m_Wrapper;
-        public DefaultContextActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
-        public InputAction @Move => m_Wrapper.m_DefaultContext_Move;
-        public InputAction @Jump => m_Wrapper.m_DefaultContext_Jump;
-        public InputAction @Interact => m_Wrapper.m_DefaultContext_Interact;
-        public InputAction @Skill1 => m_Wrapper.m_DefaultContext_Skill1;
-        public InputAction @Skill2 => m_Wrapper.m_DefaultContext_Skill2;
-        public InputAction @Skill3 => m_Wrapper.m_DefaultContext_Skill3;
-        public InputAction @PickUpItem => m_Wrapper.m_DefaultContext_PickUpItem;
-        public InputAction @Attack1 => m_Wrapper.m_DefaultContext_Attack1;
-        public InputAction @Attack2 => m_Wrapper.m_DefaultContext_Attack2;
-        public InputAction @Test => m_Wrapper.m_DefaultContext_Test;
-        public InputAction @Inventory => m_Wrapper.m_DefaultContext_Inventory;
-        public InputAction @Status => m_Wrapper.m_DefaultContext_Status;
-        public InputAction @Equipments => m_Wrapper.m_DefaultContext_Equipments;
-        public InputAction @Pause => m_Wrapper.m_DefaultContext_Pause;
-        public InputActionMap Get() { return m_Wrapper.m_DefaultContext; }
+        public GameplayActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Move => m_Wrapper.m_Gameplay_Move;
+        public InputAction @Jump => m_Wrapper.m_Gameplay_Jump;
+        public InputAction @Interact => m_Wrapper.m_Gameplay_Interact;
+        public InputAction @Skill1 => m_Wrapper.m_Gameplay_Skill1;
+        public InputAction @Skill2 => m_Wrapper.m_Gameplay_Skill2;
+        public InputAction @Skill3 => m_Wrapper.m_Gameplay_Skill3;
+        public InputAction @PickUpItem => m_Wrapper.m_Gameplay_PickUpItem;
+        public InputAction @Attack1 => m_Wrapper.m_Gameplay_Attack1;
+        public InputAction @Attack2 => m_Wrapper.m_Gameplay_Attack2;
+        public InputAction @Test => m_Wrapper.m_Gameplay_Test;
+        public InputAction @Inventory => m_Wrapper.m_Gameplay_Inventory;
+        public InputAction @Status => m_Wrapper.m_Gameplay_Status;
+        public InputAction @Equipments => m_Wrapper.m_Gameplay_Equipments;
+        public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
+        public InputAction @Console => m_Wrapper.m_Gameplay_Console;
+        public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
         public bool enabled => Get().enabled;
-        public static implicit operator InputActionMap(DefaultContextActions set) { return set.Get(); }
-        public void AddCallbacks(IDefaultContextActions instance)
+        public static implicit operator InputActionMap(GameplayActions set) { return set.Get(); }
+        public void AddCallbacks(IGameplayActions instance)
         {
-            if (instance == null || m_Wrapper.m_DefaultContextActionsCallbackInterfaces.Contains(instance)) return;
-            m_Wrapper.m_DefaultContextActionsCallbackInterfaces.Add(instance);
+            if (instance == null || m_Wrapper.m_GameplayActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_GameplayActionsCallbackInterfaces.Add(instance);
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
@@ -507,9 +561,12 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @Console.started += instance.OnConsole;
+            @Console.performed += instance.OnConsole;
+            @Console.canceled += instance.OnConsole;
         }
 
-        private void UnregisterCallbacks(IDefaultContextActions instance)
+        private void UnregisterCallbacks(IGameplayActions instance)
         {
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
@@ -553,24 +610,73 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @Console.started -= instance.OnConsole;
+            @Console.performed -= instance.OnConsole;
+            @Console.canceled -= instance.OnConsole;
         }
 
-        public void RemoveCallbacks(IDefaultContextActions instance)
+        public void RemoveCallbacks(IGameplayActions instance)
         {
-            if (m_Wrapper.m_DefaultContextActionsCallbackInterfaces.Remove(instance))
+            if (m_Wrapper.m_GameplayActionsCallbackInterfaces.Remove(instance))
                 UnregisterCallbacks(instance);
         }
 
-        public void SetCallbacks(IDefaultContextActions instance)
+        public void SetCallbacks(IGameplayActions instance)
         {
-            foreach (var item in m_Wrapper.m_DefaultContextActionsCallbackInterfaces)
+            foreach (var item in m_Wrapper.m_GameplayActionsCallbackInterfaces)
                 UnregisterCallbacks(item);
-            m_Wrapper.m_DefaultContextActionsCallbackInterfaces.Clear();
+            m_Wrapper.m_GameplayActionsCallbackInterfaces.Clear();
             AddCallbacks(instance);
         }
     }
-    public DefaultContextActions @DefaultContext => new DefaultContextActions(this);
-    public interface IDefaultContextActions
+    public GameplayActions @Gameplay => new GameplayActions(this);
+
+    // Debug
+    private readonly InputActionMap m_Debug;
+    private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
+    private readonly InputAction m_Debug_Return;
+    public struct DebugActions
+    {
+        private @DefaultInputs m_Wrapper;
+        public DebugActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Return => m_Wrapper.m_Debug_Return;
+        public InputActionMap Get() { return m_Wrapper.m_Debug; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(DebugActions set) { return set.Get(); }
+        public void AddCallbacks(IDebugActions instance)
+        {
+            if (instance == null || m_Wrapper.m_DebugActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_DebugActionsCallbackInterfaces.Add(instance);
+            @Return.started += instance.OnReturn;
+            @Return.performed += instance.OnReturn;
+            @Return.canceled += instance.OnReturn;
+        }
+
+        private void UnregisterCallbacks(IDebugActions instance)
+        {
+            @Return.started -= instance.OnReturn;
+            @Return.performed -= instance.OnReturn;
+            @Return.canceled -= instance.OnReturn;
+        }
+
+        public void RemoveCallbacks(IDebugActions instance)
+        {
+            if (m_Wrapper.m_DebugActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        public void SetCallbacks(IDebugActions instance)
+        {
+            foreach (var item in m_Wrapper.m_DebugActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_DebugActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    public DebugActions @Debug => new DebugActions(this);
+    public interface IGameplayActions
     {
         void OnMove(InputAction.CallbackContext context);
         void OnJump(InputAction.CallbackContext context);
@@ -586,5 +692,10 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnStatus(InputAction.CallbackContext context);
         void OnEquipments(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
+        void OnConsole(InputAction.CallbackContext context);
+    }
+    public interface IDebugActions
+    {
+        void OnReturn(InputAction.CallbackContext context);
     }
 }

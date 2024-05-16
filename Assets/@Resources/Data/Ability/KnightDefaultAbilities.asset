@@ -35,3 +35,5 @@ MonoBehaviour:
     AbilityLevel: 0
   - _abilityName: KnightRelayAttack
     AbilityLevel: 0
+  - _abilityName: DebugConsole
+    AbilityLevel: 0

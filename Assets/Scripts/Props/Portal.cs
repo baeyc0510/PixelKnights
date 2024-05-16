@@ -9,7 +9,6 @@ using AbilitySystem;
 using AbilitySystem.Ability;
 using Character.Player;
 using Controller;
-using Event;
 using Interaction;
 using Stages;
 using UnityEngine;

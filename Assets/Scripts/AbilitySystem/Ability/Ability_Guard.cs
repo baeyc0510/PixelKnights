@@ -7,7 +7,7 @@
 
 using AbilitySystem.Effect;
 using Character.Enemy;
-using Event;
+using CustomEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;

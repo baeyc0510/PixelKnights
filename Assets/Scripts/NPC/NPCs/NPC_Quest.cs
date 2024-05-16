@@ -7,7 +7,7 @@
 
 using AbilitySystem;
 using AbilitySystem.Ability;
-using Event;
+using CustomEvents;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;

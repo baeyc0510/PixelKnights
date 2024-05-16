@@ -1,4 +1,4 @@
-namespace Event
+namespace CustomEvents
 {
     public enum EEventNames
     {

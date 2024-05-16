@@ -6,10 +6,9 @@
  */
 
 using AbilitySystem;
-using Utils;
 using Utils.GameplayTags;
 
-namespace Event
+namespace CustomEvents
 {
     public class AbilityEvent : CustomEvent
     {
