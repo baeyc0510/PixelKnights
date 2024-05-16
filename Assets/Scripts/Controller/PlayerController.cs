@@ -151,7 +151,7 @@ namespace Controller
             {
                 if (Managers.UIManager.GetUI<UI_Equipments>() is { } equipmentsUI)
                 {
-                    equipmentsUI.InitInventory(inventory);
+                    equipmentsUI.InitInventory(Character);
                 }
             }
         }

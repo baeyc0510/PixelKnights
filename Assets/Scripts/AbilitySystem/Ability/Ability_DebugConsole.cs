@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Utils.Debug;
 using Utils;
 
@@ -23,6 +24,7 @@ namespace AbilitySystem.Ability
         private DebugCommands _debugCommands = new DebugCommands();
         private List<string> _subCommands = new List<string>();
         private List<string> _autoCompleteResults = new List<string>(); // 자동완성 결과를 저장할 리스트
+        private string _prevCommand = String.Empty;
         private GUIStyle _textStyle;
         
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
@@ -35,6 +37,7 @@ namespace AbilitySystem.Ability
             
             _debugCommands.RegisterCommand("Test","TestCommand",TestCommand);
             _debugCommands.RegisterCommand("Spawn.Item","Spawn Item",SpawnItem);
+            _debugCommands.RegisterCommand("AbilitySystem.SetAttributeValue","Set Attribute Value",SetAttributeValue);
             
         }
 
@@ -66,11 +69,36 @@ namespace AbilitySystem.Ability
                 _inputText = GUI.TextField(new Rect(10, y + 5, Screen.width - 100, 30), _inputText,_textStyle);
                 GUI.FocusControl("ConsoleInput");
                 
-                if (Managers.InputManager.GetKeyDown(EInputAction.Return))
+                
+                if (Managers.InputManager.GetKeyDown("Return"))
                 {
                     ExecuteCommand(_inputText);
                     _inputText = String.Empty;
                     Close();
+                }
+                else if (Managers.InputManager.GetKeyDown("Tab"))
+                {
+                    if (_autoCompleteResults.Count > 0 && !string.IsNullOrEmpty(_autoCompleteResults[0]))
+                    {
+                        _inputText = _autoCompleteResults[0];
+                        TextEditor te = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
+                        if (te != null)
+                        {
+                            te.MoveTextEnd();
+                        }
+                    }
+                }
+                else if (Managers.InputManager.GetKeyDown("Up"))
+                {
+                    if (!string.IsNullOrEmpty(_prevCommand))
+                    {
+                        _inputText = _prevCommand;
+                        TextEditor te = (TextEditor)GUIUtility.GetStateObject(typeof(TextEditor), GUIUtility.keyboardControl);
+                        if (te != null)
+                        {
+                            te.MoveTextEnd();
+                        }
+                    }
                 }
                 
                 // 자동완성 명령어 리스트 표시
@@ -102,8 +130,11 @@ namespace AbilitySystem.Ability
             {
                 Array.Copy(words, 1, args, 0, words.Length - 1);
             }
-            
-            _debugCommands.ExecuteCommand(command,args);
+
+            if (_debugCommands.ExecuteCommand(command, args))
+            {
+                _prevCommand = command;
+            }
         }
 
         private string GetParent(string input)
@@ -135,7 +166,7 @@ namespace AbilitySystem.Ability
 
         private void TestCommand(string[] args)
         {
-            if (args != null && args.Length > 0)
+            if (args != null)
             {
                 Debug.Log("Test Command string " + args[0]);
             }
@@ -143,7 +174,7 @@ namespace AbilitySystem.Ability
 
         private void SpawnItem(string[] args)
         {
-            if (args != null && args.Length > 0)
+            if (args != null)
             {
                 ItemData itemData = Managers.DataManager.GetItemData(int.Parse(args[0]));
                 if (itemData != null)
@@ -157,6 +188,17 @@ namespace AbilitySystem.Ability
             }
         }
 
+        private void SetAttributeValue(string[] args)
+        {
+            if (args != null && args.Length > 1)
+            {
+                if (Enum.TryParse(args[0], out EAttributeDef attributeDef))
+                {
+                    OwnerCharacter.GetAttributeSet().GetAttribute(attributeDef).BaseValue = float.Parse(args[1]);
+                    OwnerCharacter.GetAttributeSet().GetAttribute(attributeDef).Value = float.Parse(args[1]);
+                }
+            }
+        }
         #endregion
     }
 }

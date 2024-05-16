@@ -97,9 +97,8 @@ namespace AbilitySystem
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.Health);
-                float delta = value - attribute.Value;
-                attribute.BaseValue += delta;
-                attribute.Value += delta;
+                attribute.BaseValue = value;
+                attribute.Value = value;
             }
         }
         public float MaxHealth
@@ -108,9 +107,8 @@ namespace AbilitySystem
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.MaxHealth);
-                float delta = value - attribute.Value;
-                attribute.BaseValue += delta;
-                attribute.Value += delta;
+                attribute.BaseValue = value;
+                attribute.Value = value;
             }
         }
         public float AttackPower
@@ -119,9 +117,8 @@ namespace AbilitySystem
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.AttackPower);
-                float delta = value - attribute.Value;
-                attribute.BaseValue += delta;
-                attribute.Value += delta;
+                attribute.BaseValue = value;
+                attribute.Value = value;
             }
         }
 
@@ -131,9 +128,8 @@ namespace AbilitySystem
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.Armor);
-                float delta = value - attribute.Value;
-                attribute.BaseValue += delta;
-                attribute.Value += delta;
+                attribute.BaseValue = value;
+                attribute.Value = value;
             }
         }
 

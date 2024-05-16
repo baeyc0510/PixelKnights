@@ -20,6 +20,7 @@ public class Manager_Input
         public EInputAction CurrentKey { get; private set; } = EInputAction.None;
         
         public Dictionary<EInputAction, InputAction> Actions = new Dictionary<EInputAction, InputAction>();
+        public Dictionary<string, InputAction> NameActionMap = new Dictionary<string, InputAction>();
         public Dictionary<EInputAction, bool> KeyStates = new Dictionary<EInputAction, bool>();
         public Dictionary<EInputAction, Action<InputAction.CallbackContext>> PerformedCallbacks =
             new Dictionary<EInputAction, Action<InputAction.CallbackContext>>();
@@ -45,6 +46,7 @@ public class Manager_Input
             
             foreach (var action in ActionMap)
             {
+                NameActionMap.TryAdd(action.name, action);
                 action.performed += OnActionPerformed;
                 action.canceled += OnActionCanceled;
             }
@@ -303,6 +305,18 @@ public class Manager_Input
         if (_currentContext.Actions.TryGetValue(inputAction, out var action) && action != null)
         {
             return action.WasPerformedThisFrame();
+        }
+        return false;
+    }
+    
+    public bool GetKeyDown(string actionName)
+    {
+        if (_currentContext != null)
+        {
+            if (_currentContext.NameActionMap.TryGetValue(actionName, out InputAction action))
+            {
+                return action.WasPerformedThisFrame();
+            }
         }
         return false;
     }

@@ -376,6 +376,24 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Tab"",
+                    ""type"": ""Button"",
+                    ""id"": ""6d1ac6ea-34e3-4c28-8d26-0d1d101d97d2"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Up"",
+                    ""type"": ""Button"",
+                    ""id"": ""5aa59895-fd8d-41f4-8314-0e85314dc327"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -387,6 +405,28 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Return"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""61ce6a39-6084-473a-ae30-64e7859ad8ce"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Tab"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3448467c-1fbd-45ed-aa56-6f364f45ebfe"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Up"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -415,6 +455,8 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_Return = m_Debug.FindAction("Return", throwIfNotFound: true);
+        m_Debug_Tab = m_Debug.FindAction("Tab", throwIfNotFound: true);
+        m_Debug_Up = m_Debug.FindAction("Up", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -635,11 +677,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Debug;
     private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
     private readonly InputAction m_Debug_Return;
+    private readonly InputAction m_Debug_Tab;
+    private readonly InputAction m_Debug_Up;
     public struct DebugActions
     {
         private @DefaultInputs m_Wrapper;
         public DebugActions(@DefaultInputs wrapper) { m_Wrapper = wrapper; }
         public InputAction @Return => m_Wrapper.m_Debug_Return;
+        public InputAction @Tab => m_Wrapper.m_Debug_Tab;
+        public InputAction @Up => m_Wrapper.m_Debug_Up;
         public InputActionMap Get() { return m_Wrapper.m_Debug; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -652,6 +698,12 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Return.started += instance.OnReturn;
             @Return.performed += instance.OnReturn;
             @Return.canceled += instance.OnReturn;
+            @Tab.started += instance.OnTab;
+            @Tab.performed += instance.OnTab;
+            @Tab.canceled += instance.OnTab;
+            @Up.started += instance.OnUp;
+            @Up.performed += instance.OnUp;
+            @Up.canceled += instance.OnUp;
         }
 
         private void UnregisterCallbacks(IDebugActions instance)
@@ -659,6 +711,12 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Return.started -= instance.OnReturn;
             @Return.performed -= instance.OnReturn;
             @Return.canceled -= instance.OnReturn;
+            @Tab.started -= instance.OnTab;
+            @Tab.performed -= instance.OnTab;
+            @Tab.canceled -= instance.OnTab;
+            @Up.started -= instance.OnUp;
+            @Up.performed -= instance.OnUp;
+            @Up.canceled -= instance.OnUp;
         }
 
         public void RemoveCallbacks(IDebugActions instance)
@@ -697,5 +755,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     public interface IDebugActions
     {
         void OnReturn(InputAction.CallbackContext context);
+        void OnTab(InputAction.CallbackContext context);
+        void OnUp(InputAction.CallbackContext context);
     }
 }

@@ -111,7 +111,7 @@ namespace Utils.Debug
             }
         }
 
-        public void ExecuteCommand(string command, string[] args)
+        public bool ExecuteCommand(string command, string[] args)
         {
             string parent = null;
             int dotIdx = command.LastIndexOf('.');
@@ -122,16 +122,19 @@ namespace Utils.Debug
 
             if (string.IsNullOrEmpty(parent))
             {
-                return;
+                return false;
             }
             
             if (_commands.TryGetValue(parent.ToLower(), out List<DebugCommand> list))
             {
-                if (list.Count == 1 && list[0].Command.ToLower() == command)
+                if (list.Count == 1 && list[0].Command.ToLower() == command.ToLower())
                 {
                     list[0].Execute(args);
+                    return true;
                 }
             }
+
+            return false;
         }
     }
 }

@@ -26,7 +26,6 @@ namespace Inputs
         Skill3 = 14,
         Pause = 15,
         CancelAbility = 16,
-        Return = 101,
         Console = 990,
         Test = 999,
     }
