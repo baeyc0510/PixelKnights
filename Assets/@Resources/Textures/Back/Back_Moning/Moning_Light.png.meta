@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 947daaaf49527ab47a35b48f3120bdd5
+guid: a737199e2b5c1e54788175fad9ac79e4
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -113,12 +113,14 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
     weights: []
-    secondaryTextures: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 527c2cfaf9609ed4689344b4fd2e5a83, type: 3}
+      name: _GlowTex
     nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
