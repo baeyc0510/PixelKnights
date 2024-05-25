@@ -406,6 +406,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.020909153
       objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
       value: Afternoon_Grass_HIgh_2 (11)
@@ -583,7 +587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6347925541948214536, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6557913981154340392, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: _openSprite
@@ -599,15 +603,15 @@ PrefabInstance:
       objectReference: {fileID: 94230169}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -867,7 +871,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -955,6 +959,7 @@ GameObject:
   m_Component:
   - component: {fileID: 158997893}
   - component: {fileID: 158997894}
+  - component: {fileID: 158997895}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -1026,6 +1031,51 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 34.078857, y: 1.3973522}
   m_EdgeRadius: 0
+--- !u!61 &158997895
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158997892}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 51.27558, y: -0.72496265}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.78533936, y: 0.94105995}
+  m_EdgeRadius: 0
 --- !u!1001 &169863543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1083,7 +1133,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (20)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1793,6 +1843,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.01970705
       objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
       value: Afternoon_Grass_HIgh_2 (56)
@@ -2468,11 +2522,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 54.999992
+      value: 55.002
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.187924
+      value: -2.9220002
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2629,11 +2683,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4080458312603047709, guid: cca9ae8a652696c4db7d08406d32e22c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 53.53
+      value: 53.564003
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: cca9ae8a652696c4db7d08406d32e22c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.19
+      value: -2.9240763
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: cca9ae8a652696c4db7d08406d32e22c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2935,7 +2989,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 38.343113, y: -0.16369, z: -10}
+  m_LocalPosition: {x: -7.98262, y: -0.023699999, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3307,7 +3361,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (33)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3377,11 +3431,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Size.x
-      value: 1.8062489
+      value: 1.3385978
       objectReference: {fileID: 0}
     - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Offset.x
-      value: 0.15674114
+      value: 0.39056674
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
@@ -3753,6 +3811,10 @@ PrefabInstance:
       propertyPath: m_Offset.x
       value: -0.01
       objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
       value: Afternoon_Grass_HIgh_2 (28)
@@ -4041,6 +4103,10 @@ PrefabInstance:
     - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Offset.y
       value: -0.01970705
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
@@ -5590,6 +5656,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.027418911
       objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
       value: Afternoon_Grass_HIgh_2 (3)
@@ -5826,7 +5896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BoundingShape2D: {fileID: 932661103}
+  m_BoundingShape2D: {fileID: 602876231}
   m_Damping: 0.5
   m_MaxWindowSize: -1
 --- !u!95 &889049139
@@ -5894,68 +5964,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &897416534
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1343936066}
-    m_Modifications:
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 54.98899
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3.187924
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.02227687
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7957192125630057029, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-      propertyPath: m_Name
-      value: Afternoon_Grass_HIgh_3 (13)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
---- !u!4 &897416535 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4080458312603047709, guid: dce3e303618a71e468bcdf8177d5418e, type: 3}
-  m_PrefabInstance: {fileID: 897416534}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &898705350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6623,11 +6631,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 54.22599
+      value: 54.26
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.1859238
+      value: -2.92
       objectReference: {fileID: 0}
     - target: {fileID: 4080458312603047709, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6680,6 +6688,10 @@ PrefabInstance:
     - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Offset.y
       value: -0.01970705
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
@@ -8093,7 +8105,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (39)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8746,7 +8758,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1253633431
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9210,7 +9222,6 @@ Transform:
   - {fileID: 408051266}
   - {fileID: 973021967}
   - {fileID: 429538629}
-  - {fileID: 897416535}
   - {fileID: 1365352429}
   - {fileID: 319624961}
   - {fileID: 571423247}
@@ -9554,7 +9565,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (14)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9637,6 +9648,10 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: -0.01970705
       objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
       value: Afternoon_Grass_HIgh_2 (57)
@@ -9708,7 +9723,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (8)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9778,6 +9793,10 @@ PrefabInstance:
     - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Offset.x
       value: 0.0077189803
+      objectReference: {fileID: 0}
+    - target: {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7957192125630057029, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
       propertyPath: m_Name
@@ -10013,7 +10032,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (5)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11382,7 +11401,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (27)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11450,7 +11469,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (36)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11523,7 +11542,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (34)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11939,7 +11958,7 @@ PrefabInstance:
       value: Afternoon_Grass_Floor (8)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: -6072492910396319270, guid: a0e849733544eda43b51175fac71eeec, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -12132,7 +12151,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (1)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12257,7 +12276,7 @@ PrefabInstance:
       value: Afternoon_Grass_HIgh_2 (7)
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 2053671253191008749, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
+    - {fileID: 0}
     - {fileID: 7828915555612041605, guid: 5e3ba587275096a44835430c3fae9b21, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
