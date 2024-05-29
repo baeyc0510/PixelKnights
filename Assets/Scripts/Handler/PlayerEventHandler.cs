@@ -22,6 +22,76 @@ public class PlayerEventHandler : MonoBehaviour
 
         _playerASC = GetComponent<AbilitySystemComponent>();
         _playerASC.RegisterWaitEvent(EEventNames.Jump, JumpHandle);
+        _playerASC.RegisterWaitEvent(EEventNames.Move, MoveHandle);
+        _playerASC.RegisterWaitEvent(EEventNames.Attack, AttackHandle);
+        _playerASC.RegisterWaitEvent(EEventNames.Hit, HitHandle);
+        _playerASC.RegisterWaitEvent(EEventNames.Dash, DashHandle);
+
+    }
+
+    private void DashHandle(CustomEvent @event)
+    {
+
+        Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Dash"), ESoundType.SFX);
+
+    }
+
+    private void HitHandle(CustomEvent @event)
+    {
+
+        Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Hit"), ESoundType.SFX);
+
+    }
+
+    private void AttackHandle(CustomEvent @event)
+    {
+
+        Debug.Log(@event);
+
+        if (@event == null) return;
+
+        if(@event.StringValue == "Attack1")
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Attack_1"), ESoundType.SFX);
+
+        }
+        else if(@event.StringValue == "Attack2")
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Attack_2"), ESoundType.SFX);
+
+        }
+        else if(@event.StringValue == "Relay")
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Relay"), ESoundType.SFX, true);
+
+        }
+        else if(@event.StringValue == "EndRelay")
+        {
+
+            Managers.SoundManager.StopLoopSFX(AddressTable.SoundAddress("Player_Relay"));
+
+        }
+
+    }
+
+    private void MoveHandle(CustomEvent @event)
+    {
+
+        if(@event.StringValue == "Start")
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Walk"), ESoundType.SFX, true);
+
+        }
+        else
+        {
+
+            Managers.SoundManager.StopLoopSFX(AddressTable.SoundAddress("Player_Walk"));
+
+        }
 
     }
 

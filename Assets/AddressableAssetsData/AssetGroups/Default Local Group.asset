@@ -35,6 +35,48 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 218220ef58ae4d448bafbcd9c52ffd47
+    m_Address: Sound_Player_Walk
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa18d3b9d94bac1439de5d98123ab673
+    m_Address: Sound_Player_Attack_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 62065c37d52f1894eb33bb760d2f52bf
+    m_Address: Sound_Player_Attack_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dca605529a42ed46acc9cb16f622641
+    m_Address: EmptyEvent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcad413947b104c4c92ab587ec1c80a6
+    m_Address: Sound_Player_Relay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6512f6388d4d3264bb9cd50fa2dea68e
+    m_Address: Sound_Player_Hit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f8f32788d407644cb13ecb6640b1677
+    m_Address: Sound_Player_Dash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

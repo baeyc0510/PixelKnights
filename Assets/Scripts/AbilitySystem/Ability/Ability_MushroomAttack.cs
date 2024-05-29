@@ -7,6 +7,7 @@
 
 using Character;
 using Controller.AI;
+using CustomEvents;
 using UnityEngine;
 using Utils;
 using VFX;
@@ -37,6 +38,7 @@ namespace AbilitySystem.Ability
             
             _controller.FacingToTarget();
             OwnerCharacter.PlayAnimation(AttackAnimName);
+            
             _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
             
             WaitEvent("Breath", (evt) =>

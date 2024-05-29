@@ -6,6 +6,7 @@
  */
 
 using Character;
+using CustomEvents;
 using UnityEngine;
 using Utils;
 
@@ -19,14 +20,27 @@ namespace AbilitySystem.Ability
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
 
+        private CustomEvent _event;
+
     #if UNITY_EDITOR
         public bool ShowAttackRange;
-    #endif
-        
+#endif
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+
+            base.Init(ownerASC, spec);
+            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
+
+        }
+
+
         private Coroutine _waitTask;
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
+            _event.StringValue = AttackAnimName;
+
+            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Attack, _event);
             if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);

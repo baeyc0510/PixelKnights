@@ -29,7 +29,6 @@ namespace AbilitySystem.Ability
             
             _controller = OwnerCharacter.GetController<AIController>();
 
-            OwnerASC.NotifyEvent(EEventNames.Move, new CustomEvent { EventName = "Start" });
 
             if (_controller == null)
             {
@@ -40,7 +39,6 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
-            OwnerASC.NotifyEvent(EEventNames.Move, new CustomEvent { EventName = "End" });
             _controller.CharacterState = ECharacterState.Idle;
             _moveDirection = 0;
             OwnerCharacter.UpdateMove(_moveDirection);

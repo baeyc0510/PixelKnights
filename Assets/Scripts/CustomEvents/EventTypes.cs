@@ -9,6 +9,8 @@ namespace CustomEvents
         Hit,
         Die,
         Jump,
-        Move
+        Move,
+        Attack,
+        Dash
     }
 }

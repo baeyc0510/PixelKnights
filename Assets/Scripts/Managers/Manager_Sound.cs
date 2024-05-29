@@ -25,14 +25,21 @@ public class Manager_Sound : MonoBehaviour
     public const float MIN_VOLUME = -80;
 
     private Dictionary<string, GameObject> _bgmContainer = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> _loopSoundContriner = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
     private AudioMixer _mainMixer;
 
-    private void Play(AudioClip clip, ESoundType type)
+    /// <summary>
+    /// 실재로 사운드를 플래이하는 함수
+    /// </summary>
+    /// <param name="clip"></param>
+    /// <param name="type"></param>
+    /// <param name="isLoop"></param>
+    private void Play(AudioClip clip, ESoundType type, string adderss, bool isLoop)
     {
 
-        var obj = new GameObject(clip.name).AddComponent<AudioSource>();
+        var obj = new GameObject(adderss).AddComponent<AudioSource>();
 
         obj.clip = clip;
         obj.loop = type == ESoundType.BGM;
@@ -44,13 +51,22 @@ public class Manager_Sound : MonoBehaviour
             if (!_bgmContainer.ContainsKey(clip.name))
             {
 
-                _bgmContainer.Add(clip.name, obj.gameObject);
+                obj.loop = true;
+                _bgmContainer.Add(adderss, obj.gameObject);
 
             }
 
         }
         else
         {
+
+            if (isLoop)
+            {
+
+                obj.loop = true;
+                _loopSoundContriner.Add(adderss, obj.gameObject);
+
+            }
 
             StartCoroutine(SFXDestroyCo(obj.gameObject, clip.length));
 
@@ -83,7 +99,7 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     /// <param name="clipName">클립 이름</param>
     /// <param name="type">클립 타입</param>
-    public void PlaySound(string clipName, ESoundType type)
+    public void PlaySound(string clipName, ESoundType type, bool isLoop = false)
     {
 
         var clip = Managers.AssetManager.GetLoadedAsset<AudioClip>(clipName);
@@ -91,7 +107,7 @@ public class Manager_Sound : MonoBehaviour
         if(clip != null)
         {
 
-            PlaySound(clip, type);
+            PlaySound(clip, type, clipName, isLoop);
 
         }
 
@@ -102,10 +118,10 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     /// <param name="clip">클립</param>
     /// <param name="type">클립 타입</param>
-    public void PlaySound(AudioClip clip, ESoundType type)
+    public void PlaySound(AudioClip clip, ESoundType type, string address, bool isLoop)
     {
 
-        Play(clip, type);
+        Play(clip, type, address, isLoop);
 
     }
 
@@ -196,12 +212,33 @@ public class Manager_Sound : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// BGM을 멈춘다
+    /// </summary>
+    /// <param name="bgmName"></param>
     public void StopBGM(string bgmName)
     {
 
         if(_bgmContainer.TryGetValue(bgmName, out var obj))
         {
 
+            Destroy(obj);
+
+        }
+
+    }
+
+    /// <summary>
+    /// 루프하는 SFX를 멈춘다
+    /// </summary>
+    /// <param name="sfxName"></param>
+    public void StopLoopSFX(string sfxName)
+    {
+
+        if(_loopSoundContriner.TryGetValue(sfxName, out var obj))
+        {
+
+            _loopSoundContriner.Remove(sfxName);
             Destroy(obj);
 
         }

@@ -5,6 +5,7 @@
  * Description: 플레이어 이동 어빌리티
  */
 
+using CustomEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,12 +19,15 @@ namespace AbilitySystem.Ability
         private float _lastPressedTime;
         // 캐릭터가 이동해야 하는 방향
         private float _moveDirection;
+        private bool _isMovingStart = true;
+        private CustomEvent _event;
  
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             AbilityType = EAbilityActivationType.Passive;
+            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
         }
 
 
@@ -35,9 +39,11 @@ namespace AbilitySystem.Ability
             OnAbilityInputCanceled += OnCancelMove;
         }
 
+
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
+            
             StopMove();
         }
 
@@ -49,6 +55,16 @@ namespace AbilitySystem.Ability
 
         void OnMove(InputAction.CallbackContext value)
         {
+
+            if (_isMovingStart)
+            {
+
+                _event.StringValue = "Start";
+                OwnerASC.NotifyEvent(EEventNames.Move, _event);
+                _isMovingStart = false;
+
+            }
+
             // 인풋 지연 시간을 적용
             if (Time.time < _lastPressedTime + InputDelay)
             {
@@ -66,6 +82,9 @@ namespace AbilitySystem.Ability
         {
             _moveDirection = 0f;
             OwnerCharacter.UpdateMove(_moveDirection);
+            _event.StringValue = "End";
+            OwnerASC.NotifyEvent(EEventNames.Move, _event);
+            _isMovingStart = true;
         }
         protected override void UpdateAbility()
         {

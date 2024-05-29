@@ -11,7 +11,14 @@ using UnityEngine;
 
 public static class AddressTable
 {
-    
+
+    public const string EmptyEvent = "EmptyEvent";
+
+    /// <summary>
+    /// 사운드 소스 주소를 가져오기
+    /// </summary>
+    /// <param name="soundName"></param>
+    /// <returns></returns>
     public static string SoundAddress(string soundName)
     {
 
