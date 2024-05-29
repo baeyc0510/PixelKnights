@@ -46,6 +46,12 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Active_PickUpItem = new GameplayTag();
         public static GameplayTag Ability_Active_PickUpItem => _Ability_Active_PickUpItem;
 
+        private static GameplayTag _Ability_Debug = new GameplayTag();
+        public static GameplayTag Ability_Debug => _Ability_Debug;
+
+        private static GameplayTag _Ability_Debug_Console = new GameplayTag();
+        public static GameplayTag Ability_Debug_Console => _Ability_Debug_Console;
+
         private static GameplayTag _Ability_Die = new GameplayTag();
         public static GameplayTag Ability_Die => _Ability_Die;
 
@@ -94,6 +100,8 @@ namespace Utils.GameplayTags
             Ability_Active_Guard.Init(EGameplayTag.Ability_Active_Guard,Ability_Active);
             Ability_Active_Hurt.Init(EGameplayTag.Ability_Active_Hurt,Ability_Active);
             Ability_Active_PickUpItem.Init(EGameplayTag.Ability_Active_PickUpItem,Ability_Active);
+            Ability_Debug.Init(EGameplayTag.Ability_Debug,Ability);
+            Ability_Debug_Console.Init(EGameplayTag.Ability_Debug_Console,Ability_Debug);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
             Ability_Interaction.Init(EGameplayTag.Ability_Interaction,Ability);
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
@@ -117,6 +125,8 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Guard, Ability_Active_Guard);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_Hurt, Ability_Active_Hurt);
             _enumToTagMap.Add(EGameplayTag.Ability_Active_PickUpItem, Ability_Active_PickUpItem);
+            _enumToTagMap.Add(EGameplayTag.Ability_Debug, Ability_Debug);
+            _enumToTagMap.Add(EGameplayTag.Ability_Debug_Console, Ability_Debug_Console);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
             _enumToTagMap.Add(EGameplayTag.Ability_Interaction, Ability_Interaction);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
@@ -146,6 +156,8 @@ public enum EGameplayTag
     Ability_Active_Guard = 21,
     Ability_Active_Hurt = 6,
     Ability_Active_PickUpItem = 20,
+    Ability_Debug = 25,
+    Ability_Debug_Console = 26,
     Ability_Die = 7,
     Ability_Interaction = 19,
     Ability_Movement = 8,

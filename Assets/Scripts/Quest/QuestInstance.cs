@@ -46,7 +46,7 @@ public class QuestInstance
         set
         {
 
-            _questProgress = Mathf.Clamp(value, 0, QuestData.MAX_QUEST_PROGRESS);
+            _questProgress = Mathf.Clamp(value, 0, QuestDataSO.MAX_QUEST_PROGRESS);
 
         }
 

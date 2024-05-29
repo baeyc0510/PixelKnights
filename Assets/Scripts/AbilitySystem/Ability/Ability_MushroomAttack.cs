@@ -22,6 +22,9 @@ namespace AbilitySystem.Ability
         public Vector2 PoisonSpawnOffset = new Vector2(0.5f, 0.0f);
         
         private AIController _controller;
+
+        private Coroutine _waitTask;
+        
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -34,7 +37,7 @@ namespace AbilitySystem.Ability
             
             _controller.FacingToTarget();
             OwnerCharacter.PlayAnimation(AttackAnimName);
-            EndAbilityOnAnimationEnded(AttackAnimName);
+            _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
             
             WaitEvent("Breath", (evt) =>
             {
@@ -57,6 +60,12 @@ namespace AbilitySystem.Ability
         {
             base.OnEndAbility();
             _controller.CharacterState = ECharacterState.Idle;
+
+            if (_waitTask != null)
+            {
+                StopCoroutine(_waitTask);
+                _waitTask = null;
+            }
         }
     }
 }

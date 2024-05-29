@@ -5,22 +5,32 @@
  * Description: (Write DESCRIPTION)
  */
 
+using AbilitySystem;
+using Character;
+using Interaction;
 using Inventory;
 using Item;
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using Utils;
 
 namespace UI.Inventory
 {
     public class UI_Equipments : UIBase
     {
-
+        [SerializeField] private VerticalLayoutGroup _attributes;
+        
         [SerializeField] private GameObject _equipmentPrefab;
         [SerializeField] private GameObject _artifactPrefab;
+        [SerializeField] private GameObject _attributeTextPrefab;
 
         private InventoryComponent _inventory = null;
+        private AbilitySystemComponent _asc = null;
+        
         private List<UI_ItemSlot> _equipmentSlots = new List<UI_ItemSlot>();
         private UI_ItemSlot _forceArtifactSlot
         {
@@ -39,10 +49,19 @@ namespace UI.Inventory
             InitSlots();
         }
 
-        public void InitInventory(InventoryComponent inventoryComponent)
+        public void InitInventory(CharacterBase ownerCharacter)
         {
-            _inventory = inventoryComponent;
-            BindCallbackToInventoryChanged(inventoryComponent);
+            if (ownerCharacter is IInventoryInterface inventoryInterface)
+            {
+                _inventory = inventoryInterface.GetInventory();
+                BindCallbackToInventoryChanged();
+            }
+
+            if (ownerCharacter is IAbilitySystemInterface ASI)
+            {
+                _asc = ASI.GetAbilitySystemComponent();
+                BindCallbackToAttributeChanged();
+            }
         }
         
         public void InitSlots()
@@ -103,11 +122,16 @@ namespace UI.Inventory
             }
         }
 
-        public void BindCallbackToInventoryChanged(InventoryComponent inventoryComponent)
+        private void BindCallbackToInventoryChanged()
         {
-            inventoryComponent.OnInventoryChanged += (int index) =>
+            if (_inventory == null)
             {
-                ItemInstance item = inventoryComponent.GetItemInstanceInSlot(index);
+                return;
+            }
+            
+            _inventory.OnInventoryChanged += (int index) =>
+            {
+                ItemInstance item = _inventory.GetItemInstanceInSlot(index);
                 
                 if (item != null)
                 {
@@ -120,6 +144,41 @@ namespace UI.Inventory
             };
         }
 
+        private void BindCallbackToAttributeChanged()
+        {
+            if (_asc == null)
+            {
+                return;
+            }
+
+            foreach (EAttributeDef attributeDef in Enum.GetValues(typeof(EAttributeDef)))
+            {
+                if (attributeDef == EAttributeDef.None)
+                {
+                    continue;
+                }
+                
+                GameObject go = Instantiate(_attributeTextPrefab,_attributes.transform);
+                if (go.TryGetComponent<TMP_Text>(out var tmpText))
+                {
+                    AbilitySystem.Attribute attribute = _asc.GetAttributeSet().GetAttribute(attributeDef);
+                    string shortName = attributeDef switch
+                    {
+                        EAttributeDef.Armor => "Armor",
+                        EAttributeDef.Health => "HP",
+                        EAttributeDef.MaxHealth => "MaxHP",
+                        EAttributeDef.AttackPower => "ATK",
+                        _=>"Default"
+                    };
+                    
+                    attribute.OnAttributeValueChanged += ((value, currentValue) =>
+                    {
+                        tmpText.text = $"{shortName}:{currentValue}";
+                    });
+                }
+            }
+        }
+        
         public void UpdateInventory()
         {
             if (_inventory != null)

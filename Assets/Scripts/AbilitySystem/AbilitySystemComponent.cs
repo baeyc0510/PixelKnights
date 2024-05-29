@@ -11,7 +11,7 @@ using System.Linq;
 using AbilitySystem.Ability;
 using AbilitySystem.Effect;
 using Character;
-using Event;
+using CustomEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;

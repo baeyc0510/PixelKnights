@@ -7,12 +7,12 @@
 
 using System;
 using Character;
-using Event;
+using CustomEvents;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;
 using Utils.GameplayTags;
-using CustomEvent = Event.CustomEvent;
+using CustomEvent = CustomEvents.CustomEvent;
 
 namespace AbilitySystem.Ability
 {

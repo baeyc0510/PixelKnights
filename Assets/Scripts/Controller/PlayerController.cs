@@ -51,9 +51,9 @@ namespace Controller
             // _input.DefaultContext.Move.canceled += OnCancelMove;
 
             Manager_Input inputManager = Managers.InputManager;
-            inputManager.Enable("DefaultContext");
-            inputManager.BindActionPerformed(EInputAction.Move,OnMove);
-            inputManager.BindActionCanceled(EInputAction.Move,OnCancelMove);
+            inputManager.Enable("Gameplay");
+            inputManager.BindActionPerformed("Gameplay",EInputAction.Move,OnMove);
+            inputManager.BindActionCanceled("Gameplay",EInputAction.Move,OnCancelMove);
             
             BindUIInputs();
             BindAbilityInputs();
@@ -82,7 +82,7 @@ namespace Controller
                     Managers.UIManager.AddUI(uiInputInfo.UIPrefab);
                     string uiName = uiInputInfo.UIPrefab.name;
                     
-                    Managers.InputManager.BindActionPerformed(uiInputInfo.InputAction,(context) =>
+                    Managers.InputManager.BindActionPerformed("Gameplay",uiInputInfo.InputAction,(context) =>
                     {
                         if(!Managers.UIManager.IsInScene(uiName))
                         {
@@ -105,14 +105,14 @@ namespace Controller
                 {
                     EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
                     
-                    Managers.InputManager.BindActionPerformed(abilityInputInfo.InputAction, (context) =>
+                    Managers.InputManager.BindActionPerformed("Gameplay",abilityInputInfo.InputAction, (context) =>
                     {
                         if (CharacterASC != null)
                         {
                             CharacterASC.AbilityInputTagPressed(abilityTag,context);
                         }
                     });
-                    Managers.InputManager.BindActionCanceled(abilityInputInfo.InputAction, (context) =>
+                    Managers.InputManager.BindActionCanceled("Gameplay",abilityInputInfo.InputAction, (context) =>
                     {
                         if (CharacterASC != null)
                         {
@@ -151,7 +151,7 @@ namespace Controller
             {
                 if (Managers.UIManager.GetUI<UI_Equipments>() is { } equipmentsUI)
                 {
-                    equipmentsUI.InitInventory(inventory);
+                    equipmentsUI.InitInventory(Character);
                 }
             }
         }

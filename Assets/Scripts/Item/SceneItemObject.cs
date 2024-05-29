@@ -1,7 +1,12 @@
-﻿using System;
+﻿/*
+ * Class: SceneItemObject
+ * Author: Yuchan Bae
+ * Created: 2024년 4월 8일 월요일
+ * Description: 씬에 배치되는 아이템 오브젝트의 컴포넌트
+ */
+
 using Inventory;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Utils;
 
 namespace Item
@@ -80,21 +85,6 @@ namespace Item
             }
 
             return false;
-        }
-
-        private void FixedUpdate()
-        {
-            // if (ItemRigidbody.bodyType == RigidbodyType2D.Dynamic)
-            // {
-            //     Bounds bounds = ItemBoxCollider.bounds;
-            //     Vector2 colliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
-            //     // OverlapCircle을 사용하여 지면 체크
-            //     if (Physics2D.OverlapCircle(colliderBottomCenter, 0.0001f, GameplayLibrary.GroundLayer))
-            //     {
-            //         ItemRigidbody.bodyType = RigidbodyType2D.Kinematic;
-            //         ItemRigidbody.velocity = Vector2.zero;
-            //     }
-            // }
         }
     }
 }

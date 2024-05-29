@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "SO/Reward/Item")]
+[CreateAssetMenu(menuName = "Contents/Reward/Item")]
 public class RewardItem : QuestReward
 {
 
@@ -13,16 +13,12 @@ public class RewardItem : QuestReward
 
     public override void GiveReward()
     {
-
-
         foreach (ItemData item in _rewardTable)
         {
 
             FindObjectOfType<InventoryComponent>().TryAddItem(item.CreateItemInstance());
 
         }
-
-
     }
 
     public override void SetRewardUI(UIElement rootElement)

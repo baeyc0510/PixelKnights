@@ -12,12 +12,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-public class Manager_Data
+public class Manager_Data : IDisposable
 {
     // ItemId,ItemData
     private Dictionary<int, ItemData> _itemDatas = new Dictionary<int, ItemData>();
     // QuestId,QuestData 
-    private Dictionary<int, QuestData> _questDatas = new Dictionary<int, QuestData>();
+    private Dictionary<int, QuestDataSO> _questDatas = new Dictionary<int, QuestDataSO>();
     
         
     public void LoadAllData(Action<string, int, int> progress)
@@ -52,10 +52,10 @@ public class Manager_Data
     {
 
         //디버그
-        Managers.AssetManager.LoadAllAsync<QuestData>("Quest", (key, count, totalCount) =>
+        Managers.AssetManager.LoadAllAsync<QuestDataSO>("Quest", (key, count, totalCount) =>
         {
 
-            var data = Managers.AssetManager.GetLoadedAsset<QuestData>(key);
+            var data = Managers.AssetManager.GetLoadedAsset<QuestDataSO>(key);
             _questDatas.Add(data.Data.QuestId, data);
 
             if (count == totalCount)
@@ -79,16 +79,22 @@ public class Manager_Data
         }
     }
 
-    public QuestData GetQuestData(int questId)
+    public QuestDataSO GetQuestData(int questId)
     {
-        if (_questDatas.TryGetValue(questId, out QuestData found))
+        if (_questDatas.TryGetValue(questId, out QuestDataSO found))
         {
             return found;
         }
-        else
-        {
-            QuestData secondTry = Managers.ObjectManager.Instantiate<QuestData>($"Quest_{questId.ToString("D3")}");
-            return secondTry;
-        }
+
+        return null;
     }
+
+    public void Dispose()
+    {
+
+        _itemDatas.Clear();
+        _questDatas.Clear();
+
+    }
+
 }

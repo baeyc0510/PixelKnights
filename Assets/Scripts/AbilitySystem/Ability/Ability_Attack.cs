@@ -35,14 +35,24 @@ namespace AbilitySystem.Ability
             _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
         }
 
+        /// <summary>
+        /// 애니메이션을 재생 후 애니메이션으로부터 "Attack" 이벤트 발생을 기다림
+        /// </summary>
+        /// <param name="attackAnimName">재생할 애니메이션 이름</param>
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
                 (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
-            WaitEvent("End Attack",(@event => {EndAbility();}));
         }
 
+        /// <summary>
+        /// OverlapCircleAll로 공격 판정
+        /// </summary>
+        /// <param name="attackPower">공격 데미지</param>
+        /// <param name="attackRange">공격 범위(지름)</param>
+        /// <param name="attackOffset">판정 시작 위치(offset)</param>
+        /// <param name="knockbackForce">넉백 강도</param>
         protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
         {
             // 공격 판정
@@ -83,5 +93,15 @@ namespace AbilitySystem.Ability
         }
         
     #endif
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+            if (_waitTask != null)
+            {
+                StopCoroutine(_waitTask);
+                _waitTask = null;
+            }
+        }
     }
 }

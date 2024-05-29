@@ -2,7 +2,7 @@
  * Class: UI_GrabPoint
  * Author: Yuchan Bae
  * Created: 2024년 5월 9일 목요일
- * Description: (Write DESCRIPTION)
+ * Description: UI를 마우스로 드래그하여 옮길 수 있도록 하는 GrabPoint
  */
 
 using System;
@@ -23,8 +23,8 @@ namespace UI
             }
             UI_EventHandler.BindEvent(gameObject,OnDrag,EUIEventType.Drag);
         }
-        
-        public void OnDrag(PointerEventData eventData)
+
+        private void OnDrag(PointerEventData eventData)
         {
             if ( _rootTransform == null)
             {

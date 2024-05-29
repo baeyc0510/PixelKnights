@@ -58,7 +58,7 @@ public class SettingUI_Controller : UIElement
 
         }
 
-        foreach (var item in _action.DefaultContext.Get())
+        foreach (var item in _action.Gameplay.Get())
         {
 
             if (_nonBinding.Contains(item.name)) continue;

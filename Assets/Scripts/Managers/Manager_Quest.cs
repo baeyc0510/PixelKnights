@@ -41,12 +41,12 @@ public class Manager_Quest : IDisposable
     /// <summary>
     /// 클리어 한 퀘스트
     /// </summary>
-    private Dictionary<int, QuestData> _clearQuests = new();
+    private Dictionary<int, QuestDataSO> _clearQuests = new();
 
     /// <summary>
     /// 수주 한 퀘스트
     /// </summary>
-    private Dictionary<int, QuestData> _receiveQuests = new();
+    private Dictionary<int, QuestDataSO> _receiveQuests = new();
 
     private bool _isDisposed;
     
@@ -61,6 +61,8 @@ public class Manager_Quest : IDisposable
         _clearQuests.Clear();
         _receiveQuests.Clear();
         _isDisposed = false;
+
+        return; //빌드 테스트에는 저장 안되게
 
         if(saveData.SaveDatas != null)
         {
@@ -88,7 +90,7 @@ public class Manager_Quest : IDisposable
         //
         // quset = UnityEngine.Object.Instantiate(quset);
 
-        var quset = Managers.ObjectManager.Instantiate<QuestData>(data.QuestName);
+        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>(data.QuestName);
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
@@ -237,7 +239,7 @@ public class Manager_Quest : IDisposable
     /// 수주중인 퀘스트를 가져온다
     /// </summary>
     /// <returns>수주중인 퀘스트</returns>
-    public List<QuestData> GetReceiveQuest()
+    public List<QuestDataSO> GetReceiveQuest()
     {
 
         return _receiveQuests.Values.ToList();
@@ -248,7 +250,7 @@ public class Manager_Quest : IDisposable
     /// 클리어한 퀘스트를 가져온다
     /// </summary>
     /// <returns>클리어한 퀘스트</returns>
-    public List<QuestData> GetClearQuest()
+    public List<QuestDataSO> GetClearQuest()
     {
 
         return _clearQuests.Values.ToList();

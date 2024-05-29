@@ -33,7 +33,7 @@ public struct TalkData
 
 }
 
-[CreateAssetMenu(menuName = "SO/TalkData")]
+[CreateAssetMenu(menuName = "Contents/TalkData")]
 public class TalkDataSO : ScriptableObject
 {
 

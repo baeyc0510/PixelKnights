@@ -15,11 +15,12 @@ MonoBehaviour:
   DurationPolicy: 0
   Duration: 0
   Period: 0
+  ExecutePeriodicOnApplication: 0
   Modifiers:
   - AttributeDef: 1
     ModifierOp: 0
     EffectCalcType: 0
-    FloatMagnitude: 50
+    FloatMagnitude: 100
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0

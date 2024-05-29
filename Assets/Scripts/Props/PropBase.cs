@@ -18,7 +18,10 @@ namespace Props
         protected virtual void Awake()
         {
             PropSpriteRenderer = GetComponent<SpriteRenderer>();
-            PropSpriteRenderer.sortingOrder = (int)EDefaultOrders.Props;
+            if (PropSpriteRenderer != null)
+            {
+                PropSpriteRenderer.sortingOrder = (int)EDefaultOrders.Props;    
+            }
 
             PropCollider = GetComponent<BoxCollider2D>();
             PropCollider.isTrigger = true;

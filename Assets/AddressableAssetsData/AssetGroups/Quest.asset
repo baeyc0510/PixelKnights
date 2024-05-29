@@ -17,10 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 3b4430629724f6140bcd6b126b82d15e
   m_SerializeEntries:
-  - m_GUID: 433a0870266d3fa4aa86137d533c4e41
-    m_Address: Tutorial
+  - m_GUID: 9cc9c2e4200afb54ba978029d1bd3886
+    m_Address: Assets/@Resources/Data/Quest/TestQuest.asset
     m_ReadOnly: 0
     m_SerializedLabels:
+    - PreLoad
     - Quest
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0

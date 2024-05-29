@@ -21,7 +21,6 @@ MonoBehaviour:
   _maxStackSize: 1
   _itemEffects:
   - {fileID: 11400000, guid: 76508fa244546ed42bab8ad0270ba8ec, type: 2}
-  - {fileID: 11400000, guid: bb41e4c6916ad1a49be94eb81773ecd1, type: 2}
   _abilitiesToGrant: []
   _sellItem: 
   _maxBuyCount: 0

@@ -10,7 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "SO/Reward/Data")]
+[CreateAssetMenu(menuName = "Contents/Reward/Data")]
 public class Reward_RewardData : QuestReward
 {
 
