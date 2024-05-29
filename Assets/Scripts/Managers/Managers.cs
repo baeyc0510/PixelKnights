@@ -34,12 +34,12 @@ public class Managers : MonoBehaviour
     private Manager_File _fileManager = new Manager_File();
     private Manager_Quest _questManager = new Manager_Quest();
     private Manager_Input _inputManager = new Manager_Input();
-    private Manager_Sound _soundManager = new Manager_Sound();
     private Manager_Save _saveManager = new Manager_Save();
     private Manager_Data _dataManager = new Manager_Data();
     private Manager_Reward _rewardManager = new Manager_Reward();
     private GameState _gameState = new GameState();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
+    private Manager_Sound _soundManager;
     
     
     public static Manager_UI UIManager
@@ -105,14 +105,17 @@ public class Managers : MonoBehaviour
         if (_instance == null)
         {
             GameObject go = GameObject.Find("@Managers");
+            
             if (go == null)
             {
+
                 go = new GameObject { name = "@Managers" };
-                go.AddComponent<Managers>();
-                go.AddComponent<Manager_Sound>();
+                _instance = go.AddComponent<Managers>();
+               _instance._soundManager = go.AddComponent<Manager_Sound>();
+
             }
+
             DontDestroyOnLoad(go);
-            _instance = go.GetComponent<Managers>();
             
         }
     }
@@ -124,6 +127,7 @@ public class Managers : MonoBehaviour
         _questManager.Dispose();
         _saveManager.Dispose();
         _dataManager.Dispose();
+        _instance = null;
 
         Destroyed = true;
         Initialized = false;

@@ -25,7 +25,7 @@ public class UISoundPlayerComponent : UIElementComponent
     private void HandleMouseDown(PointerEventData.InputButton inputBtn)
     {
 
-        Managers.SoundManager.PlaySound(_soundName, ESoundType.SFX);
+        Managers.SoundManager.PlaySound(AddressTable.SoundAddress(_soundName), ESoundType.SFX);
 
     }
 
