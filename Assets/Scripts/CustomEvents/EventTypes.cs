@@ -8,6 +8,7 @@ namespace CustomEvents
         EndInteraction,
         Hit,
         Die,
-        Jump
+        Jump,
+        Move
     }
 }

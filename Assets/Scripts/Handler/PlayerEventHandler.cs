@@ -1,3 +1,10 @@
+/*
+* Class: PlayerEventHandler
+* Author: 최대원
+* Created: 2024년 5월 29일 수요일
+* Description: 플레이어 이벤트 관리 클래스
+*/
+
 using AbilitySystem;
 using CustomEvents;
 using System;

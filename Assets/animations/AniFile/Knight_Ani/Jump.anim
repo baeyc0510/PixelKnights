@@ -78,7 +78,7 @@ AnimationClip:
   m_Events:
   - time: 0.18333334
     functionName: RouteAnimEventToASC
-    data: Jump
+    data: JumpEnd
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
