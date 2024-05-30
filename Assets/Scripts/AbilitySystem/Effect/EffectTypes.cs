@@ -117,44 +117,14 @@ namespace AbilitySystem.Effect
         }
         
         
-        public EEffectDurationPolicy DurationPolicy
-        {
-            get
-            {
-                return _effectData.DurationPolicy;
-            }
-        }
-        public bool IsPeriodic
-        {
-            get
-            {
-                return _effectData.IsPeriodic;
-            }
-        }
+        public EEffectDurationPolicy DurationPolicy => _effectData.DurationPolicy;
+        public bool IsPeriodic => _effectData.IsPeriodic;
 
-        public float Duration
-        {
-            get
-            {
-                return _effectData.Duration;
-            }
-        }
+        public float Duration => _effectData.Duration;
 
-        public float Period
-        {
-            get
-            {
-                return _effectData.Period;
-            }
-        }
+        public float Period => _effectData.Period;
 
-        public bool ExecutePeriodicOnApplication
-        {
-            get
-            {
-                return _effectData.ExecutePeriodicOnApplication;
-            }
-        }
+        public bool ExecutePeriodicOnApplication => _effectData.ExecutePeriodicOnApplication;
 
         public SceneObject SourceObject = null;
     }

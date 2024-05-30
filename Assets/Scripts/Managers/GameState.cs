@@ -9,6 +9,7 @@ using Character.Player;
 using Controller;
 using Stages;
 using UnityEngine;
+using Debug = System.Diagnostics.Debug;
 
 
 public class GameState
@@ -53,6 +54,11 @@ public class GameState
 
     public CameraController GetCameraController()
     {
+        if (_cameraController == null)
+        {
+            Debug.Assert(Camera.main != null, "Camera.main != null");
+            _cameraController = Camera.main.GetComponent<CameraController>();
+        }
         return _cameraController;
     }
 

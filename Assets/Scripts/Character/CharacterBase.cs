@@ -22,7 +22,7 @@ namespace Character
         // Appearance
         public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
-        protected bool _flipped;
+        public bool IsLookingRight = true;
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -57,11 +57,11 @@ namespace Character
             
                 if (value > 0f)
                 {
-                    CharacterSpriteRenderer.flipX = _flipped;
+                    CharacterSpriteRenderer.flipX = !IsLookingRight;
                 }
                 else if (value < 0f)
                 {
-                    CharacterSpriteRenderer.flipX = !_flipped;
+                    CharacterSpriteRenderer.flipX = IsLookingRight;
                 }
             }
         }
@@ -102,8 +102,6 @@ namespace Character
             CharacterRigidbody = GetComponent<Rigidbody2D>();
             CharacterCollider = GetComponent<BoxCollider2D>();
             
-            _flipped = CharacterSpriteRenderer.flipX;
-
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
             InitAbilitySystemComponent(this);
             

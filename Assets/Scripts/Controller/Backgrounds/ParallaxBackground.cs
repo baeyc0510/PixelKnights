@@ -23,6 +23,8 @@ namespace Controller.Backgrounds
         private Vector3 _previousCamPos; // 이전 프레임의 카메라 위치
         private CameraController _cameraController;
         private StageBase _ownerStage;
+
+        private float _prevTargetX;
         
         void Start()
         {
@@ -31,13 +33,26 @@ namespace Controller.Backgrounds
             
             // 카메라의 초기 위치
             _previousCamPos = Camera.main.transform.position;
+            _prevTargetX = _cameraController.VirtualCamera.Follow.position.x;
         }
 
         void Update()
         {
-            if (_cameraController.FocusedStage == _ownerStage)
+            if (_cameraController != null && _cameraController.FocusedStage == _ownerStage)
             {
-                UpdateBackgroundPosition();
+                Transform target = _cameraController.VirtualCamera.Follow;
+                if (target != null)
+                {
+                    float deltaX = target.position.x - _prevTargetX;
+                    if (Mathf.Abs(deltaX) > 0.01f) // 이동이 발생한 경우에만 배경 이동
+                    {
+                        UpdateBackgroundPosition();
+                    }
+
+                    _prevTargetX = target.position.x;
+                    // previousCamPos 업데이트
+                    _previousCamPos = Camera.main.transform.position;
+                }
             }
         }
 
@@ -50,9 +65,6 @@ namespace Controller.Backgrounds
                 newLayerPosition.x += parallaxX;
                 layer.BackgroundLayer.position = newLayerPosition;
             }
-
-            // previousCamPos 업데이트
-            _previousCamPos = Camera.main.transform.position;
         }
     }
 }
