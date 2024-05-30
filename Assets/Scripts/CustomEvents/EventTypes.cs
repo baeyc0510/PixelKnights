@@ -7,6 +7,10 @@ namespace CustomEvents
         AbilityNotify,
         EndInteraction,
         Hit,
-        Die
+        Die,
+        Jump,
+        Move,
+        Attack,
+        Dash
     }
 }

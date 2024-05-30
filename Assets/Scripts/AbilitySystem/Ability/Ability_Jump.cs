@@ -48,6 +48,9 @@ namespace AbilitySystem.Ability
                     rb.velocity = new Vector2(rb.velocity.x, 0.0f);
                 }
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
+
+                OwnerASC.NotifyEvent(CustomEvents.EEventNames.Jump);
+
                 _jumpStack++;
             }
         }

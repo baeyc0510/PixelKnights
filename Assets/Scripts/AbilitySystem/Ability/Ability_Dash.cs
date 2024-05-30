@@ -31,7 +31,7 @@ namespace AbilitySystem.Ability
             
             OwnerCharacter.PlayAnimation("Dash");
             EndAbilityOnAnimationEnded("Dash");
-            
+            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Dash);
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 

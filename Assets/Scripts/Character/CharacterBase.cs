@@ -409,7 +409,7 @@ namespace Character
                 eventName = animEvent.stringParameter;
             }
             
-            ASC.NotifyEvent(eventName,customEvent);
+            ASC.NotifyEvent(eventName, customEvent);
         }
     }
 }

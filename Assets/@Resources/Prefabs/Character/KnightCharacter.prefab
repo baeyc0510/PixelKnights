@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3129923033890164993}
   - component: {fileID: 5561757070749885981}
   - component: {fileID: 2357973070709972804}
+  - component: {fileID: -6612336243976642557}
   m_Layer: 6
   m_Name: KnightCharacter
   m_TagString: Player
@@ -215,3 +216,15 @@ MonoBehaviour:
   DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
   KnockbackForce: 1
+--- !u!114 &-6612336243976642557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085254465156067176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72bfed1e2c247f84db63d8d44941025d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

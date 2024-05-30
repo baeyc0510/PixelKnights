@@ -7,6 +7,7 @@
 
 using Character;
 using Controller.AI;
+using CustomEvents;
 using UnityEngine;
 
 namespace AbilitySystem.Ability
@@ -27,7 +28,8 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             _controller = OwnerCharacter.GetController<AIController>();
-            
+
+
             if (_controller == null)
             {
                 EndAbility();
