@@ -7,6 +7,7 @@
 
 using Character;
 using CustomEvents;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
@@ -19,7 +20,8 @@ namespace AbilitySystem.Ability
         public float AttackKnockbackForce = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
-
+        public CameraShakeEvent CameraShake;
+        
         private CustomEvent _event;
 
     #if UNITY_EDITOR
@@ -73,13 +75,19 @@ namespace AbilitySystem.Ability
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
             
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
-
+            HitResult hitResult = new HitResult();
+            
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower,knockbackForce);
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(hitResult, OwnerCharacter, attackPower,knockbackForce);
                 }
+            }
+
+            if (hitResult.HitCount > 0 && CameraShake != null)
+            {
+                CameraShake.TriggerEvent();
             }
             
         #if UNITY_EDITOR

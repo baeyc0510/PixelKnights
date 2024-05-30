@@ -6,6 +6,7 @@
  */
 
 using Character;
+using CustomEvents;
 using Inputs;
 using UnityEngine;
 using Utils;
@@ -95,7 +96,7 @@ namespace AbilitySystem.Ability
                     
                         if (enemy.CompareTag("Enemy"))
                         {
-                            enemy.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, OwnerCharacter.AttackPower * DashDamageCoeff);
+                            enemy.GetComponent<CharacterBase>()?.TakeDamage(new HitResult(), OwnerCharacter, OwnerCharacter.AttackPower * DashDamageCoeff);
                         }
                     }
                 }

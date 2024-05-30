@@ -65,7 +65,7 @@ namespace AbilitySystem.Ability
                     if (Time.time <= _guradStartTime + ParryingDuration)
                     {
                         Parry();
-                        enemy.TakeDamage(OwnerCharacter,ParryingDamage);
+                        enemy.TakeDamage(new HitResult(), OwnerCharacter,ParryingDamage);
                     }
                 }
             });

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace CustomEvents
 {
     public enum EEventNames
@@ -12,5 +14,11 @@ namespace CustomEvents
         Move,
         Attack,
         Dash
+    }
+
+    public class HitResult
+    {
+        public List<SceneObject> HitObjects = new List<SceneObject>();
+        public int HitCount = 0;
     }
 }

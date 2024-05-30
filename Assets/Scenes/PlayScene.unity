@@ -5843,7 +5843,7 @@ MonoBehaviour:
   m_Priority: 10
   m_StandbyUpdate: 2
   m_LookAt: {fileID: 0}
-  m_Follow: {fileID: 0}
+  m_Follow: {fileID: 7995738801107762303}
   m_Lens:
     FieldOfView: 34
     OrthographicSize: 3.01
@@ -12735,6 +12735,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
+--- !u!4 &7995738801107762303 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8986044242457653828, guid: 2ce510fbc83d9724ea6c6a71e423b7e0, type: 3}
+  m_PrefabInstance: {fileID: 7995738801107762302}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
