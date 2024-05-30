@@ -12,12 +12,10 @@ using UnityEngine;
 public class SFXPlayer : MonoBehaviour
 {
 
-    [SerializeField] private string _clipName;
-
-    public void Play()
+    public void Play(string clipName)
     {
 
-        Managers.SoundManager.PlaySound(_clipName, ESoundType.SFX);
+        Managers.SoundManager.PlaySound(AddressTable.SoundAddress(clipName), ESoundType.SFX);
 
     }
 

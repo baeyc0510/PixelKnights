@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6560875937783920597}
   - component: {fileID: 610012464123959658}
   - component: {fileID: -5197086179063640935}
+  - component: {fileID: 5199397772994413932}
   m_Layer: 6
   m_Name: SlimeCharacter
   m_TagString: Enemy
@@ -240,13 +241,13 @@ MonoBehaviour:
       - m_Target: {fileID: -6368403183717470500, guid: 2a6de40a7f07c874ca07ba7b005b0f5c, type: 3}
         m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
         m_MethodName: Play
-        m_Mode: 1
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Enemy_DefaultHit
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &-5197086179063640935
@@ -261,7 +262,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _clipName: Enemy_DefaultHit
+--- !u!114 &5199397772994413932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368896e8196de604f887bf3abf23d019, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -6368403183717470500, guid: 2a6de40a7f07c874ca07ba7b005b0f5c, type: 3}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Enemy_DefaultAttack
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0
