@@ -33,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: -7.617, y: -1.862, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 20
+  m_SortingOrder: 50
   m_Sprite: {fileID: -888521702, guid: 01252612b953e254bacc6ba64eb1bfee, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -185,7 +185,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.048141003, y: 0}
+  m_Offset: {x: 0.03866124, y: 0.0015715361}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -196,7 +196,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.65292454, y: 0.9494748}
+  m_Size: {x: 0.49493313, y: 0.895774}
   m_EdgeRadius: 0
 --- !u!114 &2357973070709972804
 MonoBehaviour:
@@ -210,8 +210,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 487274fe7677c8c4395ca80b7ce20a36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
-  WalkSpeed: 4
+  WalkSpeed: 3.5
   JumpForce: 5
   DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
