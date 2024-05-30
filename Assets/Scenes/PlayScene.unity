@@ -6339,7 +6339,6 @@ GameObject:
   m_Component:
   - component: {fileID: 932661102}
   - component: {fileID: 932661103}
-  - component: {fileID: 932661104}
   m_Layer: 0
   m_Name: CameraConfinerShape_Stage1
   m_TagString: Untagged
@@ -6414,18 +6413,6 @@ PolygonCollider2D:
       - {x: 11.304063, y: -4.4238486}
       - {x: 11.314526, y: 0.4614821}
   m_UseDelaunayMesh: 0
---- !u!114 &932661104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 932661101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cd3a873eaf0490eab6f8c148a701201, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &949637905
 GameObject:
   m_ObjectHideFlags: 0

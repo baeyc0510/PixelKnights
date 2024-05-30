@@ -15,8 +15,6 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: -5657896351003945956}
   - component: {fileID: 1004317264886491032}
-  - component: {fileID: -1062332982931284694}
-  - component: {fileID: -866362003645737184}
   - component: {fileID: 6469029335140002662}
   m_Layer: 6
   m_Name: GoblinCharacter
@@ -224,60 +222,6 @@ MonoBehaviour:
   MinAttackRange: 0.5
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
---- !u!114 &-1062332982931284694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fb5fb537146d2a42be1862d9bab7cfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _event:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: -5820717249672114095, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Enemy_DefaultHit
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &-866362003645737184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 368896e8196de604f887bf3abf23d019, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _event:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: -5820717249672114095, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Enemy_DefaultAttack
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &6469029335140002662
 MonoBehaviour:
   m_ObjectHideFlags: 0

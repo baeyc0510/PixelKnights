@@ -16,8 +16,6 @@ GameObject:
   - component: {fileID: -5657896351003945956}
   - component: {fileID: 6535226934977431094}
   - component: {fileID: -8415034749535428063}
-  - component: {fileID: 4553736857474269325}
-  - component: {fileID: 4156249374613432796}
   m_Layer: 6
   m_Name: OgreCharacter
   m_TagString: Enemy
@@ -197,6 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e099aca54e404704862e6d98ac749b53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 2.2
   JumpForce: 5
@@ -234,57 +233,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4553736857474269325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1fb5fb537146d2a42be1862d9bab7cfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _event:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: -8415034749535428063}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Enemy_DefaultHit
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &4156249374613432796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 368896e8196de604f887bf3abf23d019, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _event:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: -6368403183717470500, guid: 2a6de40a7f07c874ca07ba7b005b0f5c, type: 3}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Enemy_DefaultAttack
-          m_BoolArgument: 0
-        m_CallState: 2

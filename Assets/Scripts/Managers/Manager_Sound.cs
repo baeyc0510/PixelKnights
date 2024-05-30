@@ -39,6 +39,8 @@ public class Manager_Sound : MonoBehaviour
     private void Play(AudioClip clip, ESoundType type, string adderss, bool isLoop)
     {
 
+        if (clip == null) return;
+
         var obj = new GameObject(adderss).AddComponent<AudioSource>();
 
         obj.clip = clip;
