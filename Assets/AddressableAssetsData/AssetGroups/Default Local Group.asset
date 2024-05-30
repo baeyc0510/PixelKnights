@@ -29,7 +29,7 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 15eee9a10bcfae643ad764778f4e8744
+  - m_GUID: d271044a42d22d64fb3db4bbf85c0e8c
     m_Address: Sound_Player_Jump
     m_ReadOnly: 0
     m_SerializedLabels:
@@ -41,14 +41,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fa18d3b9d94bac1439de5d98123ab673
-    m_Address: Sound_Player_Attack_1
+  - m_GUID: a3bc7d277140dd843bd317186b83c988
+    m_Address: Sound_Player_Attack_2
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 62065c37d52f1894eb33bb760d2f52bf
-    m_Address: Sound_Player_Attack_2
+  - m_GUID: 4a36a45da92385440b15f7b9b15aed5d
+    m_Address: Sound_Player_Attack_1
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7f8f32788d407644cb13ecb6640b1677
+  - m_GUID: 985f93980d2412142a29b4dda10e37cb
     m_Address: Sound_Player_Dash
     m_ReadOnly: 0
     m_SerializedLabels:
@@ -85,6 +85,42 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6f4bccd69a3a3946b1c9b91d78f8559
     m_Address: Sound_Enemy_DefaultAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dff7cb0728fa3c64d8c1ff8b85b709e4
+    m_Address: Sound_Player_Guard
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc83553dbf74b5c43934db20e937041a
+    m_Address: Sound_Quest_Receive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c00284066282404d8814ce9c676d213
+    m_Address: Sound_Quest_Clear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 995c3fabcb2089f49a7a46e303f67e3a
+    m_Address: Sound_Inventory
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c86b6d6bccc441c44959f1e23d20c299
+    m_Address: Sound_TP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb392edcc8bd18544abdac0558f8a7de
+    m_Address: Sound_Slime_Jump
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

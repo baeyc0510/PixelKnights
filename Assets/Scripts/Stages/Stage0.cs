@@ -5,10 +5,27 @@
  * Description: (Write DESCRIPTION)
  */
 
+using Props;
+using UnityEngine;
+
 namespace Stages
 {
     public class Stage0 : StageBase
     {
-        
+        [SerializeField] private TriggerArea _triggerArea;
+
+        private void Awake()
+        {
+
+            _triggerArea.OnTriggerEnter += HandleTriggerEnter;
+
+        }
+
+        private void HandleTriggerEnter(Collider2D d)
+        {
+
+            StageSystem.Instance.CurrentStage = 0;
+
+        }
     }
 }

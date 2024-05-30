@@ -30,7 +30,6 @@ namespace AbilitySystem.Ability
                StopCoroutine(_waitTask);
                 _waitTask = null;
            }
-            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Attack);
             PlayAttackAndWaitEvent(AttackAnimName);
             _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
