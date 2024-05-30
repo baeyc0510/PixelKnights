@@ -6,10 +6,12 @@
  */
 
 using AbilitySystem;
+using UnityEngine;
 using Utils.GameplayTags;
 
 namespace CustomEvents
 {
+    [CreateAssetMenu(fileName = "AbilityEvent", menuName = "Events/Ability")]
     public class AbilityEvent : CustomEvent
     {
         public EAbilityNotifyType NotifyType = EAbilityNotifyType.OnActivate;

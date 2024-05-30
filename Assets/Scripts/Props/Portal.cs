@@ -44,7 +44,7 @@ namespace Props
                     player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
                     cameraController.FocusStage(targetStage);
                     
-                    cameraController.virtualCamera.OnTargetObjectWarped(player.transform,player.transform.position-transform.position);
+                    cameraController.VirtualCamera.OnTargetObjectWarped(player.transform,player.transform.position-transform.position);
                 }
             }
 

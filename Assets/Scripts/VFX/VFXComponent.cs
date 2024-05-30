@@ -4,6 +4,8 @@
  * Created: 2024년 4월 15일 월요일
  * Description: VFX 오브젝트의 애니메이션 활성화 및 오브젝트 파괴 등을 관리
  */
+
+using CustomEvents;
 using UnityEngine;
 using Utils;
 namespace VFX
@@ -64,8 +66,16 @@ namespace VFX
                     GameplayLibrary.Destroy(gameObject);
                 }));
             }
+        }
+        
+        public void TriggerAnimEvent(AnimationEvent animEvent)
+        {
+            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
             
-            
+            if (customEvent != null)
+            {
+                customEvent.TriggerEvent();
+            }
         }
     }
 }

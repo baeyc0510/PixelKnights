@@ -195,6 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6052bf6acf4ebd04dbefdd7fdcb697ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 0
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 2

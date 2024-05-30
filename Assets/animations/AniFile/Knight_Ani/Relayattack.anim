@@ -92,10 +92,24 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 0.1
+    functionName: TriggerAnimEvent
+    data: 
+    objectReferenceParameter: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 0.33333334
     functionName: RouteAnimEventToASC
     data: Attack
     objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.35
+    functionName: TriggerAnimEvent
+    data: 
+    objectReferenceParameter: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
