@@ -39,7 +39,19 @@ public class PlayerEventHandler : MonoBehaviour
     private void HitHandle(CustomEvent @event)
     {
 
-        Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Hit"), ESoundType.SFX);
+        if (_playerASC.HasTag(EGameplayTag.Ability_Active_Guard))
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Guard"), ESoundType.SFX);
+
+        }
+        else
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Player_Hit"), ESoundType.SFX);
+
+        }
+
 
     }
 

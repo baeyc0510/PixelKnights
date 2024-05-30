@@ -15,6 +15,9 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: 7322220975018019646}
   - component: {fileID: 1004317264886491032}
+  - component: {fileID: -5960622840364280510}
+  - component: {fileID: -31901858100873829}
+  - component: {fileID: -7600344629020040543}
   m_Layer: 6
   m_Name: MushroomCharacter
   m_TagString: Enemy
@@ -195,6 +198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24e84459255042768a5b6b6c47785fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 5
@@ -220,6 +224,73 @@ MonoBehaviour:
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+--- !u!114 &-5960622840364280510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fb5fb537146d2a42be1862d9bab7cfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -5820717249672114095, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Enemy_DefaultHit
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &-31901858100873829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368896e8196de604f887bf3abf23d019, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -5820717249672114095, guid: 17dd42684b779824bbb15d2c17b493ed, type: 3}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Enemy_DefaultAttack
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &-7600344629020040543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9f976b7360ebc4abe5c7695f9a2fe6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetStage: 1
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0
