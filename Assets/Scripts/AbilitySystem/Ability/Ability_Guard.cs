@@ -22,6 +22,7 @@ namespace AbilitySystem.Ability
         public EffectData GuardEffect;
         public EffectData ParryEffect;
         public GameObject ParryVFX;
+        public CameraShakeEvent CameraShake;
         
         private float _guradStartTime;
         private EffectHandle _guardEffectHandle;
@@ -65,7 +66,12 @@ namespace AbilitySystem.Ability
                     if (Time.time <= _guradStartTime + ParryingDuration)
                     {
                         Parry();
-                        enemy.TakeDamage(new HitResult(), OwnerCharacter,ParryingDamage);
+                        HitResult hitResult = new HitResult();
+                        enemy.TakeDamage(hitResult, OwnerCharacter,ParryingDamage);
+                        if (hitResult.HitCount > 0 && CameraShake != null)
+                        {
+                            CameraShake.TriggerEvent();
+                        }
                     }
                 }
             });
