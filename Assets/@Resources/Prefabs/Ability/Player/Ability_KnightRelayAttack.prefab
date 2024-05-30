@@ -65,6 +65,7 @@ MonoBehaviour:
   AttackRange: 1
   AttackOffset: {x: 0.5, y: 0, z: 0}
   ShakeEvent: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: 4a36a45da92385440b15f7b9b15aed5d, type: 3}
   ShowAttackRange: 1
   AbilityDuration: 5
   HitCountPerAttack: 2

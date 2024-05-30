@@ -14,7 +14,7 @@ using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Attack : AbilityBase
+    public class Ability_Attack : AbilityBase, ISoundPlayable
     {
         public string AttackAnimName = "Attack1";
         public float AttackCoeff = 1.0f;
@@ -22,17 +22,14 @@ namespace AbilitySystem.Ability
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
         public CustomEvent ShakeEvent;
-
-        private CustomEvent _event;
-
-    #if UNITY_EDITOR
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+#if UNITY_EDITOR
         public bool ShowAttackRange;
 #endif
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
 
             base.Init(ownerASC, spec);
-            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
 
         }
 
@@ -41,9 +38,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-            _event.StringValue = AttackAnimName;
 
-            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Attack, _event);
             if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);
@@ -60,7 +55,19 @@ namespace AbilitySystem.Ability
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
-                (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
+                (@event => 
+                { 
+
+                    if(PlayClip != null)
+                    {
+
+                        Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
+
+                    }
+
+                    Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
+                    
+                }));
            
 
         }
@@ -126,6 +133,9 @@ namespace AbilitySystem.Ability
 
     #if UNITY_EDITOR
         private bool _shouldShowAttackRange = false;
+
+      
+
         private void OnDrawGizmos()
         {
             if (_shouldShowAttackRange)
