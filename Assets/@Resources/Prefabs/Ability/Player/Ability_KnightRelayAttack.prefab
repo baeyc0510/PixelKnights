@@ -64,6 +64,7 @@ MonoBehaviour:
   AttackKnockbackForce: 0.5
   AttackRange: 1
   AttackOffset: {x: 0.5, y: 0, z: 0}
+  ShakeEvent: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
   ShowAttackRange: 1
   AbilityDuration: 5
   HitCountPerAttack: 2

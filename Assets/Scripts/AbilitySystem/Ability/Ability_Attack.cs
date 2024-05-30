@@ -7,7 +7,9 @@
 
 using Character;
 using CustomEvents;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Timeline;
 using Utils;
 
 namespace AbilitySystem.Ability
@@ -19,6 +21,7 @@ namespace AbilitySystem.Ability
         public float AttackKnockbackForce = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
+        public CustomEvent ShakeEvent;
 
         private CustomEvent _event;
 
@@ -58,6 +61,8 @@ namespace AbilitySystem.Ability
             OwnerCharacter.PlayAnimation(attackAnimName);
             WaitEvent("Attack",
                 (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
+           
+
         }
 
         /// <summary>
@@ -74,11 +79,23 @@ namespace AbilitySystem.Ability
             
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
 
+            bool isShake = false;
+
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
+
+                    if (!isShake)
+                    {
+
+                        isShake = true;
+                        Shake();
+
+                    }
+
                     enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower,knockbackForce);
+
                 }
             }
             
@@ -92,6 +109,19 @@ namespace AbilitySystem.Ability
                 });
             }
         #endif
+        }
+
+        protected virtual void Shake()
+        {
+
+
+            if(ShakeEvent != null)
+            {
+
+                ShakeEvent.TriggerEvent();
+
+            }
+
         }
 
     #if UNITY_EDITOR
