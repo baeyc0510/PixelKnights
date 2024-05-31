@@ -8,6 +8,8 @@
 using Character.Player;
 using Controller;
 using Stages;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -53,6 +55,13 @@ public class GameState
 
     public CameraController GetCameraController()
     {
+        if (_cameraController == null)
+        {
+            if (Camera.main != null && Camera.main.TryGetComponent<CameraController>(out var controller))
+            {
+                _cameraController = controller;
+            }
+        }
         return _cameraController;
     }
 
@@ -66,7 +75,20 @@ public class GameState
             }
 
             _currentStage = newStage;
-            _cameraController?.FocusStage(newStage);
+            GetCameraController()?.FocusStage(newStage);
         }
+    }
+
+    public List<StageBase> GetStages()
+    {
+        List<StageBase> ret = new List<StageBase>();
+        
+        GameObject root = GameObject.Find("Stage");
+        if (root != null)
+        {
+            ret.AddRange(root.GetComponentsInChildren<StageBase>());
+        }
+
+        return ret;
     }
 }

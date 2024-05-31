@@ -5,10 +5,15 @@
  * Description: (Write DESCRIPTION)
  */
 
+using System;
+
 namespace Stages
 {
     public class Stage1 : StageBase
     {
-        
+        private void Awake()
+        {
+            StageId = 1;
+        }
     }
 }

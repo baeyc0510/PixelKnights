@@ -49,28 +49,31 @@ namespace Controller
 
             // 카메라의 현재 위치
             Vector3 cameraPosition = virtualCamera.transform.position;
+            Vector3 newPosition = cameraPosition;
             
             //경계를 벗어난 경우 조정
             if (cameraWidth > confinerBounds.bounds.size.x)
             {
-                cameraPosition.x = confinerBounds.bounds.center.x;
+                newPosition.x = confinerBounds.bounds.center.x;
             }
             else
             {
                 if (cameraPosition.x - cameraWidth / 2 < confinerBounds.bounds.min.x)
                 {
-                    cameraPosition.x = confinerBounds.bounds.min.x + cameraWidth / 2;
+                    newPosition.x = confinerBounds.bounds.min.x + cameraWidth / 2;
                 }
                 else if (cameraPosition.x + cameraWidth / 2 > confinerBounds.bounds.max.x)
                 {
-                    cameraPosition.x = confinerBounds.bounds.max.x - cameraWidth / 2;
+                    newPosition.x = confinerBounds.bounds.max.x - cameraWidth / 2;
                 }
             }
             
             virtualCamera.PreviousStateIsValid = false;  // 이전 상태 무효화
             virtualCamera.UpdateCameraState(Vector3.up, Time.deltaTime);  // 강제 상태 업데이트
             
-            virtualCamera.transform.position = cameraPosition;  // 새 위치로 카메라 위치 설정
+            virtualCamera.transform.position = newPosition;  // 새 위치로 카메라 위치 설정
+            
+            virtualCamera.OnTargetObjectWarped(virtualCamera.Follow,newPosition - cameraPosition);
 
         }
     }

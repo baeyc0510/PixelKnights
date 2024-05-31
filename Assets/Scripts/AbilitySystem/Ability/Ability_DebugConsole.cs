@@ -6,6 +6,7 @@
  */
 
 using Inputs;
+using Interaction;
 using Item;
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,9 @@ namespace AbilitySystem.Ability
             _debugCommands.RegisterCommand("Test","TestCommand",TestCommand);
             _debugCommands.RegisterCommand("Spawn.Item","Spawn Item",SpawnItem);
             _debugCommands.RegisterCommand("AbilitySystem.SetAttributeValue","Set Attribute Value",SetAttributeValue);
+            // _debugCommands.RegisterCommand("Inventory.GiveItem","Give Item",GiveItem);
+            // _debugCommands.RegisterCommand("Inventory.GiveGold","Give Gold",GiveGold);
+            _debugCommands.RegisterCommand("Move.WarpToStage","Warp To Target Stage",WarpToStage);
             
         }
 
@@ -199,6 +203,64 @@ namespace AbilitySystem.Ability
                 }
             }
         }
+
+        private void GiveGold(string[] args)
+        {
+            if (args != null)
+            {
+                if (OwnerCharacter is IInventoryInterface inventoryInterface)
+                {
+                    inventoryInterface.GetInventory().Gold += int.Parse(args[0]);
+                }
+            }
+        }
+
+        private void GiveItem(string[] args)
+        {
+            if (args != null)
+            {
+                ItemData data = Managers.DataManager.GetItemData(int.Parse(args[0]));
+                if (data == null)
+                {
+                    return;
+                }
+
+                ItemInstance instance = data.CreateItemInstance();
+
+                if (args.Length >= 2)
+                {
+                    instance.StackCount = int.Parse(args[1]);
+                }
+
+                if (OwnerCharacter is IInventoryInterface inventoryInterface)
+                {
+                    inventoryInterface.GetInventory().TryAddItem(instance);
+                }
+            }
+        }
+
+        private void WarpToStage(string[] args)
+        {
+            if (args != null)
+            {
+                int stageId = int.Parse(args[0]);
+
+                foreach (var stage in Managers.GameState.GetStages())
+                {
+                    if (stage.StageId == stageId)
+                    {
+                        var bounds = stage.CameraConfinerShape.bounds;
+                        OwnerCharacter.transform.position = new Vector3(bounds.min.x + 5,
+                            bounds.min.y+5, 0);
+                        Managers.GameState.ChangeStage(stage);
+                        break;
+                    }
+                }
+                
+            }
+            
+        }
+        
         #endregion
     }
 }

@@ -20,7 +20,13 @@ namespace Stages
         [SerializeField] private TriggerArea _bossEnterArea;
         [SerializeField] private EnemyBase _bossCharacter;
         private bool _entered;
-        
+
+
+        private void Awake()
+        {
+            StageId = 2;
+        }
+
         private void Start()
         {
             if (_bossEnterArea != null)

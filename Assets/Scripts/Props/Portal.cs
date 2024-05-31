@@ -43,8 +43,6 @@ namespace Props
                     player.CharacterRigidbody.velocity = Vector2.zero;
                     player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
                     cameraController.FocusStage(targetStage);
-                    
-                    cameraController.virtualCamera.OnTargetObjectWarped(player.transform,player.transform.position-transform.position);
                 }
             }
 
