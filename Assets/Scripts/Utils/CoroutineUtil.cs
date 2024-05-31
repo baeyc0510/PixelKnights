@@ -20,16 +20,17 @@ public class CoroutineUtil : MonoBehaviour
 
         GameObject go = new GameObject("@CoroutineUtil");
         _instance = go.AddComponent<CoroutineUtil>();
+        DontDestroyOnLoad(go);
 
     }
 
-    public static Coroutine StartCorution(IEnumerator coroutine, MonoBehaviour mono)
+    public static Coroutine StartCorution(IEnumerator coroutine, MonoBehaviour owner = null)
     {
 
-        if(mono != null)
+        if(owner != null)
         {
 
-            return mono.StartCoroutine(coroutine);
+            return owner.StartCoroutine(coroutine);
 
         }
         else
