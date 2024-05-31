@@ -13,7 +13,7 @@ using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Attack : AbilityBase
+    public class Ability_Attack : AbilityBase, ISoundPlayable
     {
         public string AttackAnimName = "Attack1";
         public float AttackCoeff = 1.0f;
@@ -21,7 +21,8 @@ namespace AbilitySystem.Ability
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
         public CameraShakeEvent CameraShake;
-        
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+
         private CustomEvent _event;
 
     #if UNITY_EDITOR
@@ -58,8 +59,14 @@ namespace AbilitySystem.Ability
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
             WaitEvent("Attack",
-                (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
+                (@event => 
+                {
+
+                    Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
+                    
+                }));
         }
 
         /// <summary>
@@ -76,6 +83,7 @@ namespace AbilitySystem.Ability
             
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
             HitResult hitResult = new HitResult();
+
             
             foreach (var enemy in hitEnemies)
             {
@@ -104,6 +112,9 @@ namespace AbilitySystem.Ability
 
     #if UNITY_EDITOR
         private bool _shouldShowAttackRange = false;
+
+
+
         private void OnDrawGizmos()
         {
             if (_shouldShowAttackRange)

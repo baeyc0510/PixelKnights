@@ -65,3 +65,4 @@ MonoBehaviour:
   ParryEffect: {fileID: 11400000, guid: 9cbbe596020783f4f94cc1b84bfcb803, type: 2}
   ParryVFX: {fileID: 180308496390581964, guid: c8abdb3f25ea3c64695226403a665473, type: 3}
   CameraShake: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
