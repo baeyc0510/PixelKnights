@@ -23,7 +23,7 @@ namespace CustomEvents
         {
             base.TriggerEvent();
 
-            CameraController controller = Managers.GameState.GetCameraController();
+            CameraController controller = Managers.Gameplay.GetCameraController();
             if (controller != null)
             {
                 controller.ShakeCamera(NoiseSetting, CameraShakeDuration,CameraShakeIntensity,CameraShakeFrequency);

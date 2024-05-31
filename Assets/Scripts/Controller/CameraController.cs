@@ -56,7 +56,7 @@ namespace Controller
             float cameraWidth = cameraHeight * VirtualCamera.m_Lens.Aspect;
 
             // 카메라의 현재 위치
-            Vector3 cameraPosition = virtualCamera.transform.position;
+            Vector3 cameraPosition = VirtualCamera.transform.position;
             Vector3 newPosition = cameraPosition;
             
             //경계를 벗어난 경우 조정
@@ -79,9 +79,9 @@ namespace Controller
             VirtualCamera.PreviousStateIsValid = false;  // 이전 상태 무효화
             VirtualCamera.UpdateCameraState(Vector3.up, Time.deltaTime);  // 강제 상태 업데이트
             
-            virtualCamera.transform.position = newPosition;  // 새 위치로 카메라 위치 설정
+            VirtualCamera.transform.position = newPosition;  // 새 위치로 카메라 위치 설정
             
-            virtualCamera.OnTargetObjectWarped(virtualCamera.Follow,newPosition - cameraPosition);
+            VirtualCamera.OnTargetObjectWarped(VirtualCamera.Follow,newPosition - cameraPosition);
 
         }
 

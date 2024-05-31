@@ -24,13 +24,10 @@ namespace AbilitySystem.Ability
         private float _activateTime;
         private int _hitCount;
         private EffectHandle _effectHandle;
-        private CustomEvent _event;
-
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
 
             base.Init(ownerASC, spec);
-            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
         }
 
         protected override void OnActivateAbility()
@@ -42,9 +39,6 @@ namespace AbilitySystem.Ability
             {
                 _effectHandle = OwnerASC.ApplyEffect(AbilityEffect);
             }
-
-            _event.StringValue = "Relay";
-            OwnerASC.NotifyEvent(EEventNames.Attack, _event);
 
             WaitEvent("Attack", (evt) =>
             {
@@ -85,10 +79,7 @@ namespace AbilitySystem.Ability
             {
                 OwnerASC.RemoveEffect(_effectHandle);
             }
-
-            _event.StringValue = "EndRelay";
-            OwnerASC.NotifyEvent(EEventNames.Attack, _event);
-
+            
             OwnerCharacter.PlayAnimation("Idle");
         }
     }

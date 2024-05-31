@@ -23,8 +23,6 @@ namespace AbilitySystem.Ability
         public CameraShakeEvent CameraShake;
         [field:SerializeField] public AudioClip PlayClip { get; set; }
 
-        private CustomEvent _event;
-
     #if UNITY_EDITOR
         public bool ShowAttackRange;
 #endif
@@ -32,8 +30,6 @@ namespace AbilitySystem.Ability
         {
 
             base.Init(ownerASC, spec);
-            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
-
         }
 
 
@@ -41,9 +37,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-            _event.StringValue = AttackAnimName;
 
-            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Attack, _event);
             if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);
@@ -63,7 +57,7 @@ namespace AbilitySystem.Ability
             WaitEvent("Attack",
                 (@event => 
                 {
-
+                    Debug.Log("Attack");
                     Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
                     
                 }));

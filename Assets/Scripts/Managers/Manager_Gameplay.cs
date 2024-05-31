@@ -14,7 +14,7 @@ using UnityEngine;
 using Debug = System.Diagnostics.Debug;
 
 
-public class GameState
+public class Manager_Gameplay
 {
     private PlayerBase _player;
     private PlayerController _playerController;

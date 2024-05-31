@@ -37,7 +37,7 @@ public class Managers : MonoBehaviour
     private Manager_Save _saveManager = new Manager_Save();
     private Manager_Data _dataManager = new Manager_Data();
     private Manager_Reward _rewardManager = new Manager_Reward();
-    private GameState _gameState = new GameState();
+    private Manager_Gameplay _gameplay = new Manager_Gameplay();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     private Manager_Sound _soundManager;
     
@@ -91,9 +91,9 @@ public class Managers : MonoBehaviour
         get { return Instance?._rewardManager; }
     }
 
-    public static GameState GameState
+    public static Manager_Gameplay Gameplay
     {
-        get { return Instance?._gameState; }
+        get { return Instance?._gameplay; }
     }
 
     public static void Init()

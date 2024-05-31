@@ -17,7 +17,7 @@ public class StageSFXPlayer : SFXPlayer
     public override void Play(string clipName)
     {
 
-        if (StageSystem.Instance.CurrentStage != _targetStage) return;
+        if (Managers.Gameplay.GetCurrentStage().StageId != _targetStage) return;
 
         base.Play(clipName);
 

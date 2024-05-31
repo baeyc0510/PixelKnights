@@ -41,7 +41,7 @@ namespace Controller
             _input = new DefaultInputs();
             CharacterASC = Character.GetAbilitySystemComponent();
             
-            Managers.GameState.SetPlayer(this);
+            Managers.Gameplay.SetPlayer(this);
         }
         private void OnEnable()
         {

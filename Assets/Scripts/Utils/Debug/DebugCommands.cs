@@ -16,6 +16,8 @@ namespace Utils.Debug
         public string Command { get; private set; }
         public string Parent { get; private set; }
         public string Description { get; private set; }
+
+        public List<string> HelpParams = new List<string>();
         
         private Action<string[]> _callback;
         
@@ -40,6 +42,19 @@ namespace Utils.Debug
         {
             _callback?.Invoke(args);
         }
+
+        public void AddHelpParam(string param)
+        {
+            HelpParams.Add(param);
+        }
+
+        public void AddHelpParams(params string[] helpParams)
+        {
+            foreach (var param in helpParams)
+            {
+                HelpParams.Add(param);
+            }
+        }
     }
     public class DebugCommands
     {
@@ -47,7 +62,7 @@ namespace Utils.Debug
         private HashSet<string> _rootSet = new HashSet<string>();
         private List<string> _rootList = new List<string>();
         
-        public void RegisterCommand(string commandString, string description, Action<string[]> action)
+        public DebugCommand RegisterCommand(string commandString, string description, Action<string[]> action, params string[] helpParams)
         {
             DebugCommand cmd = new DebugCommand(commandString, description, action);
 
@@ -79,7 +94,13 @@ namespace Utils.Debug
                     _rootList.Add(root);
                 }
             }
-            
+
+            if (helpParams != null)
+            {
+                cmd.AddHelpParams(helpParams);
+            }
+
+            return cmd;
         }
 
         public List<DebugCommand> GetList(string parent)
@@ -90,6 +111,17 @@ namespace Utils.Debug
             }
 
             return null;
+        }
+        private string GetParent(string input)
+        {
+            int dotIdx = input.LastIndexOf('.');
+
+            if (dotIdx != -1)
+            {
+                return input.Substring(0, dotIdx);
+            }
+
+            return String.Empty;
         }
 
         public void GetStringList(string parent,List<string> container)
@@ -111,6 +143,27 @@ namespace Utils.Debug
             }
         }
 
+        public void GetHelpStringList(string command, List<string> container)
+        {
+            container.Clear();
+            if (_commands.TryGetValue(GetParent(command).ToLower(), out var list))
+            {
+                foreach (var cmd in list.Where(cmd => string.Equals(cmd.Command, command, StringComparison.CurrentCultureIgnoreCase)))
+                {
+                    container.AddRange(cmd.HelpParams.Select(help => $"{cmd.Command} {help}"));
+                    return;
+                }
+            }
+        }
+        public bool DoesCompleteCommand(string command)
+        {
+            if (_commands.TryGetValue(GetParent(command).ToLower(), out var list))
+            {
+                return list.Any(cmd => string.Equals(cmd.Command, command, StringComparison.CurrentCultureIgnoreCase));
+            }
+
+            return false;
+        }
         public bool ExecuteCommand(string command, string[] args)
         {
             string parent = null;

@@ -64,17 +64,17 @@ public class Manager_Quest : IDisposable
 
         return; //빌드 테스트에는 저장 안되게
 
-        if(saveData.SaveDatas != null)
-        {
-
-            foreach(var item in saveData.SaveDatas)
-            {
-
-                LoadQuestData(item);
-
-            }
-
-        }
+        // if(saveData.SaveDatas != null)
+        // {
+        //
+        //     foreach(var item in saveData.SaveDatas)
+        //     {
+        //
+        //         LoadQuestData(item);
+        //
+        //     }
+        //
+        // }
 
     }
 
