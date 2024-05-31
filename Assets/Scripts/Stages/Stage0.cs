@@ -6,6 +6,7 @@
  */
 
 using Props;
+using System.Collections;
 using UnityEngine;
 
 namespace Stages
@@ -17,13 +18,19 @@ namespace Stages
         private void Awake()
         {
             StageId = 0;
-            _triggerArea.OnTriggerEnter += HandleTriggerEnter;
+
 
         }
 
-        private void HandleTriggerEnter(Collider2D d)
+        private IEnumerator Start()
         {
             
+            yield return null;
+
+            //임시 버그 수정시 지우셔도 상관없습니다
+            Managers.Gameplay.ChangeStage(this);
+            //
         }
+
     }
 }

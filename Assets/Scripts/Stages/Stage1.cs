@@ -19,13 +19,8 @@ namespace Stages
         private void Awake()
         {
             StageId = 1;
-            _triggerArea.OnTriggerEnter += HandleTriggerEnter;
 
         }
 
-        private void HandleTriggerEnter(Collider2D d)
-        {
-
-        }
     }
 }

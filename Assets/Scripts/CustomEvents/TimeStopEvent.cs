@@ -12,7 +12,7 @@ public class TimeStopEvent : CustomEvent
     public override void TriggerEvent()
     {
 
-        CoroutineUtil.StartCorution(TimeSetCo());
+        Managers.Gameplay.StartCorution(TimeSetCo());
 
     }
 

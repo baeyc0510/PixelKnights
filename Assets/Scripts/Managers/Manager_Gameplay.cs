@@ -9,6 +9,7 @@ using Character.Player;
 using Controller;
 using Stages;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Debug = System.Diagnostics.Debug;
@@ -90,4 +91,23 @@ public class Manager_Gameplay
 
         return ret;
     }
+
+    public Coroutine StartCorution(IEnumerator coroutine, MonoBehaviour owner = null)
+    {
+
+        if (owner != null)
+        {
+
+            return owner.StartCoroutine(coroutine);
+
+        }
+        else
+        {
+
+            return Managers.Instance.StartCoroutine(coroutine);
+
+        }
+
+    }
+
 }
