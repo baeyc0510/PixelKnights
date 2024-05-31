@@ -13,7 +13,7 @@ using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Dash : AbilityBase, ISoundPlayable
+    public class Ability_Dash : AbilityBase
     {
         public float DashDistance = 5.0f;
         public float DashSpeed = 30.0f;

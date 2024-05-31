@@ -17,7 +17,7 @@ namespace Controller.Backgrounds
         public float MovingSpeed;     // 해당 레이어의 움직임 속도
     }
     
-    public class ParallaxBackground : MonoBehaviour
+    public class ParallaxBackground : InitBase
     {
         public ParallaxLayer[] Layers;
         private Vector3 _previousCamPos; // 이전 프레임의 카메라 위치

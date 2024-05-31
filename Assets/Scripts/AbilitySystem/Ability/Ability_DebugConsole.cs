@@ -274,6 +274,7 @@ namespace AbilitySystem.Ability
                 {
                     if (stage.StageId == stageId)
                     {
+                        stage.gameObject.SetActive(true);
                         var bounds = stage.CameraConfinerShape.bounds;
 
                         Portal portal = stage.GetComponentInChildren<Portal>();

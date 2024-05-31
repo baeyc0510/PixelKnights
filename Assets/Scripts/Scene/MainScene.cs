@@ -13,8 +13,6 @@ namespace Scene
             {
                 Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
                 {
-                    Debug.Log($"{key} {count}/{totalCount}");
-
                     if (count == totalCount)
                     {
                         _loaded = true;
@@ -27,13 +25,9 @@ namespace Scene
                         {
                             if (current == total)
                             {
-                                SceneManager.LoadScene("IntroScene");        
+                                SceneManager.LoadScene("IntroScene");
                             }
                         }));
-
-                        //디버그
-                        SceneManager.LoadScene("IntroScene");
-
                     }
                 });
 

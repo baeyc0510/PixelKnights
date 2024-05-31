@@ -41,16 +41,19 @@ namespace AbilitySystem.Ability
             }
         }
 
+
+        protected override void UpdateAbility()
+        {
+            base.UpdateAbility();
+            OwnerCharacter.PlayAnimation("Die");
+        }
+
         private void Die()
         {
             if (_controller is AIController aiController)
             {
                 aiController.CharacterState = ECharacterState.Die;
             }
-            
-            OwnerCharacter.PlayAnimation("Die");
-
-            OwnerASC.NotifyEvent(EEventNames.Die);
             
             if (OwnerCharacter.CompareTag("Enemy"))
             {

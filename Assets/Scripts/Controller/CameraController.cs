@@ -111,7 +111,6 @@ namespace Controller
 
             while (elapsed < duration)
             {
-                Debug.Log("Shake");
                 elapsed += Time.deltaTime;
                 yield return null;
             }

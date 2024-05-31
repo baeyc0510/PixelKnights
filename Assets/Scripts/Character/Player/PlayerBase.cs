@@ -15,11 +15,12 @@ namespace Character.Player
     public class PlayerBase : CharacterBase, IInventoryInterface
     {
         private InventoryComponent _inventory = null;
-        
-        protected override void Awake()
+
+        protected override bool Initialize()
         {
-            base.Awake();
+            base.Initialize();
             _inventory = gameObject.AddOrGetComponent<InventoryComponent>();
+            return true;
         }
 
         public InventoryComponent GetInventory()

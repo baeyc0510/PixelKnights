@@ -21,7 +21,8 @@ public class Manager_Gameplay
     private PlayerController _playerController;
     private StageBase _currentStage;
     private CameraController _cameraController;
-
+    private List<StageBase> _stages = new List<StageBase>();
+    
     public PlayerBase GetPlayer()
     {
         if (_player == null)
@@ -67,6 +68,13 @@ public class Manager_Gameplay
 
     public void ChangeStage(StageBase newStage)
     {
+        if (newStage == null)
+        {
+            return;
+        }
+        
+        newStage.gameObject.SetActive(true);
+        
         if (_currentStage != newStage)
         {
             if (_currentStage != null)
@@ -81,15 +89,16 @@ public class Manager_Gameplay
 
     public List<StageBase> GetStages()
     {
-        List<StageBase> ret = new List<StageBase>();
-        
-        GameObject root = GameObject.Find("Stage");
-        if (root != null)
+        if (_stages.Count == 0)
         {
-            ret.AddRange(root.GetComponentsInChildren<StageBase>());
+            GameObject root = GameObject.Find("Stage");
+            if (root != null)
+            {
+                _stages.AddRange(root.GetComponentsInChildren<StageBase>());
+            }
         }
-
-        return ret;
+        
+        return _stages;
     }
 
     public Coroutine StartCorution(IEnumerator coroutine, MonoBehaviour owner = null)

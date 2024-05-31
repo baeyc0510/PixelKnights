@@ -15,8 +15,10 @@ namespace Props
     {
         public SpriteRenderer PropSpriteRenderer { get; private set; }
         public BoxCollider2D PropCollider { get; private set; }
-        protected virtual void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             PropSpriteRenderer = GetComponent<SpriteRenderer>();
             if (PropSpriteRenderer != null)
             {
@@ -27,6 +29,12 @@ namespace Props
             PropCollider.isTrigger = true;
 
             gameObject.layer = LayerMask.NameToLayer("Interaction");
+            return true;
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
         }
     }
 }

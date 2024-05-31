@@ -15,7 +15,7 @@ using VFX;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Guard : AbilityBase, ISoundPlayable
+    public class Ability_Guard : AbilityBase
     {
         public float ParryingDuration = 0.1f;
         public float ParryingDamage = 10.0f;

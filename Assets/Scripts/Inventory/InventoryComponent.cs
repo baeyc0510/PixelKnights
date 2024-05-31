@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace Inventory
 {
-    public class InventoryComponent : MonoBehaviour
+    public class InventoryComponent : InitBase
     {
         private CharacterBase _ownerCharacter;
         public int MaxSlotNumber = 20;
@@ -42,9 +42,11 @@ namespace Inventory
         
         private Dictionary<int, ItemInstance> _itemList = new Dictionary<int, ItemInstance>();
 
-        private void Awake()
+        protected override bool Initialize()
         {
+            base.Initialize();
             _ownerCharacter = gameObject.GetComponent<CharacterBase>();
+            return true;
         }
 
         private bool IsEquipmentIndex(int slotIndex)

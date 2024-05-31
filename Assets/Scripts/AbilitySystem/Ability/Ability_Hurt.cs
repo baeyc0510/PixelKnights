@@ -15,7 +15,7 @@ using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Hurt : AbilityBase, ISoundPlayable
+    public class Ability_Hurt : AbilityBase
     {
         public bool BlinkOnHit = false;
         private Coroutine _waitTask;

@@ -180,13 +180,19 @@ namespace Controller.AI
                 }
             }
         }
-        
+
+
+        protected override bool Initialize()
+        {
+            base.Initialize();
+            _character = GetComponent<EnemyBase>();
+            _initX = transform.position.x;
+            return true;
+        }
+
         protected override void Awake()
         {
             base.Awake();
-            _character = GetComponent<EnemyBase>();
-            _initX = transform.position.x;
-            
         }
 
         protected override void Start()
@@ -195,7 +201,12 @@ namespace Controller.AI
             Init();
         }
 
-        
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            CanTick = true;
+        }
+
         protected Coroutine CachedWaitCoroutine;
         // waitTime만큼 기다린 후 CharacterState를 returnState로 변경
         public Coroutine WaitAndReturnToState(float waitTime, ECharacterState returnState , bool stopPreviousCoroutine = true)

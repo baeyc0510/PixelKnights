@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Jump : AbilityBase, ISoundPlayable
+    public class Ability_Jump : AbilityBase
     {
         public int MaxJumpCount = 1;
         private int _jumpStack = 0;

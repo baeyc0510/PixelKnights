@@ -14,22 +14,12 @@ namespace Stages
     public class Stage0 : StageBase
     {
         [SerializeField] private TriggerArea _triggerArea;
-
-        private void Awake()
+        
+        protected override bool Initialize()
         {
+            base.Initialize();
             StageId = 0;
-
-
-        }
-
-        private IEnumerator Start()
-        {
-            
-            yield return null;
-
-            //임시 버그 수정시 지우셔도 상관없습니다
-            Managers.Gameplay.ChangeStage(this);
-            //
+            return true;
         }
 
     }

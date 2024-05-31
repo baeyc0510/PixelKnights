@@ -93,9 +93,10 @@ namespace Character
         [SerializeField] protected AbilitySet DefaultAbilities;
         protected AttributeSet Attributes = new AttributeSet();
         [SerializeField] protected EffectData DefaultAttributes;
-        
-        protected virtual void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
             CharacterAnimator = GetComponent<Animator>();
 
@@ -112,10 +113,13 @@ namespace Character
                     Die();
                 }
             };
+
+            return true;
         }
 
-        protected virtual void Start()
+        protected override void Start()
         {
+            base.Start();
             CanMove = true;
             InitAttributes();
         }
@@ -214,6 +218,10 @@ namespace Character
         /// <param name="animationName">anim state name</param>
         public void PlayAnimation(string animationName)
         {
+            if (animationName == "Die")
+            {
+                Debug.Log("Play Die");
+            }
             CharacterAnimator.Play(animationName);
         }
         

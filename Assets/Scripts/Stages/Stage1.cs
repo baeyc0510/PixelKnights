@@ -16,10 +16,11 @@ namespace Stages
 
         [SerializeField] private TriggerArea _triggerArea;
 
-        private void Awake()
+        protected override bool Initialize()
         {
+            base.Initialize();
             StageId = 1;
-
+            return true;
         }
 
     }

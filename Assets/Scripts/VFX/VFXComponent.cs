@@ -10,13 +10,14 @@ using UnityEngine;
 using Utils;
 namespace VFX
 {
-    public class VFXComponent : MonoBehaviour
+    public class VFXComponent : InitBase
     {
         public SpriteRenderer VFXRenderer { get; private set; }
         public Animator VFXAnimator { get; private set; }
-        
-        private void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             VFXRenderer = gameObject.GetComponent<SpriteRenderer>();
             VFXAnimator = gameObject.GetComponent<Animator>();
 
@@ -28,7 +29,9 @@ namespace VFX
             gameObject.layer = LayerMask.NameToLayer("VFX");
             VFXRenderer.sortingOrder = (int)EDefaultOrders.VFX;
             gameObject.SetActive(false);
+            return true;
         }
+        
 
         public void Init(Vector3 scale, int orderInLayer)
         {

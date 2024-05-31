@@ -22,13 +22,16 @@ namespace Stages
         private bool _entered;
 
 
-        private void Awake()
+        protected override bool Initialize()
         {
+            base.Initialize();
             StageId = 2;
+            return true;
         }
 
-        private void Start()
+        protected override void Start()
         {
+            base.Start();
             if (_bossEnterArea != null)
             {
                 _bossEnterArea.OnTriggerEnter += OnEnterBossArea;
@@ -38,7 +41,6 @@ namespace Stages
             {
                 _bossCharacter.gameObject.SetActive(false);
             }
-            
         }
 
         private void OnEnterBossArea(Collider2D other)

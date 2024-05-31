@@ -13,7 +13,7 @@ using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Attack : AbilityBase, ISoundPlayable
+    public class Ability_Attack : AbilityBase
     {
         public string AttackAnimName = "Attack1";
         public float AttackCoeff = 1.0f;
@@ -57,7 +57,6 @@ namespace AbilitySystem.Ability
             WaitEvent("Attack",
                 (@event => 
                 {
-                    Debug.Log("Attack");
                     Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
                     
                 }));
