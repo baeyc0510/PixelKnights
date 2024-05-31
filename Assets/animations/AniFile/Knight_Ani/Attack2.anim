@@ -85,7 +85,7 @@ AnimationClip:
   - time: 0.083333336
     functionName: RouteAnimEventToASC
     data: Attack
-    objectReferenceParameter: {fileID: 0}
+    objectReferenceParameter: {fileID: 11400000, guid: f0735f65f2a89e446b5977a65be61439, type: 2}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

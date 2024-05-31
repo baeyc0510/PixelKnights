@@ -7,6 +7,7 @@
 
 using Character;
 using Controller.AI;
+using CustomEvents;
 using UnityEngine;
 using Utils;
 using VFX;
@@ -37,11 +38,12 @@ namespace AbilitySystem.Ability
             
             _controller.FacingToTarget();
             OwnerCharacter.PlayAnimation(AttackAnimName);
+            
             _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
             
             WaitEvent("Breath", (evt) =>
             {
-                VFXComponent breathVfx = GameplayLibrary.SpawnVFX(PoisonBreathPrefab, OwnerCharacter.transform, new Vector3(0.2f,0.0f,0.0f) * OwnerCharacter.ForwardDirection);
+                VFXComponent breathVfx = GameplayLibrary.SpawnVFX(PoisonBreathPrefab, OwnerCharacter.transform, new Vector3(0.2f,-0.15f,0.0f) * OwnerCharacter.ForwardDirection);
                 breathVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
                 breathVfx.Activate(true);
             });

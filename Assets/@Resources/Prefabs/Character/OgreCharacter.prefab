@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: -5657896351003945956}
   - component: {fileID: 6535226934977431094}
+  - component: {fileID: -8415034749535428063}
   m_Layer: 6
   m_Name: OgreCharacter
   m_TagString: Enemy
@@ -194,6 +195,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e099aca54e404704862e6d98ac749b53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 2.2
   JumpForce: 5
@@ -219,3 +221,15 @@ MonoBehaviour:
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+--- !u!114 &-8415034749535428063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

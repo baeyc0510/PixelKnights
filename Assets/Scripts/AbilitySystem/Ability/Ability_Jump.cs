@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Jump : AbilityBase
+    public class Ability_Jump : AbilityBase, ISoundPlayable
     {
         public int MaxJumpCount = 1;
         private int _jumpStack = 0;
@@ -38,6 +38,9 @@ namespace AbilitySystem.Ability
                 return false;
             }
         }
+
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+
         public virtual void Jump()
         {
             if (CanJump)
@@ -48,6 +51,11 @@ namespace AbilitySystem.Ability
                     rb.velocity = new Vector2(rb.velocity.x, 0.0f);
                 }
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
+
+                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
+
+                OwnerASC.NotifyEvent(CustomEvents.EEventNames.Jump);
+
                 _jumpStack++;
             }
         }

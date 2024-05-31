@@ -6,27 +6,44 @@
  */
 
 using Character;
+using CustomEvents;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
 namespace AbilitySystem.Ability
 {
-    public class Ability_Attack : AbilityBase
+    public class Ability_Attack : AbilityBase, ISoundPlayable
     {
         public string AttackAnimName = "Attack1";
         public float AttackCoeff = 1.0f;
         public float AttackKnockbackForce = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
+        public CameraShakeEvent CameraShake;
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+
+        private CustomEvent _event;
 
     #if UNITY_EDITOR
         public bool ShowAttackRange;
-    #endif
-        
+#endif
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+
+            base.Init(ownerASC, spec);
+            _event = Instantiate(Managers.AssetManager.GetLoadedAsset<CustomEvent>(AddressTable.EmptyEvent));
+
+        }
+
+
         private Coroutine _waitTask;
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
+            _event.StringValue = AttackAnimName;
+
+            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Attack, _event);
             if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);
@@ -42,8 +59,14 @@ namespace AbilitySystem.Ability
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
             WaitEvent("Attack",
-                (@event => { Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce); }));
+                (@event => 
+                {
+
+                    Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
+                    
+                }));
         }
 
         /// <summary>
@@ -59,13 +82,20 @@ namespace AbilitySystem.Ability
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
             
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
+            HitResult hitResult = new HitResult();
 
+            
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(OwnerCharacter, attackPower,knockbackForce);
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(hitResult, OwnerCharacter, attackPower,knockbackForce);
                 }
+            }
+
+            if (hitResult.HitCount > 0 && CameraShake != null)
+            {
+                CameraShake.TriggerEvent();
             }
             
         #if UNITY_EDITOR
@@ -82,6 +112,9 @@ namespace AbilitySystem.Ability
 
     #if UNITY_EDITOR
         private bool _shouldShowAttackRange = false;
+
+
+
         private void OnDrawGizmos()
         {
             if (_shouldShowAttackRange)

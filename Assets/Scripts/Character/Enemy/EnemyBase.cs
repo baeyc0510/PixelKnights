@@ -6,8 +6,10 @@
  */
 
 using Controller.AI;
+using CustomEvents;
 using Interaction;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
@@ -68,9 +70,9 @@ namespace Character.Enemy
             return false;
         }
 
-        public override void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
+        public override void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
         {
-            base.TakeDamage(sourceObject, incomingDamage, knockbackForce);
+            base.TakeDamage(hitResult, sourceObject, incomingDamage, knockbackForce);
 
             if (CharacterController is AIController aic)
             {

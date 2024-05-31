@@ -21,14 +21,14 @@ public class ImageElement : UIElement
 
         get
         {
-
+            if (_image == null) _image = GetComponent<Image>();
             return _image.sprite;
 
         }
 
         set
         {
-
+            if (_image == null) _image = GetComponent<Image>();
             _image.sprite = value;
 
         }
@@ -40,7 +40,7 @@ public class ImageElement : UIElement
 
         get
         {
-
+            if (_image == null) _image = GetComponent<Image>();
             return _image.color;
 
         }
@@ -48,6 +48,7 @@ public class ImageElement : UIElement
         set
         {
 
+            if(_image == null) _image = GetComponent<Image>();
             _image.color = value;
 
         }

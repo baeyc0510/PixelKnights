@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: 7322220975018019646}
   - component: {fileID: 1004317264886491032}
+  - component: {fileID: -7600344629020040543}
   m_Layer: 6
   m_Name: MushroomCharacter
   m_TagString: Enemy
@@ -195,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24e84459255042768a5b6b6c47785fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 5
@@ -220,6 +222,19 @@ MonoBehaviour:
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+--- !u!114 &-7600344629020040543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9f976b7360ebc4abe5c7695f9a2fe6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetStage: 1
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

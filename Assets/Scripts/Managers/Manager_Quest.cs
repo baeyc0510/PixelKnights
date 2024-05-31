@@ -142,6 +142,7 @@ public class Manager_Quest : IDisposable
 
         _receiveQuests.Add(questId, quest);
         OnReceiveQuestChanged?.Invoke();
+        Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Quest_Receive"), ESoundType.SFX);
 
         return true;
 
@@ -162,6 +163,7 @@ public class Manager_Quest : IDisposable
 
                 _receiveQuests.Remove(questId);
                 _clearQuests.Add(questId, quest);
+                Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Quest_Clear"), ESoundType.SFX);
 
                 OnReceiveQuestChanged?.Invoke();
                 OnClearQuestChanged?.Invoke();

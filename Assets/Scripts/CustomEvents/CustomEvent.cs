@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace CustomEvents
 {
-    [CreateAssetMenu(fileName = "CustomEvent", menuName = "AbilitySystem/CustomEvent", order = 0)]
+    [CreateAssetMenu(fileName = "CustomEvent", menuName = "Events/CustomEvent")]
     public class CustomEvent : ScriptableObject
     {
         public string EventName;
@@ -35,7 +35,7 @@ namespace CustomEvents
         /// <summary>
         /// 이벤트 처리 로직 구현부
         /// </summary>
-        protected void TriggerEvent()
+        public virtual void TriggerEvent()
         {
             
         }

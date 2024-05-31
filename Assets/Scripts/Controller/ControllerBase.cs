@@ -8,6 +8,7 @@
 using System;
 using Character;
 using Character.Player;
+using CustomEvents;
 using UnityEngine;
 
 namespace Controller
@@ -29,6 +30,16 @@ namespace Controller
         protected virtual void Start()
         {
             Character.GiveDefaultAbilities();
+        }
+
+        public void TriggerAnimEvent(AnimationEvent animEvent)
+        {
+            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+            
+            if (customEvent != null)
+            {
+                customEvent.TriggerEvent();
+            }
         }
     }
 }

@@ -35,6 +35,8 @@ namespace Props
                 return;
             }
 
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("TP"), ESoundType.SFX);
+
             if (target is PlayerBase player)
             {
                 StageBase targetStage = targetPortal.OwnerStage;
