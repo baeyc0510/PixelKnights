@@ -26,8 +26,10 @@ namespace Controller.Backgrounds
 
         private float _prevTargetX;
         
-        void Start()
+        
+        protected override void Start()
         {
+            base.Start();
             _cameraController = Camera.main.gameObject.GetComponent<CameraController>();
             _ownerStage = GetComponentInParent<StageBase>();
             

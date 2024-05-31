@@ -106,11 +106,13 @@ namespace AbilitySystem.Ability
         
         // 어빌리티 활성 정보
         protected AbilityActivationInfo ActivationInfo;
-        
-        protected virtual void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             InstanceId = ++s_idGenerator;
             AbilityTags.Init();
+            return true;
         }
 
         private bool _isInitialized;

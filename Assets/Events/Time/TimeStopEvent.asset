@@ -17,4 +17,4 @@ MonoBehaviour:
   FloatValue: 0
   IntValue: 0
   OptionalObject: {fileID: 0}
-  _stopDurtaion: 0.5
+  _stopDurtaion: 0.15

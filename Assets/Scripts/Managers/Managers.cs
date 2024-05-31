@@ -8,6 +8,7 @@
 using Character.Player;
 using Controller;
 using Stages;
+using System;
 using UnityEngine;
 using Utils.GameplayTags;
 
@@ -96,7 +97,7 @@ public class Managers : MonoBehaviour
         get { return Instance?._gameplay; }
     }
 
-    public static void Init()
+    private static void Init()
     {
 
         Destroyed = false;
@@ -120,6 +121,32 @@ public class Managers : MonoBehaviour
         }
     }
 
+    public static bool PreLoaded { get; private set; } = false;
+    
+    public static void PreLoad(Action onLoadComplete = null,Action<string> onStatusChange = null)
+    {
+        AssetManager.LoadAllAsync<UnityEngine.Object>("PreLoad", (key, count, totalCount) =>
+        {
+            onStatusChange?.Invoke($"Load Asset {key} ({count} / {totalCount})");
+            if (count == totalCount)
+            {
+                QuestManager.Load();
+                SaveManager.LoadData();
+                SoundManager.Init();
+
+                DataManager.LoadAllData(((loaded, current, total) =>
+                {
+                    onStatusChange?.Invoke($"Load Data {loaded} ({current} / {total})");
+                    if (current == total)
+                    {
+                        PreLoaded = true;
+                        onLoadComplete?.Invoke();
+                    }
+                }));
+            }
+        });
+    }
+    
     //2024-4-16 : 최대원
     private void OnDestroy()
     {

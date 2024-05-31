@@ -47,8 +47,9 @@ namespace Controller
         }
 
         
-        private void OnEnable()
+        protected override void OnEnable()
         {
+            base.OnEnable();
             // Inputs
             //_input.Enable();
             // _input.DefaultContext.Move.performed += OnMove;

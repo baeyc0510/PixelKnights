@@ -25,7 +25,6 @@ namespace AbilitySystem.Ability
         public float BlinkBrightness = 1.8f;
         public float BlinkAlpha = 0.7f;
         private float _blinkDuration;
-        public List<CustomEvent> HitEvents;
 
         private float _originalBrightness = 1.0f;
         private float _elapsedTime = 0.0f;
@@ -49,13 +48,6 @@ namespace AbilitySystem.Ability
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
-
-                foreach(var item in HitEvents)
-                {
-
-                    item.TriggerEvent();
-
-                }
 
                 Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
 

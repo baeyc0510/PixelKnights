@@ -15,6 +15,7 @@ namespace Scene
     public class PlayScene : MonoBehaviour
     {
         private List<StageBase> _stages;
+
         private void Start()
         {
             _stages = Managers.Gameplay.GetStages();
