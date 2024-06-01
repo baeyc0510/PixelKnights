@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 7322220975018019646}
   - component: {fileID: 1004317264886491032}
   - component: {fileID: -7600344629020040543}
+  - component: {fileID: -7249219782136738093}
+  - component: {fileID: -7634129413814169919}
   m_Layer: 6
   m_Name: MushroomCharacter
   m_TagString: Enemy
@@ -235,6 +237,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetStage: 1
+--- !u!114 &-7249219782136738093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fb5fb537146d2a42be1862d9bab7cfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _event:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: -7634129413814169919}
+        m_TargetAssemblyTypeName: FeedbackPlayer, Assembly-CSharp
+        m_MethodName: PlayFeedback
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &-7634129413814169919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109961490566cbe4ea2107b9eb52e3f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _feedbacks:
+  - {fileID: 11400000, guid: 2a90304cf23dc3d4f9d40b151dade1de, type: 2}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0
