@@ -29,18 +29,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d271044a42d22d64fb3db4bbf85c0e8c
-    m_Address: Sound_Player_Jump
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 218220ef58ae4d448bafbcd9c52ffd47
-    m_Address: Sound_Player_Walk
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5dca605529a42ed46acc9cb16f622641
     m_Address: EmptyEvent
     m_ReadOnly: 0
