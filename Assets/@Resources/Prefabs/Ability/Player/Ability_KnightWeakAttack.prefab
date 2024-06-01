@@ -64,6 +64,6 @@ MonoBehaviour:
   AttackKnockbackForce: 1
   AttackRange: 1
   AttackOffset: {x: 0.1, y: 0, z: 0}
-  ShakeEvent: {fileID: 0}
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 4a36a45da92385440b15f7b9b15aed5d, type: 3}
+  CameraShake: {fileID: 0}
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
   ShowAttackRange: 1
