@@ -41,6 +41,8 @@ public abstract class FeedbackBase : ScriptableObject
     protected Coroutine StartCoroutine(IEnumerator routine)
     {
 
+        if (_owner == null) return null;
+
         return _owner.StartCoroutine(routine);
 
     }
