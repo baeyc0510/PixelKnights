@@ -12,6 +12,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 using Debug = System.Diagnostics.Debug;
 
 
@@ -116,6 +117,14 @@ public class Manager_Gameplay
             return Managers.Instance.StartCoroutine(coroutine);
 
         }
+
+    }
+
+    public Coroutine StartCorution(IEnumerator coroutine, GameObject owner)
+    {
+
+        var handle = owner.AddOrGetComponent<CorutineHandle>();
+        return handle.StartCoroutine(coroutine);
 
     }
 

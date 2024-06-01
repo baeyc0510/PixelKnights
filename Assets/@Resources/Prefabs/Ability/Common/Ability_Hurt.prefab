@@ -59,9 +59,7 @@ MonoBehaviour:
   InstancingPolicy: 0
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
-  BlinkOnHit: 1
+  BlinkOnHit: 0
   BlinkBrightness: 1.7
   BlinkAlpha: 0.7
-  HitEvents:
-  - {fileID: 11400000, guid: 21de42ca691d1cc459b9d22313625b11, type: 2}
   <PlayClip>k__BackingField: {fileID: 8300000, guid: 6512f6388d4d3264bb9cd50fa2dea68e, type: 3}

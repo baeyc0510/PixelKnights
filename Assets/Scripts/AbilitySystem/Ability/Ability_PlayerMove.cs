@@ -20,14 +20,15 @@ namespace AbilitySystem.Ability
         // 캐릭터가 이동해야 하는 방향
         private float _moveDirection;
         private bool _isMovingStart = true;
-        
+
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             AbilityType = EAbilityActivationType.Passive;
         }
-
 
 
         public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
@@ -41,7 +42,8 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
-            
+
+
             StopMove();
         }
 
@@ -58,7 +60,7 @@ namespace AbilitySystem.Ability
             { 
                 _isMovingStart = false;
             }
-
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "Move", true);
             // 인풋 지연 시간을 적용
             if (Time.time < _lastPressedTime + InputDelay)
             {
@@ -77,6 +79,8 @@ namespace AbilitySystem.Ability
             _moveDirection = 0f;
             OwnerCharacter.UpdateMove(_moveDirection);
             _isMovingStart = true;
+
+            Managers.SoundManager.StopLoopSFX("Move");
         }
         protected override void UpdateAbility()
         {

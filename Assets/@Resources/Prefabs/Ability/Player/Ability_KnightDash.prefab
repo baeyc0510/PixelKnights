@@ -62,4 +62,4 @@ MonoBehaviour:
   DashDistance: 3
   DashSpeed: 30
   DashDamageCoeff: 0.5
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 985f93980d2412142a29b4dda10e37cb, type: 3}
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: db6f46cf462b5454dbd8af26861d1e08, type: 3}
