@@ -12802,7 +12802,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1008090630385683749, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2.97
+      value: -3.012
       objectReference: {fileID: 0}
     - target: {fileID: 1008090630385683749, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_AnchoredPosition.y
