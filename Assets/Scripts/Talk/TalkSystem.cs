@@ -13,7 +13,7 @@ public class TalkSystem : MonoBehaviour
 {
 
     [SerializeField] private TalkUI_Controller _talkUIPrefab;
-    [SerializeField] private Transform rootCanvas;
+    [SerializeField] private Transform _rootCanvas;
 
 
     private TalkUI_Controller _talkUI;
@@ -25,7 +25,7 @@ public class TalkSystem : MonoBehaviour
         
         Instance = this;
 
-        _talkUI = Instantiate(_talkUIPrefab, rootCanvas);
+        _talkUI = Instantiate(_talkUIPrefab, _rootCanvas);
 
     }
 
