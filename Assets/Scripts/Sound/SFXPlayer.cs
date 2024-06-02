@@ -19,4 +19,11 @@ public class SFXPlayer : MonoBehaviour
 
     }
 
+    public virtual void Plat(AudioClip clip)
+    {
+
+        Managers.SoundManager.PlaySound(clip, ESoundType.SFX, "", false);
+
+    }
+
 }
