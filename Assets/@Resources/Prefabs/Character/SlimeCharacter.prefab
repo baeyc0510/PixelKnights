@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 7453132999596293735}
   - component: {fileID: 8663207502120590746}
   - component: {fileID: 2942300885336855143}
+  - component: {fileID: 7850078306262975399}
   m_Layer: 6
   m_Name: SlimeCharacter
   m_TagString: Enemy
@@ -252,6 +253,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _handleEvents:
+  - EventTag: 6
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2942300885336855143}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: Play
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: eb392edcc8bd18544abdac0558f8a7de, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - EventTag: 4
     Event:
       m_PersistentCalls:
@@ -284,6 +301,22 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - EventTag: 5
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7850078306262975399}
+          m_TargetAssemblyTypeName: FeedbackPlayer, Assembly-CSharp
+          m_MethodName: PlayFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &2942300885336855143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -296,6 +329,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7850078306262975399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109961490566cbe4ea2107b9eb52e3f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _feedbacks:
+  - {fileID: 11400000, guid: 6c616eef9ef4fa14e99452d4845b7d7e, type: 2}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0
