@@ -8,6 +8,7 @@
 using Character;
 using CustomEvents;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Utils;
 
@@ -22,8 +23,9 @@ namespace AbilitySystem.Ability
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
         public CameraShakeEvent CameraShake;
         [field:SerializeField] public AudioClip PlayClip { get; set; }
+        [field:SerializeField] public AudioClip HitClip { get; set; }
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
         public bool ShowAttackRange;
 #endif
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
@@ -53,7 +55,7 @@ namespace AbilitySystem.Ability
         protected virtual void PlayAttackAndWaitEvent(string attackAnimName)
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
-            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
+
             WaitEvent("Attack",
                 (@event => 
                 {
@@ -77,7 +79,19 @@ namespace AbilitySystem.Ability
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
             HitResult hitResult = new HitResult();
 
-            
+            if(!hitEnemies.Any(x=> x.CompareTag(targetTag)))
+            {
+
+                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
+
+            }
+            else
+            {
+
+                Managers.SoundManager.PlaySound(HitClip, ESoundType.SFX, "", false);
+
+            }
+
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))

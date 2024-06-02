@@ -53,7 +53,7 @@ public class OutlineFeedback : FeedbackBase
 
         var obj = Instantiate(_outLineObject, _owner.transform);
 
-        Managers.Gameplay.StartCorution(OutLineCo(obj), obj);
+        Managers.Gameplay.StartCorutione(OutLineCo(obj), obj);
 
         yield return new WaitForSeconds(_duration);
 

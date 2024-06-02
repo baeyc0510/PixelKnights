@@ -17,6 +17,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_PickUpItem : AbilityBase
     {
+        public AudioClip PlayClip;
         public float PickUpRange = 1.0f;
         private InventoryComponent _inventory;
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
@@ -69,6 +70,7 @@ namespace AbilitySystem.Ability
 
             if (closestItem != null)
             {
+                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
                 closestItem.TryPickUpItem(_inventory);
             }
         }
