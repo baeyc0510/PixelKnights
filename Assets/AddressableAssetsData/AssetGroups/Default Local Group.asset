@@ -41,12 +41,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6512f6388d4d3264bb9cd50fa2dea68e
-    m_Address: Sound_Player_Hit
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 985f93980d2412142a29b4dda10e37cb
     m_Address: Sound_Player_Dash
     m_ReadOnly: 0
@@ -61,12 +55,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6f4bccd69a3a3946b1c9b91d78f8559
     m_Address: Sound_Enemy_DefaultAttack
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dff7cb0728fa3c64d8c1ff8b85b709e4
-    m_Address: Sound_Player_Guard
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
