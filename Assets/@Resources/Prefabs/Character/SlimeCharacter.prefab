@@ -274,7 +274,7 @@ MonoBehaviour:
         m_Calls:
         - m_Target: {fileID: 2942300885336855143}
           m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-          m_MethodName: Plat
+          m_MethodName: Play
           m_Mode: 2
           m_Arguments:
             m_ObjectArgument: {fileID: 8300000, guid: eb392edcc8bd18544abdac0558f8a7de, type: 3}

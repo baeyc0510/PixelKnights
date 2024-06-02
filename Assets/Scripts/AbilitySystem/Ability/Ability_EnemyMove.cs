@@ -29,7 +29,7 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             _controller = OwnerCharacter.GetController<AIController>();
-            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, $"Move_{_controller.GetHashCode()}", true);
+            OwnerASC.NotifyEvent(EEventNames.MoveStart);
 
             if (_controller == null)
             {
@@ -42,7 +42,7 @@ namespace AbilitySystem.Ability
             base.OnEndAbility();
             _controller.CharacterState = ECharacterState.Idle;
             _moveDirection = 0;
-            Managers.SoundManager.StopLoopSFX($"Move_{_controller.GetHashCode()}");
+            OwnerASC.NotifyEvent(EEventNames.MoveStop);
             OwnerCharacter.UpdateMove(_moveDirection);
         }
         protected override void UpdateAbility()

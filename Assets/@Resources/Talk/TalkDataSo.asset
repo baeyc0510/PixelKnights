@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TalkDatas>k__BackingField:
   - TalkName: "\uAE30\uC0AC\uB2E8\uC7A5"
-    TalkText: "\uBD80\uD0C1"
+    TalkText: "\uAC00\uB098\uB2E4\uB77C\uB9C8\uBC14\uC0AC\uC544\uC790\uCC28\uCE74\uD0C0\uD30C\uD558\uAC00\uB098\uB2E4\uB77C\uB9C8\uBC14\uC0AC\uC544\uC790\uCC28\uCE74\uD0C0\uD30C\uD558\uAC00\uB098\uB2E4\uB77C\uB9C8\uBC14\uC0AC\uC544\uC790\uCC28\uCE74\uD0C0\uD30C\uD558"
     TalkSprite: {fileID: -1088550377, guid: 593c49fe8bda1504bbb3d884d58fcbdf, type: 3}

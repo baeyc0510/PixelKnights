@@ -24,6 +24,7 @@ public class Manager_Gameplay
     private CameraController _cameraController;
     private List<StageBase> _stages = new List<StageBase>();
     
+    public event Action<int> OnStageChange;
     public PlayerBase GetPlayer()
     {
         if (_player == null)
@@ -83,6 +84,8 @@ public class Manager_Gameplay
                 _currentStage.gameObject.SetActive(false);
             }
 
+            OnStageChange?.Invoke(newStage.StageId);
+
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
         }
@@ -102,7 +105,7 @@ public class Manager_Gameplay
         return _stages;
     }
 
-    public Coroutine StartCorution(IEnumerator coroutine, MonoBehaviour owner = null)
+    public Coroutine StartCorutione(IEnumerator coroutine, MonoBehaviour owner = null)
     {
 
         if (owner != null)
@@ -120,7 +123,7 @@ public class Manager_Gameplay
 
     }
 
-    public Coroutine StartCorution(IEnumerator coroutine, GameObject owner)
+    public Coroutine StartCorutione(IEnumerator coroutine, GameObject owner)
     {
 
         var handle = owner.AddOrGetComponent<CorutineHandle>();

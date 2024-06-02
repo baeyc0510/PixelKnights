@@ -272,6 +272,7 @@ GameObject:
   - component: {fileID: 8081877546115169238}
   - component: {fileID: 2153756390066955154}
   - component: {fileID: 6265731090594812324}
+  - component: {fileID: 7317632138344281160}
   m_Layer: 5
   m_Name: ResumeBtn
   m_TagString: Untagged
@@ -352,10 +353,10 @@ MonoBehaviour:
   _clickEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3110748609029886596}
-        m_TargetAssemblyTypeName: PauseUI_Controller, Assembly-CSharp
-        m_MethodName: Resum
-        m_Mode: 1
+      - m_Target: {fileID: 4155227434350974569}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -364,6 +365,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7317632138344281160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3742990038114872624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
 --- !u!1 &4010077966563274272
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,6 +427,7 @@ GameObject:
   - component: {fileID: 2882525996165897227}
   - component: {fileID: 5558754905562987341}
   - component: {fileID: 6699589592556992288}
+  - component: {fileID: 2832344346892042606}
   m_Layer: 5
   m_Name: SettingBtn
   m_TagString: Untagged
@@ -505,6 +520,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &2832344346892042606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4028835653043945018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
 --- !u!1 &4155227434350974569
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,6 +586,7 @@ MonoBehaviour:
   _questPanel: {fileID: 3366141824475029671, guid: 3500b7b0e0a08bd4485d3d2746b0c0b6, type: 3}
   _panelRoot: {fileID: 4894674015716451615}
   _panel: {fileID: 5846229774088017711}
+  _pauseSound: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
 --- !u!1 &4428387608907818224
 GameObject:
   m_ObjectHideFlags: 0
@@ -869,6 +898,7 @@ GameObject:
   - component: {fileID: 679617904761029897}
   - component: {fileID: 7792426828907398848}
   - component: {fileID: 7586989394078929606}
+  - component: {fileID: 6343364293507877642}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -961,6 +991,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6343364293507877642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5127880926906217835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
 --- !u!1 &5279361653205992841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1143,6 +1186,7 @@ GameObject:
   - component: {fileID: 4172827066298824204}
   - component: {fileID: 6215786759049399477}
   - component: {fileID: 1423239995117799774}
+  - component: {fileID: 3516100509332770308}
   m_Layer: 5
   m_Name: XBtn
   m_TagString: Untagged
@@ -1224,7 +1268,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3110748609029886596}
         m_TargetAssemblyTypeName: PauseUI_Controller, Assembly-CSharp
-        m_MethodName: Resum
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1234,6 +1278,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3516100509332770308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5829232278256617221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
 --- !u!1 &6105877170941091955
 GameObject:
   m_ObjectHideFlags: 0

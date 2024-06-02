@@ -12,6 +12,8 @@ namespace CustomEvents
         Die,
         Jump,
         Move,
+        MoveStart,
+        MoveStop,
         Attack,
         Dash
     }

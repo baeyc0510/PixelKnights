@@ -66,4 +66,5 @@ MonoBehaviour:
   AttackOffset: {x: 0.4, y: 0, z: 0}
   CameraShake: {fileID: 11400000, guid: f0735f65f2a89e446b5977a65be61439, type: 2}
   <PlayClip>k__BackingField: {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
+  <HitClip>k__BackingField: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
   ShowAttackRange: 1
