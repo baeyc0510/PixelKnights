@@ -16,6 +16,7 @@ namespace AbilitySystem.Ability
     {
         private AIController _controller;
         private float _moveDirection = 0;
+        [field: SerializeField] public AudioClip PlayClip { get; set; }
 
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -28,7 +29,7 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             _controller = OwnerCharacter.GetController<AIController>();
-
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, $"Move_{_controller.GetHashCode()}", true);
 
             if (_controller == null)
             {
@@ -41,6 +42,7 @@ namespace AbilitySystem.Ability
             base.OnEndAbility();
             _controller.CharacterState = ECharacterState.Idle;
             _moveDirection = 0;
+            Managers.SoundManager.StopLoopSFX($"Move_{_controller.GetHashCode()}");
             OwnerCharacter.UpdateMove(_moveDirection);
         }
         protected override void UpdateAbility()

@@ -50,7 +50,7 @@ public class Manager_Sound : MonoBehaviour
         if (type == ESoundType.BGM)
         {
 
-            if (!_bgmContainer.ContainsKey(clip.name))
+            if (!_bgmContainer.ContainsKey(adderss))
             {
 
                 obj.loop = true;
@@ -69,8 +69,13 @@ public class Manager_Sound : MonoBehaviour
                 _loopSoundContriner.Add(adderss, obj.gameObject);
 
             }
+            else
+            {
 
-            StartCoroutine(SFXDestroyCo(obj.gameObject, clip.length));
+                StartCoroutine(SFXDestroyCo(obj.gameObject, clip.length));
+
+            }
+
 
         }
 
