@@ -99,6 +99,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TargetPortal: {fileID: 0}
+  PlayClip: {fileID: 8300000, guid: c86b6d6bccc441c44959f1e23d20c299, type: 3}
 --- !u!61 &9188094093835229026
 BoxCollider2D:
   m_ObjectHideFlags: 0
