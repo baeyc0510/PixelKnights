@@ -1,8 +1,14 @@
+/*
+* Class: AbilitySoundPlayer
+* Author: 배유찬
+* Created: 2024년 6월 2일 월요일
+* Description: 어빌리티의 SFX 재생 컴포넌트
+*/
+
 using AbilitySystem;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-
 
 namespace Sound
 {
@@ -76,7 +82,18 @@ namespace Sound
             }
             else
             {
-                _sfxPlayer.PlayAudioClip(sfxInfo.GetClip());
+                if (sfxInfo.Clips.Count > 1 && !sfxInfo.SelectRandom)
+                {
+                    foreach (var clip in sfxInfo.Clips)
+                    {
+                        _sfxPlayer.PlayAudioClip(clip); 
+                    }
+                }
+                else
+                {
+                    _sfxPlayer.PlayAudioClip(sfxInfo.GetClip());    
+                }
+                
             }
         }
 
