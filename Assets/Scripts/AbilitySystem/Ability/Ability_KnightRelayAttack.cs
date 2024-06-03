@@ -6,7 +6,9 @@
  */
 
 using AbilitySystem.Effect;
+using CustomEvents;
 using Inputs;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 namespace AbilitySystem.Ability
@@ -22,7 +24,12 @@ namespace AbilitySystem.Ability
         private float _activateTime;
         private int _hitCount;
         private EffectHandle _effectHandle;
-        
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+
+            base.Init(ownerASC, spec);
+        }
+
         protected override void OnActivateAbility()
         {
             OwnerCharacter.PlayAnimation("RelayAttack");
@@ -32,7 +39,7 @@ namespace AbilitySystem.Ability
             {
                 _effectHandle = OwnerASC.ApplyEffect(AbilityEffect);
             }
-            
+
             WaitEvent("Attack", (evt) =>
             {
                 for (int i = 0; i < HitCountPerAttack; i++)

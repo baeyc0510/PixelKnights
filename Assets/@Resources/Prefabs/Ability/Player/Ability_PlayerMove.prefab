@@ -60,3 +60,4 @@ MonoBehaviour:
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
   InputDelay: 0.05
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}

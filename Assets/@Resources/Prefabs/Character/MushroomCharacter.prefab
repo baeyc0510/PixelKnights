@@ -15,6 +15,10 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: 7322220975018019646}
   - component: {fileID: 1004317264886491032}
+  - component: {fileID: -7634129413814169919}
+  - component: {fileID: 1211494549320322657}
+  - component: {fileID: 4612456719162565436}
+  - component: {fileID: 8627726755563449352}
   m_Layer: 6
   m_Name: MushroomCharacter
   m_TagString: Enemy
@@ -58,7 +62,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 85143b60bc6acda46836879f8783d249, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -195,6 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24e84459255042768a5b6b6c47785fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 5
@@ -220,6 +225,164 @@ MonoBehaviour:
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+--- !u!114 &-7634129413814169919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109961490566cbe4ea2107b9eb52e3f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _feedbacks:
+  - {fileID: 11400000, guid: 2a90304cf23dc3d4f9d40b151dade1de, type: 2}
+  - {fileID: 11400000, guid: 9dfc0184331484b4cab3300dfa845aaa, type: 2}
+--- !u!114 &1211494549320322657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b25d273d4736eae4da12c804c20e16fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _handleEvents:
+  - EventTag: 4
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: -7634129413814169919}
+          m_TargetAssemblyTypeName: FeedbackPlayer, Assembly-CSharp
+          m_MethodName: PlayFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 4612456719162565436}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: Play
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - EventTag: 8
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4612456719162565436}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: PlayLoopSFX
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - EventTag: 9
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4612456719162565436}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: StopLoopSFX
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - EventTag: 5
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4612456719162565436}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: StopLoopSFX
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 8627726755563449352}
+          m_TargetAssemblyTypeName: FeedbackPlayer, Assembly-CSharp
+          m_MethodName: PlayFeedback
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - EventTag: 10
+    Event:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4612456719162565436}
+          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+          m_MethodName: Play
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &4612456719162565436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8627726755563449352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109961490566cbe4ea2107b9eb52e3f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _feedbacks:
+  - {fileID: 11400000, guid: 6c616eef9ef4fa14e99452d4845b7d7e, type: 2}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

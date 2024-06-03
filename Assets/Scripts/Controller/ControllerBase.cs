@@ -8,27 +8,41 @@
 using System;
 using Character;
 using Character.Player;
+using CustomEvents;
 using UnityEngine;
 
 namespace Controller
 {
-    public class ControllerBase : MonoBehaviour
+    public class ControllerBase : InitBase
     {
         protected CharacterBase Character = null;
-
-        protected virtual void Awake()
+        
+        protected override bool Initialize()
         {
+            base.Initialize();
             Character = gameObject.GetComponent<CharacterBase>();
             if (Character == null)
             {
-                return;
+                return false;
             }
             Character.SetController(this);
+            return true;
         }
 
-        protected virtual void Start()
+        protected override void Start()
         {
+            base.Start();
             Character.GiveDefaultAbilities();
+        }
+
+        public void TriggerAnimEvent(AnimationEvent animEvent)
+        {
+            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+            
+            if (customEvent != null)
+            {
+                customEvent.TriggerEvent();
+            }
         }
     }
 }

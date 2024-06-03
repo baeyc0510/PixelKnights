@@ -5,10 +5,22 @@
  * Description: (Write DESCRIPTION)
  */
 
+using Props;
+using System.Collections;
+using UnityEngine;
+
 namespace Stages
 {
     public class Stage0 : StageBase
     {
+        [SerializeField] private TriggerArea _triggerArea;
         
+        protected override bool Initialize()
+        {
+            base.Initialize();
+            StageId = 0;
+            return true;
+        }
+
     }
 }

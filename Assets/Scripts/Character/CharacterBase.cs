@@ -22,7 +22,7 @@ namespace Character
         // Appearance
         public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
-        protected bool _flipped;
+        public bool IsLookingRight = true;
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -57,11 +57,11 @@ namespace Character
             
                 if (value > 0f)
                 {
-                    CharacterSpriteRenderer.flipX = _flipped;
+                    CharacterSpriteRenderer.flipX = !IsLookingRight;
                 }
                 else if (value < 0f)
                 {
-                    CharacterSpriteRenderer.flipX = !_flipped;
+                    CharacterSpriteRenderer.flipX = IsLookingRight;
                 }
             }
         }
@@ -93,17 +93,16 @@ namespace Character
         [SerializeField] protected AbilitySet DefaultAbilities;
         protected AttributeSet Attributes = new AttributeSet();
         [SerializeField] protected EffectData DefaultAttributes;
-        
-        protected virtual void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
             CharacterAnimator = GetComponent<Animator>();
 
             CharacterRigidbody = GetComponent<Rigidbody2D>();
             CharacterCollider = GetComponent<BoxCollider2D>();
             
-            _flipped = CharacterSpriteRenderer.flipX;
-
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
             InitAbilitySystemComponent(this);
             
@@ -114,10 +113,13 @@ namespace Character
                     Die();
                 }
             };
+
+            return true;
         }
 
-        protected virtual void Start()
+        protected override void Start()
         {
+            base.Start();
             CanMove = true;
             InitAttributes();
         }
@@ -216,6 +218,10 @@ namespace Character
         /// <param name="animationName">anim state name</param>
         public void PlayAnimation(string animationName)
         {
+            if (animationName == "Die")
+            {
+                Debug.Log("Play Die");
+            }
             CharacterAnimator.Play(animationName);
         }
         
@@ -285,7 +291,7 @@ namespace Character
         /// </summary>
         /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
         /// <param name="incomingDamage">데미지 크기</param>
-        public virtual void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
+        public virtual void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
             if (incomingDamage <= 0 || CurrentHealth < 0.000001f)
             {
@@ -301,6 +307,12 @@ namespace Character
             
             if(totalDamage > 0.1f)
             {
+                if (hitResult != null)
+                {
+                    hitResult.HitObjects.Add(this);
+                    hitResult.HitCount++;
+                }
+                
                 if (knockbackForce > 0.01f)
                 {
                     float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
@@ -411,7 +423,7 @@ namespace Character
                 eventName = animEvent.stringParameter;
             }
             
-            ASC.NotifyEvent(eventName,customEvent);
+            ASC.NotifyEvent(eventName, customEvent);
         }
     }
 }

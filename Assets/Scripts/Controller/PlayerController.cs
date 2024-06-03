@@ -34,17 +34,22 @@ namespace Controller
         protected AbilitySystemComponent CharacterASC;
 
         public AbilityInputConfig Ability_InputConfig;
-        protected override void Awake()
+
+        protected override bool Initialize()
         {
-            base.Awake();
+            base.Initialize();
             PlayerCharacter = Character as PlayerBase;
             _input = new DefaultInputs();
             CharacterASC = Character.GetAbilitySystemComponent();
             
-            Managers.GameState.SetPlayer(this);
+            Managers.Gameplay.SetPlayer(this);
+            return true;
         }
-        private void OnEnable()
+
+        
+        protected override void OnEnable()
         {
+            base.OnEnable();
             // Inputs
             //_input.Enable();
             // _input.DefaultContext.Move.performed += OnMove;

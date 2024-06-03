@@ -23,6 +23,84 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32a59f8d47699e549b4d2baf1815aa56
+    m_Address: Sound_Button
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5dca605529a42ed46acc9cb16f622641
+    m_Address: EmptyEvent
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcad413947b104c4c92ab587ec1c80a6
+    m_Address: Sound_Player_Relay
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 985f93980d2412142a29b4dda10e37cb
+    m_Address: Sound_Player_Dash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee8e0713f2d5a22449f1a6b9ac76048c
+    m_Address: Sound_Enemy_DefaultHit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6f4bccd69a3a3946b1c9b91d78f8559
+    m_Address: Sound_Enemy_DefaultAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc83553dbf74b5c43934db20e937041a
+    m_Address: Sound_Quest_Receive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c00284066282404d8814ce9c676d213
+    m_Address: Sound_Quest_Clear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 995c3fabcb2089f49a7a46e303f67e3a
+    m_Address: Sound_Inventory
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c86b6d6bccc441c44959f1e23d20c299
+    m_Address: Sound_TP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb392edcc8bd18544abdac0558f8a7de
+    m_Address: Sound_Slime_Jump
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0735f65f2a89e446b5977a65be61439
+    m_Address: DefaultAttackSheck
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 201f96d3c35dcee4090cd0bddf9f56bd
+    m_Address: OutLineObject
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

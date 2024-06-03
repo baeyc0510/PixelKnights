@@ -6,6 +6,8 @@
  */
 
 using AbilitySystem;
+using CustomEvents;
+using System.Collections.Generic;
 using Utils.GameplayTags;
 
 namespace Character.Enemy
@@ -17,9 +19,9 @@ namespace Character.Enemy
             ASC.TryActivateAbility(new AbilitySpec("Jump"));
         }
 
-        public override void TakeDamage(SceneObject sourceObject, float incomingDamage, float knockbackForce)
+        public override void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce)
         {
-            base.TakeDamage(sourceObject, incomingDamage,knockbackForce);
+            base.TakeDamage(hitResult,sourceObject, incomingDamage,knockbackForce);
             if (incomingDamage > 0)
             {
                 GameplayTagContainer container = new GameplayTagContainer();

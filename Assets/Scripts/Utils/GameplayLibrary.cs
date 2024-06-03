@@ -24,7 +24,7 @@ namespace Utils
         /// <returns>현재 Player Controller</returns>
         public static PlayerController GetPlayerController()
         {
-            return Managers.GameState.GetPlayerController();
+            return Managers.Gameplay.GetPlayerController();
         }
     // ~ Begin Object Manager Interface
         public static void Destroy(GameObject go)

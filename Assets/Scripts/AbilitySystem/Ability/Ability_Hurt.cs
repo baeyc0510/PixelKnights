@@ -8,6 +8,8 @@
 using Character;
 using Controller;
 using Controller.AI;
+using CustomEvents;
+using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
@@ -29,6 +31,7 @@ namespace AbilitySystem.Ability
         private bool _blinking = true;
         private static readonly int Brightness = Shader.PropertyToID("_Brightness");
 
+         [field:SerializeField] public AudioClip PlayClip { get; set; }
 
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -45,6 +48,9 @@ namespace AbilitySystem.Ability
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
+
+                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
+
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
                 {
                     EndAbility();

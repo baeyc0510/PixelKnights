@@ -84,4 +84,11 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.16666667
+    functionName: TriggerAnimEvent
+    data: 
+    objectReferenceParameter: {fileID: 11400000, guid: 21de42ca691d1cc459b9d22313625b11, type: 2}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

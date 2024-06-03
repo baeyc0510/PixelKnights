@@ -5,9 +5,10 @@
  * Description: 씬에 배치되는 오브젝트의 Base 클래스
  */
 
+using System;
 using UnityEngine;
 
-public class SceneObject : MonoBehaviour
+public class SceneObject : InitBase
 {
-    
+
 }

@@ -22,10 +22,13 @@ namespace AbilitySystem.Ability
         public EffectData GuardEffect;
         public EffectData ParryEffect;
         public GameObject ParryVFX;
+        public CameraShakeEvent CameraShake;
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
         
         private float _guradStartTime;
         private EffectHandle _guardEffectHandle;
         private EffectHandle _parryEffectHandle;
+
 
         public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
@@ -49,7 +52,9 @@ namespace AbilitySystem.Ability
                 }
 
                 float enemyDirection = enemy.transform.position.x - OwnerCharacter.transform.position.x;
-                    
+
+                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
+
                 // 피격 발생시 내가 적을 바라보고 있지 않으면 가드 종료
                 if (enemyDirection * OwnerCharacter.ForwardDirection < 0.0f)
                 {
@@ -65,7 +70,12 @@ namespace AbilitySystem.Ability
                     if (Time.time <= _guradStartTime + ParryingDuration)
                     {
                         Parry();
-                        enemy.TakeDamage(OwnerCharacter,ParryingDamage);
+                        HitResult hitResult = new HitResult();
+                        enemy.TakeDamage(hitResult, OwnerCharacter,ParryingDamage);
+                        if (hitResult.HitCount > 0 && CameraShake != null)
+                        {
+                            CameraShake.TriggerEvent();
+                        }
                     }
                 }
             });

@@ -4,17 +4,20 @@
  * Created: 2024년 4월 15일 월요일
  * Description: VFX 오브젝트의 애니메이션 활성화 및 오브젝트 파괴 등을 관리
  */
+
+using CustomEvents;
 using UnityEngine;
 using Utils;
 namespace VFX
 {
-    public class VFXComponent : MonoBehaviour
+    public class VFXComponent : InitBase
     {
         public SpriteRenderer VFXRenderer { get; private set; }
         public Animator VFXAnimator { get; private set; }
-        
-        private void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             VFXRenderer = gameObject.GetComponent<SpriteRenderer>();
             VFXAnimator = gameObject.GetComponent<Animator>();
 
@@ -26,7 +29,9 @@ namespace VFX
             gameObject.layer = LayerMask.NameToLayer("VFX");
             VFXRenderer.sortingOrder = (int)EDefaultOrders.VFX;
             gameObject.SetActive(false);
+            return true;
         }
+        
 
         public void Init(Vector3 scale, int orderInLayer)
         {
@@ -64,8 +69,16 @@ namespace VFX
                     GameplayLibrary.Destroy(gameObject);
                 }));
             }
+        }
+        
+        public void TriggerAnimEvent(AnimationEvent animEvent)
+        {
+            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
             
-            
+            if (customEvent != null)
+            {
+                customEvent.TriggerEvent();
+            }
         }
     }
 }

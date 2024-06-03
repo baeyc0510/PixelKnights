@@ -11,32 +11,11 @@ namespace Scene
         {
             if (!_loaded)
             {
-                Managers.AssetManager.LoadAllAsync<Object>("PreLoad", (key, count, totalCount) =>
+                Managers.PreLoad((() =>
                 {
-                    Debug.Log($"{key} {count}/{totalCount}");
-
-                    if (count == totalCount)
-                    {
-                        _loaded = true;
-
-                        Managers.QuestManager.Load();
-                        Managers.SaveManager.LoadData();
-                        Managers.SoundManager.Init();
-
-                        Managers.DataManager.LoadAllData(((loaded, current, total) =>
-                        {
-                            if (current == total)
-                            {
-                                SceneManager.LoadScene("IntroScene");        
-                            }
-                        }));
-
-                        //디버그
-                        SceneManager.LoadScene("IntroScene");
-
-                    }
-                });
-
+                    _loaded = true;
+                    SceneManager.LoadScene("IntroScene");
+                }));
             }
         }
 

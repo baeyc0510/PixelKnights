@@ -53,7 +53,7 @@ MonoBehaviour:
   AbilityTags:
     gameplayTags: 05000000
   BlockAbilityTags:
-    gameplayTags: 0800000003000000
+    gameplayTags: 03000000
   CancelAbilityTags:
     gameplayTags: 15000000
   InstancingPolicy: 0
@@ -64,4 +64,7 @@ MonoBehaviour:
   AttackKnockbackForce: 1
   AttackRange: 1
   AttackOffset: {x: 0.1, y: 0, z: 0}
+  CameraShake: {fileID: 0}
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
+  <HitClip>k__BackingField: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
   ShowAttackRange: 1

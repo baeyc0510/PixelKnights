@@ -9,6 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class TalkUI_Controller : UIElement
@@ -18,11 +19,7 @@ public class TalkUI_Controller : UIElement
     [SerializeField] private TextElement _textElement;
     [SerializeField] private Image _talkImage; //나중에 UIElement로
     [SerializeField] private float _textAddTime = 0.05f;
-
-    /// <summary>
-    /// 문자 하나가 더해 졌을때
-    /// </summary>
-    public event Action OnCharAdd;
+    [SerializeField] private UnityEvent _onCharAdd;
 
     /// <summary>
     /// 대화 UI 설정
@@ -37,7 +34,7 @@ public class TalkUI_Controller : UIElement
         {
 
             _textElement.Text += item;
-            OnCharAdd?.Invoke();
+            _onCharAdd?.Invoke();
 
             yield return new WaitForSeconds(_textAddTime);
 

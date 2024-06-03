@@ -12,5 +12,6 @@ namespace Stages
     public class StageBase : SceneObject
     {
         public Collider2D CameraConfinerShape;
+        public int StageId { get; protected set; }= -1;
     }
 }

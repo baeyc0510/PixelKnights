@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 8762344125369978576}
   - component: {fileID: 5111603466922161944}
   - component: {fileID: 7454514211600321822}
+  - component: {fileID: 804038766417529845}
+  - component: {fileID: 1692085209441258442}
+  - component: {fileID: 5708145682635304419}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -104,6 +107,61 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &804038766417529845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310585602742502366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
+--- !u!114 &1692085209441258442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310585602742502366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82dde0ba7c25d2b4d81555b68bcbc49f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5708145682635304419}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: c6f4bccd69a3a3946b1c9b91d78f8559, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _exitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5708145682635304419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310585602742502366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3833030495456416813
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,9 +191,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1828706715233829613}
   - {fileID: 3971738467986444040}
   - {fileID: 1250612340762052813}
-  - {fileID: 1828706715233829613}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -167,6 +225,9 @@ GameObject:
   - component: {fileID: 8526966492273208338}
   - component: {fileID: 3231325111661200458}
   - component: {fileID: 4802573090552820861}
+  - component: {fileID: 4668965608151937999}
+  - component: {fileID: 5411080189161634362}
+  - component: {fileID: 5947243500434449423}
   m_Layer: 5
   m_Name: CreaterBtn
   m_TagString: Untagged
@@ -259,6 +320,61 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &4668965608151937999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834634833502440026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
+--- !u!114 &5411080189161634362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834634833502440026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82dde0ba7c25d2b4d81555b68bcbc49f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5708145682635304419}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: c6f4bccd69a3a3946b1c9b91d78f8559, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _exitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5947243500434449423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834634833502440026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4965809226186655453
 GameObject:
   m_ObjectHideFlags: 0
@@ -480,6 +596,9 @@ GameObject:
   - component: {fileID: 2343259568959006621}
   - component: {fileID: 2882026423431338510}
   - component: {fileID: 3897953147291954221}
+  - component: {fileID: 8894004496566001775}
+  - component: {fileID: 6913252443633030520}
+  - component: {fileID: 4914808947429859203}
   m_Layer: 5
   m_Name: SettingBtn
   m_TagString: Untagged
@@ -572,6 +691,61 @@ MonoBehaviour:
           m_StringArgument: SettingScene
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8894004496566001775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5542017820587185963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
+--- !u!114 &6913252443633030520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5542017820587185963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82dde0ba7c25d2b4d81555b68bcbc49f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5708145682635304419}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: c6f4bccd69a3a3946b1c9b91d78f8559, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _exitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4914808947429859203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5542017820587185963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5605928020256089074
 GameObject:
   m_ObjectHideFlags: 0
@@ -1236,6 +1410,9 @@ GameObject:
   - component: {fileID: 1427364220807685702}
   - component: {fileID: 4992764415718578579}
   - component: {fileID: 7861231022727348741}
+  - component: {fileID: 811684925193110163}
+  - component: {fileID: 2943749129557398465}
+  - component: {fileID: 3114916090219138893}
   m_Layer: 5
   m_Name: StartBtn
   m_TagString: Untagged
@@ -1328,6 +1505,61 @@ MonoBehaviour:
           m_StringArgument: PlayScene
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &811684925193110163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801175519599636091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button
+--- !u!114 &2943749129557398465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801175519599636091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82dde0ba7c25d2b4d81555b68bcbc49f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5708145682635304419}
+        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: c6f4bccd69a3a3946b1c9b91d78f8559, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  _exitEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &3114916090219138893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801175519599636091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8343755406109174363
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,6 +1572,7 @@ GameObject:
   - component: {fileID: 1171678879548383450}
   - component: {fileID: 4706275984827268711}
   - component: {fileID: 5174217010947564326}
+  - component: {fileID: 4332464470216129005}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -1431,3 +1664,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4332464470216129005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8343755406109174363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b409c9b47a92ec44a333315f7741a15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _soundName: Button

@@ -20,9 +20,10 @@ namespace Item
         //public Rigidbody2D ItemRigidbody { get; private set; }
         public Rigidbody2D ItemRigidbody { get; private set; }
         public BoxCollider2D ItemBoxCollider { get; private set; }
-        
-        private void Awake()
+
+        protected override bool Initialize()
         {
+            base.Initialize();
             gameObject.layer = LayerMask.NameToLayer("Item");
             ItemSpriteRenderer = gameObject.AddOrGetComponent<SpriteRenderer>();
             ItemRigidbody = gameObject.AddOrGetComponent<Rigidbody2D>();
@@ -37,6 +38,8 @@ namespace Item
             {
                 Init(ItemDef);
             }
+
+            return true;
         }
 
         public void Init(ItemData itemData)

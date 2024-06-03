@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace CustomEvents
 {
     public enum EEventNames
@@ -7,6 +9,18 @@ namespace CustomEvents
         AbilityNotify,
         EndInteraction,
         Hit,
-        Die
+        Die,
+        Jump,
+        Move,
+        MoveStart,
+        MoveStop,
+        Attack,
+        Dash
+    }
+
+    public class HitResult
+    {
+        public List<SceneObject> HitObjects = new List<SceneObject>();
+        public int HitCount = 0;
     }
 }

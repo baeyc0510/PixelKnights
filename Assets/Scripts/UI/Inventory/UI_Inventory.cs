@@ -283,5 +283,13 @@ namespace UI.Inventory
                 }
             }
         }
+
+        private void OnEnable()
+        {
+
+            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Inventory"), ESoundType.SFX);
+
+        }
+
     }
 }
