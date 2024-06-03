@@ -64,11 +64,12 @@ namespace AbilitySystem.Ability
             WaitEvent("Attack",(evt =>
             {
                 _controller.FacingToTarget();
-
+                targetPos = _controller.Target.transform.position;
+                
                 Vector2 from;
                 if (isClose)
                 {
-                    from = bounds.center;
+                    from = bounds.center + new Vector3(OwnerCharacter.ForwardDirection*0.1f,-0.1f,0.0f);
                 }
                 else
                 {
