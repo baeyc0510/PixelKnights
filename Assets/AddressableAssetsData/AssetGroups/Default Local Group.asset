@@ -65,12 +65,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3c00284066282404d8814ce9c676d213
-    m_Address: Sound_Quest_Clear
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 995c3fabcb2089f49a7a46e303f67e3a
     m_Address: Sound_Inventory
     m_ReadOnly: 0
