@@ -288,7 +288,7 @@ MonoBehaviour:
   - SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: d48eae6589d81e44085f6df6da099c06, type: 3}
+    - {fileID: 8300000, guid: 282d173241955624f9dd28079eeeae44, type: 3}
     SelectRandom: 0
     AbilityTag: 7
     PlayOnActivation: 1

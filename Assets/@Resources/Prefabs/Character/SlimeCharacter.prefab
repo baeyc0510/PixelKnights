@@ -258,6 +258,15 @@ MonoBehaviour:
   - SoundType: 0
     PlayType: 0
     Clips:
+    - {fileID: 8300000, guid: 282d173241955624f9dd28079eeeae44, type: 3}
+    SelectRandom: 1
+    AbilityTag: 7
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
     - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
     SelectRandom: 0
     AbilityTag: 6
