@@ -20,6 +20,7 @@ namespace Props
     {
         public StageBase OwnerStage { get; private set; }
         public GameObject TargetPortal;
+        public AudioClip PlayClip;
 
         protected override void Awake()
         {
@@ -35,7 +36,7 @@ namespace Props
                 return;
             }
 
-            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("TP"), ESoundType.SFX);
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX);
 
             if (target is PlayerBase player)
             {
