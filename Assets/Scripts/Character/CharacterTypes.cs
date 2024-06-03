@@ -9,6 +9,7 @@
         Jump,
         Attack,
         Hurt,
-        Die
+        Die,
+        Sleep
     }
 }

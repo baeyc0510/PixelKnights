@@ -80,7 +80,6 @@ namespace AbilitySystem.Ability
             OwnerCharacter.UpdateMove(_moveDirection);
             _isMovingStart = true;
 
-
             Managers.SoundManager?.StopLoopSFX("Move");
         }
         protected override void UpdateAbility()
