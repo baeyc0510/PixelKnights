@@ -18,6 +18,8 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Die : AbilityBase
     {
+        [field:SerializeField] public AudioClip PlayClip { get; set; }
+        
         private Coroutine _dieTask;
         private ControllerBase _controller;
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
@@ -29,6 +31,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
             Die();
         }
 
