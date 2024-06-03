@@ -503,6 +503,18 @@ PrefabInstance:
       propertyPath: m_Value
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8053784562702246202, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2.000019
+      objectReference: {fileID: 0}
+    - target: {fileID: 8191551875562868290, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2.000019
+      objectReference: {fileID: 0}
+    - target: {fileID: 8461204669838926679, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8527667492689955223, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

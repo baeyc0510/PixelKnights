@@ -16,6 +16,7 @@ namespace AbilitySystem.Ability
     {
         private AIController _controller;
         private float _moveDirection = 0;
+        [field: SerializeField] public AudioClip PlayClip { get; set; }
 
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
@@ -28,7 +29,7 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             _controller = OwnerCharacter.GetController<AIController>();
-
+            OwnerASC.NotifyEvent(EEventNames.MoveStart);
 
             if (_controller == null)
             {
@@ -41,6 +42,7 @@ namespace AbilitySystem.Ability
             base.OnEndAbility();
             _controller.CharacterState = ECharacterState.Idle;
             _moveDirection = 0;
+            OwnerASC.NotifyEvent(EEventNames.MoveStop);
             OwnerCharacter.UpdateMove(_moveDirection);
         }
         protected override void UpdateAbility()

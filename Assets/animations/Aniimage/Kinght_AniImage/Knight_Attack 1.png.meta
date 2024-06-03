@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 6f3dfc6761811b346b652e7af936350d
+guid: ff5d0907e3a99d24daa2917b444146ca
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -110,12 +110,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Knight_Attack2_0
+      name: Knight_Attack 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 192
+        width: 330
         height: 192
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -124,19 +124,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4fd2b144ce450af468d7584d088f9cc2
-      internalID: -1136504298
+      spriteID: 7849b4ffdbd9a484e8cc590eccee986b
+      internalID: -1071669396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Attack2_1
+      name: Knight_Attack 1_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 330
         y: 0
-        width: 192
+        width: 330
         height: 192
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -145,19 +145,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7319c685e050d3d46a3f8f21358798bc
-      internalID: -1847821400
+      spriteID: 86b43c946aaff0d44a1f82256cff9560
+      internalID: -460729908
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Attack2_2
+      name: Knight_Attack 1_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 660
         y: 0
-        width: 192
+        width: 330
         height: 192
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -166,19 +166,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a4ea1c6bb6c5297449954abb5afd24c0
-      internalID: -1560502104
+      spriteID: 871743cdd3e7ee44ca42ada61c2be16d
+      internalID: 1614581032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Attack2_3
+      name: Knight_Attack 1_3
       rect:
         serializedVersion: 2
-        x: 576
+        x: 990
         y: 0
-        width: 192
+        width: 330
         height: 192
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -187,19 +187,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b296af475c3ecd040872d3306c5af9e5
-      internalID: -626203460
+      spriteID: 0dacd5e69e92a1547a49d7f12447c7e3
+      internalID: -1358026920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_Attack2_4
+      name: Knight_Attack 1_4
       rect:
         serializedVersion: 2
-        x: 768
+        x: 1320
         y: 0
-        width: 192
+        width: 330
         height: 192
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -208,29 +208,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6bc51256d40a4e48b2d6eccf5c044a6
-      internalID: -2136346262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Knight_Attack2_5
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 0
-        width: 192
-        height: 192
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 22fa36774a583b3479da4d24d0c746ac
-      internalID: -1572227248
+      spriteID: 0ec3fad964d5abc4dbfd667914c54639
+      internalID: 151522294
       vertices: []
       indices: 
       edges: []
@@ -246,12 +225,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Knight_Attack2_0: -1136504298
-      Knight_Attack2_1: -1847821400
-      Knight_Attack2_2: -1560502104
-      Knight_Attack2_3: -626203460
-      Knight_Attack2_4: -2136346262
-      Knight_Attack2_5: -1572227248
+      Knight_Attack 1_0: -1071669396
+      Knight_Attack 1_1: -460729908
+      Knight_Attack 1_2: 1614581032
+      Knight_Attack 1_3: -1358026920
+      Knight_Attack 1_4: 151522294
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -14,6 +14,13 @@ namespace Utils
 {
     public static class Extensions
     {
+        private static readonly int StrongTintFade = Shader.PropertyToID("_StrongTintFade");
+        private static readonly int StrongTintTint = Shader.PropertyToID("_StrongTintTint");
+        private static readonly int OuterOutlineFade = Shader.PropertyToID("_OuterOutlineFade");
+        private static readonly int OuterOutlineColor = Shader.PropertyToID("_OuterOutlineColor");
+        private static readonly int OuterOutlineWidth = Shader.PropertyToID("_OuterOutlineWidth");
+        private static readonly int Brightness = Shader.PropertyToID("_Brightness");
+
         /// <summary>
         /// 컴포넌트 T가 있을경우 해당 컴포넌트 반환, 없을 경우 T 컴포넌트 추가 후 반환 
         /// </summary>
@@ -77,6 +84,52 @@ namespace Utils
         public static bool IsValidIndex<T>(this List<T> list, int index)
         {
             return index >= 0 && index < list.Count;
-        }   
+        }
+
+        /// <summary>
+        /// 머티리얼 Tint 조정
+        /// </summary>
+        /// <param name="spriteRenderer"></param>
+        /// <param name="fade"></param>
+        /// <param name="tint"></param>
+        public static void SetTint(this SpriteRenderer spriteRenderer, float fade, Color tint)
+        {
+            spriteRenderer.material.SetFloat(StrongTintFade,fade);
+            spriteRenderer.material.SetColor(StrongTintTint,tint);
+        }
+        
+        public static void SetTintFade(this SpriteRenderer spriteRenderer, float fade)
+        {
+            spriteRenderer.material.SetFloat(StrongTintFade,fade);
+        }
+
+        /// <summary>
+        /// 머티리얼 Outline 조정
+        /// </summary>
+        /// <param name="spriteRenderer"></param>
+        /// <param name="fade"></param>
+        /// <param name="color"></param>
+        /// <param name="width"></param>
+        public static void SetOutline(this SpriteRenderer spriteRenderer, float fade, Color color, float width)
+        {
+            spriteRenderer.material.SetFloat(OuterOutlineFade,fade);
+            spriteRenderer.material.SetColor(OuterOutlineColor,color);
+            spriteRenderer.material.SetFloat(OuterOutlineWidth,width);
+        }
+        
+        public static void SetOutlineFade(this SpriteRenderer spriteRenderer, float fade)
+        {
+            spriteRenderer.material.SetFloat(OuterOutlineFade,fade);
+        }
+
+        /// <summary>
+        /// 머티리얼 밝기 조정
+        /// </summary>
+        /// <param name="spriteRenderer"></param>
+        /// <param name="brightness"></param>
+        public static void SetBrightness(this SpriteRenderer spriteRenderer, float brightness)
+        {
+            spriteRenderer.material.SetFloat(Brightness,brightness);
+        }
     }
 }

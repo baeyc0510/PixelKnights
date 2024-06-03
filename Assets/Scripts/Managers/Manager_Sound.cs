@@ -36,7 +36,7 @@ public class Manager_Sound : MonoBehaviour
     /// <param name="clip"></param>
     /// <param name="type"></param>
     /// <param name="isLoop"></param>
-    private void Play(AudioClip clip, ESoundType type, string adderss, bool isLoop)
+    private void Play(AudioClip clip, ESoundType type, string adderss, bool isLoop, bool isAsync)
     {
 
         if (clip == null) return;
@@ -50,7 +50,7 @@ public class Manager_Sound : MonoBehaviour
         if (type == ESoundType.BGM)
         {
 
-            if (!_bgmContainer.ContainsKey(clip.name))
+            if (!_bgmContainer.ContainsKey(adderss))
             {
 
                 obj.loop = true;
@@ -66,11 +66,38 @@ public class Manager_Sound : MonoBehaviour
             {
 
                 obj.loop = true;
-                _loopSoundContriner.Add(adderss, obj.gameObject);
+
+                if (!_loopSoundContriner.ContainsKey(adderss))
+                {
+
+
+                    _loopSoundContriner.Add(adderss, obj.gameObject);
+
+                }
+                else
+                {
+
+                    Destroy(obj.gameObject);
+
+                }
+
+
+            }
+            else
+            {
+
+                Managers.Gameplay.StartCorutione(
+                    SFXDestroyCo(obj.gameObject, clip.length), obj.gameObject);
 
             }
 
-            StartCoroutine(SFXDestroyCo(obj.gameObject, clip.length));
+            if (isAsync)
+            {
+
+                DontDestroyOnLoad(obj.gameObject);
+
+            }
+
 
         }
 
@@ -101,7 +128,7 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     /// <param name="clipName">클립 이름</param>
     /// <param name="type">클립 타입</param>
-    public void PlaySound(string clipName, ESoundType type, bool isLoop = false)
+    public void PlaySound(string clipName, ESoundType type, bool isLoop = false, bool isAsync = false)
     {
 
         var clip = Managers.AssetManager.GetLoadedAsset<AudioClip>(clipName);
@@ -109,7 +136,7 @@ public class Manager_Sound : MonoBehaviour
         if(clip != null)
         {
 
-            PlaySound(clip, type, clipName, isLoop);
+            PlaySound(clip, type, clipName, isLoop, isAsync);
 
         }
 
@@ -120,10 +147,10 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     /// <param name="clip">클립</param>
     /// <param name="type">클립 타입</param>
-    public void PlaySound(AudioClip clip, ESoundType type, string address, bool isLoop)
+    public void PlaySound(AudioClip clip, ESoundType type, string address  = "", bool isLoop = false, bool isAsync = false)
     {
 
-        Play(clip, type, address, isLoop);
+        Play(clip, type, address, isLoop, isAsync);
 
     }
 
@@ -224,6 +251,7 @@ public class Manager_Sound : MonoBehaviour
         if(_bgmContainer.TryGetValue(bgmName, out var obj))
         {
 
+            _bgmContainer.Remove(bgmName);
             Destroy(obj);
 
         }

@@ -59,7 +59,7 @@ MonoBehaviour:
   InstancingPolicy: 0
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
-  BlinkOnHit: 0
-  BlinkBrightness: 1.7
-  BlinkAlpha: 0.7
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 6512f6388d4d3264bb9cd50fa2dea68e, type: 3}
+  BlinkOnHit: 1
+  BlinkColor: {r: 1, g: 1, b: 1, a: 1}
+  BlinkDuration: 0.2
+  <PlayClip>k__BackingField: {fileID: 8300000, guid: 727bcc902c18bb4439cf2b4eec2c31f2, type: 3}
