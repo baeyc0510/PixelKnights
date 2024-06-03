@@ -17,30 +17,31 @@ namespace Projectile
     public class ProjectileComponent : SceneObject
     {
         public float LaunchSpeed = 1.0f;
-        public float FallSpeed = 0.0f;
-        public float LifeSpan = 100.0f;
-        public float MaxDistance = 100.0f;
+        public float LifeSpan = 10.0f;
+        public float MaxDistance = 20.0f;
+        public float GravityScale = 0.1f;
         
         public Vector2 Direction { get; private set; }
         public Action<ProjectileComponent, Collider2D> OnTriggerEnter { get; set; }
         public Action<ProjectileComponent, Collider2D> OnTriggerExit { get; set; }
 
-        public VFXComponent VFX;
-
+        public VFXComponent VFX { get; private set; }
         public Collider2D Collider { get; private set; }
-
-        private List<SpriteRenderer> _sprites;
+        public Rigidbody2D Rigidbody { get; private set; }
+        
+        private SpriteRenderer _spriteRenderer;
         private bool _isLaunched;
         private float _elapsed;
         private Vector2 _initPos;
-        private Transform _target;
-        private Vector2 _cachedDirection = new Vector2();
         
         protected override bool Initialize()
         {
-            Collider = gameObject.AddOrGetComponent<Collider2D>();
+            Collider = gameObject.GetComponent<Collider2D>();
             Collider.isTrigger = true;
-            _sprites = gameObject.GetComponentsInChildren<SpriteRenderer>().ToList();
+            _spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+            VFX = gameObject.GetComponent<VFXComponent>();
+            Rigidbody = gameObject.AddOrGetComponent<Rigidbody2D>();
+            Rigidbody.gravityScale = GravityScale;
             return base.Initialize();
         }
 
@@ -64,12 +65,6 @@ namespace Projectile
         public void ChangeDirection(Vector2 newDirection)
         {
             Direction = newDirection;
-            VFX.VFXRenderer.flipX = newDirection.x < 0;
-        }
-
-        public void SetTarget(Transform target)
-        {
-            _target = target;
         }
         
         private void OnTriggerEnter2D(Collider2D other)
@@ -86,7 +81,9 @@ namespace Projectile
         {
             Translate();
         }
-
+        
+        
+        
         protected virtual void Translate()
         {
             if (_isLaunched)
@@ -99,30 +96,11 @@ namespace Projectile
                     return;
                 }
 
-                Vector2 direction = _cachedDirection;
+                Rigidbody.velocity = Direction.normalized * LaunchSpeed;
                 
-                if (_target != null)
-                {
-                    Vector2 toTarget = _target.position - transform.position;
-                    if (Direction.x * toTarget.x > 0)
-                    {
-                        direction = new Vector2(toTarget.normalized.x, Direction.y) +  (Vector2.down*FallSpeed);
-                    }
-                }
-                else
-                {
-                    direction = (Direction) + (Vector2.down*FallSpeed);    
-                }
-
-                _cachedDirection = direction;
-
-                Vector2 velocity = direction.normalized * LaunchSpeed;
-                
-                transform.Translate(velocity * Time.deltaTime);
-
-                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-                transform.rotation = Quaternion.Euler(0,0,angle);
+                float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0, 0, angle);
+                _spriteRenderer.flipY = Direction.x < 0;
             }
         }
     }

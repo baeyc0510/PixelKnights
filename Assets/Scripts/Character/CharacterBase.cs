@@ -93,7 +93,7 @@ namespace Character
             }
         }
         [SerializeField] protected AbilitySet DefaultAbilities;
-        protected AttributeSet Attributes = new AttributeSet();
+        protected AttributeSet Attributes;
         [SerializeField] protected EffectData DefaultAttributes;
 
         protected override bool Initialize()
@@ -106,7 +106,7 @@ namespace Character
             CharacterCollider = GetComponent<BoxCollider2D>();
             
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
-            InitAbilitySystemComponent(this);
+            Attributes = gameObject.AddOrGetComponent<AttributeSet>();
             
             Attributes.GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -363,11 +363,6 @@ namespace Character
         public AbilitySystemComponent GetAbilitySystemComponent()
         {
             return ASC;
-        }
-
-        public void InitAbilitySystemComponent(CharacterBase ownerCharacter)
-        {
-            ASC.Init(this);
         }
 
         public AttributeSet GetAttributeSet()

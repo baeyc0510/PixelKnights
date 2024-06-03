@@ -217,6 +217,6 @@ MonoBehaviour:
   TickRate: 0.1
   SearchRange: 2
   MaxMoveRange: 2
-  MinAttackRange: 1
+  MinAttackRange: 2
   AttackDelay: 1
   GoldUIPrefab: {fileID: 0}

@@ -11,11 +11,6 @@ namespace AbilitySystem
     public interface IAbilitySystemInterface
     {
         public AbilitySystemComponent GetAbilitySystemComponent();
-        /// <summary>
-        /// ASC의 Init함수를 호출하여 초기화해야 한다.
-        /// </summary>
-        /// <param name="ownerCharacter">Owner character of ASC</param>
-        public void InitAbilitySystemComponent(CharacterBase ownerCharacter);
         public AttributeSet GetAttributeSet();
     }
 }
