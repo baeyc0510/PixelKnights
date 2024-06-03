@@ -243,7 +243,7 @@ MonoBehaviour:
   - SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: 248ddf93102c8e34b8a0f558d15fed92, type: 3}
+    - {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
     SelectRandom: 0
     AbilityTag: 4
     PlayOnActivation: 1
@@ -252,7 +252,7 @@ MonoBehaviour:
   - SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
+    - {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
     SelectRandom: 0
     AbilityTag: 5
     PlayOnActivation: 1
@@ -261,7 +261,7 @@ MonoBehaviour:
   - SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
+    - {fileID: 8300000, guid: 727bcc902c18bb4439cf2b4eec2c31f2, type: 3}
     SelectRandom: 0
     AbilityTag: 6
     PlayOnActivation: 1

@@ -1464,7 +1464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 602876231}
-  _stageBGM: {fileID: 8300000, guid: 30dd4bcb4691d8644a1a5245594b4f53, type: 3}
+  _stageBGM: {fileID: 8300000, guid: bc9c9ee09ad559746b3b05180753444e, type: 3}
   _triggerArea: {fileID: 215541521}
 --- !u!1 &230208673 stripped
 GameObject:
@@ -3050,7 +3050,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.4083977, y: -0.017350003, z: -10}
+  m_LocalPosition: {x: 38.343117, y: -0.16369, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5980,7 +5980,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BoundingShape2D: {fileID: 602876231}
+  m_BoundingShape2D: {fileID: 932661103}
   m_Damping: 0.5
   m_MaxWindowSize: -1
 --- !u!95 &889049139
@@ -6798,7 +6798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 932661103}
-  _stageBGM: {fileID: 8300000, guid: 30dd4bcb4691d8644a1a5245594b4f53, type: 3}
+  _stageBGM: {fileID: 8300000, guid: 5ee1af0a39cbd7d49bca79ac558a9881, type: 3}
   _triggerArea: {fileID: 1295658879}
 --- !u!1001 &1011731411
 PrefabInstance:
@@ -12285,7 +12285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_NoiseProfile: {fileID: 11400000, guid: 59002ce4340cb3844ab10ca192381728, type: 2}
+  m_NoiseProfile: {fileID: 11400000, guid: b22c4aa56151b304dbb700b13098090e, type: 2}
   m_PivotOffset: {x: 0, y: 0, z: 0}
   m_AmplitudeGain: 0
   m_FrequencyGain: 0
