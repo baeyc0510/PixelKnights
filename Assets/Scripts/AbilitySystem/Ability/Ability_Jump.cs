@@ -53,9 +53,7 @@ namespace AbilitySystem.Ability
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
 
                 Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
-
-                OwnerASC.NotifyEvent(CustomEvents.EEventNames.Jump);
-
+                
                 _jumpStack++;
             }
         }

@@ -1,10 +1,11 @@
 /*
-* Class: PauseUI_Controller
-* Author: 최대원
-* Created: 2024년 5월 07일 화요일
-* Description: 일시정지 UI
-*/
+ * Class: PauseUI_Controller
+ * Author: 최대원
+ * Created: 2024년 5월 07일 화요일
+ * Description: 일시정지 UI
+ */
 
+using Sound;
 using System;
 using System.Collections;
 using System.Collections.Generic;

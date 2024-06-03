@@ -7,6 +7,7 @@
 
 using Inventory;
 using Item;
+using Sound;
 using System;
 using System.Collections.Generic;
 using TMPro;

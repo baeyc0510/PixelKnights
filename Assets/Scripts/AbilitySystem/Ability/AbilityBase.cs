@@ -184,7 +184,7 @@ namespace AbilitySystem.Ability
             if (ShouldNotifyActivation)
             {
                 AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
-                activationEvent.NotifyType = EAbilityNotifyType.OnActivate;
+                activationEvent.EventType = EEventNames.OnActivateAbility;
                 activationEvent.AbilityTags = AbilityTags;
                 activationEvent.BlockAbilityTags = BlockAbilityTags;
                 activationEvent.CancelAbilityTags = CancelAbilityTags;
@@ -249,7 +249,7 @@ namespace AbilitySystem.Ability
                 if (ShouldNotifyEnd)
                 {
                     AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
-                    activationEvent.NotifyType = EAbilityNotifyType.OnEnd;
+                    activationEvent.EventType = EEventNames.OnEndAbility;
                     activationEvent.AbilityTags = AbilityTags;
                     activationEvent.BlockAbilityTags = BlockAbilityTags;
                     activationEvent.CancelAbilityTags = CancelAbilityTags;
@@ -272,6 +272,15 @@ namespace AbilitySystem.Ability
         public void CancelAbility(SceneObject instigator)
         {
             OnCanceledAbility(instigator);
+            if (ShouldNotifyEnd)
+            {
+                AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
+                activationEvent.EventType = EEventNames.OnCancelAbility;
+                activationEvent.AbilityTags = AbilityTags;
+                activationEvent.BlockAbilityTags = BlockAbilityTags;
+                activationEvent.CancelAbilityTags = CancelAbilityTags;
+                OwnerASC.NotifyEvent(activationEvent);
+            }
             EndAbility();
         }
         

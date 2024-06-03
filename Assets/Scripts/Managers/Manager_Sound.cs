@@ -1,22 +1,16 @@
 /*
-* Class: Manager_Sound
-* Author: 최대원
-* Created: 2024년 4월 24일 수요일
-* Description: 음향 관리 매니저
-*/
+ * Class: Manager_Sound
+ * Author: 최대원
+ * Created: 2024년 4월 24일 수요일
+ * Description: 음향 관리 매니저
+ */
+
+using Sound;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
-
-public enum ESoundType
-{
-
-    SFX,
-    BGM
-
-}
 
 public class Manager_Sound : MonoBehaviour
 {
@@ -36,12 +30,12 @@ public class Manager_Sound : MonoBehaviour
     /// <param name="clip"></param>
     /// <param name="type"></param>
     /// <param name="isLoop"></param>
-    private void Play(AudioClip clip, ESoundType type, string adderss, bool isLoop, bool isAsync)
+    private void Play(AudioClip clip, ESoundType type, string address, bool isLoop, bool isAsync)
     {
 
         if (clip == null) return;
 
-        var obj = new GameObject(adderss).AddComponent<AudioSource>();
+        var obj = new GameObject(address).AddComponent<AudioSource>();
 
         obj.clip = clip;
         obj.loop = type == ESoundType.BGM;
@@ -50,11 +44,11 @@ public class Manager_Sound : MonoBehaviour
         if (type == ESoundType.BGM)
         {
 
-            if (!_bgmContainer.ContainsKey(adderss))
+            if (!_bgmContainer.ContainsKey(address))
             {
 
                 obj.loop = true;
-                _bgmContainer.Add(adderss, obj.gameObject);
+                _bgmContainer.Add(address, obj.gameObject);
 
             }
 
@@ -67,11 +61,11 @@ public class Manager_Sound : MonoBehaviour
 
                 obj.loop = true;
 
-                if (!_loopSoundContriner.ContainsKey(adderss))
+                if (!_loopSoundContriner.ContainsKey(address))
                 {
 
 
-                    _loopSoundContriner.Add(adderss, obj.gameObject);
+                    _loopSoundContriner.Add(address, obj.gameObject);
 
                 }
                 else

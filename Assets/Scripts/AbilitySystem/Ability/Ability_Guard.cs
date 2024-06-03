@@ -109,8 +109,6 @@ namespace AbilitySystem.Ability
         
         private void Parry()
         {
-            Debug.Log("Parrying");
-            
             if (ParryEffect != null)
             {
                _parryEffectHandle = OwnerASC.ApplyEffect(ParryEffect);
