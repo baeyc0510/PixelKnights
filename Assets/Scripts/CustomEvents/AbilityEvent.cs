@@ -11,10 +11,32 @@ using Utils.GameplayTags;
 
 namespace CustomEvents
 {
-    [CreateAssetMenu(fileName = "AbilityEvent", menuName = "Events/Ability")]
     public class AbilityEvent : CustomEvent
     {
-        public EAbilityNotifyType NotifyType = EAbilityNotifyType.OnActivate;
+        private EEventNames _eventType = EEventNames.OnActivateAbility;
+
+        public EEventNames EventType
+        {
+            get
+            {
+                return _eventType;
+            }
+            set
+            {
+                if (value == EEventNames.OnActivateAbility ||
+                    value == EEventNames.OnCancelAbility ||
+                    value == EEventNames.OnEndAbility)
+                {
+                    _eventType = value;
+                    SetEventName(_eventType);
+                }
+                else
+                {
+                    _eventType = EEventNames.None;
+                    Debug.Log("Invalid Type");
+                }
+            }
+        }
         public GameplayTagContainer AbilityTags = new GameplayTagContainer();
         public GameplayTagContainer BlockAbilityTags = new GameplayTagContainer();
         public GameplayTagContainer CancelAbilityTags = new GameplayTagContainer();
@@ -22,7 +44,7 @@ namespace CustomEvents
         protected override void OnEnable()
         {
             base.OnEnable();
-            SetEventName(EEventNames.AbilityNotify);
+            SetEventName(EventType);
         }
     }
 }

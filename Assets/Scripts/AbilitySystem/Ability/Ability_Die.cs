@@ -50,9 +50,6 @@ namespace AbilitySystem.Ability
 
         private void Die()
         {
-
-            OwnerASC.NotifyEvent(EEventNames.Die);
-
             if (_controller is AIController aiController)
             {
                 aiController.CharacterState = ECharacterState.Die;

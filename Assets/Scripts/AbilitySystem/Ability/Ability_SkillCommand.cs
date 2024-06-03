@@ -218,9 +218,9 @@ namespace AbilitySystem.Ability
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityActivate)
                 {
-                    WaitEvent(EEventNames.AbilityNotify, (evt) =>
+                    WaitEvent(EEventNames.OnActivateAbility, (evt) =>
                     {
-                        if (evt is AbilityEvent abilityEvent && abilityEvent.NotifyType == EAbilityNotifyType.OnActivate)
+                        if (evt is AbilityEvent abilityEvent)
                         {
                             if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
                             {
@@ -231,9 +231,9 @@ namespace AbilitySystem.Ability
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityEnd)
                 {
-                    WaitEvent(EEventNames.AbilityNotify, (evt) =>
+                    WaitEvent(EEventNames.OnEndAbility, (evt) =>
                     {
-                        if (evt is AbilityEvent abilityEvent && abilityEvent.NotifyType == EAbilityNotifyType.OnEnd)
+                        if (evt is AbilityEvent abilityEvent)
                         {
                             if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
                             {

@@ -80,13 +80,13 @@ namespace Utils.GameplayTags
             return _familyTags.Contains(gameplayTag);
         }
 
-        public bool MatachesAnyExact(GameplayTagContainer otherContainer)
+        public bool OverlapsAnyExact(GameplayTagContainer otherContainer)
         {
             EnsureInit();
             return _tags.Overlaps(otherContainer.Tags);
         }
 
-        public bool MatchesAny(GameplayTagContainer otherContainer)
+        public bool OverlapsAny(GameplayTagContainer otherContainer)
         {
             EnsureInit();
             return _familyTags.Overlaps(otherContainer.Tags);
