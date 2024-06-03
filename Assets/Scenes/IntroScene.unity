@@ -743,6 +743,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -228
       objectReference: {fileID: 0}
+    - target: {fileID: 2882026423431338510, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
+    - target: {fileID: 3231325111661200458, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
     - target: {fileID: 3405456481707368825, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -851,6 +859,14 @@ PrefabInstance:
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SetActive
       objectReference: {fileID: 0}
+    - target: {fileID: 4992764415718578579, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
+    - target: {fileID: 5111603466922161944, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
     - target: {fileID: 6112977457511292912, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_fontAsset
       value: 
