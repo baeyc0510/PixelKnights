@@ -9,6 +9,7 @@ using System;
 using Character;
 using Character.Player;
 using CustomEvents;
+using Sound;
 using UnityEngine;
 
 namespace Controller
@@ -35,26 +36,13 @@ namespace Controller
             Character.GiveDefaultAbilities();
         }
 
-        public void TriggerAnimEvent(AnimationEvent animEvent)
+        public void TriggerAnimEvent(CustomEvent customEvent)
         {
-            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
-            
             if (customEvent != null)
             {
                 customEvent.TriggerEvent();
             }
         }
-
-        public void PlayAnimationSFX(AnimationEvent animEvent)
-        {
-            if (string.IsNullOrEmpty(animEvent.stringParameter))
-            {
-                Managers.SoundManager.PlaySound(animEvent.stringParameter,ESoundType.SFX);
-            }
-            else if (animEvent.objectReferenceParameter is AudioClip audioClip)
-            {
-                Managers.SoundManager.PlaySound(audioClip,ESoundType.SFX);
-            }
-        }
+        
     }
 }

@@ -50,32 +50,13 @@ namespace Controller
         protected override void OnEnable()
         {
             base.OnEnable();
-            // Inputs
-            //_input.Enable();
-            // _input.DefaultContext.Move.performed += OnMove;
-            // _input.DefaultContext.Move.canceled += OnCancelMove;
 
             Manager_Input inputManager = Managers.InputManager;
             inputManager.Enable("Gameplay");
-            inputManager.BindActionPerformed("Gameplay",EInputAction.Move,OnMove);
-            inputManager.BindActionCanceled("Gameplay",EInputAction.Move,OnCancelMove);
             
             BindUIInputs();
             BindAbilityInputs();
         }
-
-
-        private AbilitySpec _moveSpec = new AbilitySpec("PlayerMove");
-        
-        private void OnMove(InputAction.CallbackContext context)
-        {
-            CharacterASC.AbilityInputPerformed(_moveSpec, context);
-        }
-        private void OnCancelMove(InputAction.CallbackContext context)
-        {
-            CharacterASC.AbilityInputCanceled(_moveSpec,context);
-        }
-
 
         private void BindUIInputs()
         {

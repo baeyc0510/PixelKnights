@@ -1,24 +1,28 @@
 using AbilitySystem;
-using CustomEvents;
-using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using Utils;
-using CustomEvent = CustomEvents.CustomEvent;
+
 
 namespace Sound
 {
     public class AbilitySoundPlayer : InitBase
     {
-        [SerializeField] private List<AbilitySoundInfo> _abilitySounds = new List<AbilitySoundInfo>();
-        
+        [SerializeField] private List<AbilitySFXInfo> _abilitySounds = new List<AbilitySFXInfo>();
+
+        private SFXPlayerComponent _sfxPlayer;
         private AbilitySystemComponent _asc;
-        
+
+        protected override void Awake()
+        {
+            base.Awake();
+        }
+
         protected override bool Initialize()
         {
             base.Initialize();
 
+            _sfxPlayer = gameObject.GetOrAddComponent<SFXPlayerComponent>();
             _asc = gameObject.GetOrAddComponent<AbilitySystemComponent>();
             
             RegisterSoundEvents();
@@ -38,30 +42,53 @@ namespace Sound
         /// SoundInfo를 읽어 어빌리티 활성/종료/취소 이벤트 발생시 사운드 재생 
         /// </summary>
         /// <param name="soundInfo">AbilitySoundInfo</param>
-        public void RegisterPlaySoundEvent(AbilitySoundInfo soundInfo)
+        public void RegisterPlaySoundEvent(AbilitySFXInfo sfxInfo)
         {
             if (_asc != null)
             {
-                if (soundInfo.PlayOnActivation)
+                if (sfxInfo.PlayOnActivation)
                 {
-                    _asc.WaitOnActivateAbility(soundInfo.AbilityTag,(() => PlaySound(soundInfo)));
+                    _asc.WaitOnActivateAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
+                    if (sfxInfo.PlayType == ESoundPlayType.Loop)
+                    {
+                        _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => EndLoopSound(sfxInfo)));    
+                    }
                 }
 
-                if (soundInfo.PlayOnEnd)
+                if (sfxInfo.PlayOnEnd)
                 {
-                    _asc.WaitOnEndAbility(soundInfo.AbilityTag,(() => PlaySound(soundInfo)));
+                    _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
                 }
                 
-                if (soundInfo.PlayOnCancel)
+                if (sfxInfo.PlayOnCancel)
                 {
-                    _asc.WaitOnCancelAbility(soundInfo.AbilityTag,(() => PlaySound(soundInfo)));
+                    _asc.WaitOnCancelAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
                 }
+                
             }
         }
 
-        private void PlaySound(AbilitySoundInfo soundInfo)
+        private void PlaySound(AbilitySFXInfo sfxInfo)
         {
-            Managers.SoundManager?.PlaySound(soundInfo.SoundClip,ESoundType.SFX,$"SFX_{gameObject.name}{gameObject.GetInstanceID()}_{soundInfo.AbilityTag}");
+            if (sfxInfo.PlayType == ESoundPlayType.Loop)
+            {
+                _sfxPlayer.PlayLoopSFX(sfxInfo.GetClip());
+            }
+            else
+            {
+                _sfxPlayer.PlayAudioClip(sfxInfo.GetClip());
+            }
+        }
+
+        private void EndLoopSound(AbilitySFXInfo sfxInfo)
+        {
+            if (sfxInfo.PlayType == ESoundPlayType.Loop)
+            {
+                foreach (var clip in sfxInfo.Clips)
+                {
+                    _sfxPlayer.StopLoopSFX(clip);    
+                }
+            }
         }
     }
 }

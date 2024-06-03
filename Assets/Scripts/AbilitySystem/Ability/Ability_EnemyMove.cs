@@ -16,8 +16,7 @@ namespace AbilitySystem.Ability
     {
         private AIController _controller;
         private float _moveDirection = 0;
-        [field: SerializeField] public AudioClip PlayClip { get; set; }
-
+        
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);

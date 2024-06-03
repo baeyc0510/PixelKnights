@@ -57,6 +57,8 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 02000000
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
+  ShouldShowOutline: 1
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  OutlineWidth: 0.02

@@ -11,6 +11,7 @@ using Controller.AI;
 using CustomEvents;
 using Interaction;
 using Inventory;
+using Sound;
 using UnityEngine;
 using Utils;
 
@@ -21,7 +22,6 @@ namespace AbilitySystem.Ability
         public bool ShouldShowOutline = true;
         public Color OutlineColor = Color.white;
         public float OutlineWidth = 0.1f;
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
         
         private Coroutine _dieTask;
         private ControllerBase _controller;
@@ -37,7 +37,7 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
-            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
+            
             if (ShouldShowOutline)
             {
                 _spriteRenderer.SetOutline(1.0f,OutlineColor,OutlineWidth);    

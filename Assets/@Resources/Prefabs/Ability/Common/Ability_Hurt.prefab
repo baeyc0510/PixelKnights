@@ -57,7 +57,7 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
   BlinkOnHit: 1
   BlinkColor: {r: 1, g: 1, b: 1, a: 1}

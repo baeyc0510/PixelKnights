@@ -5,6 +5,8 @@
  * Description: (Write DESCRIPTION)
  */
 
+using Sound;
+using System;
 using UnityEngine;
 
 namespace Stages
@@ -12,6 +14,19 @@ namespace Stages
     public class StageBase : SceneObject
     {
         public Collider2D CameraConfinerShape;
+        [SerializeField] private AudioClip _stageBGM;
         public int StageId { get; protected set; }= -1;
+
+        protected override void Start()
+        {
+            OnStageEnable();
+        }
+        public virtual void OnStageEnable()
+        {
+            if (_stageBGM != null)
+            {
+                Managers.SoundManager?.PlaySound(_stageBGM,ESoundType.BGM,String.Empty,true);
+            }
+        }
     }
 }

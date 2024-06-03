@@ -25,9 +25,7 @@ namespace AbilitySystem.Ability
         private float _startTime;
         private float _dashAnimationLength;
         private bool _didAttack;
-
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
-
+        
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();

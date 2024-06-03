@@ -88,6 +88,7 @@ public class Manager_Gameplay
 
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
+            _currentStage.OnStageEnable();
         }
     }
 

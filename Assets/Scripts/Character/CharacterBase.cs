@@ -14,6 +14,8 @@ using System.Globalization;
 using UI;
 using UnityEngine;
 using Utils;
+using Object = UnityEngine.Object;
+
 namespace Character
 {
     
@@ -406,8 +408,17 @@ namespace Character
             }
             
             string eventName = String.Empty;
-
+            
             CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+
+            if (customEvent == null)
+            {
+                customEvent = ScriptableObject.CreateInstance<CustomEvent>();
+                customEvent.StringValue = animEvent.stringParameter;
+                customEvent.FloatValue = animEvent.floatParameter;
+                customEvent.IntValue = animEvent.intParameter;
+                customEvent.OptionalObject = animEvent.objectReferenceParameter;
+            }
             
             if (customEvent != null)
             {

@@ -94,10 +94,10 @@ namespace AbilitySystem.Ability
 
         // 어빌리티의 활성을 알리는 이벤트 발생 여부
         [Tooltip("어빌리티의 활성을 알리는 이벤트 발생 여부")]
-        public bool ShouldNotifyActivation;
+        public bool ShouldNotifyActivation = true;
         // 어빌리티의 종료를 알리는 이벤트 발생 여부
         [Tooltip("어빌리티의 종료를 알리는 이벤트 발생 여부")]
-        public bool ShouldNotifyEnd;
+        public bool ShouldNotifyEnd = true;
         
         // 인풋이벤트와 결합을 위한 델리게이트
         public delegate void OnInputActionSignature(InputAction.CallbackContext obj);

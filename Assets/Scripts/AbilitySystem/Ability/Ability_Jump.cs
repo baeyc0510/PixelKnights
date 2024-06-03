@@ -5,6 +5,7 @@
  * Description: 기본 점프 어빌리티
  */
 
+using Sound;
 using UnityEngine;
 
 namespace AbilitySystem.Ability
@@ -39,8 +40,6 @@ namespace AbilitySystem.Ability
             }
         }
 
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
-
         public virtual void Jump()
         {
             if (CanJump)
@@ -51,8 +50,6 @@ namespace AbilitySystem.Ability
                     rb.velocity = new Vector2(rb.velocity.x, 0.0f);
                 }
                 rb.AddForce(Vector2.up * OwnerCharacter.JumpForce * rb.mass, ForceMode2D.Impulse);
-
-                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
                 
                 _jumpStack++;
             }

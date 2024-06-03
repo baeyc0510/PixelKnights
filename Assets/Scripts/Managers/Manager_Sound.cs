@@ -18,7 +18,7 @@ public class Manager_Sound : MonoBehaviour
     public const float MAX_VOLUME = 0;
     public const float MIN_VOLUME = -80;
 
-    private Dictionary<string, GameObject> _bgmContainer = new Dictionary<string, GameObject>();
+    private AudioSource _currentBGM;
     private Dictionary<string, GameObject> _loopSoundContriner = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
@@ -38,20 +38,19 @@ public class Manager_Sound : MonoBehaviour
         var obj = new GameObject(address).AddComponent<AudioSource>();
 
         obj.clip = clip;
-        obj.loop = type == ESoundType.BGM;
+        obj.loop = (type == ESoundType.BGM);
         obj.outputAudioMixerGroup = type == ESoundType.BGM ? _bgmMixer : _sfxMixer;
 
         if (type == ESoundType.BGM)
         {
-
-            if (!_bgmContainer.ContainsKey(address))
+            if (_currentBGM != null && _currentBGM.clip == obj.clip)
             {
-
-                obj.loop = true;
-                _bgmContainer.Add(address, obj.gameObject);
-
+                Destroy(obj);
+                return;
             }
-
+            StopBGM();
+            obj.loop = true;
+            _currentBGM = obj;
         }
         else
         {
@@ -239,17 +238,12 @@ public class Manager_Sound : MonoBehaviour
     /// BGM을 멈춘다
     /// </summary>
     /// <param name="bgmName"></param>
-    public void StopBGM(string bgmName)
+    public void StopBGM()
     {
-
-        if(_bgmContainer.TryGetValue(bgmName, out var obj))
+        if (_currentBGM != null)
         {
-
-            _bgmContainer.Remove(bgmName);
-            Destroy(obj);
-
+            Destroy(_currentBGM.gameObject);    
         }
-
     }
 
     /// <summary>
@@ -290,6 +284,9 @@ public class Manager_Sound : MonoBehaviour
 
     }
 
-
+    public AudioSource GetCurrentBgm()
+    {
+        return _currentBGM;
+    }
 
 }

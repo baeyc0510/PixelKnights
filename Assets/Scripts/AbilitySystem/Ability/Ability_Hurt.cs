@@ -9,6 +9,7 @@ using Character;
 using Controller;
 using Controller.AI;
 using CustomEvents;
+using Sound;
 using System.Collections.Generic;
 using UnityEngine;
 using Utils;
@@ -29,8 +30,6 @@ namespace AbilitySystem.Ability
 
         private Color _originalTint;
         
-         [field:SerializeField] public AudioClip PlayClip { get; set; }
-
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -45,8 +44,6 @@ namespace AbilitySystem.Ability
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
-
-                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
 
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
                 {

@@ -20,7 +20,6 @@ namespace Character.Enemy
         public override void PlayAnimation(string animationName)
         {
             base.PlayAnimation(animationName);
-            Debug.Log(animationName);
         }
     }
 }
