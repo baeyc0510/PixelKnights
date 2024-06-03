@@ -379,6 +379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 5380410945494261317}
+  _triggerArea: {fileID: 0}
 --- !u!1 &8099444027018759304
 GameObject:
   m_ObjectHideFlags: 0
@@ -604,6 +605,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1022128210597479588}
     m_Modifications:
+    - target: {fileID: 2756187003064022517, guid: fb1e7dbf1df03e34f84382ee3b968519, type: 3}
+      propertyPath: PlayClip
+      value: 
+      objectReference: {fileID: 8300000, guid: f7268d736d773314e845b5cf69f18bdf, type: 3}
     - target: {fileID: 5418440258390104203, guid: fb1e7dbf1df03e34f84382ee3b968519, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.4316044

@@ -11171,7 +11171,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &1813077179
@@ -12767,9 +12767,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _stageBGMContainer:
   - StageId: 0
-    BGM: {fileID: 8300000, guid: 678f6bcdb99043f4185d2286697b0535, type: 3}
+    BGM: {fileID: 8300000, guid: 1fedecae65bcad146b92a2b3ddca96af, type: 3}
   - StageId: 1
-    BGM: {fileID: 8300000, guid: fdd99557bf6cd3e4db9162bdaf1e95c1, type: 3}
+    BGM: {fileID: 8300000, guid: a6d8d0f1d6b0777448a910afec701e84, type: 3}
   - StageId: 2
     BGM: {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
 --- !u!4 &2137212162

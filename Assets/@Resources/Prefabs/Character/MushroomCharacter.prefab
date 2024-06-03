@@ -274,7 +274,7 @@ MonoBehaviour:
           m_MethodName: Play
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
+            m_ObjectArgument: {fileID: 8300000, guid: 99c2ad1fd9717984da09653c643f45ae, type: 3}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
@@ -290,7 +290,7 @@ MonoBehaviour:
           m_MethodName: PlayLoopSFX
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgument: {fileID: 8300000, guid: 99c2ad1fd9717984da09653c643f45ae, type: 3}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
@@ -306,7 +306,7 @@ MonoBehaviour:
           m_MethodName: StopLoopSFX
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgument: {fileID: 8300000, guid: 99c2ad1fd9717984da09653c643f45ae, type: 3}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
@@ -322,7 +322,7 @@ MonoBehaviour:
           m_MethodName: StopLoopSFX
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgument: {fileID: 8300000, guid: 99c2ad1fd9717984da09653c643f45ae, type: 3}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
@@ -350,7 +350,7 @@ MonoBehaviour:
           m_MethodName: Play
           m_Mode: 2
           m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+            m_ObjectArgument: {fileID: 8300000, guid: 99c2ad1fd9717984da09653c643f45ae, type: 3}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
