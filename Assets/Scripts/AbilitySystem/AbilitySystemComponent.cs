@@ -327,7 +327,7 @@ namespace AbilitySystem
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags != null && abilityTags.MatchesAny(tags))
+                if (abilityTags != null && abilityTags.OverlapsAny(tags))
                 {
                     specsToCancel.Add(spec);
                 }
@@ -828,6 +828,60 @@ namespace AbilitySystem
         protected virtual void Update()
         {
             UpdateEffects();
+        }
+
+        /// <summary>
+        /// AbilityTag에 해당하는 어빌리티 활성화시 callback을 실행
+        /// </summary>
+        /// <param name="abilityTag">target ability</param>
+        /// <param name="callback">callback function</param>
+        /// <returns>release handle</returns>
+        public Action WaitOnActivateAbility(EGameplayTag abilityTag, Action callback)
+        {
+            return RegisterWaitEvent(EEventNames.OnActivateAbility, (evt)
+                =>
+            {
+                InvokeAbilityEventCallback(evt, abilityTag, callback);
+            });
+        }
+        /// <summary>
+        /// AbilityTag에 해당하는 어빌리티 종료시 callback을 실행
+        /// </summary>
+        /// <param name="abilityTag">target ability</param>
+        /// <param name="callback">callback function</param>
+        /// <returns>release handle</returns>
+        public Action WaitOnEndAbility(EGameplayTag abilityTag, Action callback)
+        {
+            return RegisterWaitEvent(EEventNames.OnEndAbility, (evt)
+                =>
+            {
+                InvokeAbilityEventCallback(evt, abilityTag, callback);
+            });
+        }
+        /// <summary>
+        /// AbilityTag에 해당하는 어빌리티 취소시 callback을 실행
+        /// </summary>
+        /// <param name="abilityTag">target ability</param>
+        /// <param name="callback">callback function</param>
+        /// <returns>release handle</returns>
+        public Action WaitOnCancelAbility(EGameplayTag abilityTag, Action callback)
+        {
+            return RegisterWaitEvent(EEventNames.OnCancelAbility, (evt)
+                =>
+            {
+                InvokeAbilityEventCallback(evt, abilityTag, callback);
+            });
+        }
+
+        private void InvokeAbilityEventCallback(CustomEvent evt, EGameplayTag abilityTag, Action callback)
+        {
+            if (evt is AbilityEvent abilityEvent)
+            {
+                if (abilityEvent.AbilityTags.MatchesExact(abilityTag))
+                {
+                    callback?.Invoke();
+                }
+            }
         }
     }
 }

@@ -57,9 +57,8 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
-  BlinkOnHit: 0
-  BlinkBrightness: 1.8
-  BlinkAlpha: 0.7
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 2f9fdeeb0a5f6b6489525ac26116a3e6, type: 3}
+  BlinkOnHit: 1
+  BlinkColor: {r: 1, g: 1, b: 1, a: 1}
+  BlinkDuration: 0.2

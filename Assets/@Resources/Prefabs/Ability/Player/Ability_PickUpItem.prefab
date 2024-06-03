@@ -57,7 +57,7 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
   PlayClip: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
   PickUpRange: 1

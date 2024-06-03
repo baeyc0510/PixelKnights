@@ -5,6 +5,7 @@
  * Description: 퀘스트를 관리하는 메니저
  */
 
+using Sound;
 using System;
 using System.Collections;
 using System.Collections.Generic;

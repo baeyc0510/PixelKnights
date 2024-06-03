@@ -11,6 +11,7 @@ using Controller.AI;
 using CustomEvents;
 using Interaction;
 using Inventory;
+using Sound;
 using UnityEngine;
 using Utils;
 
@@ -18,17 +19,29 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Die : AbilityBase
     {
+        public bool ShouldShowOutline = true;
+        public Color OutlineColor = Color.white;
+        public float OutlineWidth = 0.1f;
+        
         private Coroutine _dieTask;
         private ControllerBase _controller;
+        private SpriteRenderer _spriteRenderer;
+        
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
             _controller = OwnerCharacter.GetController<ControllerBase>();
+            _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;
         }
 
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
+            
+            if (ShouldShowOutline)
+            {
+                _spriteRenderer.SetOutline(1.0f,OutlineColor,OutlineWidth);    
+            }
             Die();
         }
 
@@ -50,9 +63,6 @@ namespace AbilitySystem.Ability
 
         private void Die()
         {
-
-            OwnerASC.NotifyEvent(EEventNames.Die);
-
             if (_controller is AIController aiController)
             {
                 aiController.CharacterState = ECharacterState.Die;

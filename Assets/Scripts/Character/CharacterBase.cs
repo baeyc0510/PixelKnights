@@ -14,6 +14,8 @@ using System.Globalization;
 using UI;
 using UnityEngine;
 using Utils;
+using Object = UnityEngine.Object;
+
 namespace Character
 {
     
@@ -216,12 +218,8 @@ namespace Character
         /// Character Animator의 애니메이션 재생
         /// </summary>
         /// <param name="animationName">anim state name</param>
-        public void PlayAnimation(string animationName)
+        public virtual void PlayAnimation(string animationName)
         {
-            if (animationName == "Die")
-            {
-                Debug.Log("Play Die");
-            }
             CharacterAnimator.Play(animationName);
         }
         
@@ -410,8 +408,17 @@ namespace Character
             }
             
             string eventName = String.Empty;
-
+            
             CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+
+            if (customEvent == null)
+            {
+                customEvent = ScriptableObject.CreateInstance<CustomEvent>();
+                customEvent.StringValue = animEvent.stringParameter;
+                customEvent.FloatValue = animEvent.floatParameter;
+                customEvent.IntValue = animEvent.intParameter;
+                customEvent.OptionalObject = animEvent.objectReferenceParameter;
+            }
             
             if (customEvent != null)
             {

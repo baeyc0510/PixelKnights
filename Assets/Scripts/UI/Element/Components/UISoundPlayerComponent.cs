@@ -1,10 +1,11 @@
 /*
-* Class: UISoundPlayerComponent
-* Author: 최대원
-* Created: 2024년 5월 29일 수요일
-* Description: UI사운드 관리 컴포넌트
-*/
+ * Class: UISoundPlayerComponent
+ * Author: 최대원
+ * Created: 2024년 5월 29일 수요일
+ * Description: UI사운드 관리 컴포넌트
+ */
 
+using Sound;
 using UnityEngine;
 using UnityEngine.EventSystems;
 

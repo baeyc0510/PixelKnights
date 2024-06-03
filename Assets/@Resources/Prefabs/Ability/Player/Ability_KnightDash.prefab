@@ -57,9 +57,8 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
   DashDistance: 3
   DashSpeed: 30
   DashDamageCoeff: 0.5
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: db6f46cf462b5454dbd8af26861d1e08, type: 3}

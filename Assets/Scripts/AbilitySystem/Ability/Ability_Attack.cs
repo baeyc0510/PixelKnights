@@ -7,6 +7,7 @@
 
 using Character;
 using CustomEvents;
+using Sound;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,8 +23,6 @@ namespace AbilitySystem.Ability
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
         public CameraShakeEvent CameraShake;
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
-        [field:SerializeField] public AudioClip HitClip { get; set; }
 
 #if UNITY_EDITOR
         public bool ShowAttackRange;
@@ -78,20 +77,7 @@ namespace AbilitySystem.Ability
             
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
             HitResult hitResult = new HitResult();
-
-            if(!hitEnemies.Any(x=> x.CompareTag(targetTag)))
-            {
-
-                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, "", false);
-
-            }
-            else
-            {
-
-                Managers.SoundManager.PlaySound(HitClip, ESoundType.SFX, "", false);
-
-            }
-
+            
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))

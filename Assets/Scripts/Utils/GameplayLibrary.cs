@@ -9,6 +9,7 @@ using AbilitySystem;
 using Controller;
 using CustomEvents;
 using Item;
+using Projectile;
 using UI;
 using UnityEngine;
 using VFX;
@@ -184,6 +185,29 @@ namespace Utils
                 }
 
                 return vfxComponent;
+            }
+
+            return null;
+        }
+        
+        /// <summary>
+        /// 투사체 소환 및 발사
+        /// </summary>
+        /// <param name="projectilePrefab">투사체 프리팹</param>
+        /// <param name="from">초기 위치</param>
+        /// <param name="direction">발사 방향</param>
+        /// <returns></returns>
+        public static ProjectileComponent SpawnProjectile(GameObject projectilePrefab, Vector2 from, Vector2 direction)
+        {
+            if (projectilePrefab != null)
+            {
+                GameObject go = Object.Instantiate(projectilePrefab,from,Quaternion.identity);
+
+                if (go.TryGetComponent<ProjectileComponent>(out var projectile))
+                {
+                    projectile.Launch(direction);
+                    return projectile;
+                }
             }
 
             return null;

@@ -57,7 +57,7 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 03000000
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
+  ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
   ParryingDuration: 0.3
   ParryingDamage: 10
@@ -65,4 +65,3 @@ MonoBehaviour:
   ParryEffect: {fileID: 11400000, guid: 9cbbe596020783f4f94cc1b84bfcb803, type: 2}
   ParryVFX: {fileID: 180308496390581964, guid: c8abdb3f25ea3c64695226403a665473, type: 3}
   CameraShake: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 868f09b7ff083bd47b5bdbf915f82c5a, type: 3}

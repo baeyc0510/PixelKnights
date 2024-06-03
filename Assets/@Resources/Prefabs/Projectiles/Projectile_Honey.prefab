@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9128380592348718859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2650059107543808443}
+  - component: {fileID: 3523411313496992067}
+  - component: {fileID: 7634758023152604508}
+  m_Layer: 0
+  m_Name: Projectile_Honey
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2650059107543808443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128380592348718859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3476331321760030197}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3523411313496992067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128380592348718859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f89b9bf56c5415495f8a22c5d3eaba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LaunchSpeed: 1
+  FallSpeed: 0
+  LifeSpan: 100
+  MaxDistance: 100
+  VFX: {fileID: 4414931784726628317}
+--- !u!70 &7634758023152604508
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128380592348718859}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.33, y: 0.21}
+  m_Direction: 1
+--- !u!1001 &1639601233564213260
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2650059107543808443}
+    m_Modifications:
+    - target: {fileID: 1558483981202030533, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_Name
+      value: VFX_Honey
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.033
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.483
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+--- !u!4 &3476331321760030197 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2810070562254175737, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+  m_PrefabInstance: {fileID: 1639601233564213260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4414931784726628317 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3136182867564259281, guid: 11d8ae999f4c9b44bb7f9e83f4831c11, type: 3}
+  m_PrefabInstance: {fileID: 1639601233564213260}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a77771485543d189f32bae150f9169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

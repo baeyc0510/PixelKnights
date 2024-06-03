@@ -31,16 +31,15 @@ public class ClearAllEnemyDie : QuestClearCondition
             {
                 continue;
             }
-            
-            var handle = targetAsc.RegisterWaitEvent(EEventNames.Die, (evt) =>
+
+            var handle =targetAsc.WaitOnActivateAbility(EGameplayTag.Ability_Die, (() =>
             {
                 _releaseHandle[targetAsc].Invoke();
                 _releaseHandle.Remove(targetAsc);
                 _targets.Remove(item);
 
-                CheckClear();
-
-            });
+                CheckClear();  
+            }));
 
             _releaseHandle.Add(targetAsc, handle);
 

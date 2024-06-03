@@ -9,6 +9,7 @@ using Character;
 using Controller;
 using Controller.AI;
 using CustomEvents;
+using Sound;
 using System.Collections.Generic;
 using UnityEngine;
 using Utils;
@@ -22,17 +23,13 @@ namespace AbilitySystem.Ability
         private ControllerBase _controller;
         
         private SpriteRenderer _spriteRenderer;
-        public float BlinkBrightness = 1.8f;
-        public float BlinkAlpha = 0.7f;
-        private float _blinkDuration;
-
-        private float _originalBrightness = 1.0f;
+        public Color BlinkColor = Color.white;
+        public float BlinkDuration = 0.2f;
+        
         private float _elapsedTime = 0.0f;
-        private bool _blinking = true;
-        private static readonly int Brightness = Shader.PropertyToID("_Brightness");
 
-         [field:SerializeField] public AudioClip PlayClip { get; set; }
-
+        private Color _originalTint;
+        
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -40,7 +37,6 @@ namespace AbilitySystem.Ability
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             _controller = OwnerCharacter.GetController<ControllerBase>();
             _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;
-            _blinkDuration = OwnerCharacter.GetAnimationLength("Hurt");
         }
         protected override void OnActivateAbility()
         {
@@ -48,8 +44,6 @@ namespace AbilitySystem.Ability
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
-
-                Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
 
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
                 {
@@ -61,7 +55,7 @@ namespace AbilitySystem.Ability
                     aiController.CharacterState = ECharacterState.Idle;
                 }
 
-                _blinking = true;
+                _spriteRenderer.SetTint(0.0f,BlinkColor);
             }
         }
 
@@ -73,38 +67,18 @@ namespace AbilitySystem.Ability
 
             if (BlinkOnHit)
             {
-                if (_spriteRenderer != null && _elapsedTime <= _blinkDuration)
+                if (_spriteRenderer != null)
                 {
                     _elapsedTime += Time.deltaTime;
 
-                    float halfDuration = _blinkDuration / 2;
-                    float t = Mathf.Clamp01(_elapsedTime / halfDuration);
-
-                    float brightness;
-                    float alpha;
-                    
-                    if (_blinking)
+                    if (_elapsedTime <= BlinkDuration)
                     {
-                        brightness = Mathf.SmoothStep(_originalBrightness, BlinkBrightness, t);
-                        alpha = Mathf.SmoothStep(1.0f, BlinkAlpha, t);
-                        
-                        if (t >= 1.0)
-                        {
-                            _blinking = false;
-                            _elapsedTime = 0.0f;
-                        }
+                        _spriteRenderer.SetTintFade(1.0f);
                     }
                     else
                     {
-                        brightness = Mathf.SmoothStep(BlinkBrightness, _originalBrightness, t);
-                        alpha = Mathf.SmoothStep(BlinkAlpha, 1.0f, t);
+                        _spriteRenderer.SetTintFade(0.0f);
                     }
-                    
-                    var color = _spriteRenderer.color;
-                    color = new Color(color.r, color.g, color.b, alpha);
-                    
-                    _spriteRenderer.color = color;
-                    _spriteRenderer.material.SetFloat(Brightness, brightness);
                 }
             }
         }
@@ -118,12 +92,11 @@ namespace AbilitySystem.Ability
                 _waitTask = null;
             }
 
+            _elapsedTime = 0.0f;
+            
             if (_spriteRenderer != null)
             {
-                var color = _spriteRenderer.color;
-                color = new Color(color.r, color.g, color.b, 1.0f);
-                _spriteRenderer.color = color;
-                _spriteRenderer.material.SetFloat(Brightness, 1.0f);
+                _spriteRenderer.SetTintFade(0.0f);
             }
         }
     }
