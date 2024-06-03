@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: -5657896351003945956}
   - component: {fileID: 1004317264886491032}
   - component: {fileID: 7240538495133437530}
+  - component: {fileID: 5115888704142235456}
   m_Layer: 6
   m_Name: GoblinCharacter
   m_TagString: Enemy
@@ -234,6 +235,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5115888704142235456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _abilitySounds:
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
+    SelectRandom: 0
+    AbilityTag: 6
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 5cf68e3b87475eb43b5e2205904010f8, type: 3}
+    - {fileID: 8300000, guid: c4ce820a36345634bbd9a44b921a53c7, type: 3}
+    SelectRandom: 1
+    AbilityTag: 3
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 535cd952e4d4e8f49b3bbb6eff570e22, type: 3}
+    SelectRandom: 0
+    AbilityTag: 7
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

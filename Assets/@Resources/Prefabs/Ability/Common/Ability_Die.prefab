@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4356294032819209959}
   - component: {fileID: 4945088114768144177}
+  - component: {fileID: 5067447829523398858}
   m_Layer: 0
   m_Name: Ability_Die
   m_TagString: Ability
@@ -62,3 +63,44 @@ MonoBehaviour:
   ShouldShowOutline: 1
   OutlineColor: {r: 1, g: 1, b: 1, a: 1}
   OutlineWidth: 0.02
+--- !u!114 &5067447829523398858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2404885897559625048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _abilitySounds:
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: c4ce820a36345634bbd9a44b921a53c7, type: 3}
+    - {fileID: 8300000, guid: 5cf68e3b87475eb43b5e2205904010f8, type: 3}
+    SelectRandom: 1
+    AbilityTag: 3
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 535cd952e4d4e8f49b3bbb6eff570e22, type: 3}
+    SelectRandom: 0
+    AbilityTag: 7
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
+    SelectRandom: 0
+    AbilityTag: 6
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0

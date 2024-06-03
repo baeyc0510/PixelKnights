@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: 2961251752944162056}
   - component: {fileID: 6560875937783920597}
+  - component: {fileID: 7793195789848694663}
   m_Layer: 6
   m_Name: SlimeCharacter
   m_TagString: Enemy
@@ -221,6 +222,28 @@ MonoBehaviour:
   MinAttackRange: 1
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+--- !u!114 &7793195789848694663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8562128845341786637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _abilitySounds:
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: eb392edcc8bd18544abdac0558f8a7de, type: 3}
+    SelectRandom: 0
+    AbilityTag: 9
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0
