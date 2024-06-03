@@ -65,12 +65,13 @@ namespace AbilitySystem
         }
     }
     
-    public class AttributeSet
+    public class AttributeSet : InitBase
     {
         private readonly Dictionary<EAttributeDef, Attribute> _attributes = new Dictionary<EAttributeDef, Attribute>();
 
-        public AttributeSet()
+        protected override bool Initialize()
         {
+            base.Initialize();
             GetAttribute(EAttributeDef.Health).PreAttributeChanged = value =>
             {
                 if (MaxHealth > 0.000001f)
@@ -90,6 +91,7 @@ namespace AbilitySystem
                 return value;
             };
             GetAttribute(EAttributeDef.Armor).PreAttributeChanged = (value) => Mathf.Clamp(value, 0.0f, 100.0f);
+            return true;
         }
         public float Health
         {

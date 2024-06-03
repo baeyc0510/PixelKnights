@@ -57,7 +57,7 @@ namespace VFX
                 float animationLength = stateInfo.length;
                 this.WaitSeconds(animationLength, (() =>
                 {
-                    GameplayLibrary.Destroy(gameObject);
+                    Destroy(gameObject);
                 }));
             }
             else if (hasLifeSpan)
@@ -66,7 +66,7 @@ namespace VFX
                 
                 this.WaitSeconds(lifeSpan, (() =>
                 {
-                    GameplayLibrary.Destroy(gameObject);
+                    Destroy(gameObject);
                 }));
             }
         }
@@ -80,7 +80,7 @@ namespace VFX
                 {
                     this.WaitSeconds(VFXAnimator.GetAnimLength(state), (() =>
                     {
-                        GameplayLibrary.Destroy(gameObject);
+                        Destroy(gameObject);
                     }));
                 }    
             }

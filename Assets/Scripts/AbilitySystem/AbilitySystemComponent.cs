@@ -22,7 +22,19 @@ namespace AbilitySystem
     public class AbilitySystemComponent : MonoBehaviour
     {
         private CharacterBase _owner;
-        public CharacterBase OwnerCharacter => _owner;
+
+        public CharacterBase OwnerCharacter
+        {
+            get
+            {
+                if (_owner == null)
+                {
+                    _owner = gameObject.GetComponent<CharacterBase>();
+                }
+
+                return _owner;
+            }
+        }
 
         // 부여된 어빌리티 스펙 목록
         private readonly Dictionary<AbilitySpec, AbilityActivationInfo> _grantedAbilities = new Dictionary<AbilitySpec, AbilityActivationInfo>();
@@ -36,6 +48,19 @@ namespace AbilitySystem
         private readonly Dictionary<string, Action<CustomEvent>> _customEventHandles = new Dictionary<string, Action<CustomEvent>>();
         // Owner캐릭터의 AttributeSet
         private AttributeSet _attributeSet;
+
+        public AttributeSet Attributes
+        {
+            get
+            {
+                if (_attributeSet == null)
+                {
+                    _attributeSet = gameObject.AddOrGetComponent<AttributeSet>();
+                }
+
+                return _attributeSet;
+            }
+        }
         // 현재 적용되어 있는 이펙트 목록
         private readonly Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
         // EffectHandle 생성용 카운터
@@ -59,26 +84,9 @@ namespace AbilitySystem
 
         public AttributeSet GetAttributeSet()
         {
-            return _attributeSet;
+            return Attributes;
         }
         
-        /// <summary>
-        /// IAbilitySystemInterface의 InitAbilitySystemComponent에서 호출되어야 하는 초기화 함수
-        /// </summary>
-        /// <param name="ownerCharacter">Owner of ASC</param>
-        public void Init(CharacterBase ownerCharacter)
-        {
-            _owner = ownerCharacter;
-
-            if (ownerCharacter is IAbilitySystemInterface abilitySystemInterface)
-            {
-                _attributeSet = abilitySystemInterface.GetAttributeSet();
-            }
-            else
-            {
-                _attributeSet = new AttributeSet();
-            }
-        }
         
         /// <summary>
         ///  CustomEvent를 기다리는 콜백 등록
@@ -694,21 +702,21 @@ namespace AbilitySystem
         {
             foreach (EffectModifier modifier in effectData.Modifiers)
             {
-                Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
 
                 switch (modifier.ModifierOp)
                 {
                     case EModifierOp.Add :
-                        attribute.BaseValue += modifier.GetMagnitude(_attributeSet);
-                        attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
+                        attribute.BaseValue += modifier.GetMagnitude(Attributes);
+                        attribute.CurrentValue += modifier.GetMagnitude(Attributes);
                         break;
                     case EModifierOp.Multiply :
-                        attribute.BaseValue *= modifier.GetMagnitude(_attributeSet);
-                        attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
+                        attribute.BaseValue *= modifier.GetMagnitude(Attributes);
+                        attribute.CurrentValue *= modifier.GetMagnitude(Attributes);
                         break;
                     case EModifierOp.Override :
-                        attribute.BaseValue = modifier.GetMagnitude(_attributeSet);
-                        attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
+                        attribute.BaseValue = modifier.GetMagnitude(Attributes);
+                        attribute.CurrentValue = modifier.GetMagnitude(Attributes);
                         break;
                 }
             }
@@ -729,15 +737,15 @@ namespace AbilitySystem
                 case EModifierOp.Add :
                     foreach (EffectModifier modifier in executionInfo.AddModifiers)
                     {
-                        Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                        Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue += modifier.GetMagnitude(_attributeSet);
+                            attribute.BaseValue += modifier.GetMagnitude(Attributes);
                         }
                         else
                         {
-                            attribute.CurrentValue += modifier.GetMagnitude(_attributeSet);
+                            attribute.CurrentValue += modifier.GetMagnitude(Attributes);
                         }
                         
                         executionInfo.OnEffectExecute?.Invoke(modifier);
@@ -747,15 +755,15 @@ namespace AbilitySystem
                     
                     foreach (EffectModifier modifier in executionInfo.MultiplyModifiers)
                     {
-                        Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                        Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue *= modifier.GetMagnitude(_attributeSet);
+                            attribute.BaseValue *= modifier.GetMagnitude(Attributes);
                         }
                         else
                         {
-                            attribute.CurrentValue *= modifier.GetMagnitude(_attributeSet);
+                            attribute.CurrentValue *= modifier.GetMagnitude(Attributes);
                         }
                         
                         executionInfo.OnEffectExecute?.Invoke(modifier);
@@ -765,15 +773,15 @@ namespace AbilitySystem
                     
                     foreach (EffectModifier modifier in executionInfo.OverrideModifiers)
                     {
-                        Attribute attribute = _attributeSet.GetAttribute(modifier.AttributeDef);
+                        Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
                         
                         if (executionInfo.IsPeriodic)
                         {
-                            attribute.BaseValue = modifier.GetMagnitude(_attributeSet);
+                            attribute.BaseValue = modifier.GetMagnitude(Attributes);
                         }
                         else
                         {
-                            attribute.CurrentValue = modifier.GetMagnitude(_attributeSet);
+                            attribute.CurrentValue = modifier.GetMagnitude(Attributes);
                         }
                         
                         executionInfo.OnEffectExecute?.Invoke(modifier);
@@ -816,13 +824,13 @@ namespace AbilitySystem
         // 매 프레임 등록되어 있는 이펙트 효과를 적용하고 적용 시간 갱신
         public void UpdateEffects()
         {
-            _attributeSet.InitAttributeCurrentValue();
+            Attributes.InitAttributeCurrentValue();
 
             ProcessEffects(EModifierOp.Add);
             ProcessEffects(EModifierOp.Multiply);
             ProcessEffects(EModifierOp.Override,true);
             
-            _attributeSet.UpdateAttributeCurrentValue();
+            Attributes.UpdateAttributeCurrentValue();
         }
 
         protected virtual void Update()
