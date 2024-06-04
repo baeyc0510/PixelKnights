@@ -9,6 +9,7 @@ using Character;
 using Interaction;
 using Inventory;
 using Item;
+using Sound;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;

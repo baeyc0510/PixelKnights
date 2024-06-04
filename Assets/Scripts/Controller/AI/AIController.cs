@@ -59,8 +59,11 @@ namespace Controller.AI
 
                 if (_canTick && value == false)
                 {
-                    StopCoroutine(_updateAICoroutine);
-                    _updateAICoroutine = null;
+                    if (_updateAICoroutine != null)
+                    {
+                        StopCoroutine(_updateAICoroutine);
+                        _updateAICoroutine = null;    
+                    }
                     _canTick = false;
                 }
             }
@@ -167,6 +170,9 @@ namespace Controller.AI
                         break;
                     case ECharacterState.Die :
                         DoDie();
+                        break;
+                    default:
+                        CharacterState = ECharacterState.Idle;
                         break;
                 }
 

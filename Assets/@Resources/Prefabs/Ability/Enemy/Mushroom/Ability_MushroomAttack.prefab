@@ -57,8 +57,8 @@ MonoBehaviour:
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 0
-  ShouldNotifyActivation: 0
-  ShouldNotifyEnd: 0
+  ShouldNotifyActivation: 1
+  ShouldNotifyEnd: 1
   AttackAnimName: Attack1
   PoisonBreathPrefab: {fileID: 3816900554553464687, guid: 5dc17264c468fbc4bbca10a0eb117c30, type: 3}
   PoisonPrefab: {fileID: 3816900554553464687, guid: 747808b6521d9614f837ca2e718d4961, type: 3}

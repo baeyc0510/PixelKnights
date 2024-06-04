@@ -15,9 +15,8 @@ GameObject:
   - component: {fileID: 3129923033890164993}
   - component: {fileID: 5561757070749885981}
   - component: {fileID: 2357973070709972804}
-  - component: {fileID: 1351133585531306959}
-  - component: {fileID: 312428489644730376}
-  - component: {fileID: 114489587073427304}
+  - component: {fileID: 3291141048204148448}
+  - component: {fileID: 6276358658203283827}
   m_Layer: 6
   m_Name: KnightCharacter
   m_TagString: Player
@@ -219,7 +218,7 @@ MonoBehaviour:
   DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
   DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
   KnockbackForce: 1
---- !u!114 &1351133585531306959
+--- !u!114 &3291141048204148448
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -228,12 +227,74 @@ MonoBehaviour:
   m_GameObject: {fileID: 1085254465156067176}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 109961490566cbe4ea2107b9eb52e3f3, type: 3}
+  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _feedbacks:
-  - {fileID: 11400000, guid: 9dfc0184331484b4cab3300dfa845aaa, type: 2}
---- !u!114 &312428489644730376
+  _abilitySounds:
+  - SoundType: 0
+    PlayType: 1
+    Clips:
+    - {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+    SelectRandom: 0
+    AbilityTag: 10
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
+    SelectRandom: 0
+    AbilityTag: 4
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
+    SelectRandom: 0
+    AbilityTag: 5
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 727bcc902c18bb4439cf2b4eec2c31f2, type: 3}
+    SelectRandom: 0
+    AbilityTag: 6
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: db6f46cf462b5454dbd8af26861d1e08, type: 3}
+    SelectRandom: 0
+    AbilityTag: 22
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 1
+    Clips:
+    - {fileID: 8300000, guid: dcad413947b104c4c92ab587ec1c80a6, type: 3}
+    SelectRandom: 0
+    AbilityTag: 23
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 2f7576d1b287f9746a8ae28073a06f55, type: 3}
+    SelectRandom: 0
+    AbilityTag: 9
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+--- !u!114 &6276358658203283827
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -245,48 +306,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &114489587073427304
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1085254465156067176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b25d273d4736eae4da12c804c20e16fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _handleEvents:
-  - EventTag: 4
-    Event:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1351133585531306959}
-          m_TargetAssemblyTypeName: FeedbackPlayer, Assembly-CSharp
-          m_MethodName: PlayFeedback
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - EventTag: 5
-    Event:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 312428489644730376}
-          m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-          m_MethodName: Play
-          m_Mode: 2
-          m_Arguments:
-            m_ObjectArgument: {fileID: 8300000, guid: 2f9fdeeb0a5f6b6489525ac26116a3e6, type: 3}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2

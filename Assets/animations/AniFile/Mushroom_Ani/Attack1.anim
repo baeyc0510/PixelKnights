@@ -22,31 +22,31 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 8200747338083117347, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.1
+    - time: 0.05
       value: {fileID: 9202644536861598727, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.2
+    - time: 0.1
       value: {fileID: 2857706419001614980, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.3
+    - time: 0.15
       value: {fileID: 156578604551102369, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.4
+    - time: 0.2
       value: {fileID: -1713625517569596223, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.5
+    - time: 0.25
       value: {fileID: -7693496994579647201, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.6
+    - time: 0.3
       value: {fileID: -8040948906712767335, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.7
+    - time: 0.36
       value: {fileID: -5715325297872732349, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.8
+    - time: 0.46
       value: {fileID: -8059626761911286410, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 0.9
+    - time: 0.56
       value: {fileID: -2674021341088820645, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 1
+    - time: 0.66
       value: {fileID: 9167173990172383055, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 1.1
+    - time: 0.76
       value: {fileID: -6988907514364926351, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 1.2
+    - time: 0.86
       value: {fileID: 4525374357770679437, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
-    - time: 1.3000001
+    - time: 0.96
       value: {fileID: 4525374357770679437, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
     attribute: m_Sprite
     path: 
@@ -89,7 +89,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.3100001
+    m_StopTime: 0.96999997
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -109,14 +109,14 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.7
+  - time: 0.36
     functionName: RouteAnimEventToASC
     data: Breath
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1
+  - time: 0.66
     functionName: RouteAnimEventToASC
     data: Poison
     objectReferenceParameter: {fileID: 0}

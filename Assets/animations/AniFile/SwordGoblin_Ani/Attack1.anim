@@ -22,19 +22,19 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -2719626472366209290, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.1
+    - time: 0.05
       value: {fileID: 1000743954639387770, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.2
+    - time: 0.1
       value: {fileID: -237929774027644771, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.3
+    - time: 0.15
       value: {fileID: -4273064266538028156, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.4
+    - time: 0.2
       value: {fileID: -781661415828152141, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.5
+    - time: 0.3
       value: {fileID: 7311663374009045899, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.6
+    - time: 0.4
       value: {fileID: 1894154637314957758, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
-    - time: 0.70000005
+    - time: 0.5
       value: {fileID: 1894154637314957758, guid: 68253b346df94a3429a8f9bf6cce0bdc, type: 3}
     attribute: m_Sprite
     path: 
@@ -71,7 +71,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.71
+    m_StopTime: 0.51
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -91,7 +91,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.4
+  - time: 0.2
     functionName: RouteAnimEventToASC
     data: Attack
     objectReferenceParameter: {fileID: 0}

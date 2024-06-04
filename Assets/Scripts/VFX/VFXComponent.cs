@@ -44,12 +44,12 @@ namespace VFX
         /// <param name="destoryOnFinished">true일 경우 애니메이션이 종료되면 오브젝트를 파괴</param>
         /// <param name="hasLifeSpan">true일 경우 lifeSpan값에 해당하는 시간이 지나면 오브젝트 파괴</param>
         /// <param name="lifeSpan">오브젝트의 생명 주기</param>
-        public void Activate(bool destoryOnFinished = false, bool hasLifeSpan = false, float lifeSpan = 0.0f)
+        public void Activate(bool destroyOnFinished = false, bool hasLifeSpan = false, float lifeSpan = 0.0f)
         {
             gameObject.SetActive(true);
             
             
-            if (destoryOnFinished)
+            if (destroyOnFinished)
             {
                 // destoryOnFinished true이면 애니메이션 재생후 게임오브젝트 삭제
                 
@@ -57,7 +57,7 @@ namespace VFX
                 float animationLength = stateInfo.length;
                 this.WaitSeconds(animationLength, (() =>
                 {
-                    GameplayLibrary.Destroy(gameObject);
+                    Destroy(gameObject);
                 }));
             }
             else if (hasLifeSpan)
@@ -66,8 +66,23 @@ namespace VFX
                 
                 this.WaitSeconds(lifeSpan, (() =>
                 {
-                    GameplayLibrary.Destroy(gameObject);
+                    Destroy(gameObject);
                 }));
+            }
+        }
+
+        public void ChangeAnimState(string state,bool destroyOnFinished = false)
+        {
+            if (VFXAnimator != null)
+            {
+                VFXAnimator.Play(state);
+                if (destroyOnFinished)
+                {
+                    this.WaitSeconds(VFXAnimator.GetAnimLength(state), (() =>
+                    {
+                        Destroy(gameObject);
+                    }));
+                }    
             }
         }
         

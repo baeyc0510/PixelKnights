@@ -25,17 +25,15 @@ namespace AbilitySystem.Ability
         private float _startTime;
         private float _dashAnimationLength;
         private bool _didAttack;
-
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
-
+        
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             
             OwnerCharacter.PlayAnimation("Dash");
             EndAbilityOnAnimationEnded("Dash");
-            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
-            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Dash);
+            // Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
+            
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 
