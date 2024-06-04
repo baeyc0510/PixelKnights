@@ -21,16 +21,18 @@ namespace Character
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
-        // Appearance
+        /** Appearance */
+        [Tooltip("FlipX를 하지 않았을 때 캐릭터가 오른쪽을 바라보고 있으면 True로 설정")]
+        public bool IsLookingRight = true;
         public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
-        public bool IsLookingRight = true;
+        // 초기 설정된 Sprite Material
         public Material OriginalMaterial { get; private set; }
         
-        // Controller
+        /** Controller */
         public ControllerBase CharacterController { get; private set; }
         
-        // Movement
+        /** Movement */
         [HideInInspector]
         public bool CanMove = true;
         public float WalkSpeed = 3.0f;
@@ -69,16 +71,16 @@ namespace Character
             }
         }
         
-        // Physics
+        /** Physics */
         public Rigidbody2D CharacterRigidbody { get; private set; }
         public BoxCollider2D CharacterCollider { get; private set; }
         
         
-        // Meta
+        /** Meta */
         public bool IsGrounded { get; private set; }
         public bool IsDead { get; private set; } = false;
         
-        //Ability System
+        /** Ability System */
         private AbilitySystemComponent _abilitySystemComponent;
 
         protected AbilitySystemComponent ASC
@@ -97,6 +99,7 @@ namespace Character
         protected AttributeSet Attributes;
         [SerializeField] protected EffectData DefaultAttributes;
 
+        
         protected override bool Initialize()
         {
             base.Initialize();
@@ -396,7 +399,7 @@ namespace Character
         }
 
         /// <summary>
-        /// AnimationEvent를 ASC에 전달한다.
+        /// AnimationEvent를 ASC에 전달
         /// </summary>
         public void RouteAnimEventToASC(AnimationEvent animEvent)
         {

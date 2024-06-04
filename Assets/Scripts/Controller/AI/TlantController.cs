@@ -2,7 +2,7 @@
  * Class: TlantController
  * Author: Yuchan Bae
  * Created: 2024년 6월 1일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: Tlant 캐릭터의 컨트롤러, Tlant는 Sleep,Idle,Attack,Die의 4가지 상태를 가짐.
  */
 
 using Character;

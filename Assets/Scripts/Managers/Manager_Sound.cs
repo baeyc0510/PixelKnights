@@ -79,10 +79,7 @@ public class Manager_Sound : MonoBehaviour
             }
             else
             {
-
-                Managers.Gameplay.StartCorutione(
-                    SFXDestroyCo(obj.gameObject, clip.length), obj.gameObject);
-
+                Destroy(obj.gameObject,clip.length);
             }
 
             if (isAsync)
@@ -273,15 +270,6 @@ public class Manager_Sound : MonoBehaviour
         SetBGMVolume(1);
         SetMainVolume(1);
         SetSFXVolume(1);
-
-    }
-
-    private IEnumerator SFXDestroyCo(GameObject obj, float time)
-    {
-
-        yield return new WaitForSeconds(time);
-
-        Destroy(obj);
 
     }
 

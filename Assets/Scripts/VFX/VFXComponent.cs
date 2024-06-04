@@ -1,5 +1,5 @@
 ﻿/*
- * Class: SceneObject
+ * Class: VFXComponent
  * Author: Yuchan Bae
  * Created: 2024년 4월 15일 월요일
  * Description: VFX 오브젝트의 애니메이션 활성화 및 오브젝트 파괴 등을 관리
@@ -30,12 +30,6 @@ namespace VFX
             VFXRenderer.sortingOrder = (int)EDefaultOrders.VFX;
             gameObject.SetActive(false);
             return true;
-        }
-        
-
-        public void Init(Vector3 scale, int orderInLayer)
-        {
-            
         }
 
         /// <summary>
@@ -71,6 +65,11 @@ namespace VFX
             }
         }
 
+        /// <summary>
+        /// VFX 애니메이터의 클립 전환
+        /// </summary>
+        /// <param name="state">Animation clip name</param>
+        /// <param name="destroyOnFinished">true면 애니메이션 종료 후 VFX컴포넌트가 부착된 오브젝트 파괴</param>
         public void ChangeAnimState(string state,bool destroyOnFinished = false)
         {
             if (VFXAnimator != null)
@@ -86,10 +85,12 @@ namespace VFX
             }
         }
         
-        public void TriggerAnimEvent(AnimationEvent animEvent)
+        /// <summary>
+        /// 애니메이션 이벤트를 통해 CustomEvent를 트리거
+        /// </summary>
+        /// <param name="customEvent">CustomEvent to trigger</param>
+        public void TriggerAnimEvent(CustomEvent customEvent)
         {
-            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
-            
             if (customEvent != null)
             {
                 customEvent.TriggerEvent();

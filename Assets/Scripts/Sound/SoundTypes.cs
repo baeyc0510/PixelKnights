@@ -1,3 +1,9 @@
+/*
+* Class: SoundTypes
+* Author: Yuchan Bae
+* Created: 2024년 6월 2일 일요일
+* Description: Sound 관련 Types
+*/
 using System;
 using System.Collections.Generic;
 using UnityEngine;

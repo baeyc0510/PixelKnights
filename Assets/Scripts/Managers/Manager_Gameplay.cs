@@ -1,8 +1,8 @@
 /*
- * Class: GameState
+ * Class: Manager_Gameplay
  * Author: Yuchan Bae
  * Created: 2024년 5월 12일 일요일
- * Description: (Write DESCRIPTION)
+ * Description: 플레이어,카메라,스테이지 정보 저장 및 스테이지 전환 관리
  */
 
 using Character.Player;
@@ -106,30 +106,16 @@ public class Manager_Gameplay
         return _stages;
     }
 
-    public Coroutine StartCorutione(IEnumerator coroutine, MonoBehaviour owner = null)
+    public Coroutine StartCoroutine(IEnumerator coroutine, MonoBehaviour owner = null)
     {
-
         if (owner != null)
         {
-
             return owner.StartCoroutine(coroutine);
-
         }
         else
         {
-
             return Managers.Instance.StartCoroutine(coroutine);
-
         }
-
-    }
-
-    public Coroutine StartCorutione(IEnumerator coroutine, GameObject owner)
-    {
-
-        var handle = owner.AddOrGetComponent<CorutineHandle>();
-        return handle.StartCoroutine(coroutine);
-
     }
 
 }

@@ -1,8 +1,8 @@
 /*
 * Class: AbilitySoundPlayer
 * Author: 배유찬
-* Created: 2024년 6월 2일 월요일
-* Description: 어빌리티의 SFX 재생 컴포넌트
+* Created: 2024년 6월 3일 월요일
+* Description: 어빌리티의 SFX 재생 컴포넌트, 인스펙터에서 오디오 클립을 할당하여 사용
 */
 
 using AbilitySystem;
@@ -18,11 +18,6 @@ namespace Sound
 
         private SFXPlayerComponent _sfxPlayer;
         private AbilitySystemComponent _asc;
-
-        protected override void Awake()
-        {
-            base.Awake();
-        }
 
         protected override bool Initialize()
         {
@@ -74,6 +69,7 @@ namespace Sound
             }
         }
 
+        // ASC에 등록될 함수
         private void PlaySound(AbilitySFXInfo sfxInfo)
         {
             if (sfxInfo.PlayType == ESoundPlayType.Loop)
@@ -97,6 +93,7 @@ namespace Sound
             }
         }
 
+        // 루프타입일 경우 End Ability 이벤트에서 호출될 함수
         private void EndLoopSound(AbilitySFXInfo sfxInfo)
         {
             if (sfxInfo.PlayType == ESoundPlayType.Loop)

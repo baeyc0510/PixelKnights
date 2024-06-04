@@ -11,9 +11,7 @@ public class TimeStopEvent : CustomEvent
 
     public override void TriggerEvent()
     {
-
-        Managers.Gameplay.StartCorutione(TimeSetCo());
-
+        Managers.Gameplay.StartCoroutine(TimeSetCo());
     }
 
     private IEnumerator TimeSetCo()

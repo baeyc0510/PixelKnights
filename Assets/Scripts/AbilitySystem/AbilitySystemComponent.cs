@@ -87,6 +87,13 @@ namespace AbilitySystem
             return Attributes;
         }
         
+        /** ~ Start MonoBehaviour Interface */
+        protected virtual void Update()
+        {
+            UpdateEffects();
+        }
+        
+        /** ~ End MonoBehaviour Interface */
         
         /// <summary>
         ///  CustomEvent를 기다리는 콜백 등록
@@ -833,11 +840,6 @@ namespace AbilitySystem
             Attributes.UpdateAttributeCurrentValue();
         }
 
-        protected virtual void Update()
-        {
-            UpdateEffects();
-        }
-
         /// <summary>
         /// AbilityTag에 해당하는 어빌리티 활성화시 callback을 실행
         /// </summary>
@@ -880,7 +882,7 @@ namespace AbilitySystem
                 InvokeAbilityEventCallback(evt, abilityTag, callback);
             });
         }
-
+        
         private void InvokeAbilityEventCallback(CustomEvent evt, EGameplayTag abilityTag, Action callback)
         {
             if (evt is AbilityEvent abilityEvent)

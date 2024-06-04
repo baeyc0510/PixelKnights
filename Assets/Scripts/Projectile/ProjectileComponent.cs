@@ -2,7 +2,7 @@
  * Class: ProjectileBase
  * Author: Yuchan Bae
  * Created: 2024년 6월 1일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: 투사체 컴포넌트, 주로 VFXComponent와 함께 사용
  */
 
 using System;
@@ -51,6 +51,10 @@ namespace Projectile
             gameObject.layer = LayerMask.NameToLayer("VFX");
         }
 
+        /// <summary>
+        /// Direction 벡터로 발사
+        /// </summary>
+        /// <param name="direction"></param>
         public void Launch(Vector2 direction)
         {
             ChangeDirection(direction);
@@ -62,6 +66,10 @@ namespace Projectile
             }
         }
 
+        /// <summary>
+        /// 발사체의 방향 변경
+        /// </summary>
+        /// <param name="newDirection"></param>
         public void ChangeDirection(Vector2 newDirection)
         {
             Direction = newDirection;
@@ -83,8 +91,7 @@ namespace Projectile
         }
         
         
-        
-        protected virtual void Translate()
+        private void Translate()
         {
             if (_isLaunched)
             {

@@ -2,7 +2,7 @@
  * Class: Poison
  * Author: Yuchan Bae
  * Created: 2024년 5월 11일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: 독 장판 오브젝트의 컴포넌트, 장판 위의 플레이어에게 데미지를 가하고 데미지 텍스트를 표시함
  */
 
 using AbilitySystem;

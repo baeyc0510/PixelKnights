@@ -2,7 +2,7 @@
  * Class: Ability_TlantAttack
  * Author: Yuchan Bae
  * Created: 2024년 6월 1일 토요일
- * Description: (Write DESCRIPTION)
+ * Description: Tlant캐릭터 공격 어빌리티
  */
 
 using Character;
