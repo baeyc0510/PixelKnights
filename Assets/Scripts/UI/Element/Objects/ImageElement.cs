@@ -55,11 +55,32 @@ public class ImageElement : UIElement
 
     }
 
+    public Material Material
+    {
+
+        get
+        {
+            if (_image == null) _image = GetComponent<Image>();
+            return _image.material;
+
+        }
+
+        set
+        {
+
+            if (_image == null) _image = GetComponent<Image>();
+            _image.material = value;
+
+        }
+
+
+    }
     protected override void Awake()
     {
 
         base.Awake();
         _image = GetComponent<Image>();
+        _image.material = Instantiate(_image.material);
 
     }
 
