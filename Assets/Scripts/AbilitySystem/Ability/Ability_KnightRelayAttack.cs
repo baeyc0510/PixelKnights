@@ -15,24 +15,31 @@ namespace AbilitySystem.Ability
 {
     public class Ability_KnightRelayAttack : Ability_Attack
     {
+        public Material AbilityMaterial;
         public float AbilityDuration = 5.0f;
         public int HitCountPerAttack = 3;
         public int MaxHitCount = 15;
         public float LastAttackKnockbackForce = 3.0f;
         public EffectData AbilityEffect;
-
+        
+        
         private float _activateTime;
         private int _hitCount;
         private EffectHandle _effectHandle;
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-
             base.Init(ownerASC, spec);
         }
 
         protected override void OnActivateAbility()
         {
             OwnerCharacter.PlayAnimation("RelayAttack");
+
+            if (AbilityMaterial != null)
+            {
+                OwnerCharacter.CharacterSpriteRenderer.material = AbilityMaterial;
+            }
+            
             _activateTime = Time.time;
             
             if (AbilityEffect != null)
@@ -74,6 +81,8 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
+
+            OwnerCharacter.CharacterSpriteRenderer.material = OwnerCharacter.OriginalMaterial;
             
             if (_effectHandle.IsValid())
             {

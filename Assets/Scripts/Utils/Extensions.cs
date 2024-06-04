@@ -16,9 +16,9 @@ namespace Utils
     {
         private static readonly int StrongTintFade = Shader.PropertyToID("_StrongTintFade");
         private static readonly int StrongTintTint = Shader.PropertyToID("_StrongTintTint");
-        private static readonly int OuterOutlineFade = Shader.PropertyToID("_OuterOutlineFade");
-        private static readonly int OuterOutlineColor = Shader.PropertyToID("_OuterOutlineColor");
-        private static readonly int OuterOutlineWidth = Shader.PropertyToID("_OuterOutlineWidth");
+        private static readonly int PixelOutlineFade = Shader.PropertyToID("_PixelOutlineFade");
+        private static readonly int PixelOutlineColor = Shader.PropertyToID("_PixelOutlineColor");
+        private static readonly int PixelOutlineWidth = Shader.PropertyToID("_PixelOutlineWidth");
         private static readonly int Brightness = Shader.PropertyToID("_Brightness");
 
         /// <summary>
@@ -112,14 +112,14 @@ namespace Utils
         /// <param name="width"></param>
         public static void SetOutline(this SpriteRenderer spriteRenderer, float fade, Color color, float width)
         {
-            spriteRenderer.material.SetFloat(OuterOutlineFade,fade);
-            spriteRenderer.material.SetColor(OuterOutlineColor,color);
-            spriteRenderer.material.SetFloat(OuterOutlineWidth,width);
+            spriteRenderer.material.SetFloat(PixelOutlineFade,fade);
+            spriteRenderer.material.SetColor(PixelOutlineColor,color);
+            spriteRenderer.material.SetFloat(PixelOutlineWidth,width);
         }
         
         public static void SetOutlineFade(this SpriteRenderer spriteRenderer, float fade)
         {
-            spriteRenderer.material.SetFloat(OuterOutlineFade,fade);
+            spriteRenderer.material.SetFloat(PixelOutlineFade,fade);
         }
 
         /// <summary>

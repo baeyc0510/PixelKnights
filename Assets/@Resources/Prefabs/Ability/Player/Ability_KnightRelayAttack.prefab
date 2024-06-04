@@ -66,6 +66,7 @@ MonoBehaviour:
   AttackOffset: {x: 0.5, y: 0, z: 0}
   CameraShake: {fileID: 11400000, guid: 07fc6ff78cf44ac448d927576a29e67f, type: 2}
   ShowAttackRange: 1
+  AbilityMaterial: {fileID: 2100000, guid: 7baa3816543901c4d80963378a23c723, type: 2}
   AbilityDuration: 5
   HitCountPerAttack: 2
   MaxHitCount: 15

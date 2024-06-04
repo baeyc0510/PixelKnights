@@ -21,7 +21,7 @@ namespace AbilitySystem.Ability
     {
         public bool ShouldShowOutline = true;
         public Color OutlineColor = Color.white;
-        public float OutlineWidth = 0.1f;
+        public float PixelOutlineWidth = 2.0f;
         
         private Coroutine _dieTask;
         private ControllerBase _controller;
@@ -40,7 +40,7 @@ namespace AbilitySystem.Ability
             
             if (ShouldShowOutline)
             {
-                _spriteRenderer.SetOutline(1.0f,OutlineColor,OutlineWidth);    
+                _spriteRenderer.SetOutline(1.0f,OutlineColor,PixelOutlineWidth);    
             }
             Die();
         }
