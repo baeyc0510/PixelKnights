@@ -11,14 +11,14 @@ public class BGMPlayer : MonoBehaviour
     private void Start()
     {
 
-        Managers.SoundManager.PlaySound(_bgmClip, ESoundType.BGM, _bgmClip.name);
+        Managers.SoundManager.PlaySound(_bgmClip, Sound.ESoundType.BGM);
 
     }
 
     public void StopBGM()
     {
 
-        Managers.SoundManager.StopBGM(_bgmClip.name);
+        Managers.SoundManager.StopBGM();
 
     }
 

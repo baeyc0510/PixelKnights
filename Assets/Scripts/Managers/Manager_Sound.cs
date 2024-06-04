@@ -51,6 +51,7 @@ public class Manager_Sound : MonoBehaviour
             StopBGM();
             obj.loop = true;
             _currentBGM = obj;
+            DontDestroyOnLoad(_currentBGM);
         }
         else
         {
