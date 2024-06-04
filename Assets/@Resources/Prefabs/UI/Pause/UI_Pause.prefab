@@ -586,7 +586,7 @@ MonoBehaviour:
   _questPanel: {fileID: 3366141824475029671, guid: 3500b7b0e0a08bd4485d3d2746b0c0b6, type: 3}
   _panelRoot: {fileID: 4894674015716451615}
   _panel: {fileID: 5846229774088017711}
-  _pauseSound: {fileID: 8300000, guid: dff7cb0728fa3c64d8c1ff8b85b709e4, type: 3}
+  _pauseSound: {fileID: 8300000, guid: 985f93980d2412142a29b4dda10e37cb, type: 3}
 --- !u!1 &4428387608907818224
 GameObject:
   m_ObjectHideFlags: 0
@@ -1268,7 +1268,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3110748609029886596}
         m_TargetAssemblyTypeName: PauseUI_Controller, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: Resum
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

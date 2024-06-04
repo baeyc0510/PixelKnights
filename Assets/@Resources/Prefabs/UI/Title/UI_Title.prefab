@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 804038766417529845}
   - component: {fileID: 1692085209441258442}
   - component: {fileID: 5708145682635304419}
+  - component: {fileID: 1651426721520234081}
   m_Layer: 5
   m_Name: ExitBtn
   m_TagString: Untagged
@@ -62,7 +63,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8651debf2d0a8254882b84be9ab875df, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -97,7 +98,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3920644734361443649}
         m_TargetAssemblyTypeName: TitleUI_Controller, Assembly-CSharp
-        m_MethodName: ExitGame
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -136,8 +137,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5708145682635304419}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
+        m_TargetAssemblyTypeName: SFXPlayerComponent, Assembly-CSharp
+        m_MethodName: PlayAudioClip
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 32a59f8d47699e549b4d2baf1815aa56, type: 3}
@@ -162,6 +163,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1651426721520234081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310585602742502366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a19fd93bbc6d0f418cd03d170dfe94d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetTint: 0.5
+  _time: 0.2
 --- !u!1 &3833030495456416813
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,6 +243,7 @@ GameObject:
   - component: {fileID: 4668965608151937999}
   - component: {fileID: 5411080189161634362}
   - component: {fileID: 5947243500434449423}
+  - component: {fileID: 5964119659791783098}
   m_Layer: 5
   m_Name: CreaterBtn
   m_TagString: Untagged
@@ -275,7 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8651debf2d0a8254882b84be9ab875df, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -310,7 +326,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6871072731826955454}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+        m_MethodName: 
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -349,8 +365,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5708145682635304419}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
+        m_TargetAssemblyTypeName: SFXPlayerComponent, Assembly-CSharp
+        m_MethodName: PlayAudioClip
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 32a59f8d47699e549b4d2baf1815aa56, type: 3}
@@ -375,6 +391,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5964119659791783098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834634833502440026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a19fd93bbc6d0f418cd03d170dfe94d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetTint: 0.5
+  _time: 0.2
 --- !u!1 &4965809226186655453
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,6 +629,7 @@ GameObject:
   - component: {fileID: 8894004496566001775}
   - component: {fileID: 6913252443633030520}
   - component: {fileID: 4914808947429859203}
+  - component: {fileID: 1677251772645325813}
   m_Layer: 5
   m_Name: SettingBtn
   m_TagString: Untagged
@@ -646,7 +677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8651debf2d0a8254882b84be9ab875df, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -720,8 +751,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5708145682635304419}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
+        m_TargetAssemblyTypeName: SFXPlayerComponent, Assembly-CSharp
+        m_MethodName: PlayAudioClip
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 32a59f8d47699e549b4d2baf1815aa56, type: 3}
@@ -746,6 +777,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1677251772645325813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5542017820587185963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a19fd93bbc6d0f418cd03d170dfe94d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetTint: 0.5
+  _time: 0.2
 --- !u!1 &5605928020256089074
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,6 +1458,7 @@ GameObject:
   - component: {fileID: 811684925193110163}
   - component: {fileID: 2943749129557398465}
   - component: {fileID: 3114916090219138893}
+  - component: {fileID: 8209247902106806393}
   m_Layer: 5
   m_Name: StartBtn
   m_TagString: Untagged
@@ -1460,7 +1506,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 8651debf2d0a8254882b84be9ab875df, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -1534,8 +1580,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5708145682635304419}
-        m_TargetAssemblyTypeName: SFXPlayer, Assembly-CSharp
-        m_MethodName: Play
+        m_TargetAssemblyTypeName: SFXPlayerComponent, Assembly-CSharp
+        m_MethodName: PlayAudioClip
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 8300000, guid: 32a59f8d47699e549b4d2baf1815aa56, type: 3}
@@ -1560,6 +1606,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8209247902106806393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7801175519599636091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a19fd93bbc6d0f418cd03d170dfe94d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetTint: 0.5
+  _time: 0.2
 --- !u!1 &8343755406109174363
 GameObject:
   m_ObjectHideFlags: 0
