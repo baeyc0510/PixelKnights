@@ -37,6 +37,15 @@ AnimationClip:
     classID: 212
     script: {fileID: 0}
     flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 2100000, guid: 7baa3816543901c4d80963378a23c723, type: 2}
+    attribute: m_Materials.Array.data[0]
+    path: 
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
   m_SampleRate: 60
   m_WrapMode: 0
   m_Bounds:
@@ -53,6 +62,15 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 21
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
     pptrCurveMapping:
     - {fileID: -817596611, guid: 7424f1b8dc5b57a46afe1e6b85af5482, type: 3}
     - {fileID: -896779865, guid: 7424f1b8dc5b57a46afe1e6b85af5482, type: 3}
@@ -60,6 +78,7 @@ AnimationClip:
     - {fileID: -640377642, guid: 7424f1b8dc5b57a46afe1e6b85af5482, type: 3}
     - {fileID: 518366439, guid: 7424f1b8dc5b57a46afe1e6b85af5482, type: 3}
     - {fileID: 1231486260, guid: 7424f1b8dc5b57a46afe1e6b85af5482, type: 3}
+    - {fileID: 2100000, guid: 7baa3816543901c4d80963378a23c723, type: 2}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
