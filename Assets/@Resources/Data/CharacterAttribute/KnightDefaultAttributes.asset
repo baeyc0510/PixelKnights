@@ -15,6 +15,7 @@ MonoBehaviour:
   DurationPolicy: 0
   Duration: 0
   Period: 0
+  ExecutePeriodicOnApplication: 0
   Modifiers:
   - AttributeDef: 2
     ModifierOp: 2
@@ -37,7 +38,7 @@ MonoBehaviour:
   - AttributeDef: 3
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 10
+    FloatMagnitude: 1
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
@@ -46,7 +47,7 @@ MonoBehaviour:
   - AttributeDef: 4
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 10
+    FloatMagnitude: 0
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
