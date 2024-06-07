@@ -63,19 +63,19 @@ public class Manager_Quest : IDisposable
         _receiveQuests.Clear();
         _isDisposed = false;
 
-        return; //빌드 테스트에는 저장 안되게
+        //return; //빌드 테스트에는 저장 안되게
 
-        // if(saveData.SaveDatas != null)
-        // {
-        //
-        //     foreach(var item in saveData.SaveDatas)
-        //     {
-        //
-        //         LoadQuestData(item);
-        //
-        //     }
-        //
-        // }
+        if (saveData.SaveDatas != null)
+        {
+
+            foreach (var item in saveData.SaveDatas)
+            {
+
+                LoadQuestData(item);
+
+            }
+
+        }
 
     }
 
@@ -91,7 +91,7 @@ public class Manager_Quest : IDisposable
         //
         // quset = UnityEngine.Object.Instantiate(quset);
 
-        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>(data.QuestName);
+        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>($"Quest_{data.QuestId}");
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
