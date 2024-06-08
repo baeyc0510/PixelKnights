@@ -1547,6 +1547,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 602876231}
   _stageBGM: {fileID: 8300000, guid: bc9c9ee09ad559746b3b05180753444e, type: 3}
+  <StageId>k__BackingField: 0
   _triggerArea: {fileID: 215541521}
 --- !u!1 &230208673 stripped
 GameObject:
@@ -6927,6 +6928,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 932661103}
   _stageBGM: {fileID: 8300000, guid: 5ee1af0a39cbd7d49bca79ac558a9881, type: 3}
+  <StageId>k__BackingField: 1
   _triggerArea: {fileID: 1295658879}
 --- !u!1001 &1011731411
 PrefabInstance:
@@ -8770,6 +8772,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CameraConfinerShape: {fileID: 769063604}
   _stageBGM: {fileID: 8300000, guid: f7bd21a9b6b143b429ee003932d5a58f, type: 3}
+  <StageId>k__BackingField: 2
   _bossEnterArea: {fileID: 1201362787}
   _bossCharacter: {fileID: 3367593}
 --- !u!1001 &1250330453

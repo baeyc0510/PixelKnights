@@ -33,16 +33,12 @@ public class EnemySaveController : MonoBehaviour
 
     public List<EnemyData> Datas;
 
-    private string _savePath => Path.Combine(Application.dataPath, "SaveData");
-    private string _saveFileName => "EnemySave";
-
-
     private EnemySaveData _saveData = new();
 
     private void Awake()
     {
 
-        var data = Managers.FileManager.FileLoadToJson<EnemySaveData>(_savePath, _saveFileName);
+        var data = Managers.SaveManager.PlayerSaveData.EnemyData;
 
         if (data == null) return;
         _saveData = data;
@@ -101,12 +97,12 @@ public class EnemySaveController : MonoBehaviour
 
     private void OnDestroy()
     {
-
-        if (Managers.FileManager != null) 
+        
+        if(Managers.SaveManager != null)
         {
 
-            Managers.FileManager.SaveToJson<EnemySaveData>(_savePath, _saveFileName, _saveData);
-        
+            Managers.SaveManager.PlayerSaveData.EnemyData = _saveData;
+
         }
 
     }

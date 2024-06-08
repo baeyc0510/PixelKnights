@@ -26,7 +26,7 @@ public class InitializeManager : MonoBehaviour
                 Managers.DataManager.LoadAllData((_, _, _) =>
                 {
 
-                    Managers.QuestManager.Load();
+                    //Managers.QuestManager.Load();
 
                 });
 
