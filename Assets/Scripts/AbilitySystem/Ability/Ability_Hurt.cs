@@ -18,6 +18,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
+        public Material CharacterMaterial;
         public bool BlinkOnHit = false;
         private Coroutine _waitTask;
         private ControllerBase _controller;
@@ -33,7 +34,6 @@ namespace AbilitySystem.Ability
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
-            
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             _controller = OwnerCharacter.GetController<ControllerBase>();
             _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;
@@ -44,7 +44,6 @@ namespace AbilitySystem.Ability
             if (OwnerCharacter != null)
             {
                 OwnerCharacter.PlayAnimation("Hurt");
-
                 _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
                 {
                     EndAbility();
@@ -55,6 +54,10 @@ namespace AbilitySystem.Ability
                     aiController.CharacterState = ECharacterState.Idle;
                 }
 
+                // if (CharacterMaterial != null)
+                // {
+                //     _spriteRenderer.material = CharacterMaterial;
+                // }
                 _spriteRenderer.SetTint(0.0f,BlinkColor);
             }
         }

@@ -25,6 +25,7 @@ namespace Character
         public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
         public bool IsLookingRight = true;
+        public Material OriginalMaterial { get; private set; }
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -100,6 +101,8 @@ namespace Character
         {
             base.Initialize();
             CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
+            OriginalMaterial = CharacterSpriteRenderer.material;
+            
             CharacterAnimator = GetComponent<Animator>();
 
             CharacterRigidbody = GetComponent<Rigidbody2D>();

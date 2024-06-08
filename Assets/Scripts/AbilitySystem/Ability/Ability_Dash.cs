@@ -19,6 +19,8 @@ namespace AbilitySystem.Ability
         public float DashSpeed = 30.0f;
         [Tooltip("Damage = DamageCoeff x Character Atk power")]
         public float DashDamageCoeff = 0.5f;
+
+        public Material DashMaterial;
         
         private float _velocity = 0.0f;
         private Vector3 _startPosition;
@@ -32,7 +34,11 @@ namespace AbilitySystem.Ability
             
             OwnerCharacter.PlayAnimation("Dash");
             EndAbilityOnAnimationEnded("Dash");
-            // Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
+
+            if (DashMaterial != null)
+            {
+                OwnerCharacter.CharacterSpriteRenderer.material = DashMaterial;    
+            }
             
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
@@ -77,6 +83,8 @@ namespace AbilitySystem.Ability
         {
             base.OnEndAbility();
 
+            OwnerCharacter.CharacterSpriteRenderer.material = OwnerCharacter.OriginalMaterial;
+            
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 
