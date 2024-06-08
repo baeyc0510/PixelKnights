@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-[System.Serializable]
+[Serializable]
 public class SaveData
 {
 
@@ -18,6 +18,26 @@ public class SaveData
     public float BGMVolume = 1;
     public float SFXVolume = 1;
     public bool FullScreen = true;
+
+
+}
+
+[Serializable]
+public class PlayerData
+{
+
+    public int CurrentStage = 0;
+    public Vector3 PlayerPos;
+    public QuestSaveData QuestData;
+    public EnemySaveData EnemyData;
+
+}
+
+[Serializable]
+public class PlayerSaveData
+{
+
+    public List<PlayerData> Datas = new List<PlayerData>();
 
 }
 
@@ -29,11 +49,16 @@ public class Manager_Save : IDisposable
     private string _inputFileName => "InputData";
 
     public SaveData Data { get ; private set; }
+    public PlayerData PlayerSaveData => _playerSaveData.Datas[_currentSelectIdx];
+
+    private PlayerSaveData _playerSaveData;
+    private int _currentSelectIdx;
 
     public void SaveData()
     {
 
         Managers.FileManager?.SaveToJson(_savePath, _fileName, Data);
+        Managers.FileManager?.SaveToJson(_savePath, $"{_fileName}_Save", _playerSaveData);
 
     }
 
@@ -44,21 +69,49 @@ public class Manager_Save : IDisposable
 
     }
 
+    public PlayerSaveData GetAllData()
+    {
+
+        return _playerSaveData;
+
+    }
+
     public void LoadData()
     {
 
         Data = Managers.FileManager.FileLoadToJson<SaveData>(_savePath, _fileName);
+        _playerSaveData = Managers.FileManager.FileLoadToJson<PlayerSaveData>(_savePath, $"{_fileName}_Save");
 
-        if(Data == null)
+        if (Data == null)
         {
 
             Data = new();
 
         }
 
+        if(_playerSaveData == null)
+        {
+
+            _playerSaveData = new();
+
+        }
+
         int width = Screen.width;
         int height = Screen.height;
         Screen.SetResolution(width, height, Data.FullScreen);
+
+    }
+
+    public void SelectChange(int idx)
+    {
+
+        if(_playerSaveData.Datas.Count <= idx)
+        {
+
+            _playerSaveData.Datas.Add(new());
+
+        }
+        _currentSelectIdx = idx;
 
     }
 

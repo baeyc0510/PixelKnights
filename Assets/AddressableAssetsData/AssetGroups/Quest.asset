@@ -18,7 +18,7 @@ MonoBehaviour:
   m_GUID: 3b4430629724f6140bcd6b126b82d15e
   m_SerializeEntries:
   - m_GUID: 9cc9c2e4200afb54ba978029d1bd3886
-    m_Address: Assets/@Resources/Data/Quest/TestQuest.asset
+    m_Address: Quest_1
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad

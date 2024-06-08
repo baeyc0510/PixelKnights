@@ -130,8 +130,8 @@ public class Managers : MonoBehaviour
             onStatusChange?.Invoke($"Load Asset {key} ({count} / {totalCount})");
             if (count == totalCount)
             {
-                QuestManager.Load();
                 SaveManager.LoadData();
+                //QuestManager.Load();
                 SoundManager.Init();
 
                 DataManager.LoadAllData(((loaded, current, total) =>
@@ -152,8 +152,8 @@ public class Managers : MonoBehaviour
     {
 
         _questManager.Dispose();
-        _saveManager.Dispose();
         _dataManager.Dispose();
+        _saveManager.Dispose();
         _instance = null;
 
         Destroyed = true;
