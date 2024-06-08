@@ -791,11 +791,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1169753322947612626, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6347925541948214536, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6557913981154340392, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: _openSprite
@@ -811,15 +811,15 @@ PrefabInstance:
       objectReference: {fileID: 94230169}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7379950351000937444, guid: c080402f0f1b0ca478c86068c361ae41, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4146,7 +4146,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2841738337260553250, guid: 4ddd8196ee78d434292ef617c7bfd14d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8064834290945720940, guid: 4ddd8196ee78d434292ef617c7bfd14d, type: 3}
       propertyPath: m_Pivot.x
@@ -4975,7 +4975,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4155227434350974569, guid: 2c89a24015ff87a42bc5cbef31562972, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5262001202590373307, guid: 2c89a24015ff87a42bc5cbef31562972, type: 3}
       propertyPath: m_IsActive
@@ -9006,7 +9006,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2084018039223768455, guid: 5f175b6afb64e7942983a6248751505b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5890361818000588455, guid: 5f175b6afb64e7942983a6248751505b, type: 3}
       propertyPath: m_IsActive
@@ -9124,7 +9124,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1253633431
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14270,7 +14270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8799588035496523071, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
