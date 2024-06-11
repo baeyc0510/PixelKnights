@@ -5,6 +5,7 @@
  * Description: 모든 플레이어블 캐릭터의 Base 클래스
  */
 
+using AbilitySystem;
 using Interaction;
 using Inventory;
 using UnityEngine;
@@ -28,6 +29,17 @@ namespace Character.Player
             return _inventory;
         }
 
+        public override void Die()
+        {
+
+            if (ASC.HasTag(EGameplayTag.Ability_Die))
+            {
+                return;
+            }
+
+            ASC.TryActivateAbility(new AbilitySpec("PlayerDie"));
+
+        }
         protected override void Update()
         {
             base.Update();

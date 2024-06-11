@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7552393470535246829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4515056921590415754}
+  - component: {fileID: 2531687014554972335}
+  - component: {fileID: -5800251948381429116}
+  m_Layer: 0
+  m_Name: Ability_PlayerDie
+  m_TagString: Ability
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4515056921590415754
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7552393470535246829}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2531687014554972335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7552393470535246829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b6ae2286444fd4a78d70d378f0d77e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AbilityName: PlayerDie
+  AbilityDescription: 
+  AbilityType: 0
+  Icon: {fileID: 0}
+  ShouldGrantAbilityTags: 1
+  CoolDownDuration: 0
+  AbilityTags:
+    gameplayTags: 07000000
+  BlockAbilityTags:
+    gameplayTags: 0800000002000000
+  CancelAbilityTags:
+    gameplayTags: 02000000
+  InstancingPolicy: 0
+  ShouldNotifyActivation: 1
+  ShouldNotifyEnd: 0
+  ShouldShowOutline: 0
+  OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  PixelOutlineWidth: 0
+--- !u!114 &-5800251948381429116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7552393470535246829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _abilitySounds:
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: c4ce820a36345634bbd9a44b921a53c7, type: 3}
+    - {fileID: 8300000, guid: 5cf68e3b87475eb43b5e2205904010f8, type: 3}
+    SelectRandom: 1
+    AbilityTag: 3
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 535cd952e4d4e8f49b3bbb6eff570e22, type: 3}
+    SelectRandom: 0
+    AbilityTag: 7
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
+    SelectRandom: 0
+    AbilityTag: 6
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
