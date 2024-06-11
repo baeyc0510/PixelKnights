@@ -118,7 +118,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 7
 --- !u!95 &128766371706300951
 Animator:
   serializedVersion: 5
@@ -129,7 +129,7 @@ Animator:
   m_GameObject: {fileID: 661762385413787880}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d616939769d9d824eb3e2c31467f7337, type: 2}
+  m_Controller: {fileID: 22100000, guid: 6402776dc2c422f4fba47e5a6ab4730b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

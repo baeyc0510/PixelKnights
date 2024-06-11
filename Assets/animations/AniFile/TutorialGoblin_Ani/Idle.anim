@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Die_Clip
+  m_Name: Idle
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,11 +21,13 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 5510614469864438451, guid: 7c853f75b01f0ae41bc38e41d4911004, type: 3}
+      value: {fileID: -218079976162062754, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
     - time: 0.12
-      value: {fileID: -6532721008331432422, guid: 7c853f75b01f0ae41bc38e41d4911004, type: 3}
-    - time: 0.47
-      value: {fileID: -6532721008331432422, guid: 7c853f75b01f0ae41bc38e41d4911004, type: 3}
+      value: {fileID: 5895749786014841965, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
+    - time: 0.24
+      value: {fileID: 7622546700202402569, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
+    - time: 0.34
+      value: {fileID: 7622546700202402569, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -44,7 +46,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.48
+    m_StopTime: 0.35
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
