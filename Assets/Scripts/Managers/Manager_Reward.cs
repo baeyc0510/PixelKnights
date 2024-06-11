@@ -85,6 +85,13 @@ public class Manager_Reward
 
             }
 
+            if(data.EndTalk != null)
+            {
+
+                Managers.Gameplay.StartCorutione(TalkSystem.Instance.StartTalking(data.EndTalk));
+
+            }
+
         }
 
     }

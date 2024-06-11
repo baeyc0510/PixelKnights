@@ -7,25 +7,78 @@
 
 using Stages;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Scene
 {
-    public class PlayScene : MonoBehaviour
+    public class PlayScene : SceneBase
     {
+
+        [SerializeField] private SpriteRenderer _blinkRenderer;
+        [SerializeField] private Volume _volume;
+
         private List<StageBase> _stages;
 
-        private void Start()
+        public void SetVolume()
+        {
+
+            _volume.weight = 1.0f;
+
+        }
+
+        public IEnumerator BlinkCo()
+        {
+
+            var w = new Color(0, 0, 0, 0.7f);
+            var b = new Color(0, 0, 0, 0);
+
+            float per = 0;
+
+            _blinkRenderer.color = w;
+
+            while (per < 1)
+            {
+
+                per += Time.deltaTime * 2.5f;
+                _blinkRenderer.color = Color.Lerp(w, b, per);
+                yield return null;
+
+            }
+
+        }
+
+        private IEnumerator Start()
         {
             _stages = Managers.Gameplay.GetStages();
             foreach (var stage in _stages)
             {
-                if (stage.StageId != 0)
+                if (stage.StageId != Managers.SaveManager.PlayerSaveData.CurrentStage)
                 {
                     stage.gameObject.SetActive(false);    
                 }
             }
+
+            yield return null;
+
+            var player = Managers.Gameplay.GetPlayer();
+
+            if (Managers.SaveManager.PlayerSaveData.PlayerPos != Vector3.zero)
+            {
+
+                player.transform.position = Managers.SaveManager.PlayerSaveData.PlayerPos;
+
+            }
+
+            var curStage = Managers.SaveManager.PlayerSaveData.CurrentStage;
+            var stages = UnityEngine.Object.FindObjectsOfType<StageBase>(true).ToList();
+
+            var target = stages.Find(x => x.StageId == curStage);
+
+            Managers.Gameplay.ChangeStage(target);
         }
     }
 }

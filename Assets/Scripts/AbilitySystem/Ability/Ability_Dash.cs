@@ -8,6 +8,7 @@
 using Character;
 using CustomEvents;
 using Inputs;
+using Scene;
 using UnityEngine;
 using Utils;
 
@@ -19,23 +20,27 @@ namespace AbilitySystem.Ability
         public float DashSpeed = 30.0f;
         [Tooltip("Damage = DamageCoeff x Character Atk power")]
         public float DashDamageCoeff = 0.5f;
+
+        public Material DashMaterial;
         
         private float _velocity = 0.0f;
         private Vector3 _startPosition;
         private float _startTime;
         private float _dashAnimationLength;
         private bool _didAttack;
-
-        [field:SerializeField] public AudioClip PlayClip { get; set; }
-
+        
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             
             OwnerCharacter.PlayAnimation("Dash");
             EndAbilityOnAnimationEnded("Dash");
-            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX, PlayClip.name, false);
-            OwnerASC.NotifyEvent(CustomEvents.EEventNames.Dash);
+
+            if (DashMaterial != null)
+            {
+                OwnerCharacter.CharacterSpriteRenderer.material = DashMaterial;    
+            }
+            
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 
@@ -43,6 +48,8 @@ namespace AbilitySystem.Ability
             _startTime = Time.time;
             
             _dashAnimationLength = OwnerCharacter.GetAnimationLength("Dash");
+            var co = (Managers.Gameplay.GetCurrentScene() as PlayScene).BlinkCo();
+            Managers.Gameplay.StartCorutione(co);
             
             if (_dashAnimationLength > 0.0f)
             {
@@ -79,6 +86,8 @@ namespace AbilitySystem.Ability
         {
             base.OnEndAbility();
 
+            OwnerCharacter.CharacterSpriteRenderer.material = OwnerCharacter.OriginalMaterial;
+            
             Vector2 velocity = OwnerCharacter.CharacterRigidbody.velocity;
             OwnerCharacter.CharacterRigidbody.velocity = new Vector2(0.0f, velocity.y);
 

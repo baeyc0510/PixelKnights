@@ -11,10 +11,10 @@ using Stages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Utils;
 using Debug = System.Diagnostics.Debug;
-
 
 public class Manager_Gameplay
 {
@@ -36,10 +36,18 @@ public class Manager_Gameplay
         return _player;   
     }
 
+    public SceneBase GetCurrentScene()
+    {
+
+        return UnityEngine.Object.FindObjectOfType<SceneBase>();
+
+    }
+
     public void SetPlayer(PlayerController inController)
     {
         _playerController = inController;
         _player = inController.PlayerCharacter;
+
     }
 
     public PlayerController GetPlayerController()
@@ -70,13 +78,15 @@ public class Manager_Gameplay
 
     public void ChangeStage(StageBase newStage)
     {
+
         if (newStage == null)
         {
             return;
         }
         
         newStage.gameObject.SetActive(true);
-        
+
+
         if (_currentStage != newStage)
         {
             if (_currentStage != null)
@@ -85,9 +95,11 @@ public class Manager_Gameplay
             }
 
             OnStageChange?.Invoke(newStage.StageId);
-
+            Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
+            Managers.SaveManager.PlayerSaveData.PlayerPos = _player.transform.position;
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
+            _currentStage.OnStageEnable();
         }
     }
 

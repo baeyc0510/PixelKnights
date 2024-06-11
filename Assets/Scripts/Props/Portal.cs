@@ -10,6 +10,7 @@ using AbilitySystem.Ability;
 using Character.Player;
 using Controller;
 using Interaction;
+using Sound;
 using Stages;
 using UnityEngine;
 using Utils;
@@ -20,6 +21,7 @@ namespace Props
     {
         public StageBase OwnerStage { get; private set; }
         public GameObject TargetPortal;
+        public AudioClip PlayClip;
 
         protected override void Awake()
         {
@@ -35,18 +37,18 @@ namespace Props
                 return;
             }
 
-            Managers.SoundManager.PlaySound(AddressTable.SoundAddress("TP"), ESoundType.SFX);
+            Managers.SoundManager.PlaySound(PlayClip, ESoundType.SFX);
 
             if (target is PlayerBase player)
             {
                 StageBase targetStage = targetPortal.OwnerStage;
-                Managers.Gameplay.ChangeStage(targetStage);
                 if (Camera.main.gameObject.TryGetComponent<CameraController>(out CameraController cameraController))
                 {
                     player.CharacterRigidbody.velocity = Vector2.zero;
                     player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
                     cameraController.FocusStage(targetStage);
                 }
+                Managers.Gameplay.ChangeStage(targetStage);
             }
 
             GameplayLibrary.EndInteraction(target);

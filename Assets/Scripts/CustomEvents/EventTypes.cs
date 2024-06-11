@@ -6,16 +6,18 @@ namespace CustomEvents
     {
         None,
         AnimNotify,
-        AbilityNotify,
+        OnActivateAbility,
+        OnEndAbility,
+        OnCancelAbility,
         EndInteraction,
         Hit,
-        Die,
-        Jump,
-        Move,
-        MoveStart,
-        MoveStop,
-        Attack,
-        Dash
+        // Die,
+        // Jump,
+        // Move,
+        // MoveStart,
+        // MoveStop,
+        // Attack,
+        // Dash
     }
 
     public class HitResult

@@ -6,18 +6,32 @@ public class BGMPlayer : MonoBehaviour
 {
 
     [SerializeField] private AudioClip _bgmClip;
+    [SerializeField] private bool _stopOnDestroy = true;
 
     private void Start()
     {
 
-        Managers.SoundManager.PlaySound(_bgmClip, ESoundType.BGM, _bgmClip.name);
+        Managers.SoundManager.PlaySound(_bgmClip, Sound.ESoundType.BGM);
+
+    }
+
+    public void StopBGM()
+    {
+
+        Managers.SoundManager.StopBGM();
 
     }
 
     private void OnDestroy()
     {
 
-        Managers.SoundManager.StopBGM(_bgmClip.name);
+        if (_stopOnDestroy)
+        {
+
+            StopBGM();
+
+        }
+
 
     }
 

@@ -14,6 +14,8 @@ using System.Globalization;
 using UI;
 using UnityEngine;
 using Utils;
+using Object = UnityEngine.Object;
+
 namespace Character
 {
     
@@ -23,6 +25,7 @@ namespace Character
         public SpriteRenderer CharacterSpriteRenderer { get; private set; }
         public Animator CharacterAnimator{ get; private set; }
         public bool IsLookingRight = true;
+        public Material OriginalMaterial { get; private set; }
         
         // Controller
         public ControllerBase CharacterController { get; private set; }
@@ -91,20 +94,22 @@ namespace Character
             }
         }
         [SerializeField] protected AbilitySet DefaultAbilities;
-        protected AttributeSet Attributes = new AttributeSet();
+        protected AttributeSet Attributes;
         [SerializeField] protected EffectData DefaultAttributes;
 
         protected override bool Initialize()
         {
             base.Initialize();
             CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
+            OriginalMaterial = CharacterSpriteRenderer.material;
+            
             CharacterAnimator = GetComponent<Animator>();
 
             CharacterRigidbody = GetComponent<Rigidbody2D>();
             CharacterCollider = GetComponent<BoxCollider2D>();
             
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
-            InitAbilitySystemComponent(this);
+            Attributes = gameObject.AddOrGetComponent<AttributeSet>();
             
             Attributes.GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -216,12 +221,8 @@ namespace Character
         /// Character Animator의 애니메이션 재생
         /// </summary>
         /// <param name="animationName">anim state name</param>
-        public void PlayAnimation(string animationName)
+        public virtual void PlayAnimation(string animationName)
         {
-            if (animationName == "Die")
-            {
-                Debug.Log("Play Die");
-            }
             CharacterAnimator.Play(animationName);
         }
         
@@ -367,11 +368,6 @@ namespace Character
             return ASC;
         }
 
-        public void InitAbilitySystemComponent(CharacterBase ownerCharacter)
-        {
-            ASC.Init(this);
-        }
-
         public AttributeSet GetAttributeSet()
         {
             return Attributes;
@@ -410,8 +406,17 @@ namespace Character
             }
             
             string eventName = String.Empty;
-
+            
             CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
+
+            if (customEvent == null)
+            {
+                customEvent = ScriptableObject.CreateInstance<CustomEvent>();
+                customEvent.StringValue = animEvent.stringParameter;
+                customEvent.FloatValue = animEvent.floatParameter;
+                customEvent.IntValue = animEvent.intParameter;
+                customEvent.OptionalObject = animEvent.objectReferenceParameter;
+            }
             
             if (customEvent != null)
             {
