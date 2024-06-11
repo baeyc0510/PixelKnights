@@ -15,7 +15,7 @@ MonoBehaviour:
   Abilities:
   - _abilityName: PlayerJump
     AbilityLevel: 0
-  - _abilityName: Die
+  - _abilityName: PlayerDie
     AbilityLevel: 0
   - _abilityName: PlayerMove
     AbilityLevel: 0
