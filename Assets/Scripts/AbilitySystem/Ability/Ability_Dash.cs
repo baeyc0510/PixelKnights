@@ -8,6 +8,7 @@
 using Character;
 using CustomEvents;
 using Inputs;
+using Scene;
 using UnityEngine;
 using Utils;
 
@@ -47,6 +48,8 @@ namespace AbilitySystem.Ability
             _startTime = Time.time;
             
             _dashAnimationLength = OwnerCharacter.GetAnimationLength("Dash");
+            var co = (Managers.Gameplay.GetCurrentScene() as PlayScene).BlinkCo();
+            Managers.Gameplay.StartCorutione(co);
             
             if (_dashAnimationLength > 0.0f)
             {

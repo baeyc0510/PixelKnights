@@ -8,6 +8,7 @@
 using AbilitySystem;
 using Interaction;
 using Inventory;
+using Scene;
 using UnityEngine;
 using Utils;
 
@@ -43,6 +44,12 @@ namespace Character.Player
         protected override void Update()
         {
             base.Update();
+            if(Mathf.InverseLerp(0, ASC.GetAttributeSet().MaxHealth, ASC.GetAttributeSet().Health) <= 0.25f)
+            {
+
+                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume();
+
+            }
         }
     }
 }
