@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Attack
+  m_Name: Attack1
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -51,8 +51,27 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings: []
-    pptrCurveMapping: []
+    genericBindings:
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    pptrCurveMapping:
+    - {fileID: 5759314582433412420, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: -8364156291828304502, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: 2560526926557432094, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: -3924059141781650029, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: 1496078676908364595, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: -7926072680369050877, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: -7615303325982998374, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: -9204689930478740298, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: 5146372624860009864, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
+    - {fileID: 5146372624860009864, guid: 1fa601868660ba640b1bc8c55239260a, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -77,4 +96,11 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.6
+    functionName: RouteAnimEventToASC
+    data: Attack
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
