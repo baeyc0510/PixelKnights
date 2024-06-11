@@ -33,8 +33,8 @@ namespace Scene
         public IEnumerator BlinkCo()
         {
 
-            var w = new Color(1, 1, 1, 0.7f);
-            var b = new Color(1, 1, 1, 0);
+            var w = new Color(0, 0, 0, 0.7f);
+            var b = new Color(0, 0, 0, 0);
 
             float per = 0;
 
