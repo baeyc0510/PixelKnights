@@ -13631,6 +13631,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC_Master
       objectReference: {fileID: 0}
+    - target: {fileID: 3229240928347582756, guid: b42dcb270aae5f44ca7c1a88678fbb2d, type: 3}
+      propertyPath: m_FlipX
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
