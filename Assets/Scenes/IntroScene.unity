@@ -871,6 +871,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -415
       objectReference: {fileID: 0}
+    - target: {fileID: 2754147789118663813, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -301
+      objectReference: {fileID: 0}
     - target: {fileID: 2882026423431338510, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_Sprite
       value: 

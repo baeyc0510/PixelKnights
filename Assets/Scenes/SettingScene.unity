@@ -595,6 +595,14 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7218862264115754189, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7218862264115754189, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b8ddcec5728fed64abe0e9f7ed2f80dd, type: 3}
     - target: {fileID: 7512199335950635831, guid: dc67695c57a4ee245a97ea21c1f517b2, type: 3}
       propertyPath: m_Sprite
       value: 
