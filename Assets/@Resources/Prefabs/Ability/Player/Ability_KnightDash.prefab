@@ -62,4 +62,6 @@ MonoBehaviour:
   DashDistance: 3
   DashSpeed: 30
   DashDamageCoeff: 0.5
+  DashParticlePrefab: {fileID: 5926552953450476463, guid: 0b4b021e403e42342a999aa0b6372632, type: 3}
+  DashParticleOffset: {x: 0.5, y: -0.15}
   DashMaterial: {fileID: 2100000, guid: 2f2c1b47ef9055b48a5acd4731428682, type: 2}

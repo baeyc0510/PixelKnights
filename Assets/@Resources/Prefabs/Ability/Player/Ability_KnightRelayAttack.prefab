@@ -72,3 +72,5 @@ MonoBehaviour:
   MaxHitCount: 15
   LastAttackKnockbackForce: 2
   AbilityEffect: {fileID: 0}
+  RelayAttackParticlePrefab: {fileID: -2253911629886400664, guid: 9ae631df4699a6740afcb01175ce6641, type: 3}
+  RelayAttackParticleOffset: {x: -0.4, y: -0.15}
