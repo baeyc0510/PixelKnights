@@ -867,6 +867,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1934145345}
     m_Modifications:
+    - target: {fileID: 782945103599393560, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -415
+      objectReference: {fileID: 0}
+    - target: {fileID: 2882026423431338510, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
+    - target: {fileID: 3231325111661200458, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
     - target: {fileID: 3742837366162086516, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -950,6 +962,22 @@ PrefabInstance:
     - target: {fileID: 3833030495456416813, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_Name
       value: UI_Title
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068980418677103208, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -72
+      objectReference: {fileID: 0}
+    - target: {fileID: 4992764415718578579, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
+    - target: {fileID: 5111603466922161944, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: abc4ebe374baa944ba04f6b824ea7e3d, type: 3}
+    - target: {fileID: 6185778579426930364, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -189
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.size
