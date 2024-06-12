@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0136b15a890de38489b2602124b393f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enableSprite: {fileID: 21300000, guid: cd64845350d97674180013e9a7c819cc, type: 3}
+  _enableSprite: {fileID: 21300000, guid: ab4e6a9f8ce3c3a479b5a0b2cfe729d7, type: 3}
   _disableSprite: {fileID: 21300000, guid: 24ac58282f0f1b14f82f90a7903aeac5, type: 3}
 --- !u!1 &1159340624395521869
 GameObject:
@@ -306,7 +306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0136b15a890de38489b2602124b393f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enableSprite: {fileID: 21300000, guid: cd64845350d97674180013e9a7c819cc, type: 3}
+  _enableSprite: {fileID: 21300000, guid: ab4e6a9f8ce3c3a479b5a0b2cfe729d7, type: 3}
   _disableSprite: {fileID: 21300000, guid: 24ac58282f0f1b14f82f90a7903aeac5, type: 3}
 --- !u!1 &3336951430444599917
 GameObject:
@@ -494,7 +494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0136b15a890de38489b2602124b393f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enableSprite: {fileID: 21300000, guid: cd64845350d97674180013e9a7c819cc, type: 3}
+  _enableSprite: {fileID: 21300000, guid: ab4e6a9f8ce3c3a479b5a0b2cfe729d7, type: 3}
   _disableSprite: {fileID: 21300000, guid: 24ac58282f0f1b14f82f90a7903aeac5, type: 3}
 --- !u!1 &7677088953777268132
 GameObject:
