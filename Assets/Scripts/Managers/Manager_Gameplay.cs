@@ -105,6 +105,9 @@ public class Manager_Gameplay
 
     public List<StageBase> GetStages()
     {
+        _stages.Clear();
+
+        //씬 다시 로딩시 에러
         if (_stages.Count == 0)
         {
             GameObject root = GameObject.Find("Stage");
