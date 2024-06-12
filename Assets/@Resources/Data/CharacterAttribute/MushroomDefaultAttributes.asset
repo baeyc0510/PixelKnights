@@ -20,7 +20,7 @@ MonoBehaviour:
   - AttributeDef: 2
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 27
+    FloatMagnitude: 150
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
@@ -29,7 +29,7 @@ MonoBehaviour:
   - AttributeDef: 1
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 27
+    FloatMagnitude: 150
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
   - AttributeDef: 3
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 10
+    FloatMagnitude: 5
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
   - AttributeDef: 4
     ModifierOp: 2
     EffectCalcType: 0
-    FloatMagnitude: 10
+    FloatMagnitude: 0
     AttributeBasedMagnitude:
       BaseAttribute: 0
       Coefficient: 0
