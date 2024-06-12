@@ -36,6 +36,13 @@ public class Manager_Gameplay
         return _player;   
     }
 
+    public SceneBase GetCurrentScene()
+    {
+
+        return UnityEngine.Object.FindObjectOfType<SceneBase>();
+
+    }
+
     public void SetPlayer(PlayerController inController)
     {
         _playerController = inController;
