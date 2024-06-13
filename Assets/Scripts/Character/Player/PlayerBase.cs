@@ -47,7 +47,13 @@ namespace Character.Player
             if(Mathf.InverseLerp(0, ASC.GetAttributeSet().MaxHealth, ASC.GetAttributeSet().Health) <= 0.25f)
             {
 
-                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume();
+                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume(1f);
+
+            }
+            else 
+            {
+
+                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume(0f);
 
             }
         }

@@ -23,10 +23,10 @@ namespace Scene
 
         private List<StageBase> _stages;
 
-        public void SetVolume()
+        public void SetVolume(float v)
         {
 
-            _volume.weight = 1.0f;
+            _volume.weight = v;
 
         }
 
@@ -69,7 +69,7 @@ namespace Scene
             if (Managers.SaveManager.PlayerSaveData.PlayerPos != Vector3.zero)
             {
 
-                player.transform.position = Managers.SaveManager.PlayerSaveData.PlayerPos;
+                player.transform.position = Managers.SaveManager.PlayerSaveData.PlayerPos + Vector3.up;
 
             }
 
@@ -78,7 +78,7 @@ namespace Scene
 
             var target = stages.Find(x => x.StageId == curStage);
 
-            Managers.Gameplay.ChangeStage(target);
+            Managers.Gameplay.ChangeStage(target, Vector3.zero);
         }
     }
 }

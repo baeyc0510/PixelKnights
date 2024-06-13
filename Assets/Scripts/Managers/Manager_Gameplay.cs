@@ -76,7 +76,7 @@ public class Manager_Gameplay
         return _cameraController;
     }
 
-    public void ChangeStage(StageBase newStage)
+    public void ChangeStage(StageBase newStage, Vector3 targetPos)
     {
 
         if (newStage == null)
@@ -95,8 +95,16 @@ public class Manager_Gameplay
             }
 
             OnStageChange?.Invoke(newStage.StageId);
-            Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
-            Managers.SaveManager.PlayerSaveData.PlayerPos = _player.transform.position;
+
+            if(targetPos != Vector3.zero)
+            {
+
+                Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
+                Managers.SaveManager.PlayerSaveData.PlayerPos = targetPos;
+
+            }
+
+
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
             _currentStage.OnStageEnable();
