@@ -37,9 +37,9 @@ namespace Controller.Backgrounds
 
         }
 
-        private void OnEnable()
+        protected override void OnEnable()
         {
-
+            base.OnEnable();
             StartCoroutine("Co");
         }
 

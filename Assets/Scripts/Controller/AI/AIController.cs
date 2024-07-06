@@ -115,7 +115,7 @@ namespace Controller.AI
                 };
 
             // Temp
-            Transform healthBarTransform = transform.Find("HealthBar/Image_HealthBar");
+            Transform healthBarTransform = ControlledCharacter.transform.Find("HealthBar/Image_HealthBar");
             UI_EnemyHealthBar healthBar = healthBarTransform?.GetComponent<UI_EnemyHealthBar>();
 
             _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
@@ -149,7 +149,7 @@ namespace Controller.AI
                     DestX = Target.transform.position.x;
                     
                     // MaxMoveRange를 넘어 이동한 경우 initX로 복귀
-                    if (Mathf.Abs(transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(Target.transform.position.x - transform.position.x) > SearchRange)
+                    if (Mathf.Abs(ControlledCharacter.transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) > SearchRange)
                     {
                         isFollowingTarget = false;
                         DestX = _initX;
@@ -192,7 +192,7 @@ namespace Controller.AI
         {
             base.Initialize();
             _character = GetComponent<EnemyBase>();
-            _initX = transform.position.x;
+            _initX = ControlledCharacter.transform.position.x;
             return true;
         }
 
@@ -262,7 +262,7 @@ namespace Controller.AI
             }
             
             // 탐색 범위 안에 플레이어가 들어온 경우 플레이어 추적
-            if (Target != null && Mathf.Abs(Target.transform.position.x - transform.position.x) <= SearchRange)
+            if (Target != null && Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) <= SearchRange)
             {
                 if (!ControlledCharacter.IsOverGroundLimit(Target.transform.position))
                 {
@@ -330,8 +330,8 @@ namespace Controller.AI
                 return false;
             }
             
-            bool isCloseX = Mathf.Abs(Target.transform.position.x - transform.position.x) <= MinAttackRange;
-            bool isCloseY = Mathf.Abs(Target.transform.position.y - transform.position.y) <= MinAttackRange;
+            bool isCloseX = Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) <= MinAttackRange;
+            bool isCloseY = Mathf.Abs(Target.transform.position.y - ControlledCharacter.transform.position.y) <= MinAttackRange;
             return isCloseX && isCloseY;
         }
 
@@ -339,7 +339,7 @@ namespace Controller.AI
         {
             if (Target != null)
             {
-                _character.ForwardDirection = Target.transform.position.x - transform.position.x > 0 ? 1f : -1f;
+                _character.ForwardDirection = Target.transform.position.x - ControlledCharacter.transform.position.x > 0 ? 1f : -1f;
             }
         }
 

@@ -52,7 +52,7 @@ namespace AbilitySystem.Ability
             
             _dashAnimationLength = OwnerCharacter.GetAnimationLength("Dash");
             var co = (Managers.Gameplay.GetCurrentScene() as PlayScene).BlinkCo();
-            Managers.Gameplay.StartCorutione(co);
+            Managers.Gameplay.StartCoroutine(co);
 
             var offset = OwnerCharacter.CharacterSpriteRenderer.flipX ? 
                 new Vector3(-DashParticleOffset.x, DashParticleOffset.y, 0)
