@@ -42,11 +42,12 @@ namespace Props
             if (target is PlayerBase player)
             {
                 StageBase targetStage = targetPortal.OwnerStage;
-                Managers.Gameplay.ChangeStage(targetStage);
+                Managers.Gameplay.ChangeStage(targetStage, TargetPortal.transform.position + 0.5f * Vector3.up);
                 if (Camera.main.gameObject.TryGetComponent<CameraController>(out CameraController cameraController))
                 {
                     player.CharacterRigidbody.velocity = Vector2.zero;
                     player.transform.position = TargetPortal.transform.position + 0.5f * Vector3.up;
+
                     cameraController.FocusStage(targetStage);
                 }
             }

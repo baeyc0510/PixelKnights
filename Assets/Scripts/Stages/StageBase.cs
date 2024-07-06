@@ -15,7 +15,7 @@ namespace Stages
     {
         public Collider2D CameraConfinerShape;
         [SerializeField] private AudioClip _stageBGM;
-        public int StageId { get; protected set; }= -1;
+        [field:SerializeField] public int StageId { get; protected set; }= -1;
 
         protected override void Start()
         {

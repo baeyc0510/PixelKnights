@@ -8,8 +8,8 @@
 using AbilitySystem.Effect;
 using CustomEvents;
 using Inputs;
-using UnityEditor.PackageManager;
 using UnityEngine;
+using static UnityEngine.ParticleSystem;
 
 namespace AbilitySystem.Ability
 {
@@ -21,11 +21,14 @@ namespace AbilitySystem.Ability
         public int MaxHitCount = 15;
         public float LastAttackKnockbackForce = 3.0f;
         public EffectData AbilityEffect;
+        public GameObject RelayAttackParticlePrefab;
+        public Vector2 RelayAttackParticleOffset;
         
         
         private float _activateTime;
         private int _hitCount;
         private EffectHandle _effectHandle;
+        private GameObject _particle;
         public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
             base.Init(ownerASC, spec);
@@ -34,6 +37,12 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             OwnerCharacter.PlayAnimation("RelayAttack");
+
+            var offset = OwnerCharacter.CharacterSpriteRenderer.flipX ?
+                new Vector3(-RelayAttackParticleOffset.x, RelayAttackParticleOffset.y, 0)
+                : (Vector3)RelayAttackParticleOffset;
+            _particle = Instantiate(RelayAttackParticlePrefab, OwnerASC.transform.position + offset, Quaternion.identity);
+            _particle.GetComponent<SpriteRenderer>().flipX = !OwnerCharacter.CharacterSpriteRenderer.flipX;
 
             if (AbilityMaterial != null)
             {
@@ -81,6 +90,8 @@ namespace AbilitySystem.Ability
         protected override void OnEndAbility()
         {
             base.OnEndAbility();
+
+            Destroy(_particle);
 
             OwnerCharacter.CharacterSpriteRenderer.material = OwnerCharacter.OriginalMaterial;
             

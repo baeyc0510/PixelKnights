@@ -146,6 +146,7 @@ namespace Controller
         {
             // 체력 UI 바인딩
             UI_SlideBar healthBar = _hud.Vital.PlayerHealthBar;
+            TMP_Text vitalText = _hud.Vital.VitalText;
 
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -153,12 +154,23 @@ namespace Controller
                 {
                     healthBar.CurrentValue = currentValue;    
                 }
+
+                if(vitalText != null) 
+                {
+                    vitalText.text = $"{PlayerCharacter.CurrentHealth} / {PlayerCharacter.MaxHealth}";
+                }
+
             };
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
                 if (healthBar != null)
                 {
                     healthBar.MaxValue = currentValue;
+                }
+
+                if (vitalText != null)
+                {
+                    vitalText.text = $"{PlayerCharacter.CurrentHealth} / {PlayerCharacter.MaxHealth}";
                 }
             };
             

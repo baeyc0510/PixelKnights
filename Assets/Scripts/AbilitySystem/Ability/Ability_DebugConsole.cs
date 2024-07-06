@@ -288,7 +288,7 @@ namespace AbilitySystem.Ability
                             OwnerCharacter.transform.position = new Vector3(bounds.min.x + 5,
                                 bounds.min.y + 5, 0);
                         }
-                        Managers.Gameplay.ChangeStage(stage);
+                        Managers.Gameplay.ChangeStage(stage, Vector3.zero);
                         break;
                     }
                 }

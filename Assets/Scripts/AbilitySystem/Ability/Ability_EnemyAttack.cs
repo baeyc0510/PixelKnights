@@ -7,7 +7,6 @@
 
 using Character;
 using Controller.AI;
-using UnityEditor.PackageManager;
 using UnityEngine;
 using Utils;
 
@@ -22,14 +21,14 @@ namespace AbilitySystem.Ability
             {
                 return;
             }
-            
-           controller.FacingToTarget();
 
-           if (_waitTask is not null)
-           {
-               StopCoroutine(_waitTask);
+            controller.FacingToTarget();
+
+            if (_waitTask is not null)
+            {
+                StopCoroutine(_waitTask);
                 _waitTask = null;
-           }
+            }
             PlayAttackAndWaitEvent(AttackAnimName);
             _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {

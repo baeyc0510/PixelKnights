@@ -7,6 +7,7 @@
 
 
 using Stages;
+using System.Collections;
 using UnityEngine;
 namespace Controller.Backgrounds
 {
@@ -30,15 +31,45 @@ namespace Controller.Backgrounds
         protected override void Start()
         {
             base.Start();
-            _cameraController = Camera.main.gameObject.GetComponent<CameraController>();
-            _ownerStage = GetComponentInParent<StageBase>();
+
             
             // 카메라의 초기 위치
-            _previousCamPos = Camera.main.transform.position;
-            _prevTargetX = _cameraController.VirtualCamera.Follow.position.x;
+
         }
 
-        void Update()
+        private void OnEnable()
+        {
+
+            StartCoroutine("Co");
+        }
+
+        private void OnDisable()
+        {
+
+            StopCoroutine("Co");
+
+        }
+
+        private IEnumerator Co()
+        {
+
+            yield return new WaitForSeconds(1);
+            _cameraController = Camera.main.gameObject.GetComponent<CameraController>();
+            _ownerStage = GetComponentInParent<StageBase>();
+            _previousCamPos = Camera.main.transform.position;
+            _prevTargetX = _cameraController.VirtualCamera.Follow.position.x;
+
+            while (true)
+            {
+
+                yield return null;
+                Updating();
+
+            }
+
+        }
+
+        void Updating()
         {
             if (_cameraController != null && _cameraController.FocusedStage == _ownerStage)
             {
@@ -46,6 +77,7 @@ namespace Controller.Backgrounds
                 if (target != null)
                 {
                     float deltaX = target.position.x - _prevTargetX;
+
                     if (Mathf.Abs(deltaX) > 0.01f) // 이동이 발생한 경우에만 배경 이동
                     {
                         UpdateBackgroundPosition();

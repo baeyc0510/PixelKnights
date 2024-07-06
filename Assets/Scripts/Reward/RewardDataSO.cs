@@ -39,6 +39,7 @@ public class RewardDataSO : ScriptableObject
     
     [field:SerializeField] public int RewardDataID { get; private set; }
     [field:SerializeField] public List<RewardData> RewardDataList { get; private set; }
+    [field:SerializeField] public TalkDataSO EndTalk { get; private set; }
 
     public void SetUpData(int rewardDataID, List<RewardData> rewardDataList)
     {

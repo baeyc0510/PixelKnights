@@ -11,10 +11,10 @@ using Stages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Utils;
 using Debug = System.Diagnostics.Debug;
-
 
 public class Manager_Gameplay
 {
@@ -36,10 +36,18 @@ public class Manager_Gameplay
         return _player;   
     }
 
+    public SceneBase GetCurrentScene()
+    {
+
+        return UnityEngine.Object.FindObjectOfType<SceneBase>();
+
+    }
+
     public void SetPlayer(PlayerController inController)
     {
         _playerController = inController;
         _player = inController.PlayerCharacter;
+
     }
 
     public PlayerController GetPlayerController()
@@ -68,15 +76,17 @@ public class Manager_Gameplay
         return _cameraController;
     }
 
-    public void ChangeStage(StageBase newStage)
+    public void ChangeStage(StageBase newStage, Vector3 targetPos)
     {
+
         if (newStage == null)
         {
             return;
         }
         
         newStage.gameObject.SetActive(true);
-        
+
+
         if (_currentStage != newStage)
         {
             if (_currentStage != null)
@@ -86,6 +96,15 @@ public class Manager_Gameplay
 
             OnStageChange?.Invoke(newStage.StageId);
 
+            if(targetPos != Vector3.zero)
+            {
+
+                Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
+                Managers.SaveManager.PlayerSaveData.PlayerPos = targetPos;
+
+            }
+
+
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
             _currentStage.OnStageEnable();
@@ -94,6 +113,9 @@ public class Manager_Gameplay
 
     public List<StageBase> GetStages()
     {
+        _stages.Clear();
+
+        //씬 다시 로딩시 에러
         if (_stages.Count == 0)
         {
             GameObject root = GameObject.Find("Stage");

@@ -50,8 +50,9 @@ namespace AbilitySystem.Ability
             
             WaitEvent("Poison", (evt) =>
             {
+                var pos = new Vector3(PoisonSpawnOffset.x * OwnerCharacter.ForwardDirection, PoisonSpawnOffset.y, 0);
                 VFXComponent poisonVfx = GameplayLibrary.SpawnVFX(PoisonPrefab,
-                    OwnerCharacter.transform.position + (Vector3)PoisonSpawnOffset * OwnerCharacter.ForwardDirection);
+                    OwnerCharacter.transform.position + pos);
                 
                 poisonVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
                 poisonVfx.Activate(false,true,PoisonDuration);

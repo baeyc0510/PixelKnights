@@ -15,6 +15,7 @@ MonoBehaviour:
   DurationPolicy: 2
   Duration: 0
   Period: 0
+  ExecutePeriodicOnApplication: 0
   Modifiers:
   - AttributeDef: 2
     ModifierOp: 0

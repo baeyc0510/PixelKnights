@@ -30,16 +30,6 @@ public class Manager_Quest : IDisposable
     public event Action OnClearQuestChanged;
 
     /// <summary>
-    /// 퀘스트 저장파일의 경로
-    /// </summary>
-    private string _qusetSavePath => Path.Combine(Application.dataPath, "SaveData");
-
-    /// <summary>
-    /// 퀘스트 저장파일의 이름
-    /// </summary>
-    private string _questSaveFileName => "QusetSave";
-
-    /// <summary>
     /// 클리어 한 퀘스트
     /// </summary>
     private Dictionary<int, QuestDataSO> _clearQuests = new();
@@ -57,25 +47,25 @@ public class Manager_Quest : IDisposable
     public void Load() 
     {
 
-        var saveData = Managers.FileManager.FileLoadToJson<QuestSaveData>(_qusetSavePath, _questSaveFileName);
+        var saveData = Managers.SaveManager.PlayerSaveData.QuestData;
 
         _clearQuests.Clear();
         _receiveQuests.Clear();
         _isDisposed = false;
 
-        return; //빌드 테스트에는 저장 안되게
+        //return; //빌드 테스트에는 저장 안되게
 
-        // if(saveData.SaveDatas != null)
-        // {
-        //
-        //     foreach(var item in saveData.SaveDatas)
-        //     {
-        //
-        //         LoadQuestData(item);
-        //
-        //     }
-        //
-        // }
+        if (saveData.SaveDatas != null)
+        {
+
+            foreach (var item in saveData.SaveDatas)
+            {
+
+                LoadQuestData(item);
+
+            }
+
+        }
 
     }
 
@@ -91,7 +81,7 @@ public class Manager_Quest : IDisposable
         //
         // quset = UnityEngine.Object.Instantiate(quset);
 
-        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>(data.QuestName);
+        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>($"Quest_{data.QuestId}");
 
         quset.Data.IsClear = data.IsClear;
         quset.SetProgress(data.QuestProgress);
@@ -271,19 +261,14 @@ public class Manager_Quest : IDisposable
 
     }
 
-    /// <summary>
-    /// Dispose시 저장로직 호출
-    /// </summary>
-    public void Dispose()
+    public void SaveQuest()
     {
 
-        if (_isDisposed) return;
-
-        _isDisposed = true;
+        if (Managers.SaveManager.GetAllData().Datas.Count == 0) return;
 
         var saveData = new QuestSaveData();
 
-        foreach(var quest in _clearQuests.Values)
+        foreach (var quest in _clearQuests.Values)
         {
 
             saveData.SaveQuest(quest.Data);
@@ -297,9 +282,27 @@ public class Manager_Quest : IDisposable
 
         }
 
-        Managers.FileManager?.SaveToJson(_qusetSavePath, _questSaveFileName, saveData);
+        Managers.SaveManager.PlayerSaveData.QuestData = saveData;
+
         _clearQuests.Clear();
         _receiveQuests.Clear();
+
+    }
+
+    /// <summary>
+    /// Dispose시 저장로직 호출
+    /// </summary>
+    public void Dispose()
+    {
+
+        if (_isDisposed) return;
+
+        _isDisposed = true;
+
+        SaveQuest();
+
+
+
 
     }
 

@@ -32,7 +32,7 @@ namespace Character.Enemy
         protected override void Start()
         {
             base.Start();
-            
+
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
             Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);

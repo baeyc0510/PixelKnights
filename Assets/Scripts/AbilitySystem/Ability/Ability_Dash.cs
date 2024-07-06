@@ -8,6 +8,7 @@
 using Character;
 using CustomEvents;
 using Inputs;
+using Scene;
 using UnityEngine;
 using Utils;
 
@@ -19,6 +20,9 @@ namespace AbilitySystem.Ability
         public float DashSpeed = 30.0f;
         [Tooltip("Damage = DamageCoeff x Character Atk power")]
         public float DashDamageCoeff = 0.5f;
+        [Header("DashParticle")]
+        public GameObject DashParticlePrefab;
+        public Vector2 DashParticleOffset;
 
         public Material DashMaterial;
         
@@ -47,7 +51,17 @@ namespace AbilitySystem.Ability
             _startTime = Time.time;
             
             _dashAnimationLength = OwnerCharacter.GetAnimationLength("Dash");
-            
+            var co = (Managers.Gameplay.GetCurrentScene() as PlayScene).BlinkCo();
+            Managers.Gameplay.StartCorutione(co);
+
+            var offset = OwnerCharacter.CharacterSpriteRenderer.flipX ? 
+                new Vector3(-DashParticleOffset.x, DashParticleOffset.y, 0)
+                : (Vector3)DashParticleOffset;
+            var sr = Instantiate(DashParticlePrefab, OwnerASC.transform.position + offset, Quaternion.identity)
+                .GetComponent<SpriteRenderer>();
+
+            sr.flipX = !OwnerCharacter.CharacterSpriteRenderer.flipX;
+
             if (_dashAnimationLength > 0.0f)
             {
                 float direciton = OwnerCharacter.ForwardDirection > 0.0f ? 1.0f : -1.0f;
