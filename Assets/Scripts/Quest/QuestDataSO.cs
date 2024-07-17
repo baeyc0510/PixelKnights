@@ -17,6 +17,7 @@ public class QuestDataSO : ScriptableObject
 
     [field: SerializeField] public QuestInstance Data { get; private set; }
     [field: SerializeField] public QuestReward Reward { get; private set; }
+    [field: SerializeField] public bool ImmediateClear { get; private set; }
 
     /// <summary>
     /// 퀘스트 클리어 처리
@@ -25,7 +26,13 @@ public class QuestDataSO : ScriptableObject
     public bool QuestClear()
     {
 
-        if (Data.QuestProgress < MAX_QUEST_PROGRESS) return false;
+        if (!ImmediateClear)
+        {
+
+            if (Data.QuestProgress < MAX_QUEST_PROGRESS) return false;
+
+        }
+
 
         if(Reward != null)
         {

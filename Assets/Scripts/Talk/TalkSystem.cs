@@ -5,6 +5,7 @@
 * Description: 대화 관리 시스템
 */
 
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,12 +30,19 @@ public class TalkSystem : MonoBehaviour
 
     }
 
+    public void StartTalking(Action endCallback, TalkDataSO talk)
+    {
+
+        StartCoroutine(StartTalking(talk, endCallback));
+
+    }
+
     /// <summary>
     /// 대화를 시작
     /// </summary>
     /// <param name="talk"></param>
     /// <returns></returns>
-    public IEnumerator StartTalking(TalkDataSO talk)
+    public IEnumerator StartTalking(TalkDataSO talk, Action endCallback = null)
     {
 
         _talkUI.gameObject.SetActive(true);
@@ -48,6 +56,7 @@ public class TalkSystem : MonoBehaviour
 
         }
 
+        endCallback?.Invoke();
         _talkUI.gameObject.SetActive(false);
 
     }

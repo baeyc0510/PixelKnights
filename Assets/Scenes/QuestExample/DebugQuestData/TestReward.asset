@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d39ff55ad8fbfe84abd9bcc304608bb0, type: 3}
+  m_Name: TestReward
+  m_EditorClassIdentifier: 
+  _rewardTable:
+  - {fileID: 11400000, guid: 8db11d096a7c8c244b44ae28bcdcc776, type: 2}
+  - {fileID: 11400000, guid: 513297b682309c24dbe995d883f96729, type: 2}
+  _prefab: {fileID: 5945891266241130222, guid: 0637375c2b9095346a1a197850b512bf, type: 3}

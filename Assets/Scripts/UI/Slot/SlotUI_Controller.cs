@@ -7,6 +7,7 @@ public class SlotUI_Controller : UIElement
 {
 
     [SerializeField] private List<EnableComponent> _enables;
+    [SerializeField] private string _loadScene;
 
     private void OnEnable()
     {
@@ -29,7 +30,7 @@ public class SlotUI_Controller : UIElement
         Managers.QuestManager.SaveQuest();
         Managers.SaveManager.SelectChange(idx);
         Managers.QuestManager.Load();
-        SceneManager.LoadScene("PlayScene");
+        SceneManager.LoadScene(_loadScene);
 
     }
 

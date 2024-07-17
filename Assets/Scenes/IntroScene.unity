@@ -554,6 +554,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3253938166770485999, guid: fcf76093ff275aa4e9d87c29338a115f, type: 3}
+      propertyPath: _loadScene
+      value: Quest3_Example
+      objectReference: {fileID: 0}
     - target: {fileID: 3336951430444599917, guid: fcf76093ff275aa4e9d87c29338a115f, type: 3}
       propertyPath: m_Name
       value: UI_Slot
