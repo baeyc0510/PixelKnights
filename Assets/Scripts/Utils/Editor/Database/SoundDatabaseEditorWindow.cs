@@ -44,7 +44,7 @@ namespace Utils.Editor.Database
                 // 전체 레이아웃을 두 개의 영역으로 나눔
                 EditorGUILayout.BeginHorizontal();
 
-                EditorGUILayout.BeginVertical(GUILayout.Width(position.width / 3));
+                EditorGUILayout.BeginVertical(GUILayout.Width(position.width / 2));
                 
                 List<SFXInfo> sounds = soundDatabase.Sounds;
 
@@ -103,7 +103,7 @@ namespace Utils.Editor.Database
                 EditorGUILayout.EndScrollView();
                 EditorGUILayout.EndVertical();
 
-                EditorGUILayout.BeginVertical(GUILayout.Width(2 * position.width / 3));
+                EditorGUILayout.BeginVertical(GUILayout.Width(position.width / 2));
 
                 if (selectedData == null)
                 {

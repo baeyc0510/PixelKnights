@@ -608,11 +608,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 199832121528664446, guid: fcf76093ff275aa4e9d87c29338a115f, type: 3}
   m_PrefabInstance: {fileID: 964845545}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &964845547 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3336951430444599917, guid: fcf76093ff275aa4e9d87c29338a115f, type: 3}
-  m_PrefabInstance: {fileID: 964845545}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1019707454
 GameObject:
   m_ObjectHideFlags: 0
@@ -993,11 +988,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
@@ -1006,7 +1001,7 @@ PrefabInstance:
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 964845547}
+      objectReference: {fileID: 1698094643}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -1021,7 +1016,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
+      value: LoadScene
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
@@ -1029,7 +1024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
+      value: TitleUI_Controller, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -1037,7 +1032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
@@ -1045,7 +1040,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: 
+      value: PlayScene
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1070,6 +1065,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3833030495456416813, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
   m_PrefabInstance: {fileID: 1698094640}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1698094643 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3920644734361443649, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+  m_PrefabInstance: {fileID: 1698094640}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698094642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46c4840249bc9fa43889b0d8061053ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1871271961
 PrefabInstance:
   m_ObjectHideFlags: 0
