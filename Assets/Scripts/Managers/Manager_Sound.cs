@@ -19,7 +19,7 @@ public class Manager_Sound : MonoBehaviour
     public const float MIN_VOLUME = -80;
 
     private AudioSource _currentBGM;
-    private Dictionary<string, GameObject> _loopSoundContriner = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> _loopSoundContainer = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
     private AudioMixer _mainMixer;
@@ -61,11 +61,11 @@ public class Manager_Sound : MonoBehaviour
 
                 obj.loop = true;
 
-                if (!_loopSoundContriner.ContainsKey(address))
+                if (!_loopSoundContainer.ContainsKey(address))
                 {
 
 
-                    _loopSoundContriner.Add(address, obj.gameObject);
+                    _loopSoundContainer.Add(address, obj.gameObject);
 
                 }
                 else
@@ -113,6 +113,164 @@ public class Manager_Sound : MonoBehaviour
         SetSFXVolume(data.SFXVolume);
 
     }
+
+    public void PlaySound(ESoundName soundName, GameObject instigator=null)
+    {
+        if (soundName == ESoundName.None)
+        {
+            return;
+        }
+        SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
+        if (sfxInfo == null)
+        {
+            return;
+        }
+
+        string instigatorName = instigator != null ? $"_{instigator.name}({instigator.GetInstanceID()})" : "";
+        
+        if (sfxInfo.PlayType == ESoundPlayType.Loop)
+        {
+            Managers.SoundManager.PlaySound(sfxInfo.GetClip(), ESoundType.SFX, $"{sfxInfo.GetClip().name}{instigatorName}", true);
+        }
+        else
+        {
+            if (sfxInfo.Clips.Count > 1 && !sfxInfo.SelectRandom)
+            {
+                foreach (var clip in sfxInfo.Clips)
+                {
+                    Managers.SoundManager.PlaySound(clip, ESoundType.SFX, $"{clip.name}{instigatorName}", false);
+                }
+            }
+            else
+            {
+                Managers.SoundManager.PlaySound(sfxInfo.GetClip(), ESoundType.SFX, $"{sfxInfo.GetClip().name}{instigatorName}", false);
+            }
+        }
+    }
+    
+    public void StopLoopSFX(ESoundName soundName, GameObject instigator=null)
+    {
+        if (soundName == ESoundName.None)
+        {
+            return;
+        }
+        SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
+        if (sfxInfo == null)
+        {
+            return;
+        }
+
+        string instigatorName = instigator != null ? $"_{instigator.name}({instigator.GetInstanceID()})" : "";
+        
+        if (sfxInfo.PlayType == ESoundPlayType.Loop)
+        {
+            foreach (var clip in sfxInfo.Clips)
+            {
+                StopLoopSFX($"{clip.name}{instigatorName}");
+            }
+        }
+    }
+    
+    public void MuteSound(ESoundName soundName, UnityEngine.Object instigator = null)
+    {
+        if (soundName == ESoundName.None)
+        {
+            return;
+        }
+
+        // 사운드 정보 가져오기
+        SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
+        if (sfxInfo == null)
+        {
+            return;
+        }
+
+        // 인스티게이터 이름 구성
+        string instigatorName = instigator != null ? $"_{instigator.name}({instigator.GetInstanceID()})" : "";
+
+        // 루프 사운드 또는 일반 사운드 처리
+        if (sfxInfo.PlayType == ESoundPlayType.Loop)
+        {
+            foreach (var clip in sfxInfo.Clips)
+            {
+                MuteLoopSFX($"{clip.name}{instigatorName}", true);
+            }
+        }
+        else
+        {
+            foreach (var clip in sfxInfo.Clips)
+            {
+                MuteNonLoopSFX($"{clip.name}{instigatorName}", true);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 루프 SFX를 음소거 또는 음소거 해제
+    /// </summary>
+    private void MuteLoopSFX(string sfxName, bool mute)
+    {
+        if (_loopSoundContainer.TryGetValue(sfxName, out var obj))
+        {
+            var audioSource = obj.GetComponent<AudioSource>();
+            if (audioSource != null)
+            {
+                audioSource.mute = mute;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 비루프 SFX를 음소거 또는 음소거 해제
+    /// </summary>
+    private void MuteNonLoopSFX(string sfxObjName, bool mute)
+    {
+        // 현재 씬의 모든 AudioSource를 순회하며 GameObject의 이름과 비교
+        var audioSources = FindObjectsOfType<AudioSource>();
+        foreach (var audioSource in audioSources)
+        {
+            if (audioSource.gameObject.name == sfxObjName)
+            {
+                audioSource.mute = mute;
+            }
+        }
+    }
+    
+    public void UnmuteSound(ESoundName soundName, UnityEngine.Object instigator = null)
+    {
+        if (soundName == ESoundName.None)
+        {
+            return;
+        }
+
+        // 사운드 정보 가져오기
+        SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
+        if (sfxInfo == null)
+        {
+            return;
+        }
+
+        // 인스티게이터 이름 구성
+        string instigatorName = instigator != null ? $"_{instigator.name}({instigator.GetInstanceID()})" : "";
+
+        // 루프 사운드 또는 일반 사운드 처리
+        if (sfxInfo.PlayType == ESoundPlayType.Loop)
+        {
+            foreach (var clip in sfxInfo.Clips)
+            {
+                MuteLoopSFX($"{clip.name}{instigatorName}",false);
+            }
+        }
+        else
+        {
+            foreach (var clip in sfxInfo.Clips)
+            {
+                MuteNonLoopSFX($"{clip.name}{instigatorName}",false);
+            }
+        }
+    }
+
+    
 
     /// <summary>
     /// Clip이름과 같은 Clip을 찾아 재생시킨다
@@ -251,10 +409,10 @@ public class Manager_Sound : MonoBehaviour
     public void StopLoopSFX(string sfxName)
     {
 
-        if(_loopSoundContriner.TryGetValue(sfxName, out var obj))
+        if(_loopSoundContainer.TryGetValue(sfxName, out var obj))
         {
 
-            _loopSoundContriner.Remove(sfxName);
+            _loopSoundContainer.Remove(sfxName);
             Destroy(obj);
 
         }

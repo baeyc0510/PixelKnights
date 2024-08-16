@@ -57,16 +57,6 @@ public class PauseUI_Controller : UIElement
 
         _panelRoot.Clear();
 
-        var quests = Managers.QuestManager.GetReceiveQuest();
-
-        foreach(var item in quests)
-        {
-
-            var panel = _panelRoot.CloneElement(_questPanel);
-            panel.SetUpData(item, null);
-
-        }
-
     }
 
     public void Resum()

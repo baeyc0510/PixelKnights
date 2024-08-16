@@ -196,12 +196,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24e84459255042768a5b6b6c47785fa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _characterId: 204
   IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 5
-  DefaultAbilities: {fileID: 11400000, guid: 30a03974593d40441b377806477c5e9f, type: 2}
-  DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
   KnockbackForce: 1
   DropGoldAmount: 0
 --- !u!114 &1004317264886491032
@@ -235,57 +234,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _abilitySounds:
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: e14166a6b517b154581348a28ce8ec08, type: 3}
-    SelectRandom: 0
-    AbilityTag: 6
+  - AbilityTag: 6
+    SoundNameToPlay: 411
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 3b0201ca531b5dd4ba10f359217ccabc, type: 3}
-    SelectRandom: 0
-    AbilityTag: 3
+  - AbilityTag: 3
+    SoundNameToPlay: 412
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 909679c62b7932042935b795361f9d88, type: 3}
-    SelectRandom: 0
-    AbilityTag: 3
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 8bea5b6e261f94e40a515a926b0f1dcc, type: 3}
-    SelectRandom: 0
-    AbilityTag: 7
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
-    SelectRandom: 0
-    AbilityTag: 6
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 282d173241955624f9dd28079eeeae44, type: 3}
-    SelectRandom: 0
-    AbilityTag: 7
+  - AbilityTag: 7
+    SoundNameToPlay: 413
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0

@@ -86,14 +86,42 @@ MonoBehaviour:
   - m_GUID: 29265c51f8396cb4f933c9e71e023316
     m_Address: Quest_99
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - Quest
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 428593f6b46bf494db548f2ed89b8e00
     m_Address: Assets/Scenes/QuestExample/DebugQuestData/TestQuest_2.asset
     m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff277b38e7086a94bbe622d30bafd0d9
+    m_Address: CharacterDatabase
+    m_ReadOnly: 0
     m_SerializedLabels:
-    - Quest
+    - Characters
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c0c8b2210dc1d546aeefe17a6e9248f
+    m_Address: ItemDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Items
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ab0abccd19b30e4c9cf4cacbe4a533e
+    m_Address: DialogueDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Dialogues
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7be4a4ef875d924181da3887ccd308a
+    m_Address: QuestDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Quests
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aba37116e5144de4e9a7dc23e204d064
+    m_Address: SoundDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sounds
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}

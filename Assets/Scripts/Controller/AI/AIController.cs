@@ -32,7 +32,7 @@ namespace Controller.AI
 
         private bool isFollowingTarget = false;
         
-        public GameObject Target
+        public GameObject FollowTarget
         {
             get
             {
@@ -91,14 +91,14 @@ namespace Controller.AI
         private GameObject _target;
         private Coroutine _updateAICoroutine;
         private bool _canTick;
-        private bool _initialized = false;
+        private bool _controllerInitialized = false;
         
         // State
         private ECharacterState _characterState = ECharacterState.None;
 
         protected virtual void Init()
         {
-            if (_initialized)
+            if (_controllerInitialized)
             {
                 return;
             }
@@ -144,12 +144,12 @@ namespace Controller.AI
         {
             while (true)
             {
-                if (Target != null && isFollowingTarget)
+                if (FollowTarget != null && isFollowingTarget)
                 {
-                    DestX = Target.transform.position.x;
+                    DestX = FollowTarget.transform.position.x;
                     
                     // MaxMoveRange를 넘어 이동한 경우 initX로 복귀
-                    if (Mathf.Abs(ControlledCharacter.transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) > SearchRange)
+                    if (Mathf.Abs(ControlledCharacter.transform.position.x - _initX) > MaxMoveRange && Mathf.Abs(FollowTarget.transform.position.x - ControlledCharacter.transform.position.x) > SearchRange)
                     {
                         isFollowingTarget = false;
                         DestX = _initX;
@@ -262,9 +262,9 @@ namespace Controller.AI
             }
             
             // 탐색 범위 안에 플레이어가 들어온 경우 플레이어 추적
-            if (Target != null && Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) <= SearchRange)
+            if (FollowTarget != null && Mathf.Abs(FollowTarget.transform.position.x - ControlledCharacter.transform.position.x) <= SearchRange)
             {
-                if (!ControlledCharacter.IsOverGroundLimit(Target.transform.position))
+                if (!ControlledCharacter.IsOverGroundLimit(FollowTarget.transform.position))
                 {
                     isFollowingTarget = true;
                     CharacterState = ECharacterState.Walk;
@@ -325,21 +325,21 @@ namespace Controller.AI
         
         public bool IsCloseToAttack()
         {
-            if (Target == null)
+            if (FollowTarget == null)
             {
                 return false;
             }
             
-            bool isCloseX = Mathf.Abs(Target.transform.position.x - ControlledCharacter.transform.position.x) <= MinAttackRange;
-            bool isCloseY = Mathf.Abs(Target.transform.position.y - ControlledCharacter.transform.position.y) <= MinAttackRange;
+            bool isCloseX = Mathf.Abs(FollowTarget.transform.position.x - ControlledCharacter.transform.position.x) <= MinAttackRange;
+            bool isCloseY = Mathf.Abs(FollowTarget.transform.position.y - ControlledCharacter.transform.position.y) <= MinAttackRange;
             return isCloseX && isCloseY;
         }
 
         public void FacingToTarget()
         {
-            if (Target != null)
+            if (FollowTarget != null)
             {
-                _character.ForwardDirection = Target.transform.position.x - ControlledCharacter.transform.position.x > 0 ? 1f : -1f;
+                _character.ForwardDirection = FollowTarget.transform.position.x - ControlledCharacter.transform.position.x > 0 ? 1f : -1f;
             }
         }
 

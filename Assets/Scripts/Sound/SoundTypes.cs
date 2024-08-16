@@ -26,11 +26,19 @@ namespace Sound
     [System.Serializable]
     public class SFXInfo
     {
+        [SerializeField] private ESoundName _soundName = ESoundName.None;
+        public ESoundName SoundName => _soundName;
         public ESoundType SoundType = ESoundType.SFX;
         public ESoundPlayType PlayType = ESoundPlayType.Once;
         public List<AudioClip> Clips;
         public bool SelectRandom = false;
 
+        public SFXInfo() { }
+        public SFXInfo(ESoundName soundName)
+        {
+            _soundName = soundName;
+        }
+        
         public AudioClip GetClip()
         {
             if (Clips.Count == 0)
@@ -52,14 +60,71 @@ namespace Sound
         {
             return $"{audioClip.name}{instigatorGuid.ToString()}";
         }
+
+        public void Reset()
+        {
+            SoundType = ESoundType.SFX;
+            PlayType = ESoundPlayType.Once;
+            SelectRandom = false;
+            Clips = new List<AudioClip>();
+        }
     }
     
     [System.Serializable]
-    public class AbilitySFXInfo : SFXInfo
+    public class AbilitySFXInfo
     {
         public EGameplayTag AbilityTag = EGameplayTag.None;
+        public ESoundName SoundNameToPlay = ESoundName.None;
         public bool PlayOnActivation = true;
         public bool PlayOnEnd = false;
         public bool PlayOnCancel = false;
+    }
+
+    public enum ESoundName
+    {
+        None = 0,
+
+        UI_DefaultClick = 1,
+        UI_Open = 2,
+        UI_Close = 3,
+        UI_MoveItem = 4,
+
+        EVT_GameOver = 101,
+        EVT_QuestAccept = 111,
+        EVT_QuestComplete = 112,
+        EVT_Teleport = 121,
+
+        BGM_Stage0 = 201,
+        BGM_Stage1 = 202,
+        BGM_Stage2 = 203,
+        BGM_Stage3 = 204,
+        BGM_Stage4 = 205,
+        BGM_Stage5 = 206,
+
+        KnightWalk = 301,
+        KnightAttackWeak = 302,
+        KnightAttackStrong = 303,
+        KnightHit = 304,
+        KnightDash = 305,
+        KnightRelayAttack = 306,
+        KnightJump = 307,
+        KnightGurad = 308,
+
+
+        GoblinHit = 401,
+        GoblinAttack = 402,
+        GoblinDie = 403,
+
+        MushroomHit = 411,
+        MushroomAttack = 412,
+        MushroomDie = 413,
+
+        SlimeHit = 421,
+        SlimeAttack = 422,
+        SlimeJump = 423,
+        SlimeDie = 424,
+
+        TlantHit = 431,
+        TlantAttack = 432,
     }
 }

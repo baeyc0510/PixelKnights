@@ -19,3 +19,5 @@ MonoBehaviour:
     UIPrefab: {fileID: 285715369660927350, guid: eb0eb85e8481ad7489ecec45571705f5, type: 3}
   - InputAction: 9
     UIPrefab: {fileID: 1022773123769049306, guid: 1f237908d612f7747ade4d0d290f5cc7, type: 3}
+  - InputAction: 17
+    UIPrefab: {fileID: 1462865754074275655, guid: 2aadfec98940e5c408935c59ee8f2e69, type: 3}

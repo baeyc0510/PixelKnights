@@ -41,13 +41,21 @@ namespace AbilitySystem
     [Serializable]
     public struct AbilitySpec
     {
-        
-        [SerializeField]
+        [SerializeField] private GameObject _abilityPrefab;
         private string _abilityName;
         public string AbilityName
         {
             get
             {
+                if (_abilityPrefab != null)
+                {
+                    _abilityName = _abilityPrefab.name;
+                }
+                else
+                {
+                    _abilityName = String.Empty;
+                }
+
                 return _abilityName;
             }
         }
@@ -57,6 +65,7 @@ namespace AbilitySystem
         
         public AbilitySpec(string abilityName, int level = 0)
         {
+            _abilityPrefab = null;
             _abilityName = abilityName;
             AbilityLevel = level;
         }
@@ -170,7 +179,7 @@ namespace AbilitySystem
             Owner = owner;
             Spec = spec;
             
-            GameObject go = GameplayLibrary.InstantiatePrefab($"Ability_{Spec.AbilityName}", Owner.AbilityRoot.transform);
+            GameObject go = GameplayLibrary.InstantiatePrefab($"{Spec.AbilityName}", Owner.AbilityRoot.transform);
             
             if (go == null)
             {

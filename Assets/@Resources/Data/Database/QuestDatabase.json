@@ -1,0 +1,27 @@
+{
+    "_quests": [
+        {
+            "_questId": 999,
+            "_questName": "기사단장의 부탁",
+            "_questDescription": "아이템을 구해와라",
+            "_questConditions": [
+                {
+                    "_conditionName": "아이템 획득",
+                    "_conditionType": 1,
+                    "_targetId": 10002,
+                    "_targetTag": 0,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [
+                {
+                    "_itemId": 10001,
+                    "_amount": 1
+                }
+            ],
+            "_rewardGold": 500,
+            "_unlockIdsOnComplete": [],
+            "_autoCompleteWhenFulfill": false
+        }
+    ]
+}

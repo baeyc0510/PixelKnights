@@ -8,9 +8,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using Utils;
 
 public class ButtonElement : ImageElement
 {
@@ -19,22 +21,22 @@ public class ButtonElement : ImageElement
     /// 클릭 시 이밴트
     /// </summary>
     [SerializeField] private UnityEvent _clickEvent;
-
+    
+    
     public TextElement ButtonText { get; private set; }
 
     protected override void Awake()
     {
-
         base.Awake();
 
-        OnMouseDown += HandleMouseDown;
-        ButtonText = FindElement<TextElement>();
-
+        UI_EventHandler.BindEvent(gameObject,HandleMouseDown,EUIEventType.PointerDown);
+        ButtonText =  FindElement<TextElement>();
     }
 
-    private void HandleMouseDown(PointerEventData.InputButton inputBtn)
+    private void HandleMouseDown(PointerEventData evt)
     {
-
+        PointerEventData.InputButton inputBtn = evt.button;
+        
         if(inputBtn == PointerEventData.InputButton.Left)
         {
 
@@ -44,4 +46,10 @@ public class ButtonElement : ImageElement
 
     }
 
+    public void BindClickEvent(UnityAction onClickAction)
+    {
+        _clickEvent.AddListener(onClickAction);
+    }
+
+    
 }

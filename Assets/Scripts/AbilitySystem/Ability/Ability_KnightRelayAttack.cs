@@ -20,7 +20,7 @@ namespace AbilitySystem.Ability
         public int HitCountPerAttack = 3;
         public int MaxHitCount = 15;
         public float LastAttackKnockbackForce = 3.0f;
-        public EffectData AbilityEffect;
+        public EffectDefinition AbilityEffect;
         public GameObject RelayAttackParticlePrefab;
         public Vector2 RelayAttackParticleOffset;
         
@@ -53,7 +53,7 @@ namespace AbilitySystem.Ability
             
             if (AbilityEffect != null)
             {
-                _effectHandle = OwnerASC.ApplyEffect(AbilityEffect);
+                _effectHandle = OwnerASC.ApplyEffect(AbilityEffect.Data);
             }
 
             WaitEvent("Attack", (evt) =>

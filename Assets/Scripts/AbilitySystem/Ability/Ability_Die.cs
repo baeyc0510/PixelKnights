@@ -11,7 +11,9 @@ using Controller.AI;
 using CustomEvents;
 using Interaction;
 using Inventory;
+using QuestSystem;
 using Sound;
+using Stages;
 using UnityEngine;
 using Utils;
 
@@ -19,6 +21,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Die : AbilityBase
     {
+        public bool DestroyOnDie = true;
         public bool ShouldShowOutline = true;
         public Color OutlineColor = Color.white;
         public float PixelOutlineWidth = 2.0f;
@@ -76,9 +79,9 @@ namespace AbilitySystem.Ability
                 }
                 
                 // 캐릭터 사망시 플레이어에게 골드 지급
-                if (controller.Target != null)
+                if (controller.FollowTarget != null)
                 {
-                    CharacterBase targetCharacter = controller.Target.GetComponent<CharacterBase>();
+                    CharacterBase targetCharacter = controller.FollowTarget.GetComponent<CharacterBase>();
                 
                     if (targetCharacter is IInventoryInterface inventoryInterface)
                     {
@@ -91,13 +94,37 @@ namespace AbilitySystem.Ability
                         }
                     }
                 }
+                
+                // 퀘스트 업데이트
+                {
+                    QuestNotify notify = new QuestNotify
+                    {
+                        ConditionType = EQuestConditionType.DefeatEnemy, 
+                        TargetId = OwnerCharacter.CharacterId
+                    };
+                    Managers.QuestManager.NotifyQuestEvent(notify);
+                }
+
+                StageBase parentStage = OwnerCharacter.GetFirstParentComponent<StageBase>();
+                if (parentStage != null)
+                {
+                    QuestNotify notify = new QuestNotify
+                    {
+                        ConditionType = EQuestConditionType.Elimination, 
+                        TargetId = parentStage.StageId
+                    }; 
+                    Managers.QuestManager.NotifyQuestEvent(notify);
+                }
             }
 
-            _dieTask = this.WaitSeconds(3f, (() =>
+            if (DestroyOnDie)
             {
-                Destroy(OwnerCharacter.gameObject);
-                EndAbility();
-            }));
+                _dieTask = this.WaitSeconds(3f, (() =>
+                {
+                    Destroy(OwnerCharacter.gameObject);
+                    EndAbility();
+                }));
+            }
         }
     }
 }

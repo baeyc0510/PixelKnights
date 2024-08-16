@@ -76,7 +76,7 @@ public class Manager_Gameplay
         return _cameraController;
     }
 
-    public void ChangeStage(StageBase newStage, Vector3 targetPos)
+    public void ChangeStage(StageBase newStage)
     {
 
         if (newStage == null)
@@ -96,13 +96,13 @@ public class Manager_Gameplay
 
             OnStageChange?.Invoke(newStage.StageId);
 
-            if(targetPos != Vector3.zero)
-            {
-
-                Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
-                Managers.SaveManager.PlayerSaveData.PlayerPos = targetPos;
-
-            }
+            // if(targetPos != Vector3.zero)
+            // {
+            //
+            //     // Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
+            //     // Managers.SaveManager.PlayerSaveData.PlayerPos = targetPos;
+            //
+            // }
 
 
             _currentStage = newStage;

@@ -50,10 +50,7 @@ namespace Sound
                 if (sfxInfo.PlayOnActivation)
                 {
                     _asc.WaitOnActivateAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
-                    if (sfxInfo.PlayType == ESoundPlayType.Loop)
-                    {
-                        _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => EndLoopSound(sfxInfo)));    
-                    }
+                    _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => EndLoopSound(sfxInfo)));
                 }
 
                 if (sfxInfo.PlayOnEnd)
@@ -65,44 +62,19 @@ namespace Sound
                 {
                     _asc.WaitOnCancelAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
                 }
-                
             }
         }
 
         // ASC에 등록될 함수
         private void PlaySound(AbilitySFXInfo sfxInfo)
         {
-            if (sfxInfo.PlayType == ESoundPlayType.Loop)
-            {
-                _sfxPlayer.PlayLoopSFX(sfxInfo.GetClip());
-            }
-            else
-            {
-                if (sfxInfo.Clips.Count > 1 && !sfxInfo.SelectRandom)
-                {
-                    foreach (var clip in sfxInfo.Clips)
-                    {
-                        _sfxPlayer.PlayAudioClip(clip); 
-                    }
-                }
-                else
-                {
-                    _sfxPlayer.PlayAudioClip(sfxInfo.GetClip());    
-                }
-                
-            }
+            Managers.SoundManager.PlaySound(sfxInfo.SoundNameToPlay,gameObject);
         }
 
         // 루프타입일 경우 End Ability 이벤트에서 호출될 함수
         private void EndLoopSound(AbilitySFXInfo sfxInfo)
         {
-            if (sfxInfo.PlayType == ESoundPlayType.Loop)
-            {
-                foreach (var clip in sfxInfo.Clips)
-                {
-                    _sfxPlayer.StopLoopSFX(clip);    
-                }
-            }
+            Managers.SoundManager.StopLoopSFX(sfxInfo.SoundNameToPlay,gameObject);
         }
     }
 }

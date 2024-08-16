@@ -1,20 +1,28 @@
 /*
  * Class: ItemData
  * Author: Yuchan Bae
- * Created: 2024년 4월 18일 목요일
- * Description: 아이템 정의 ScriptalbeObject
+ * Created: 2024년 8월 13일 화요일
+ * Description: 아이템 정의
  */
 
-using System.Collections.Generic;
 using AbilitySystem;
 using AbilitySystem.Effect;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Item
 {
     
-    [CreateAssetMenu(fileName = "ItemData", menuName = "Contents/Item", order = 0)]
-    public class ItemData : ScriptableObject
+    public class ItemSaveData
+    {
+        public int ItemId;
+        public int ItemLevel;
+        public int StackCount;
+        public int SlotIndex;
+    }
+    
+    [System.Serializable]
+    public class ItemData
     {
         [SerializeField] private int _itemId;
         [SerializeField] private EItemType _itemType;
@@ -140,14 +148,5 @@ namespace Item
 
         }
 
-    }
-
-
-    public class ItemSaveData
-    {
-        public int ItemId;
-        public int ItemLevel;
-        public int StackCount;
-        public int SlotIndex;
     }
 }

@@ -49,7 +49,7 @@ namespace AbilitySystem.Ability
             float maxX = bounds.max.x;
             float maxY = bounds.max.y;
 
-            Vector3 targetPos = _controller.Target.transform.position;
+            Vector3 targetPos = _controller.FollowTarget.transform.position;
 
             bool isClose = targetPos.x > minX && targetPos.x < maxX && targetPos.y < maxY;
             string attackAnimName = isClose ? AttackCloseAnimName : AttackFarAnimName;
@@ -64,7 +64,7 @@ namespace AbilitySystem.Ability
             WaitEvent("Attack",(evt =>
             {
                 _controller.FacingToTarget();
-                targetPos = _controller.Target.transform.position;
+                targetPos = _controller.FollowTarget.transform.position;
                 
                 Vector2 from;
                 if (isClose)

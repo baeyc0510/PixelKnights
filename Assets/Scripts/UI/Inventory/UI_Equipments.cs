@@ -44,8 +44,9 @@ namespace UI.Inventory
         {
             get { return _equipmentSlots[6]; }
         }
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             InitSlots();
         }
 
@@ -202,7 +203,7 @@ namespace UI.Inventory
         // ~Begin UI_EventHandler Interface
         private void OnItemSlotClicked(PointerEventData eventData)
         {
-            UI_ItemSlot selectedSlot = eventData.pointerClick?.GetComponent<UI_ItemSlot>();
+            UI_ItemSlot selectedSlot = eventData.pointerPress?.GetComponent<UI_ItemSlot>();
             
             if(selectedSlot != null)
             {

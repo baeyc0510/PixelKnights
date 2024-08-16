@@ -11,8 +11,8 @@ using UnityEngine;
 
 namespace AbilitySystem
 {
-    [CreateAssetMenu(fileName = "AbilitySet", menuName = "AbilitySystem/AbilitySet", order = 0)]
-    public class AbilitySet : ScriptableObject
+    [System.Serializable]
+    public class AbilitySet
     {
         public List<AbilitySpec> Abilities = new List<AbilitySpec>();
 

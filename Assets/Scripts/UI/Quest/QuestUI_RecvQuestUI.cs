@@ -28,7 +28,7 @@ public class QuestUI_RecvQuestUI : UIElement
     /// <summary>
     /// 퀘스트 패널의 프리팹
     /// </summary>
-    [SerializeField] private QuestUI_QuestPanel _questPanelPrefab; //나중에 어드래서블로 교환
+    [SerializeField] private QuestUI_QuestPanel _questPanelPrefab;
 
     /// <summary>
     /// 최소 패널 크기
@@ -51,17 +51,11 @@ public class QuestUI_RecvQuestUI : UIElement
     /// <summary>
     /// 퀘스트 패널을 클릭하였을 때
     /// </summary>
-    public event Action<QuestDataSO> OnQuestPanelClick;
+    // public event Action<QuestDataSO> OnQuestPanelClick;
 
     private void OnEnable()
     {
-
-        Managers.QuestManager.OnReceiveQuestChanged += HandleQuestChanged;
-        Managers.QuestManager.OnClearQuestChanged += HandleQuestChanged;
-
-        
         HandleQuestChanged();
-
     }
 
     /// <summary>
@@ -71,25 +65,15 @@ public class QuestUI_RecvQuestUI : UIElement
     {
 
         _questPanelRoot.Clear();
-
-        var quests = Managers.QuestManager.GetReceiveQuest();
-
-        foreach(var item in  quests)
-        {
-
-            var panel = _questPanelRoot.CloneElement(_questPanelPrefab);
-            panel.SetUpData(item, HandlePanelClick);
-
-        }
-
+        
     }
 
-    private void HandlePanelClick(QuestDataSO quest)
-    {
-
-        OnQuestPanelClick?.Invoke(quest);
-
-    }
+    // private void HandlePanelClick(QuestDataSO quest)
+    // {
+    //
+    //     OnQuestPanelClick?.Invoke(quest);
+    //
+    // }
 
     /// <summary>
     /// 드롭다운 패널을 열거나 닫는다
@@ -110,30 +94,13 @@ public class QuestUI_RecvQuestUI : UIElement
 
         }
 
-        var cnt = Managers.QuestManager.GetReceiveQuest().Count;
-
-        var hig = _isPanelOpen ? 0 : Mathf.Clamp(_maxPanelSize, _maxPanelSize, cnt * 100);
-        var wid = _dropDownPanel.RTTransform.sizeDelta.x;
-
-        DOTween.To(
-            () => _dropDownPanel.RTTransform.sizeDelta,
-            x => _dropDownPanel.RTTransform.sizeDelta = x,
-            new Vector2(wid, hig), 
-            0.2f)
-            .SetEase(Ease.OutQuad);
-
         _isPanelOpen = !_isPanelOpen;
-
     }
 
     private void OnDisable()
     {
-
         if (Managers.Destroyed) return;
-
-        Managers.QuestManager.OnReceiveQuestChanged -= HandleQuestChanged;
-        Managers.QuestManager.OnClearQuestChanged -= HandleQuestChanged;
-
+        
     }
 
 }

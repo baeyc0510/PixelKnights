@@ -26,12 +26,8 @@ public class SlotUI_Controller : UIElement
 
     public void Select(int idx)
     {
-
-        Managers.QuestManager.SaveQuest();
         Managers.SaveManager.SelectChange(idx);
-        Managers.QuestManager.Load();
         SceneManager.LoadScene(_loadScene);
-
     }
 
 }

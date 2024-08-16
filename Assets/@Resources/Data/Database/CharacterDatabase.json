@@ -1,0 +1,820 @@
+{
+    "_characters": [
+        {
+            "_characterType": 0,
+            "_characterID": 101,
+            "_characterName": "기사",
+            "_profileImage": {
+                "instanceID": 34622
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40890
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40918
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 41434
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40948
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40956
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40872
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40864
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40856
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40964
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40882
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40992
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 201,
+            "_characterName": "슬라임",
+            "_profileImage": {
+                "instanceID": 40758
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40832
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40824
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40840
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 202,
+            "_characterName": "고블린(몽둥이)",
+            "_profileImage": {
+                "instanceID": 39194
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40848
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40824
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 203,
+            "_characterName": "고블린(검)",
+            "_profileImage": {
+                "instanceID": 34348
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40848
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40824
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 204,
+            "_characterName": "독버섯",
+            "_profileImage": {
+                "instanceID": 38348
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 41008
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40824
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 205,
+            "_characterName": "식물",
+            "_profileImage": {
+                "instanceID": 37736
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40788
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 301,
+            "_characterName": "오우거",
+            "_profileImage": {
+                "instanceID": 40760
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40832
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40824
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40332
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 20,
+            "_characterID": 999,
+            "_characterName": "기사단장",
+            "_profileImage": {
+                "instanceID": 40762
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": []
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [
+                {
+                    "QuestId": 999,
+                    "QuestState": 1,
+                    "StartQuestDialogueId": 888,
+                    "CompleteQuestDialogueId": 999
+                }
+            ],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 1001,
+            "_characterName": "튜토리얼 고블린",
+            "_profileImage": {
+                "instanceID": 36768
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 30.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 0,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 30.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ]
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40816
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 161608
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_npcQuests": [],
+            "_npcChats": []
+        }
+    ]
+}

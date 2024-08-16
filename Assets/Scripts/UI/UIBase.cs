@@ -27,6 +27,11 @@ namespace UI
     {
         private static Canvas _rootCanvas;
         private static RectTransform _canvasRectTransform;
+
+        protected virtual void Awake()
+        {
+        }
+
         public static GameObject Root
         {
             get

@@ -33,7 +33,6 @@ public class Managers : MonoBehaviour
     private Manager_Object _objManager = new Manager_Object();
     private Manager_Asset _assetManager = new Manager_Asset();
     private Manager_File _fileManager = new Manager_File();
-    private Manager_Quest _questManager = new Manager_Quest();
     private Manager_Input _inputManager = new Manager_Input();
     private Manager_Save _saveManager = new Manager_Save();
     private Manager_Data _dataManager = new Manager_Data();
@@ -41,8 +40,10 @@ public class Managers : MonoBehaviour
     private Manager_Gameplay _gameplay = new Manager_Gameplay();
     private GameplayTags _gameplayTagDefs = new GameplayTags();
     private Manager_Sound _soundManager;
-    
-    
+    private Manager_Dialogue _dialogueManager = new Manager_Dialogue();
+    private Manager_Quest _questManager = new Manager_Quest();
+
+
     public static Manager_UI UIManager
     {
         get { return Instance?._uiManager; }
@@ -67,10 +68,6 @@ public class Managers : MonoBehaviour
     {
         get { return Instance?._dataManager; }
     }
-    public static Manager_Quest QuestManager
-    {
-        get { return Instance?._questManager; }
-    }
 
     public static Manager_Input InputManager
     {
@@ -92,9 +89,18 @@ public class Managers : MonoBehaviour
         get { return Instance?._rewardManager; }
     }
 
+    public static Manager_Dialogue DialogueManager
+    {
+        get { return Instance?._dialogueManager; }
+    }
     public static Manager_Gameplay Gameplay
     {
         get { return Instance?._gameplay; }
+    }
+
+    public static Manager_Quest QuestManager
+    {
+        get { return Instance?._questManager; }
     }
 
     private static void Init()
@@ -147,11 +153,8 @@ public class Managers : MonoBehaviour
         });
     }
     
-    //2024-4-16 : 최대원
     private void OnDestroy()
     {
-
-        _questManager.Dispose();
         _dataManager.Dispose();
         _saveManager.Dispose();
         _instance = null;

@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9cb1ecd019942fb88a214ec3fc9b08a, type: 3}
+  m_Name: SoundDatabase
+  m_EditorClassIdentifier: 
+  _sounds:
+  - _soundName: 0
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 1
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 2
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 3
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 4
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 101
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 4ffbccb4f2605f542b963943f0bd8f9e, type: 3}
+    SelectRandom: 0
+  - _soundName: 111
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: bc83553dbf74b5c43934db20e937041a, type: 3}
+    SelectRandom: 0
+  - _soundName: 112
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: ac793b4891ba2fb4a81c6c5e7f9013e7, type: 3}
+    SelectRandom: 0
+  - _soundName: 121
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: c86b6d6bccc441c44959f1e23d20c299, type: 3}
+    SelectRandom: 0
+  - _soundName: 201
+    SoundType: 1
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: bc9c9ee09ad559746b3b05180753444e, type: 3}
+    SelectRandom: 0
+  - _soundName: 202
+    SoundType: 1
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 5ee1af0a39cbd7d49bca79ac558a9881, type: 3}
+    SelectRandom: 0
+  - _soundName: 203
+    SoundType: 1
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 5ee1af0a39cbd7d49bca79ac558a9881, type: 3}
+    SelectRandom: 0
+  - _soundName: 204
+    SoundType: 1
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 205
+    SoundType: 1
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 206
+    SoundType: 1
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 301
+    SoundType: 0
+    PlayType: 1
+    Clips:
+    - {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
+    SelectRandom: 0
+  - _soundName: 302
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
+    SelectRandom: 0
+  - _soundName: 303
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
+    SelectRandom: 0
+  - _soundName: 304
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 727bcc902c18bb4439cf2b4eec2c31f2, type: 3}
+    SelectRandom: 0
+  - _soundName: 305
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: db6f46cf462b5454dbd8af26861d1e08, type: 3}
+    SelectRandom: 0
+  - _soundName: 306
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: dcad413947b104c4c92ab587ec1c80a6, type: 3}
+    SelectRandom: 0
+  - _soundName: 307
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 2f7576d1b287f9746a8ae28073a06f55, type: 3}
+    SelectRandom: 0
+  - _soundName: 308
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 868f09b7ff083bd47b5bdbf915f82c5a, type: 3}
+    SelectRandom: 0
+  - _soundName: 401
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 79647026299f72d409cda19d5f913240, type: 3}
+    SelectRandom: 0
+  - _soundName: 402
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: c4ce820a36345634bbd9a44b921a53c7, type: 3}
+    - {fileID: 8300000, guid: 59601a5700ea09a47b55c6a4dd68a111, type: 3}
+    SelectRandom: 1
+  - _soundName: 403
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 535cd952e4d4e8f49b3bbb6eff570e22, type: 3}
+    SelectRandom: 0
+  - _soundName: 411
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: e14166a6b517b154581348a28ce8ec08, type: 3}
+    SelectRandom: 0
+  - _soundName: 412
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 3b0201ca531b5dd4ba10f359217ccabc, type: 3}
+    - {fileID: 8300000, guid: 909679c62b7932042935b795361f9d88, type: 3}
+    SelectRandom: 1
+  - _soundName: 413
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 8bea5b6e261f94e40a515a926b0f1dcc, type: 3}
+    SelectRandom: 0
+  - _soundName: 421
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 30954dfc617fb3b43b91e62043bef4d6, type: 3}
+    - {fileID: 8300000, guid: c70d3d300fc926b4297e3a182e5d2d13, type: 3}
+    - {fileID: 8300000, guid: ab01298781a5eac448c01591c0386403, type: 3}
+    SelectRandom: 1
+  - _soundName: 422
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 423
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: d19cd35ebbc2e904385304b5fb102d6d, type: 3}
+    - {fileID: 8300000, guid: f8554b0f5ec3000478880070fedf7368, type: 3}
+    SelectRandom: 1
+  - _soundName: 424
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: df24f29934228f5478d46142091b87c8, type: 3}
+    SelectRandom: 0
+  - _soundName: 431
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 432
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0

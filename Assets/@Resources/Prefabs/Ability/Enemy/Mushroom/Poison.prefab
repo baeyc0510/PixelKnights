@@ -178,5 +178,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04d1ef52f3a442baa40e46d6ab32fedc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PoisonEffect: {fileID: 11400000, guid: c42a55c0f49a67f4fbfb5872ed11d2c0, type: 2}
+  PoisonEffect: {fileID: 11400000, guid: d9b97c35ab9c2ce439167af5f6fbb279, type: 2}
   PoisonDamagePrefab: {fileID: 4384010337998221475, guid: 4a9ea35e02672ce47b044539497b6f3e, type: 3}

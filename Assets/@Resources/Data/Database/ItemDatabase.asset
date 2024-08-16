@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49ccbfc7d6f49218e0cbae3be1e23aa, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: 
+  _items:
+  - _itemId: 10001
+    _itemType: 1
+    _itemName: "\uAC801"
+    _itemSprite: {fileID: 21300000, guid: 0702d019fd21217488eb2e1e1b254090, type: 3}
+    _descriptionText: 
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 3
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 50
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant: []
+    _sellItem: 
+    _maxBuyCount: 0
+  - _itemId: 10002
+    _itemType: 1
+    _itemName: "\uAC802"
+    _itemSprite: {fileID: 21300000, guid: 0702d019fd21217488eb2e1e1b254090, type: 3}
+    _descriptionText: 
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 3
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 60
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant:
+    - AbilityGrantPolicy: 0
+      AbilityToGrant:
+        _abilityName: TestAbility
+        AbilityLevel: 0
+    _sellItem: 
+    _maxBuyCount: 0
+  - _itemId: 10003
+    _itemType: 1
+    _itemName: "\uAC803"
+    _itemSprite: {fileID: 21300000, guid: 0702d019fd21217488eb2e1e1b254090, type: 3}
+    _descriptionText: 
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 3
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 60
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant: []
+    _sellItem: 
+    _maxBuyCount: 0
+  - _itemId: 10004
+    _itemType: 2
+    _itemName: "\uAE08\uD22C\uAD6C"
+    _itemSprite: {fileID: 21300000, guid: 81bf7063c7e22a5459431ff196b9a45f, type: 3}
+    _descriptionText: 
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 2
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 60
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant: []
+    _sellItem: 
+    _maxBuyCount: 0
+  - _itemId: 10005
+    _itemType: 5
+    _itemName: "\uC720"
+    _itemSprite: {fileID: 21300000, guid: b104993db422abe4bb15b790b06b9caa, type: 3}
+    _descriptionText: 
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 2
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 60
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant: []
+    _sellItem: 
+    _maxBuyCount: 0
+  - _itemId: 10006
+    _itemType: 4
+    _itemName: "\uC2E0\uBC1C"
+    _itemSprite: {fileID: 21300000, guid: ec20cff54d1b8374dbf5d90946ed101f, type: 3}
+    _descriptionText: "\uC2E0\uBC1C\uC774\uB2E4."
+    _sellCost: 0
+    _maxStackSize: 0
+    _itemEffects:
+    - DurationPolicy: 2
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 2
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 60
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _abilitiesToGrant: []
+    _sellItem: 
+    _maxBuyCount: 0

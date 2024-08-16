@@ -16,14 +16,7 @@ MonoBehaviour:
   m_Data:
     m_SerializedData: []
   m_GUID: 3b4430629724f6140bcd6b126b82d15e
-  m_SerializeEntries:
-  - m_GUID: 9cc9c2e4200afb54ba978029d1bd3886
-    m_Address: Quest_1
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    - Quest
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

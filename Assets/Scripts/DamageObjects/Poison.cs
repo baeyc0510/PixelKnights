@@ -16,7 +16,7 @@ namespace DamageObjects
 {
     public class Poison : SceneObject
     {
-        public EffectData PoisonEffect;
+        public EffectDefinition PoisonEffect;
         public GameObject PoisonDamagePrefab;
         
         private AbilitySystemComponent _targetASC;
@@ -38,7 +38,7 @@ namespace DamageObjects
 
                 if (other.TryGetComponent<AbilitySystemComponent>(out _targetASC))
                 {
-                    _effectHandle = _targetASC.ApplyEffect(PoisonEffect);
+                    _effectHandle = _targetASC.ApplyEffect(PoisonEffect.Data);
                     _targetASC.BindCallbackToEffectExecute(_effectHandle,OnApplyDamage);
                 }
             }

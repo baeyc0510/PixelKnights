@@ -28,7 +28,6 @@ public class PlayerData
 
     public int CurrentStage = 0;
     public Vector3 PlayerPos;
-    public QuestSaveData QuestData;
     public EnemySaveData EnemyData;
 
 }

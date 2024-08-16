@@ -5,6 +5,11 @@
  * Description: (Write DESCRIPTION)
  */
 
+using AbilitySystem;
+using AbilitySystem.Effect;
+using System.Collections.Generic;
+using UnityEngine;
+
 namespace Item
 {
     public enum EItemGroup
@@ -26,4 +31,6 @@ namespace Item
         VigorArtifact,
         Consumable,
     }
+
+
 }

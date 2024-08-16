@@ -20,7 +20,7 @@ MonoBehaviour:
   AbilityTags:
     gameplayTags: 
   BlockAbilityTags:
-    gameplayTags: 
+    gameplayTags: 0800000002000000
   CancelAbilityTags:
     gameplayTags: 
   InstancingPolicy: 1

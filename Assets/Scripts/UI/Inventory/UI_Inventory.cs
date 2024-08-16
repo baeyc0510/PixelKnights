@@ -31,8 +31,9 @@ namespace UI.Inventory
         private Image _grabbedImage;
 
         private TMP_Text _goldText;
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _rectTransform = GetComponent<RectTransform>();
             
             InitSlots();
@@ -71,6 +72,8 @@ namespace UI.Inventory
                 itemSlot.SlotItem = null;
                 _itemSlots.Add(itemSlot);
             }
+
+            _itemDescriptionPrefabName = _itemSlots[0]?.ItemDescriptionPrefab?.name;
 
             {
                 GameObject go = Instantiate(GrabbedItemPrefab, gameObject.transform);
@@ -157,6 +160,11 @@ namespace UI.Inventory
         private float _lastClickedTime;
         private int _grabbedSlot = -1;
         private int _slotUnderMouse = -1;
+
+        private bool _doubleClicked = false;
+        private int _lastSelectedSlot = -1;
+        
+        private string _itemDescriptionPrefabName = String.Empty;
         
         // ~Begin UI_EventHandler Interface
         private void OnItemSlotClicked(PointerEventData eventData)
@@ -166,7 +174,13 @@ namespace UI.Inventory
 
         private void OnItemSlotPointerUp(PointerEventData eventData)
         {
-            if (!eventData.pointerClick.TryGetComponent(out UI_ItemSlot selectedSlot) || _inventory == null)
+            if (eventData.pointerPress == null)
+            {
+                Debug.Log("pointerPress is null");
+                return;
+            }
+            
+            if (!eventData.pointerPress.TryGetComponent(out UI_ItemSlot selectedSlot) || _inventory == null)
             {
                 return;
             }
@@ -212,22 +226,19 @@ namespace UI.Inventory
 
                     _inventory.TryAddItem(grabbed);
                     _inventory.TryAddItem(underMouse);
-                    
-                    _grabbedSlot = -1;
-                    _grabbedImage.sprite = null;
-                    _grabbedImage.gameObject.SetActive(false);
+                    _lastSelectedSlot = -1;
                 }
-                else if (_grabbedSlot == selectedSlotIndex)
+                else if (_doubleClicked)
                 {
-                    if (Time.time - _lastClickedTime <= DoubleClickTimeLimit)
-                    {
-                        // 아이템 더블 클릭
-                        _inventory.UseItemInSlot(selectedSlotIndex);
-                    }
-                    _grabbedSlot = -1;
-                        _grabbedImage.sprite = null;
-                        _grabbedImage.gameObject.SetActive(false);
+                    // 아이템 더블 클릭
+                    _inventory.UseItemInSlot(selectedSlotIndex);
+                    _doubleClicked = false;
+                    _lastSelectedSlot = -1;
+                    Destroy(_itemSlots[selectedSlotIndex].ItemDescriptionObject);
                 }
+                _grabbedSlot = -1;
+                _grabbedImage.sprite = null;
+                _grabbedImage.gameObject.SetActive(false);
             }
         }
         private void OnItemSlotPointerDown(PointerEventData eventData)
@@ -241,18 +252,37 @@ namespace UI.Inventory
             
             if (selectedSlot == null)
             {
+                _lastSelectedSlot = -1;
                 return;
             }
 
             int selectedSlotIndex = selectedSlot.SlotIndex;
             
+            
             if (HasItem(selectedSlotIndex))
             {
+                if (_lastSelectedSlot == selectedSlotIndex)
+                {
+                    _doubleClicked = true;
+                }
                 // 아이템 그랩
                 _grabbedSlot = selectedSlotIndex;
                 _grabbedImage.sprite = _itemSlots[selectedSlotIndex].ItemImage.sprite;
+                
+                
+                if (!_doubleClicked)
+                {
+                    _lastClickedTime = Time.time;
+                }
+                
+                if (Time.time - _lastClickedTime > DoubleClickTimeLimit)
+                {
+                    _doubleClicked = false;
+                    _lastClickedTime = Time.time;
+                }
             }
-            _lastClickedTime = Time.time;
+
+            _lastSelectedSlot = selectedSlotIndex;
         }
 
         private void OnItemSlotPointerEnter(PointerEventData eventData)
@@ -287,10 +317,16 @@ namespace UI.Inventory
 
         private void OnEnable()
         {
-
             Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Inventory"), ESoundType.SFX);
-
         }
 
+        private void OnDisable()
+        {
+            _lastSelectedSlot = -1;
+            _doubleClicked = false;
+            _grabbedSlot = -1;
+            _grabbedImage.sprite = null;
+            _grabbedImage.gameObject.SetActive(false);
+        }
     }
 }

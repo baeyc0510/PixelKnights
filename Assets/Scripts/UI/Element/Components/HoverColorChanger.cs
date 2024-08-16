@@ -9,8 +9,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class HoverColorChanger : UIElementComponent
+public class HoverColorChanger : MouseHoverEventComponent
 {
 
     private readonly int HASH_TINT = Shader.PropertyToID("_StrongTintFade");
@@ -23,36 +24,28 @@ public class HoverColorChanger : UIElementComponent
 
     private void Start()
     {
-
-        Element.OnMouseEnter += HandleEnter;
-        Element.OnMouseExit += HandleExit;
         _image = Element as ImageElement;
-
     }
 
-    private void HandleEnter()
+    protected override void HandleEnter(PointerEventData evt)
     {
-
+        base.HandleEnter(evt);
         if(_coroutine != null) StopCoroutine(_coroutine);
 
         _coroutine = StartCoroutine(TintSettingCo(_targetTint));
-
     }
 
-    private void HandleExit()
-    {
 
+    protected override void HandleExit(PointerEventData evt)
+    {
+        base.HandleExit(evt);
         if (_coroutine != null) StopCoroutine(_coroutine);
 
         _coroutine = StartCoroutine(TintSettingCo(0));
-
-
     }
-
+    
     private IEnumerator TintSettingCo(float target)
     {
-
-
         float per = 0;
 
         while(per < 1)

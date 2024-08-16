@@ -24,17 +24,28 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             Transform characterTransform = OwnerCharacter.transform;
-            Collider2D interactableObject = Physics2D.OverlapBox(characterTransform.position, characterTransform.localScale, 0, GameplayLibrary.InteractionLayer);
+            // 특정 위치를 중심으로 상호작용 반경 내의 모든 콜라이더를 검색
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(characterTransform.position, 3.0f, GameplayLibrary.InteractionLayer);
 
-            if(interactableObject != null && interactableObject.TryGetComponent<IInteractable>(out var interaction))
+            bool foundInteractable = false;
+            
+            foreach (Collider2D collider in colliders)
             {
-                WaitEvent(EEventNames.EndInteraction, (evt) =>
+                // 오브젝트가 IInteractable 인터페이스를 구현하고 있는지 확인
+                if (collider.TryGetComponent<IInteractable>(out var interaction))
                 {
-                    EndAbility();
-                });
-                interaction.Interact(OwnerCharacter);
+                    foundInteractable = true;
+                    
+                    WaitEvent(EEventNames.EndInteraction, (evt) =>
+                    {
+                        EndAbility();
+                    });
+                    interaction.Interact(OwnerCharacter);
+                    break;
+                }
             }
-            else
+
+            if (!foundInteractable)
             {
                 EndAbility();
             }

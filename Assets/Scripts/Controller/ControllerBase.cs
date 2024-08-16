@@ -33,7 +33,6 @@ namespace Controller
         protected override void Start()
         {
             base.Start();
-            Character.GiveDefaultAbilities();
         }
 
         public void TriggerAnimEvent(CustomEvent customEvent)

@@ -161,6 +161,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""QuestList"",
+                    ""type"": ""Button"",
+                    ""id"": ""9f97def8-2230-45a8-b21a-adcf68806053"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -350,6 +359,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""Console"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0de2c107-19a9-4756-912b-dcaa9a51cec7"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""QuestList"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -441,6 +461,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_Gameplay_Equipments = m_Gameplay.FindAction("Equipments", throwIfNotFound: true);
         m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
         m_Gameplay_Console = m_Gameplay.FindAction("Console", throwIfNotFound: true);
+        m_Gameplay_QuestList = m_Gameplay.FindAction("QuestList", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_Return = m_Debug.FindAction("Return", throwIfNotFound: true);
@@ -522,6 +543,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Equipments;
     private readonly InputAction m_Gameplay_Pause;
     private readonly InputAction m_Gameplay_Console;
+    private readonly InputAction m_Gameplay_QuestList;
     public struct GameplayActions
     {
         private @DefaultInputs m_Wrapper;
@@ -541,6 +563,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Equipments => m_Wrapper.m_Gameplay_Equipments;
         public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
         public InputAction @Console => m_Wrapper.m_Gameplay_Console;
+        public InputAction @QuestList => m_Wrapper.m_Gameplay_QuestList;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -595,6 +618,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Console.started += instance.OnConsole;
             @Console.performed += instance.OnConsole;
             @Console.canceled += instance.OnConsole;
+            @QuestList.started += instance.OnQuestList;
+            @QuestList.performed += instance.OnQuestList;
+            @QuestList.canceled += instance.OnQuestList;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -644,6 +670,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @Console.started -= instance.OnConsole;
             @Console.performed -= instance.OnConsole;
             @Console.canceled -= instance.OnConsole;
+            @QuestList.started -= instance.OnQuestList;
+            @QuestList.performed -= instance.OnQuestList;
+            @QuestList.canceled -= instance.OnQuestList;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -740,6 +769,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnEquipments(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
         void OnConsole(InputAction.CallbackContext context);
+        void OnQuestList(InputAction.CallbackContext context);
     }
     public interface IDebugActions
     {

@@ -44,17 +44,21 @@ namespace Character.Player
         protected override void Update()
         {
             base.Update();
-            if(Mathf.InverseLerp(0, ASC.GetAttributeSet().MaxHealth, ASC.GetAttributeSet().Health) <= 0.25f)
+        }
+
+        public override void UpdateMove(float direction)
+        {
+            base.UpdateMove(direction);
+            if (Mathf.Approximately(direction, 0f))
             {
-
-                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume(1f);
-
+                if (IsGrounded)
+                {
+                    Debug.Log("StopMoving");
+                }
             }
-            else 
+            else
             {
-
-                (Managers.Gameplay.GetCurrentScene() as PlayScene).SetVolume(0f);
-
+                Debug.Log("Walking");
             }
         }
     }

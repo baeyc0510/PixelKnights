@@ -15,8 +15,9 @@ namespace UI
         public float CurrentValue;
         public float MaxValue;
         public float CurrentRatio;
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _healthBarTransform = GetComponent<RectTransform>();
         }
     

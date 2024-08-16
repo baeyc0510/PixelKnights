@@ -8,8 +8,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 public class MouseHoverEventComponent : UIElementComponent
 {
@@ -19,24 +21,19 @@ public class MouseHoverEventComponent : UIElementComponent
 
     protected override void Awake()
     {
-
         base.Awake();
-        Element.OnMouseEnter += HandleEnter;
-        Element.OnMouseExit += HandleExit;
-
+        
+        UI_EventHandler.BindEvent(gameObject,HandleEnter,EUIEventType.PointerEnter);
+        UI_EventHandler.BindEvent(gameObject,HandleExit,EUIEventType.PointerExit);
     }
 
-    private void HandleEnter()
+    protected virtual void HandleEnter(PointerEventData evt)
     {
-
         _enterEvent?.Invoke();
-
     }
 
-    private void HandleExit()
+    protected virtual void HandleExit(PointerEventData evt)
     {
-
         _exitEvent?.Invoke();
-
     }
 }

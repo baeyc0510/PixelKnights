@@ -21,11 +21,7 @@ namespace UI.Inventory
         public TMP_Text ItemNameText;
         public TMP_Text ItemStatText;
         public TMP_Text DescriptionText;
-
-        private void Awake()
-        {
-        }
-
+        
         public void SetContents(ItemInstance itemInstance)
         {
             if (itemInstance == null)

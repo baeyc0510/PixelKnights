@@ -19,7 +19,7 @@ public class Manager_UI
         return null;
     }
 
-    public T GetUI<T>(Transform parent = null) where T : UIBase
+    public T GetUI<T>(Transform parent = null) where T : MonoBehaviour
     {
         if (parent != null && parent.root == UIBase.Root.transform)
         {
@@ -70,9 +70,34 @@ public class Manager_UI
         }
     }
 
+    public T ShowUI<T>(T uiBase) where T : MonoBehaviour
+    {
+        return ShowUI<T>(uiBase.gameObject);
+    }
+
+    public T ShowUI<T>(GameObject go) where T : MonoBehaviour
+    {
+        GameObject shown = ShowUI(go);
+        if (shown != null && shown.TryGetComponent<T>(out T comp))
+        {
+            return comp;
+        }
+
+        return null;
+    }
+    
+
     public void HideUI(string name)
     {
         if (UIBase.Root.transform.Find(name) is { } found)
+        {
+            found.gameObject.SetActive(false);
+        }
+    }
+
+    public void HideUI<T>(T uiBase) where T : MonoBehaviour
+    {
+        if (UIBase.Root.transform.Find(uiBase.gameObject.name) is { } found)
         {
             found.gameObject.SetActive(false);
         }

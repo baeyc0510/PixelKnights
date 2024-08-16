@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfef0d9be94b433ca210423f7998e7ba, type: 3}
+  m_Name: QuestDatabase
+  m_EditorClassIdentifier: 
+  _quests:
+  - _questId: 999
+    _questName: "\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1"
+    _questDescription: "\uC544\uC774\uD15C\uC744 \uAD6C\uD574\uC640\uB77C"
+    _questConditions:
+    - _conditionName: "\uC544\uC774\uD15C \uD68D\uB4DD"
+      _conditionType: 1
+      _targetId: 10002
+      _targetTag: 0
+      _quota: 1
+    _rewardItems:
+    - _itemId: 10001
+      _amount: 1
+    _rewardGold: 500
+    _unlockIdsOnComplete: 
+    _autoCompleteWhenFulfill: 0

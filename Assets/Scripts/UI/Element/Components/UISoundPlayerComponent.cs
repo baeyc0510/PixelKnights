@@ -6,8 +6,10 @@
  */
 
 using Sound;
+using UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Utils;
 
 public class UISoundPlayerComponent : UIElementComponent
 {
@@ -16,31 +18,26 @@ public class UISoundPlayerComponent : UIElementComponent
 
     protected override void Awake()
     {
-
         base.Awake();
 
-        Element.OnMouseDown += HandleMouseDown;
-
+        UI_EventHandler.BindEvent(Element.gameObject,HandleMouseDown,EUIEventType.PointerDown);
     }
 
-    private void HandleMouseDown(PointerEventData.InputButton inputBtn)
+    private void HandleMouseDown(PointerEventData evt)
     {
-
+        PointerEventData.InputButton inputBtn = evt.button;
         Managers.SoundManager.PlaySound(AddressTable.SoundAddress(_soundName), ESoundType.SFX, false, true);
-
     }
 
 
     private void OnDestroy()
     {
+        UI_EventHandler eventHandler = gameObject.AddOrGetComponent<UI_EventHandler>();
         
         if(Element != null)
         {
-
-            Element.OnMouseDown -= HandleMouseDown;
-
+            eventHandler.OnPointerDownHandler -= HandleMouseDown;
         }
-
     }
 
 }

@@ -1,0 +1,228 @@
+{
+    "_items": [
+        {
+            "_itemId": 10001,
+            "_itemType": 1,
+            "_itemName": "검1",
+            "_itemSprite": {
+                "instanceID": 39704
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 50.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 10002,
+            "_itemType": 1,
+            "_itemName": "검2",
+            "_itemSprite": {
+                "instanceID": 39704
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 60.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [
+                {
+                    "AbilityGrantPolicy": 0,
+                    "AbilityToGrant": {
+                        "_abilityName": "TestAbility",
+                        "AbilityLevel": 0
+                    }
+                }
+            ],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 10003,
+            "_itemType": 1,
+            "_itemName": "검3",
+            "_itemSprite": {
+                "instanceID": 39704
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 60.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 10004,
+            "_itemType": 2,
+            "_itemName": "금투구",
+            "_itemSprite": {
+                "instanceID": 39706
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 60.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 10005,
+            "_itemType": 5,
+            "_itemName": "유",
+            "_itemSprite": {
+                "instanceID": 39708
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 60.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 10006,
+            "_itemType": 4,
+            "_itemName": "신발",
+            "_itemSprite": {
+                "instanceID": 39710
+            },
+            "_descriptionText": "신발이다.",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 60.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ]
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        }
+    ]
+}

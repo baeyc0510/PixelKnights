@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd4da0b6ca8544b484e542a07495a689, type: 3}
+  m_Name: DialogueDatabase
+  m_EditorClassIdentifier: 
+  DialogueUIPrefab: {fileID: 6309609426600941368, guid: 6531fbb19ce6bf9499ba603789167b05, type: 3}
+  _dialogues:
+  - _dialogueName: "\uD14C\uC2A4\uD2B8_\uD018\uC2A4\uD2B8 \uC2DC\uC791"
+    _dialogueId: 888
+    _dialogues:
+    - _dialogueIndex: 0
+      _speakerId: 0
+      _speakerPosition: 1
+      _text: "\uC548\uB155\uD558\uC138\uC694"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+    - _dialogueIndex: 1
+      _speakerId: 999
+      _speakerPosition: 0
+      _text: "\uD018\uC2A4\uD2B8 \uC218\uB77D"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+    - _dialogueIndex: 2
+      _speakerId: 0
+      _speakerPosition: 1
+      _text: "\uADF8\uB7AD"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "\uD14C\uC2A4\uD2B8_\uD018\uC2A4\uD2B8 \uC885\uB8CC"
+    _dialogueId: 999
+    _dialogues:
+    - _dialogueIndex: 0
+      _speakerId: 0
+      _speakerPosition: 1
+      _text: "\uC548\uB155\uD558\uC138\uC694"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+    - _dialogueIndex: 1
+      _speakerId: 999
+      _speakerPosition: 0
+      _text: "\uD018\uC2A4\uD2B8 \uC644\uB8CC"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+    - _dialogueIndex: 2
+      _speakerId: 0
+      _speakerPosition: 1
+      _text: "\uADF8\uB7AD"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []

@@ -15,8 +15,9 @@ namespace UI
     {
         private RectTransform _rootTransform;
         
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             if (transform.parent != null && transform.parent != Root.transform)
             {
                 _rootTransform = transform.parent.GetComponent<RectTransform>();

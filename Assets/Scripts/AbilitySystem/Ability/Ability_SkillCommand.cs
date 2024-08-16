@@ -284,7 +284,14 @@ namespace AbilitySystem.Ability
             {
                 if (skillCommand.DoesComplete())
                 {
-                    if (OwnerASC.GetActivationInfo(skillCommand.SkillSpec).CoolTimeRemaining > 0.0001f)
+                    var spec = OwnerASC.GetActivationInfo(skillCommand.SkillSpec);
+                    if (spec == null)
+                    {
+                        Debug.Log("Invalid Skill Spec");
+                        continue;
+                    }
+                    
+                    if (spec.CoolTimeRemaining > 0.0001f)
                     {
                         skillCommand.Reset();
                         continue;

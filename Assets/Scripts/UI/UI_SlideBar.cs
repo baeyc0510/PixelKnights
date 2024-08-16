@@ -16,9 +16,10 @@ namespace UI
         public float CurrentValue = 0f;
         public float MaxValue = 0f;
         public float CurrentRatio = 0f;
-    
-        private void Awake()
+
+        protected override void Awake()
         {
+            base.Awake();
             _image = GetComponent<Image>();
         }
 

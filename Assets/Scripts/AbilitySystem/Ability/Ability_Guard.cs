@@ -20,8 +20,8 @@ namespace AbilitySystem.Ability
     {
         public float ParryingDuration = 0.1f;
         public float ParryingDamage = 10.0f;
-        public EffectData GuardEffect;
-        public EffectData ParryEffect;
+        public EffectDefinition GuardEffect;
+        public EffectDefinition ParryEffect;
         public GameObject ParryVFX;
         public CameraShakeEvent CameraShake;
         
@@ -88,7 +88,7 @@ namespace AbilitySystem.Ability
             // Guard Damage
             if (GuardEffect != null)
             {
-                _guardEffectHandle = OwnerASC.ApplyEffect(GuardEffect);
+                _guardEffectHandle = OwnerASC.ApplyEffect(GuardEffect.Data);
             }
             
             // Guard 애니메이션 재생
@@ -109,7 +109,7 @@ namespace AbilitySystem.Ability
         {
             if (ParryEffect != null)
             {
-               _parryEffectHandle = OwnerASC.ApplyEffect(ParryEffect);
+               _parryEffectHandle = OwnerASC.ApplyEffect(ParryEffect.Data);
             }
 
             if (ParryVFX != null)

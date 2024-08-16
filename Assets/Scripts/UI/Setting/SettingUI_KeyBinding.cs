@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -18,16 +19,15 @@ public class SettingUI_KeyBinding : UIElement
 
     protected override void Awake()
     {
-
         base.Awake();
 
-        _keyInputElement.OnMouseDown += Binding;
-
+        UI_EventHandler.BindEvent(_keyInputElement.gameObject,Binding,EUIEventType.PointerDown);
     }
 
-    private void Binding(PointerEventData.InputButton inputBtn)
+    private void Binding(PointerEventData evt)
     {
-
+        PointerEventData.InputButton inputBtn = evt.button;
+        
         if (inputBtn != PointerEventData.InputButton.Left || _controller.IsBinding) return;
 
         _keyText.Text = "입력...";

@@ -8,7 +8,7 @@ namespace UI
         public UI_Vital Vital;
         public UI_SkillHUD SkillHUD;
         
-        private void Awake()
+        protected override void Awake()
         {
             transform.SetParent(UIBase.Root.transform);
         }

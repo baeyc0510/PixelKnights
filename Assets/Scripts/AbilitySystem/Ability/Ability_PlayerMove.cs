@@ -90,6 +90,20 @@ namespace AbilitySystem.Ability
         
             // 캐릭터 이동
             OwnerCharacter.UpdateMove(_moveDirection);
+
+            if (Mathf.Approximately(OwnerCharacter.CharacterRigidbody.velocity.x, 0.0f))
+            {
+                EndAbility();
+            }
+
+            if (OwnerCharacter.IsGrounded)
+            {
+                Managers.SoundManager.UnmuteSound(ESoundName.KnightWalk,OwnerCharacter.gameObject);
+            }
+            else
+            {
+                Managers.SoundManager.MuteSound(ESoundName.KnightWalk,OwnerCharacter.gameObject);
+            }
         }
     }
 }

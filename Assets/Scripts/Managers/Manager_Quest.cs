@@ -1,309 +1,281 @@
 /*
  * Class: Manager_Quest
- * Author: 최대원
- * Created: 2024년 4월 14일 일요일
- * Description: 퀘스트를 관리하는 메니저
+ * Author: Yuchan Bae
+ * Created: 2024년 8월 14일 수요일
+ * Description: (Write DESCRIPTION)
  */
 
-using Sound;
-using System;
-using System.Collections;
+
+using Inventory;
+using Item;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using UnityEngine;
+using QuestSystem;
+using System;
 
-/// <summary>
-/// 퀘스트 관리 스크립트
-/// </summary>
-public class Manager_Quest : IDisposable
+public class Manager_Quest
 {
+    private QuestStates _questStates = new QuestStates();
 
-    /// <summary>
-    /// 수주중인 퀘스트가 바뀜
-    /// </summary>
-    public event Action OnReceiveQuestChanged;
+    public List<int> FinishedQuest => _questStates.FinishedQuests;
+    public List<int> CompletedQuests => _questStates.CompletedQuests;
+    public List<QuestInstance> WaitingQuests => _questStates.WaitingQuests;
+    public List<QuestInstance> QuestsInProgress => _questStates.QuestsInProgress;
 
-    /// <summary>
-    /// 클리어한 퀘스트가 바뀜
-    /// </summary>
-    public event Action OnClearQuestChanged;
+    private event Action<int,int> _onQuestCompleted;
+    private event Action _onQuestListUpdate;
+    private event Action _onQuestProgressUpdate; 
+    public event Action<int> _onUnlockQuest;
 
-    /// <summary>
-    /// 클리어 한 퀘스트
-    /// </summary>
-    private Dictionary<int, QuestDataSO> _clearQuests = new();
-
-    /// <summary>
-    /// 수주 한 퀘스트
-    /// </summary>
-    private Dictionary<int, QuestDataSO> _receiveQuests = new();
-
-    private bool _isDisposed;
-    
-    /// <summary>
-    /// 파일에서 저장 데이터를 읽어옴
-    /// </summary>
-    public void Load() 
+    public bool IsInProgress(int questId)
     {
-
-        var saveData = Managers.SaveManager.PlayerSaveData.QuestData;
-
-        _clearQuests.Clear();
-        _receiveQuests.Clear();
-        _isDisposed = false;
-
-        //return; //빌드 테스트에는 저장 안되게
-
-        if (saveData.SaveDatas != null)
+        if (QuestsInProgress.FindIndex((instance => instance.Id == questId)) != -1)
         {
-
-            foreach (var item in saveData.SaveDatas)
-            {
-
-                LoadQuestData(item);
-
-            }
-
-        }
-
-    }
-
-
-    /// <summary>
-    /// 저장데이터를 기반으로 퀘스트를 로드
-    /// </summary>
-    /// <param name="data">저장 데이터</param>
-    private void LoadQuestData(QuestSaveData.SaveData data)
-    {
-
-        // var quset = Managers.AssetManager.GetLoadedAsset<QuestData>(data.QuestName);
-        //
-        // quset = UnityEngine.Object.Instantiate(quset);
-
-        var quset = Managers.ObjectManager.Instantiate<QuestDataSO>($"Quest_{data.QuestId}");
-
-        quset.Data.IsClear = data.IsClear;
-        quset.SetProgress(data.QuestProgress);
-
-#if UNITY_EDITOR
-
-        Debug.Log($"퀘스트 데이터 로딩 : {quset.Data.QuestName}, {quset.Data.QuestProgress}, {quset.Data.IsClear}");
-
-#endif
-
-        if (quset.Data.IsClear)
-        {
-
-            _clearQuests.Add(data.QuestId, quset);
-
-        }
-        else
-        {
-
-            _receiveQuests.Add(data.QuestId, quset);
-
-        }
-
-    }
-
-    /// <summary>
-    /// 퀘스트 수주
-    /// </summary>
-    /// <param name="questName">�퀘스트 이름</param>
-    /// <returns>수주 성공여부</returns>
-    public bool ReceiveQuest(int questId)
-    {
-
-        if(_receiveQuests.ContainsKey(questId) || _clearQuests.ContainsKey(questId))
-        {
-
-            return false;
-
-        }
-
-        //var quest = Managers.AssetManager.GetLoadedAsset<Quest>(questName);
-        var quest = Managers.DataManager.GetQuestData(questId); // Temp, 퀘스트를 string tupe name이 아닌 int type ID로 관리할 것
-
-        //var quest = Managers.ObjectManager.Instantiate<QuestData>(questName); 
-
-        quest = UnityEngine.Object.Instantiate(quest);
-
-        if (quest == null) return false;
-
-        _receiveQuests.Add(questId, quest);
-        OnReceiveQuestChanged?.Invoke();
-        Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Quest_Receive"), ESoundType.SFX);
-
-        return true;
-
-    }
-    
-    /// <summary>
-    /// 퀘스트 클리어
-    /// </summary>
-    /// <param name="questName">퀘스트 이름</param>
-    public bool ClearQuest(int questId)
-    {
-
-        if (_receiveQuests.TryGetValue(questId, out var quest))
-        {
-
-            if (quest.QuestClear())
-            {
-
-                _receiveQuests.Remove(questId);
-                _clearQuests.Add(questId, quest);
-                Managers.SoundManager.PlaySound(AddressTable.SoundAddress("Quest_Clear"), ESoundType.SFX);
-
-                OnReceiveQuestChanged?.Invoke();
-                OnClearQuestChanged?.Invoke();
-
-                return true;
-
-            }
-
+            return true;
         }
 
         return false;
-
     }
 
-
-    /// <summary>
-    /// 진척도 더하기
-    /// </summary>
-    /// <param name="questName">퀘스트 이름</param>
-    /// <param name="value">더할 값</param>
-    public void AddProgress(int questId, float value)
+    public bool IsCompleted(int questId)
     {
+        return CompletedQuests.Contains(questId);
+    }
 
-        if(_receiveQuests.TryGetValue(questId, out var quest))
+    public bool IsWaiting(int questId)
+    {
+        if (WaitingQuests.FindIndex((instance => instance.Id == questId)) != -1)
         {
-
-            quest.AddProgress(value);
-
+            return true;
         }
 
+        return false;
     }
 
-    /// <summary>
-    /// 진척도 설정하기
-    /// </summary>
-    /// <param name="questName">퀘스트 이름</param>
-    /// <param name="value">설정할 값</param>
-    public void SetProgress(int questId, float value)
+    public bool IsFinished(int questId)
     {
+        return FinishedQuest.Contains(questId);
+    }
 
-        if (_receiveQuests.TryGetValue(questId, out var quest))
+    public bool IsCompletedOrFinished(int questId)
+    {
+        return IsCompleted(questId) || IsFinished(questId);
+    }
+
+    public void GiveQuest(IQuestSystemInterface source, int questId)
+    {
+        QuestData questData = Managers.DataManager.GetQuestData(questId);
+        if (questData != null)
         {
+            QuestInstance questInstance = questData.CreateQuestInstance(source);
+            _questStates.QuestsInProgress.Add(questInstance);
+            OnUpdateQuestList();
 
-            quest.SetProgress(value);
+            foreach (QuestProgress questProgress in questInstance.QuestProgresses)
+            {
+                if (questProgress.Condition.ConditionType == EQuestConditionType.CollectItem)
+                {
+                    InventoryComponent inventory = Managers.Gameplay.GetPlayer()?.GetInventory();
 
+                    if (inventory != null)
+                    {
+                        List<ItemInstance> list = inventory.GetAllItemsMatchId(questProgress.Condition.TargetId);
+                        foreach (var itemInstance in list)
+                        {
+                            questProgress.CurrentCount += itemInstance.StackCount;
+                        }
+
+                        if (list.Count > 0)
+                        {
+                            NotifyQuestEvent(new QuestNotify(EQuestConditionType.CollectItem,questProgress.Condition.TargetId));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void BindCallbackOnQuestListUpdate(Action callback)
+    {
+        _onQuestListUpdate -= callback;
+        _onQuestListUpdate += callback;
+    }
+    public void BindCallbackOnQuestProgressUpdate(Action callback)
+    {
+        _onQuestProgressUpdate -= callback;
+        _onQuestProgressUpdate += callback;
+    }
+    public void BindCallbackOnQuestUnlock(Action<int> callback)
+    {
+        _onUnlockQuest -= callback;
+        _onUnlockQuest += callback;
+    }
+    
+    public void BindCallbackOnQuestCompleted(Action<int,int> callback)
+    {
+        _onQuestCompleted -= callback;
+        _onQuestCompleted += callback;
+    }
+
+    public void NotifyQuestEvent(QuestNotify notify)
+    {
+        foreach (var questInstance in _questStates.QuestsInProgress)
+        {
+            if (questInstance.NotifyQuestEventAndCheck(notify))
+            {
+                OnUpdateQuestProgress();
+            }
+            
+            if (questInstance.IsCompletedAll)
+            {
+                if (questInstance.Data.AutoCompleteWhenFulfill||Managers.DataManager.GetCharacterData(questInstance.QuestSourceId)==null)
+                {
+                    CompletedQuests.Add(questInstance.Id);
+                }
+                else
+                {
+                    WaitingQuests.Add(questInstance);
+                }
+                
+                OnCompleteQuest(questInstance.QuestSourceId,questInstance.Id);
+                
+                foreach (int idToUnlock in questInstance.Data.UnlockIdsOnComplete)
+                {
+                    OnUnlockQuest(idToUnlock);
+                }
+            }
+        }
+        
+        int completedCnt = _questStates.QuestsInProgress.RemoveAll(instance => instance.IsCompletedAll);
+        if (completedCnt > 0)
+        {
+            OnUpdateQuestList();    
+        }
+    }
+
+    public void CompleteWaitingQuest(int questId)
+    {
+        int removedCnt = WaitingQuests.RemoveAll((instance => instance.Id == questId));
+        
+        if (removedCnt > 0)
+        {
+            CompletedQuests.Add(questId);
+            OnUpdateQuestList();
+        }
+    }
+
+    /// <param name="questId">QuestId to finish</param>
+    /// <returns>-1 = invalid access, 0 = failed give item, 1 = success</returns>
+    public int TryFinishQuest(int questId)
+    {
+        QuestData questData = Managers.DataManager.GetQuestData(questId);
+        if (questData == null)
+        {
+            return -1;
         }
 
-    }
-
-    /// <summary>
-    /// 클리어 여부 확인
-    /// </summary>
-    /// <param name="questName">퀘스트 이름</param>
-    /// <returns>클리어 여부</returns>
-    public bool CheckClear(int questId)
-    {
-
-        return _clearQuests.ContainsKey(questId);
-
-    }
-
-    /// <summary>
-    /// 수주 여부 확인
-    /// </summary>
-    /// <param name="questName">퀘스트 이름</param>
-    /// <returns>수주 여부</returns>
-    public bool CheckReceive(int questId)
-    {
-
-        return _receiveQuests.ContainsKey(questId);
-
-    }
-
-    /// <summary>
-    /// 수주중인 퀘스트를 가져온다
-    /// </summary>
-    /// <returns>수주중인 퀘스트</returns>
-    public List<QuestDataSO> GetReceiveQuest()
-    {
-
-        return _receiveQuests.Values.ToList();
-
-    }
-
-    /// <summary>
-    /// 클리어한 퀘스트를 가져온다
-    /// </summary>
-    /// <returns>클리어한 퀘스트</returns>
-    public List<QuestDataSO> GetClearQuest()
-    {
-
-        return _clearQuests.Values.ToList();
-
-    }
-
-    /// <summary>
-    /// 클리어나 수주중인지 확인
-    /// </summary>
-    /// <returns></returns>
-    public bool CheckClearOrRecv(int questId)
-    {
-
-        return CheckClear(questId) || CheckReceive(questId);
-
-    }
-
-    public void SaveQuest()
-    {
-
-        if (Managers.SaveManager.GetAllData().Datas.Count == 0) return;
-
-        var saveData = new QuestSaveData();
-
-        foreach (var quest in _clearQuests.Values)
+        if (!CompletedQuests.Contains(questData.QuestId))
         {
-
-            saveData.SaveQuest(quest.Data);
-
+            return -1;
         }
 
-        foreach (var quest in _receiveQuests.Values)
+        if (questData.RewardItems.Count == 0 && questData.RewardGold == 0)
         {
-
-            saveData.SaveQuest(quest.Data);
-
+            FinishQuest(questId);
+            return 1;
         }
 
-        Managers.SaveManager.PlayerSaveData.QuestData = saveData;
-
-        _clearQuests.Clear();
-        _receiveQuests.Clear();
-
+        if (TryGiveQuestReward(questData))
+        {
+            FinishQuest(questId);
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
-    /// <summary>
-    /// Dispose시 저장로직 호출
-    /// </summary>
-    public void Dispose()
+    private void FinishQuest(int questId)
     {
+        int removed = _questStates.CompletedQuests.RemoveAll((id => id == questId));
+        if (removed > 0)
+        {
+            _questStates.FinishedQuests.Add(questId);
+        }
+        OnUpdateQuestList();
+    }
+    
+    private bool TryGiveQuestReward( QuestData questData)
+    {
+        if (questData == null)
+        {
+            return false;
+        }
 
-        if (_isDisposed) return;
+        if (!CompletedQuests.Contains(questData.QuestId) || FinishedQuest.Contains(questData.QuestId))
+        {
+            return false;
+        }
+            
+        InventoryComponent inventory = Managers.Gameplay.GetPlayer()?.GetInventory();
 
-        _isDisposed = true;
+        if (inventory != null)
+        {
+            List<QuestRewardItem> givenItems = new List<QuestRewardItem>();
+            bool notEnoughSpace = false;
+                
+            foreach (var reward in questData.RewardItems)
+            {
+                ItemData itemData = Managers.DataManager.GetItemData(reward.ItemId);
+                if (itemData == null)
+                {
+                    continue;
+                }
 
-        SaveQuest();
+                ItemInstance instance = itemData.CreateItemInstance(reward.Amount);
+                if (inventory.TryAddItem(instance))
+                {
+                    givenItems.Add(reward);
+                }
+                else
+                {
+                    notEnoughSpace = true;
+                    break;
+                }
+            }
 
+            if (notEnoughSpace)
+            {
+                foreach (QuestRewardItem givenItem in givenItems)
+                {
+                    inventory.RemoveItem(givenItem.ItemId,givenItem.Amount);
+                }
 
+                return false;
+            }
 
+            inventory.Gold += questData.RewardGold;
+            return true;
+        }
 
+        return false;
     }
 
+    private void OnUpdateQuestList()
+    {
+        _onQuestListUpdate?.Invoke();
+    }
+    private void OnUpdateQuestProgress() {
+        _onQuestProgressUpdate?.Invoke();
+    }
+
+    private void OnUnlockQuest(int questId)
+    {
+        _onUnlockQuest?.Invoke(questId);
+    }
+    
+    private void OnCompleteQuest(int sourceId, int questId)
+    {
+        _onQuestCompleted?.Invoke(sourceId,questId);
+    }
 }

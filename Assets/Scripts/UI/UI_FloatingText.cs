@@ -9,13 +9,14 @@ using UnityEngine;
 using Utils;
 namespace UI
 {
-    public class UI_FloatingText : MonoBehaviour
+    public class UI_FloatingText : UIElement
     {
         public TMP_Text FloatingText { get; private set; }
         private Animator _textAnimator = null;
         private MeshRenderer _meshRenderer = null;
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             FloatingText = GetComponentInChildren<TMP_Text>();
         
             _meshRenderer = GetComponentInChildren<MeshRenderer>();

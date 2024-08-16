@@ -14,11 +14,6 @@ namespace UI
         public Image CoolDownImage;
         public TMP_Text CoolTimeText;
 
-        private void Awake()
-        {
-            
-        }
-
         public void SetSkill(AbilityActivationInfo skillInfo)
         {
             if (skillInfo != null)

@@ -26,6 +26,7 @@ namespace Inputs
         Skill3 = 14,
         Pause = 15,
         CancelAbility = 16,
+        QuestList = 17,
         Console = 990,
         Test = 999,
     }

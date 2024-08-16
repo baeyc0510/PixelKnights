@@ -34,9 +34,11 @@ namespace UI.Inventory
         private ItemInstance _itemInstance = null;
         private Image _itemImage = null;
 
+        public GameObject ItemDescriptionObject => _itemDescription;
 
-        protected virtual void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _rectTransform = gameObject.AddOrGetComponent<RectTransform>();
             _itemImage = GetChildComponent<Image>("Image_ItemIcon");
             UI_EventHandler.BindEvent(gameObject,OnItemSlotPointerEnter,EUIEventType.PointerEnter);

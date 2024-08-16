@@ -10,9 +10,8 @@ using UnityEngine;
 
 namespace AbilitySystem.Effect
 {
-    
-    [CreateAssetMenu(fileName = "Effect", menuName = "AbilitySystem/Effect", order = 0)]
-    public class EffectData : ScriptableObject
+    [System.Serializable]
+    public class EffectData
     {
         // 이펙트 적용 타입
         public EEffectDurationPolicy DurationPolicy;

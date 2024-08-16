@@ -59,76 +59,7 @@ MonoBehaviour:
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
-  SkillCommands:
-  - CommandsToCapture:
-    - BufferPolicy: 1
-      AbilityTag: 4
-      InputAction: 0
-    - BufferPolicy: 1
-      AbilityTag: 5
-      InputAction: 0
-    SkillSpec:
-      _abilityName: TestAbility
-      AbilityLevel: 0
-    CommandSequence:
-    - BufferPolicy: 1
-      AbilityTag: 4
-      InputAction: 0
-    - BufferPolicy: 1
-      AbilityTag: 5
-      InputAction: 0
-  - CommandsToCapture:
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 6
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 2
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 3
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 5
-    SkillSpec:
-      _abilityName: TestAbility2
-      AbilityLevel: 0
-    CommandSequence:
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 5
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 2
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 3
-  - CommandsToCapture:
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 6
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 2
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 3
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 5
-    SkillSpec:
-      _abilityName: TestAbility2
-      AbilityLevel: 0
-    CommandSequence:
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 5
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 3
-    - BufferPolicy: 2
-      AbilityTag: 0
-      InputAction: 2
+  SkillCommands: []
   BufferTime: 0.5
   ActivationConfig:
     AbilityTagsToCancel:

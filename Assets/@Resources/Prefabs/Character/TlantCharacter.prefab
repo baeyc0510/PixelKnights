@@ -194,12 +194,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6787a9e4606b42c6a9fe19f59ae6b5be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _characterId: 205
   IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 3
   JumpForce: 5
-  DefaultAbilities: {fileID: 11400000, guid: b87e0242601a588438f4236df8fce66f, type: 2}
-  DefaultAttributes: {fileID: 11400000, guid: 76290f3dc28e9ac449e138174ec2ff8b, type: 2}
   KnockbackForce: 1
   DropGoldAmount: 0
 --- !u!114 &6630773491010511667

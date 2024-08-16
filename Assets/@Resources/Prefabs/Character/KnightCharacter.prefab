@@ -211,12 +211,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 487274fe7677c8c4395ca80b7ce20a36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _characterId: 101
   IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 3.5
   JumpForce: 5
-  DefaultAbilities: {fileID: 11400000, guid: e0496228bc36a944a8dffa918c8e5df3, type: 2}
-  DefaultAttributes: {fileID: 11400000, guid: 17a2f2a25f1ee8244b2a43a25a75c98c, type: 2}
   KnockbackForce: 1
 --- !u!114 &3291141048204148448
 MonoBehaviour:
@@ -231,66 +230,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _abilitySounds:
-  - SoundType: 0
-    PlayType: 1
-    Clips:
-    - {fileID: 8300000, guid: 218220ef58ae4d448bafbcd9c52ffd47, type: 3}
-    SelectRandom: 0
-    AbilityTag: 10
+  - AbilityTag: 10
+    SoundNameToPlay: 301
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 20a741060e9449847aceb6f71cb38bfb, type: 3}
-    SelectRandom: 0
-    AbilityTag: 4
+  - AbilityTag: 4
+    SoundNameToPlay: 303
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 8dd31ebdc3d59ee41ac669d4207b5089, type: 3}
-    SelectRandom: 0
-    AbilityTag: 5
+  - AbilityTag: 5
+    SoundNameToPlay: 302
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 727bcc902c18bb4439cf2b4eec2c31f2, type: 3}
-    SelectRandom: 0
-    AbilityTag: 6
+  - AbilityTag: 6
+    SoundNameToPlay: 304
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: db6f46cf462b5454dbd8af26861d1e08, type: 3}
-    SelectRandom: 0
-    AbilityTag: 22
+  - AbilityTag: 22
+    SoundNameToPlay: 305
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 1
-    Clips:
-    - {fileID: 8300000, guid: dcad413947b104c4c92ab587ec1c80a6, type: 3}
-    SelectRandom: 0
-    AbilityTag: 23
+  - AbilityTag: 23
+    SoundNameToPlay: 306
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 2f7576d1b287f9746a8ae28073a06f55, type: 3}
-    SelectRandom: 0
-    AbilityTag: 9
+  - AbilityTag: 9
+    SoundNameToPlay: 307
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0

@@ -1,0 +1,73 @@
+{
+    "DialogueUIPrefab": {
+        "instanceID": 40024
+    },
+    "_dialogues": [
+        {
+            "_dialogueName": "테스트_퀘스트 시작",
+            "_dialogueId": 888,
+            "_dialogues": [
+                {
+                    "_dialogueIndex": 0,
+                    "_speakerId": 0,
+                    "_speakerPosition": 1,
+                    "_text": "안녕하세요",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_dialogueIndex": 1,
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "퀘스트 수락",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_dialogueIndex": 2,
+                    "_speakerId": 0,
+                    "_speakerPosition": 1,
+                    "_text": "그랭",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "테스트_퀘스트 종료",
+            "_dialogueId": 999,
+            "_dialogues": [
+                {
+                    "_dialogueIndex": 0,
+                    "_speakerId": 0,
+                    "_speakerPosition": 1,
+                    "_text": "안녕하세요",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_dialogueIndex": 1,
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "퀘스트 완료",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_dialogueIndex": 2,
+                    "_speakerId": 0,
+                    "_speakerPosition": 1,
+                    "_text": "그랭",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        }
+    ]
+}

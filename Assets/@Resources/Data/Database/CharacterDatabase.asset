@@ -1,0 +1,499 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0aee261448147e997ff5ad34e5363df, type: 3}
+  m_Name: CharacterDatabase
+  m_EditorClassIdentifier: 
+  _characters:
+  - _characterType: 0
+    _characterID: 101
+    _characterName: "\uAE30\uC0AC"
+    _profileImage: {fileID: 21300000, guid: b56b9f17e4c7ca14fb8bd084b0798788, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 4514700423194314525, guid: e6d65d973a2896243897e97d683bbb72, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 8950378623923775662, guid: c85ca406051e55c49b9dac43512bd68f, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 7850339191585916389, guid: fbd0ea9a9dba02040a6082a5e58446b0, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2826878707706280039, guid: 6bfcc3413a5c8d44fa0589e911f629b2, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2019289154004634752, guid: 4a01b5a02a1776d49ac0cf995f2b1020, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 4541651730101464215, guid: 87f6c260b1b5d424796e7fabdc50aefd, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6511944567477189020, guid: 61997695754c8604d81719e065c5d078, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2104449934776018236, guid: d451c7852cf0169478b626fea3de55b9, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1999716482147688085, guid: 0aa3e5716fd15b840a4d32509035dd89, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2257499031996951845, guid: 196794607ebc4ce4ca74aac8050ca3bf, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 7552393470535246829, guid: 7325488f2a1c8874b9da2e10e3deef64, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 201
+    _characterName: "\uC2AC\uB77C\uC784"
+    _profileImage: {fileID: 2037621428773080965, guid: facfa75c540b4084496243d3de01c894, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 3926512755057122906, guid: ab8a10f99c41f8f409dc2c53791cd1b3, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 8759955962656079289, guid: 5b7f619ac3df0bf4c97165abb8d093fc, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 202
+    _characterName: "\uACE0\uBE14\uB9B0(\uBABD\uB465\uC774)"
+    _profileImage: {fileID: 1172946266639550243, guid: 7c7ecf21d34d9134e8a803585cd726a0, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 2280170599407586117, guid: c247aabe77b742f4aaec5a21f4de9940, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 203
+    _characterName: "\uACE0\uBE14\uB9B0(\uAC80)"
+    _profileImage: {fileID: -3227130804325255368, guid: 89ba2a4c269349b47a3359cde5a62411, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 2280170599407586117, guid: c247aabe77b742f4aaec5a21f4de9940, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 204
+    _characterName: "\uB3C5\uBC84\uC12F"
+    _profileImage: {fileID: -8040948906712767335, guid: c39dff2be4387bd4b80ded2f9ff445d4, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 9040157063045805365, guid: 9ac70e58b70a9dd4883e9bdccfe38577, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 205
+    _characterName: "\uC2DD\uBB3C"
+    _profileImage: {fileID: 5461681861999644810, guid: 5ccc315fa0202fc47aa9c5281e4265dd, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 5668868921419722865, guid: bf2a80c7c4e0e384ab8344f34813d555, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 301
+    _characterName: "\uC624\uC6B0\uAC70"
+    _profileImage: {fileID: 2678642365146760688, guid: 1a9ffe1904de1004c9d29bb5540ef541, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 100
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 3926512755057122906, guid: ab8a10f99c41f8f409dc2c53791cd1b3, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 20
+    _characterID: 999
+    _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
+    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+    _npcQuests:
+    - QuestId: 999
+      QuestState: 1
+      StartQuestDialogueId: 888
+      CompleteQuestDialogueId: 999
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 1001
+    _characterName: "\uD29C\uD1A0\uB9AC\uC5BC \uACE0\uBE14\uB9B0"
+    _profileImage: {fileID: -218079976162062754, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 30
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 0
+        EffectCalcType: 0
+        FloatMagnitude: 30
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2609194308538851069, guid: db401b5d6c2fccc4ba9722bff5fc9d68, type: 3}
+        AbilityLevel: 0
+    _npcQuests: []
+    _npcChats: []

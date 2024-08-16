@@ -41,14 +41,14 @@ public class QuestUI_QuestDataPanel : UIElement
     /// <summary>
     /// 현재 표시중인 퀘스트
     /// </summary>
-    private QuestDataSO _quest;
+    // private QuestDataSO _quest;
 
     protected override void Awake()
     {
 
         base.Awake();
 
-        _recvQuestUI.OnQuestPanelClick += HandleQuestPanelClick;
+        // _recvQuestUI.OnQuestPanelClick += HandleQuestPanelClick;
 
     }
 
@@ -56,30 +56,23 @@ public class QuestUI_QuestDataPanel : UIElement
     /// 퀘스트 패널이 클릭 되었을 때
     /// </summary>
     /// <param name="quest"></param>
-    private void HandleQuestPanelClick(QuestDataSO quest)
-    {
-
-        _quest = quest;
-
-        _panel.gameObject.SetActive(true);
-
-        _questNameText.Text = quest.Data.QuestName;
-        _questDescText.Text = quest.Data.QuestDescription;
-
-        _quest.Reward.SetRewardUI(_rewardPanel);
-
-    }
+    // private void HandleQuestPanelClick(QuestDataSO quest)
+    // {
+    //
+    //     _quest = quest;
+    //
+    //     _panel.gameObject.SetActive(true);
+    //
+    //     _questNameText.Text = quest.Data.QuestName;
+    //     _questDescText.Text = quest.Data.QuestDescription;
+    //
+    //     _quest.Reward.SetRewardUI(_rewardPanel);
+    //
+    // }
 
     public void ClearQuest()
     {
-
-        if (Managers.QuestManager.ClearQuest(_quest.Data.QuestId))
-        {
-
-            _panel.gameObject.SetActive(false);
-            _quest = null;
-
-        }
+        
 
     }
 

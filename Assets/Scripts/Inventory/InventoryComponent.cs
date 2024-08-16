@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Character;
 using Item;
+using QuestSystem;
 using UnityEngine;
 
 namespace Inventory
@@ -140,7 +141,13 @@ namespace Inventory
             {
                 if (instance.Data.GetItemGroup() == EItemGroup.Equipment)
                 {
-                    TryEquipItem(instance as EquipmentItemInstance);
+                    if (TryEquipItem(instance as EquipmentItemInstance))
+                    {
+                        QuestNotify questNotify = new QuestNotify();
+                        questNotify.ConditionType = EQuestConditionType.EquipItem;
+                        questNotify.TargetId = instance.ItemId;
+                        Managers.QuestManager.NotifyQuestEvent(questNotify);
+                    }
                 }
                 else
                 {
@@ -195,7 +202,7 @@ namespace Inventory
             return ((slotIndex >= 0 && slotIndex < MaxSlotNumber) || (slotIndex >= 100 && slotIndex <= 106));
         }
 
-        private void AddToItemList(int slotIndex, ItemInstance itemInstance)
+        private void AddToItemList(int slotIndex, ItemInstance itemInstance, bool shouldNotifyQuest = false)
         {
             itemInstance.SlotIndex = slotIndex;
             
@@ -203,6 +210,18 @@ namespace Inventory
             {
                 itemInstance.Owner = _ownerCharacter;
                 OnInventoryChanged?.Invoke(slotIndex);
+
+                if (shouldNotifyQuest)
+                {
+                    QuestNotify questNotify = new QuestNotify();
+                    questNotify.ConditionType = EQuestConditionType.CollectItem;
+                    questNotify.TargetId = itemInstance.ItemId;
+
+                    for (int i = 0; i < itemInstance.StackCount; i++)
+                    {
+                        Managers.QuestManager.NotifyQuestEvent(questNotify);
+                    }
+                }
             }
         }
 
@@ -215,7 +234,7 @@ namespace Inventory
             }
         }
         
-        public bool TryAddItem(ItemInstance itemInstance)
+        public bool TryAddItem(ItemInstance itemInstance, bool isLoadingSaveFile = false)
         {
             if (itemInstance == null)
             {
@@ -230,7 +249,7 @@ namespace Inventory
                 }
                 else
                 {
-                    AddToItemList(itemInstance.SlotIndex, itemInstance);
+                    AddToItemList(itemInstance.SlotIndex, itemInstance, !isLoadingSaveFile);
                     return true;
                 }
             }
@@ -240,12 +259,38 @@ namespace Inventory
                 
                 if (foundSlot > -1)
                 {
-                    AddToItemList(foundSlot, itemInstance);
+                    AddToItemList(foundSlot, itemInstance, !isLoadingSaveFile);
                     return true;
                 }
             }
 
             return false;
+        }
+
+        public void RemoveItem(int itemId, int amount)
+        {
+            //ToDo: Amount 깎기
+            
+            KeyValuePair<int, ItemInstance> found = _itemList.First((pair => pair.Value.ItemId == itemId));
+            if (found.Value != null)
+            {
+                SetSlotEmpty(found.Value.SlotIndex);
+            }
+        }
+
+        public List<ItemInstance> GetAllItemsMatchId(int itemId)
+        {
+            List<ItemInstance> ret = new List<ItemInstance>();
+            
+            foreach (ItemInstance instance in _itemList.Values)
+            {
+                if (instance.ItemId == itemId)
+                {
+                    ret.Add(instance);
+                }
+            }
+
+            return ret;
         }
     }
 }

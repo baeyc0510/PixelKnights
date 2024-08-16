@@ -14,8 +14,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Utils.Debug;
 using Utils;
+using Utils.DebugTools;
 
 namespace AbilitySystem.Ability
 {
@@ -288,7 +288,7 @@ namespace AbilitySystem.Ability
                             OwnerCharacter.transform.position = new Vector3(bounds.min.x + 5,
                                 bounds.min.y + 5, 0);
                         }
-                        Managers.Gameplay.ChangeStage(stage, Vector3.zero);
+                        Managers.Gameplay.ChangeStage(stage);
                         break;
                     }
                 }

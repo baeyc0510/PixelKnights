@@ -21,6 +21,10 @@ namespace Character
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
+        [SerializeField] private int _characterId = -1;
+        public int CharacterId => _characterId;
+        private CharacterData _characterData;
+        
         /** Appearance */
         [Tooltip("FlipX를 하지 않았을 때 캐릭터가 오른쪽을 바라보고 있으면 True로 설정")]
         public bool IsLookingRight = true;
@@ -95,9 +99,8 @@ namespace Character
                 return _abilitySystemComponent;
             }
         }
-        [SerializeField] protected AbilitySet DefaultAbilities;
         protected AttributeSet Attributes;
-        [SerializeField] protected EffectData DefaultAttributes;
+
 
         
         protected override bool Initialize()
@@ -122,6 +125,12 @@ namespace Character
                 }
             };
 
+            _characterData = Managers.DataManager.GetCharacterData(_characterId);
+            if (_characterData == null)
+            {
+                return false;
+            }
+
             return true;
         }
 
@@ -129,7 +138,9 @@ namespace Character
         {
             base.Start();
             CanMove = true;
+            
             InitAttributes();
+            GiveDefaultAbilities();
         }
         
         /// <summary>
@@ -137,10 +148,14 @@ namespace Character
         /// </summary>
         public void GiveDefaultAbilities()
         {
-            // 기본 어빌리티셋 등록
-            if (DefaultAbilities != null)
+            if (_characterData == null)
             {
-                foreach (AbilitySpec spec in DefaultAbilities.Abilities)
+                return;
+            }
+            // 기본 어빌리티셋 등록
+            if (_characterData.DefaultAbilities != null)
+            {
+                foreach (AbilitySpec spec in _characterData.DefaultAbilities.Abilities)
                 {
                     ASC.GiveAbility(spec);
                 }
@@ -149,16 +164,19 @@ namespace Character
 
         protected void InitAttributes()
         {
-            if (DefaultAttributes != null)
+            if (_characterData == null)
             {
-                ASC.ApplyEffect(DefaultAttributes);
+                return;
+            }
+            if (_characterData.DefaultAttributes != null)
+            {
+                ASC.ApplyEffect(_characterData.DefaultAttributes);
             }
         }
         protected virtual void FixedUpdate()
         {
             IsGrounded = CheckIsGround();
             CharacterAnimator.SetBool(_groundedId, IsGrounded);
-            IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.01;
         }
 
         /// <summary>
@@ -195,6 +213,7 @@ namespace Character
 
         protected virtual void Update()
         {
+            IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.5f;
             CharacterAnimator.SetBool(_movingId,IsMoving);
         }
         /// <summary>

@@ -8,6 +8,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -16,32 +17,12 @@ using UnityEngine.EventSystems;
 /// 마우스 클릭 관련 이벤트에 사용
 /// </summary>
 /// <param name="inputBtn">버튼</param>
-public delegate void UIElementMouseEvent(PointerEventData.InputButton inputBtn);
 
 [DisallowMultipleComponent]
-public class UIElement : MonoBehaviour, 
-    IPointerDownHandler, IPointerUpHandler, IPointerEnterHandler, IPointerExitHandler
+public class UIElement : UIBase
 {
 
-    /// <summary>
-    /// 클릭 되었을 때
-    /// </summary>
-    public event UIElementMouseEvent OnMouseDown;
 
-    /// <summary>
-    /// 클릭을 때었을 때
-    /// </summary>
-    public event UIElementMouseEvent OnMouseUp;
-
-    /// <summary>
-    /// 포인터가 위로 올라갔을때
-    /// </summary>
-    public event Action OnMouseEnter;
-
-    /// <summary>
-    /// 포인터가 위에서 사라졌을때
-    /// </summary>
-    public event Action OnMouseExit;
     
     /// <summary>
     /// 자신이 가지고 있는 컴포넌트들
@@ -61,9 +42,9 @@ public class UIElement : MonoBehaviour,
     /// </summary>
     public List<UIElement> Childrens { get; private set; } = new();
 
-    protected virtual void Awake()
+    protected override void Awake()
     {
-        
+        base.Awake();
         RTTransform = GetComponent<RectTransform>();
 
         var compos = GetComponents<UIElementComponent>();
@@ -348,50 +329,6 @@ public class UIElement : MonoBehaviour,
         }
 
         Childrens.Clear();
-
-    }
-
-    /// <summary>
-    /// IPointerDownHandler에서 상속됨
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnPointerDown(PointerEventData eventData)
-    {
-
-        OnMouseDown?.Invoke(eventData.button);
-
-    }
-
-    /// <summary>
-    /// IPointerUpHandler에서 상속됨
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnPointerUp(PointerEventData eventData)
-    {
-
-        OnMouseUp?.Invoke(eventData.button);
-
-    }
-
-    /// <summary>
-    /// IPointerEnterHandler에서 상속됨
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-
-        OnMouseEnter?.Invoke();
-
-    }
-
-    /// <summary>
-    /// IPointerExitHandler에서 상속됨
-    /// </summary>
-    /// <param name="eventData"></param>
-    public void OnPointerExit(PointerEventData eventData)
-    {
-
-        OnMouseExit?.Invoke();
 
     }
 

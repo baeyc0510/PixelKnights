@@ -36,10 +36,10 @@ public class EnemySaveController : MonoBehaviour
     private void Awake()
     {
 
-        var data = Managers.SaveManager.PlayerSaveData.EnemyData;
-
-        if (data == null) return;
-        _saveData = data;
+        // var data = Managers.SaveManager.PlayerSaveData.EnemyData;
+        //
+        // if (data == null) return;
+        // _saveData = data;
 
         var removes = new List<EnemyData>();
 
@@ -96,12 +96,12 @@ public class EnemySaveController : MonoBehaviour
     private void OnDestroy()
     {
         
-        if(Managers.SaveManager != null)
-        {
-
-            Managers.SaveManager.PlayerSaveData.EnemyData = _saveData;
-
-        }
+        // if(Managers.SaveManager != null)
+        // {
+        //
+        //     Managers.SaveManager.PlayerSaveData.EnemyData = _saveData;
+        //
+        // }
 
     }
 

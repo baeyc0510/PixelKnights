@@ -18,7 +18,6 @@ public class ImageElement : UIElement
 
     public Sprite Sprite
     {
-
         get
         {
             if (_image == null) _image = GetComponent<Image>();

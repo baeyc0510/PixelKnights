@@ -1,4 +1,10 @@
-﻿namespace Character
+﻿using AbilitySystem;
+using AbilitySystem.Effect;
+using Character.NPC;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Character
 {
     // FSM 패턴에 사용되는 캐릭터 State
     public enum ECharacterState
@@ -11,5 +17,34 @@
         Hurt,
         Die,
         Sleep
+    }
+
+    public enum ECharacterType
+    {
+        Player = 0,
+        Enemy = 10,
+        NPC = 20,
+    }
+    
+    [System.Serializable]
+    public class CharacterData
+    {
+        [SerializeField] private ECharacterType _characterType; 
+        [SerializeField] private int _characterID; // 캐릭터 고유 ID
+        [SerializeField] private string _characterName; // 캐릭터 이름
+        [SerializeField] private Sprite _profileImage; // 캐릭터 프로필 이미지
+        [SerializeField] private EffectData _defaultAttributes; // 기본 스탯
+        [SerializeField] private AbilitySet _defaultAbilities;
+        [SerializeField] private List<NPCQuest> _npcQuests;
+        [SerializeField] private List<NPCChat> _npcChats;
+        
+        public ECharacterType CharacterType => _characterType;
+        public int CharacterID => _characterID;
+        public string CharacterName => _characterName;
+        public Sprite ProfileImage => _profileImage;
+        public EffectData DefaultAttributes => _defaultAttributes;
+        public AbilitySet DefaultAbilities => _defaultAbilities;
+        public List<NPCQuest> NpcQuests => _npcQuests;
+        public List<NPCChat> NpcChats => _npcChats;
     }
 }

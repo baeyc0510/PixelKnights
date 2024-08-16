@@ -13,7 +13,7 @@ namespace Item
 {
     public class SceneItemObject : SceneObject
     {
-        public ItemData ItemDef = null;
+        public int ItemId = -1;
         public int ItemStackCount = 1;
         private ItemInstance _itemInstance = null;
         public SpriteRenderer ItemSpriteRenderer { get; private set; }
@@ -34,9 +34,12 @@ namespace Item
             
             ItemBoxCollider.size = new Vector2(0.5f, 0.5f);
             transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
-            if (ItemDef != null)
+
+            ItemData itemData = Managers.DataManager.GetItemData(ItemId);
+            
+            if (itemData != null)
             {
-                Init(ItemDef);
+                Init(itemData);
             }
 
             return true;
@@ -49,8 +52,7 @@ namespace Item
                 GameplayLibrary.Destroy(gameObject);
                 return;
             }
-
-            ItemDef = itemData;
+            
             ItemSpriteRenderer.sprite = itemData.ItemSprite;
             _itemInstance = itemData.CreateItemInstance(ItemStackCount);
             _itemInstance.StackCount = ItemStackCount;
@@ -64,8 +66,8 @@ namespace Item
                 return;
             }
 
-            ItemDef = itemInstance.Data;
-            ItemSpriteRenderer.sprite = ItemDef.ItemSprite;
+            ItemId = itemInstance.Data.ItemId;
+            ItemSpriteRenderer.sprite = itemInstance.Data.ItemSprite;
             _itemInstance = itemInstance;
             ItemStackCount = _itemInstance.StackCount;
         }

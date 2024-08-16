@@ -131,5 +131,23 @@ namespace Utils
         {
             spriteRenderer.material.SetFloat(Brightness,brightness);
         }
+        
+        // MonoBehaviour를 확장하는 GetFirstParentComponent 메서드
+        public static T GetFirstParentComponent<T>(this MonoBehaviour mono) where T : Component
+        {
+            Transform currentTransform = mono.transform.parent;
+
+            while (currentTransform != null)
+            {
+                T component = currentTransform.GetComponent<T>();
+                if (component != null)
+                {
+                    return component; // 컴포넌트를 찾으면 반환
+                }
+                currentTransform = currentTransform.parent; // 부모로 올라감
+            }
+
+            return null; // 부모 체인에 해당 컴포넌트가 없는 경우 null 반환
+        }
     }
 }
