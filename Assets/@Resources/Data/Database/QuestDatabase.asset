@@ -23,7 +23,9 @@ MonoBehaviour:
       _targetId: 999
       _targetTag: 0
       _quota: 1
-    _rewardItems: []
+    _rewardItems:
+    - _itemId: 10001
+      _amount: 1
     _rewardGold: 0
     _unlockIdsOnComplete: 66000000
     _autoCompleteWhenFulfill: 0
@@ -38,7 +40,7 @@ MonoBehaviour:
       _targetTag: 27
       _quota: 1
     _rewardItems: []
-    _rewardGold: 0
+    _rewardGold: 100
     _unlockIdsOnComplete: 67000000
     _autoCompleteWhenFulfill: 0
   - _questId: 103
@@ -56,7 +58,7 @@ MonoBehaviour:
       _targetTag: 4
       _quota: 1
     _rewardItems: []
-    _rewardGold: 0
+    _rewardGold: 100
     _unlockIdsOnComplete: 68000000
     _autoCompleteWhenFulfill: 0
   - _questId: 104
@@ -79,6 +81,6 @@ MonoBehaviour:
       _targetTag: 23
       _quota: 1
     _rewardItems: []
-    _rewardGold: 0
+    _rewardGold: 100
     _unlockIdsOnComplete: 
     _autoCompleteWhenFulfill: 0

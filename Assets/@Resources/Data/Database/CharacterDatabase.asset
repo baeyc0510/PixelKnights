@@ -470,23 +470,23 @@ MonoBehaviour:
       CompleteChoiceId: -1
     - QuestId: 103
       QuestState: 0
-      StartQuestDialogueId: -1
-      CompleteQuestDialogueId: -1
+      StartQuestDialogueId: 121
+      CompleteQuestDialogueId: 122
       StartChoiceId: -1
       CompleteChoiceId: -1
     - QuestId: 104
       QuestState: 0
-      StartQuestDialogueId: -1
-      CompleteQuestDialogueId: -1
+      StartQuestDialogueId: 131
+      CompleteQuestDialogueId: 132
       StartChoiceId: -1
       CompleteChoiceId: -1
     _npcChats:
     - ChatId: 1
       Contents:
       - Content: "\uD558\uD558\uD558 \uC5B4\uC11C\uC624\uAC8C \uD50C\uB808\uC774\uC5B4\uC5EC
-          ! \uC62C \uC904 \uC54C\uACE0 \uC788\uC5C8\uB2E4\uB124"
+          ! <br> \uC62C \uC904 \uC54C\uACE0 \uC788\uC5C8\uB2E4\uB124"
       - Content: "\uC77C\uB2E8 \uAC00\uC7A5 \uAE30\uCD08\uBD80\uD130 \uC54C\uB824\uC8FC\uB3C4\uB85D
-          \uD558\uC9C0 (<key: Interact>\uD0A4\uB97C \uB20C\uB7EC \uB098\uC5D0\uAC8C
+          \uD558\uC9C0<br> (<key: Interact>\uD0A4\uB97C \uB20C\uB7EC \uB098\uC5D0\uAC8C
           \uB9D0\uC744 \uAC78\uC5B4\uBCF4\uAC8C)"
   - _characterType: 10
     _characterID: 1001
@@ -501,16 +501,16 @@ MonoBehaviour:
       - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 30
+        FloatMagnitude: 1000
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
       - AttributeDef: 2
-        ModifierOp: 0
+        ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 30
+        FloatMagnitude: 1000
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0

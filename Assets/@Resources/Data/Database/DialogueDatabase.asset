@@ -120,13 +120,13 @@ MonoBehaviour:
       ! (1)"
     _dialogueId: 131
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uC774\uBC88\uC5D0 \uBC30\uC6B8 \uAC74 \uC2A4\uD0AC\uACFC \uCF64\uBCF4\uC774\uB124"
       _choices: []
       _onStartDialogueEvents: []
       _onEndDialogueEvents: []
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uC2A4\uD0AC\uC740 \uCD1D 3\uAC00\uC9C0\uB85C \uC0C1\uB300\uC758 \uACF5\uACA9\uC744
         \uB9C9\uC744 \uC218 \uC788\uB294 \uCE74\uC6B4\uD130, \uC0C1\uB300\uC5D0\uAC8C
@@ -138,7 +138,7 @@ MonoBehaviour:
       _choices: []
       _onStartDialogueEvents: []
       _onEndDialogueEvents: []
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uB0B4 \uC911\uC559\uC5D0 \uACE0\uBE14\uB9B0\uC744 \uBC30\uCE58\uD574\uB450\uC5C8\uC73C\uB2C8
         <key: Skill1>, <key: Skill2>, <key: Skill3> \uD0A4\uB97C \uC774\uC6A9\uD574
@@ -150,7 +150,7 @@ MonoBehaviour:
       ! (2)"
     _dialogueId: 132
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uC798\uD588\uB124 !! \uC815\uB9D0 \uC798\uD558\uB294\uAD6C\uB9CC"
       _choices: []
@@ -166,7 +166,7 @@ MonoBehaviour:
       _choices: []
       _onStartDialogueEvents: []
       _onEndDialogueEvents: []
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: " \uBB50\uB77C\uACE0 ? \uD50C\uB808\uC774\uC5B4\uC5EC \uC544\uC27D\uC9C0\uB9CC
         \uC624\uB298 \uC218\uC5C5\uC740 \uC5EC\uAE30\uAE4C\uC9C0\uC77C\uC138. \uB09C
@@ -177,7 +177,7 @@ MonoBehaviour:
   - _dialogueName: "Q6_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 1 (1)"
     _dialogueId: 151
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uD6C4.. \uB9C8\uC655\uAD70\uC758 \uC22B\uC790\uAC00 \uB108\uBB34 \uB9CE\uAD70..
         \uB0B4\uAC00 \uAE38\uC744 \uD130\uC904\uD130\uC774\uB2C8 \uB098\uB97C \uC880
@@ -194,7 +194,7 @@ MonoBehaviour:
   - _dialogueName: "Q6_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 1 (2)"
     _dialogueId: 152
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 999
       _speakerPosition: 0
       _text: "\uACE0\uB9D9\uB124. \uBA3C\uC800 \uAC08\uD14C\uB2C8 \uB098\uB97C \uB530\uB77C\uC624\uAC8C."
       _choices: []

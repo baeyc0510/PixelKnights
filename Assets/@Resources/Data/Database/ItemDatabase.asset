@@ -63,7 +63,7 @@ MonoBehaviour:
     _abilitiesToGrant:
     - AbilityGrantPolicy: 0
       AbilityToGrant:
-        _abilityName: TestAbility
+        _abilityPrefab: {fileID: 0}
         AbilityLevel: 0
     _sellItem: 
     _maxBuyCount: 0
