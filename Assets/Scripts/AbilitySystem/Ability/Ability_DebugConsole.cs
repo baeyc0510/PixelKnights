@@ -9,6 +9,7 @@ using Inputs;
 using Interaction;
 using Item;
 using Props;
+using Stages;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -208,7 +209,8 @@ namespace AbilitySystem.Ability
                 ItemData itemData = Managers.DataManager.GetItemData(int.Parse(args[0]));
                 if (itemData != null)
                 {
-                    GameplayLibrary.SpawnItem(itemData.CreateItemInstance(), OwnerCharacter.transform.position);
+                    StageBase currentStage = Managers.Gameplay.GetCurrentStage(); 
+                    GameplayLibrary.SpawnItem(currentStage,itemData.CreateItemInstance(), OwnerCharacter.transform.position);
                 }
                 else
                 {

@@ -18,7 +18,7 @@ using UnityEngine;
         }
         protected virtual bool Initialize()
         {
-            return false;
+            return true;
         }
         protected virtual void Awake()
         {
@@ -31,6 +31,11 @@ using UnityEngine;
             {
                 Init();
             }
+        }
+
+        protected virtual void OnDisable()
+        {
+            
         }
 
         protected virtual void Start()

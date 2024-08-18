@@ -141,7 +141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding:
     m_Left: 5
-    m_Right: 15
+    m_Right: 20
     m_Top: 5
     m_Bottom: 5
   m_ChildAlignment: 1
@@ -888,7 +888,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5540436287910580132}
   m_HandleRect: {fileID: 4296085245013368294}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:

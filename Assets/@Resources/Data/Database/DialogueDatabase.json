@@ -1,35 +1,40 @@
 {
     "DialogueUIPrefab": {
-        "instanceID": 40024
+        "instanceID": 46340
     },
     "_dialogues": [
         {
-            "_dialogueName": "테스트_퀘스트 시작",
-            "_dialogueId": 888,
+            "_dialogueName": "Q0_사람들과 소통하기",
+            "_dialogueId": 101,
             "_dialogues": [
                 {
-                    "_dialogueIndex": 0,
-                    "_speakerId": 0,
-                    "_speakerPosition": 1,
-                    "_text": "안녕하세요",
-                    "_choices": [],
-                    "_onStartDialogueEvents": [],
-                    "_onEndDialogueEvents": []
-                },
-                {
-                    "_dialogueIndex": 1,
                     "_speakerId": 999,
                     "_speakerPosition": 0,
-                    "_text": "퀘스트 수락",
+                    "_text": "잘했네! 언제든 대화가 필요할 땐 <key: Interact>키를 눌러 말을 걸어보게",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": []
                 },
                 {
-                    "_dialogueIndex": 2,
-                    "_speakerId": 0,
-                    "_speakerPosition": 1,
-                    "_text": "그랭",
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "자네 퀘스트를 받을 수 있구만? <key: QuestList>키를 사용하여 퀘스트 목록을 확인해보게나",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "퀘스트 창에선 퀘스트 이름과 퀘스트 내용, 보상등을 확인 할 수 있고, 퀘스트를 성공할 시 아래 초록색 버튼을 통해 퀘스트의 보상을 수령할 수 있다네 ",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "자 수령해보게나 !",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": []
@@ -37,32 +42,226 @@
             ]
         },
         {
-            "_dialogueName": "테스트_퀘스트 종료",
-            "_dialogueId": 999,
+            "_dialogueName": "Q2_무기는 필수!(1)",
+            "_dialogueId": 111,
             "_dialogues": [
                 {
-                    "_dialogueIndex": 0,
-                    "_speakerId": 0,
-                    "_speakerPosition": 1,
-                    "_text": "안녕하세요",
-                    "_choices": [],
-                    "_onStartDialogueEvents": [],
-                    "_onEndDialogueEvents": []
-                },
-                {
-                    "_dialogueIndex": 1,
                     "_speakerId": 999,
                     "_speakerPosition": 0,
-                    "_text": "퀘스트 완료",
+                    "_text": "방금 전 퀘스트로 내 자네에게 연습용 무기를 빌려주었네 <key: Inventory>키를 눌러 확인해보게나",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": []
                 },
                 {
-                    "_dialogueIndex": 2,
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "아이템은 더블클릭을 통해 아이템을 장착할 수 있지 하지만 무기나 방어구, 유물 같은 강력한 무기는 한 부위당 하나씩만 낄 수 있으니 알아두게 ",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "자 아이템을 더블클릭하여 장착해보게",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q2_무기는 필수!(2)",
+            "_dialogueId": 112,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "잘했네 ! 아이템이 장착된건 E키를 통해 확인할 수 있으니 알아두게나 하하하",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q3_공격은 최선의 방어 ! (1)",
+            "_dialogueId": 121,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "하하하 이제 무기도 들었으니 싸움을 해봐야겠지 ?",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "오른쪽 중앙에 고블린 몬스터를 잡아두었으니 화살표를 이용해 이동하여 <key: Attack1>와 <key: Attack2>키로 고블린을 공격해보게나",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q3_공격은 최선의 방어 ! (2)",
+            "_dialogueId": 122,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "크으 잘했네 역시 자질이 있구만 ! 하하하",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q4_ 스킬과 콤보는 무궁무진 ! (1)",
+            "_dialogueId": 131,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "이번에 배울 건 스킬과 콤보이네",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "스킬은 총 3가지로 상대의 공격을 막을 수 있는 카운터, 상대에게 돌진하여 빠르게  베어버리는 돌진, 마지막으로 상대에게 빠르게 연속 공격을 하는 검무가 있다네 또한 스킬의 쿨타임을 줄이며 공격할 수 있는 콤보가 있지 하하하",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "내 중앙에 고블린을 배치해두었으니 <key: Skill1>, <key: Skill2>, <key: Skill3> 키를 이용해 한 번 사용해보게나",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q4_ 스킬과 콤보는 무궁무진 ! (2)",
+            "_dialogueId": 132,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "잘했네 !! 정말 잘하는구만",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q5_마을 사람들을 살려줘 (1)",
+            "_dialogueId": 141,
+            "_dialogues": [
+                {
                     "_speakerId": 0,
-                    "_speakerPosition": 1,
-                    "_text": "그랭",
+                    "_speakerPosition": 0,
+                    "_text": "도와주세요 !! 마왕군이 마을을 습격했어요 !!",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                },
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": " 뭐라고 ? 플레이어여 아쉽지만 오늘 수업은 여기까지일세. 난 먼저 마을로 이동하도록 하겠네 ",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q6_기사단장의 부탁 1 (1)",
+            "_dialogueId": 151,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "후.. 마왕군의 숫자가 너무 많군.. 내가 길을 터줄터이니 나를 좀 도와줄 수 있겠나..?",
+                    "_choices": [
+                        {
+                            "ChoiceId": 0,
+                            "Text": "도와준다",
+                            "NextDialogueId": 152
+                        },
+                        {
+                            "ChoiceId": 1,
+                            "Text": "도와주지 않는다",
+                            "NextDialogueId": -1
+                        }
+                    ],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q6_기사단장의 부탁 1 (2)",
+            "_dialogueId": 152,
+            "_dialogues": [
+                {
+                    "_speakerId": 999,
+                    "_speakerPosition": 0,
+                    "_text": "고맙네. 먼저 갈테니 나를 따라오게.",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q6_기사단장의 부탁 1 (NPC1)",
+            "_dialogueId": 153,
+            "_dialogues": [
+                {
+                    "_speakerId": 0,
+                    "_speakerPosition": 0,
+                    "_text": "으악 너무 아파.. 죽을뻔 했어..",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q6_기사단장의 부탁 1 (NPC2)",
+            "_dialogueId": 154,
+            "_dialogues": [
+                {
+                    "_speakerId": 0,
+                    "_speakerPosition": 0,
+                    "_text": "도와줘서 고마워..",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q6_기사단장의 부탁 1 (NPC3)",
+            "_dialogueId": 155,
+            "_dialogues": [
+                {
+                    "_speakerId": 0,
+                    "_speakerPosition": 0,
+                    "_text": "아직 마을에 갇힌 이들이 너무 많아요.. 구해주세요 제발..",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": []

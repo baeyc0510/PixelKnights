@@ -362,8 +362,9 @@ namespace Controller.AI
             }
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             CanTick = false;
         }
     }

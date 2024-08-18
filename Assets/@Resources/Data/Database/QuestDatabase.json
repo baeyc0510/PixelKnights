@@ -1,14 +1,14 @@
 {
     "_quests": [
         {
-            "_questId": 999,
-            "_questName": "기사단장의 부탁",
-            "_questDescription": "아이템을 구해와라",
+            "_questId": 101,
+            "_questName": "사람들과 소통하기",
+            "_questDescription": "상호작용 키를 눌러 기사단장에게 말을 걸어보자.",
             "_questConditions": [
                 {
-                    "_conditionName": "아이템 획득",
-                    "_conditionType": 1,
-                    "_targetId": 10002,
+                    "_conditionName": "기사단장에게 말 걸기",
+                    "_conditionType": 7,
+                    "_targetId": 999,
                     "_targetTag": 0,
                     "_quota": 1
                 }
@@ -19,7 +19,88 @@
                     "_amount": 1
                 }
             ],
-            "_rewardGold": 500,
+            "_rewardGold": 0,
+            "_unlockIdsOnComplete": [
+                102
+            ],
+            "_autoCompleteWhenFulfill": false
+        },
+        {
+            "_questId": 102,
+            "_questName": "무기는 필수 !",
+            "_questDescription": "아이템 더블클릭을 통해 아이템을 장착해보자",
+            "_questConditions": [
+                {
+                    "_conditionName": "아이템 장착",
+                    "_conditionType": 5,
+                    "_targetId": -1,
+                    "_targetTag": 27,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [],
+            "_rewardGold": 100,
+            "_unlockIdsOnComplete": [
+                103
+            ],
+            "_autoCompleteWhenFulfill": false
+        },
+        {
+            "_questId": 103,
+            "_questName": "공격은 최선의 방어 !",
+            "_questDescription": "고블린을 공격해보자",
+            "_questConditions": [
+                {
+                    "_conditionName": "약 공격 사용하기",
+                    "_conditionType": 4,
+                    "_targetId": -1,
+                    "_targetTag": 5,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "강 공격 사용하기",
+                    "_conditionType": 4,
+                    "_targetId": -1,
+                    "_targetTag": 4,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [],
+            "_rewardGold": 100,
+            "_unlockIdsOnComplete": [
+                104
+            ],
+            "_autoCompleteWhenFulfill": false
+        },
+        {
+            "_questId": 104,
+            "_questName": "스킬과 콤보는 무궁무진 !",
+            "_questDescription": "스킬 사용해보기",
+            "_questConditions": [
+                {
+                    "_conditionName": "가드 스킬 사용",
+                    "_conditionType": 4,
+                    "_targetId": -1,
+                    "_targetTag": 21,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "돌진 스킬 사용",
+                    "_conditionType": 4,
+                    "_targetId": -1,
+                    "_targetTag": 22,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "검무 스킬 사용",
+                    "_conditionType": 4,
+                    "_targetId": -1,
+                    "_targetTag": 23,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [],
+            "_rewardGold": 100,
             "_unlockIdsOnComplete": [],
             "_autoCompleteWhenFulfill": false
         }

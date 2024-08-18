@@ -81,6 +81,7 @@ namespace Utils.Editor.Database
                         selectedRowIndex = i;
                         selectedData = dialogueData;
                         GUI.FocusControl("");
+                        EditorUtility.SetDirty(dialogueDatabase);
                     }
 
                     EditorGUILayout.LabelField(dialogueData.DialogueName, GUILayout.MaxWidth(150));

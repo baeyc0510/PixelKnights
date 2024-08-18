@@ -11,7 +11,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Rendering;
+using Utils;
 
 namespace Scene
 {
@@ -20,34 +22,17 @@ namespace Scene
         [SerializeField] private Volume _volume;
 
         private List<StageBase> _stages;
+        private PlayableDirector _director;
+        private void Awake()
+        {
+            _director = gameObject.AddOrGetComponent<PlayableDirector>();
+            Managers.Gameplay.SetDirector(_director);
+        }
 
         public void SetVolume(float v)
         {
-
             _volume.weight = v;
-
         }
-        //
-        // public IEnumerator BlinkCo()
-        // {
-        //
-        //     var w = new Color(0, 0, 0, 0.7f);
-        //     var b = new Color(0, 0, 0, 0);
-        //
-        //     float per = 0;
-        //
-        //     _blinkRenderer.color = w;
-        //
-        //     while (per < 1)
-        //     {
-        //
-        //         per += Time.deltaTime * 2.5f;
-        //         _blinkRenderer.color = Color.Lerp(w, b, per);
-        //         yield return null;
-        //
-        //     }
-        //
-        // }
 
         private IEnumerator Start()
         {
@@ -65,22 +50,6 @@ namespace Scene
             }
 
             yield return null;
-
-            var player = Managers.Gameplay.GetPlayer();
-
-            // if (Managers.SaveManager.PlayerSaveData.PlayerPos != Vector3.zero)
-            // {
-            //
-            //     player.transform.position = Managers.SaveManager.PlayerSaveData.PlayerPos + Vector3.up;
-            //
-            // }
-            //
-            // var curStage = Managers.SaveManager.PlayerSaveData.CurrentStage;
-            var stages = UnityEngine.Object.FindObjectsOfType<StageBase>(true).ToList();
-            //
-            // var target = stages.Find(x => x.StageId == curStage);
-            //
-            // Managers.Gameplay.ChangeStage(target, Vector3.zero);
         }
     }
 }

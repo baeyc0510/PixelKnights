@@ -11,7 +11,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-
+using Utils;
 namespace UI.Dialogue
 {
     public class DialogueUI : UIElement, IDialogueUIInterface
@@ -19,10 +19,11 @@ namespace UI.Dialogue
         [SerializeField] private TextElement _speakerNameText; // 화자 이름을 표시하는 Text 컴포넌트
         [SerializeField] private TextElement _dialogueText; // 대화 내용을 표시하는 Text 컴포넌트
         [SerializeField] private Transform _choiceContainer; // 선택지 버튼들이 배치될 부모 오브젝트
-        [SerializeField] private ButtonElement  _choiceButtonPrefab; // 선택지 버튼 프리팹
+        [SerializeField] private GameObject  _choiceButtonPrefab; // 선택지 버튼 프리팹
         [SerializeField] private ImageElement _leftSpeakerImage;
         [SerializeField] private ImageElement _rightSpeakerImage;
 
+        private bool _cleared = false;
         public void SetSpeakerSprite(Sprite sprite, ESpeakerPosition position)
         {
             if (position == ESpeakerPosition.Left)
@@ -93,7 +94,7 @@ namespace UI.Dialogue
 
         public void AddChoice(string choiceText, UnityAction onClickAction)
         {
-            ButtonElement choiceButton = Instantiate(_choiceButtonPrefab, _choiceContainer);
+            ButtonElement choiceButton = Instantiate(_choiceButtonPrefab, _choiceContainer).AddOrGetComponent<ButtonElement>();
             choiceButton.ButtonText.Text = choiceText;
             choiceButton.BindClickEvent(onClickAction);
         }
@@ -114,12 +115,18 @@ namespace UI.Dialogue
             _dialogueText.Text = "";
             _leftSpeakerImage.Sprite = null;
             _rightSpeakerImage.Sprite = null;
+            _cleared = true;
+        }
+
+        private bool HasChoice()
+        {
+            return _choiceContainer.childCount > 0;
         }
         private void Update()
         {
-            if (Managers.InputManager.GetKeyDown(EInputAction.Interact))
+            if (Managers.InputManager.GetKeyDown(EInputAction.Interact) && !_cleared)
             {
-                if (_dialogueText.IsTextCompleted)
+                if (!HasChoice() && _dialogueText.IsTextCompleted)
                 {
                     Managers.DialogueManager.EndDialogue();
                 }
@@ -128,8 +135,9 @@ namespace UI.Dialogue
                     _dialogueText.SetCurrentText(_dialogueText.Text);
                 }
             }
+            
+            _choiceContainer.gameObject.SetActive(_dialogueText.IsTextCompleted);
+            _cleared = false;
         }
-        
-        
     }
 }

@@ -49,17 +49,6 @@ namespace Character.Player
         public override void UpdateMove(float direction)
         {
             base.UpdateMove(direction);
-            if (Mathf.Approximately(direction, 0f))
-            {
-                if (IsGrounded)
-                {
-                    Debug.Log("StopMoving");
-                }
-            }
-            else
-            {
-                Debug.Log("Walking");
-            }
         }
     }
 }

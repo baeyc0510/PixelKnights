@@ -333,8 +333,9 @@ namespace AbilitySystem.Ability
             return false;
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
+            base.OnDisable();
             EndAbility();
         }
 

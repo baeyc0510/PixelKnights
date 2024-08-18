@@ -9,7 +9,7 @@ public class TimeStopEvent : CustomEvent
 
     [SerializeField] private float _stopDurtaion = 0.5f;
 
-    public override void TriggerEvent()
+    public override void TriggerEvent(GameObject instigator = null)
     {
         Managers.Gameplay.StartCoroutine(TimeSetCo());
     }

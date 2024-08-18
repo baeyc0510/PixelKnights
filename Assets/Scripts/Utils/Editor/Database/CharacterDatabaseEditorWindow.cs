@@ -66,6 +66,7 @@ namespace Utils.Editor.Database
                         selectedRowIndex = i;
                         selectedData = character;
                         GUI.FocusControl("");
+                        EditorUtility.SetDirty(characterDatabase);
                     }
 
                     EditorGUILayout.LabelField(character.CharacterName, GUILayout.MaxWidth(150));
@@ -127,9 +128,11 @@ namespace Utils.Editor.Database
                     if (selectedData.CharacterType != ECharacterType.NPC)
                     {
                         EditorGUILayout.LabelField("Default Attributes", EditorStyles.boldLabel);
-                        EditorUtilityHelper.DisplayCustomType(selectedData.DefaultAttributes);
+                        var attributes = selectedData.DefaultAttributes;
+                        EditorUtilityHelper.DisplayCustomType(ref attributes);
                         EditorGUILayout.LabelField("Default Abilities", EditorStyles.boldLabel);
-                        EditorUtilityHelper.DisplayCustomType(selectedData.DefaultAbilities);     
+                        var abilities = selectedData.DefaultAbilities;
+                        EditorUtilityHelper.DisplayCustomType(ref abilities);     
                     }
                     
 

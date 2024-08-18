@@ -43,11 +43,10 @@ namespace Controller.Backgrounds
             StartCoroutine("Co");
         }
 
-        private void OnDisable()
+        protected override void OnDisable()
         {
-
+            base.OnDisable();
             StopCoroutine("Co");
-
         }
 
         private IEnumerator Co()

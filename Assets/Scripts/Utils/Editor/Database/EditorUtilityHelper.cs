@@ -66,7 +66,8 @@ namespace Utils.Editor.Database
                         EditorGUILayout.BeginVertical("box");
 
                         // 각 리스트 요소를 위한 UI 표시
-                        list[i] = DisplayCustomType(list[i]);
+                        T element = list[i];
+                        list[i] = DisplayCustomType(ref element);
 
                         GUI.backgroundColor = new Color(1.0f, 0.1f, 0.1f, 1.0f);
                         if (GUILayout.Button($"Remove {typeName}"))
@@ -120,7 +121,7 @@ namespace Utils.Editor.Database
         }
 
         // 커스텀 타입을 처리하는 함수
-        public static T DisplayCustomType<T>(T element)
+        public static T DisplayCustomType<T>(ref T element)
         {
             if (element == null)
             {
@@ -133,40 +134,86 @@ namespace Utils.Editor.Database
             {
                 element = (T)(object)EditorGUILayout.ObjectField(ObjectNames.NicifyVariableName(elementType.Name), (UnityEngine.Object)(object)element, elementType, false);
             }
+            else if (elementType.IsValueType || elementType.IsPrimitive || elementType == typeof(string))
+            {
+                // Handling primitive types, value types, and string
+                if (elementType == typeof(int))
+                {
+                    int tempValue = Convert.ToInt32(element);
+                    tempValue = EditorGUILayout.IntField(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    element = (T)(object)tempValue;
+                }
+                else if (elementType == typeof(float))
+                {
+                    float tempValue = Convert.ToSingle(element);
+                    tempValue = EditorGUILayout.FloatField(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    element = (T)(object)tempValue;
+                }
+                else if (elementType == typeof(string))
+                {
+                    string tempValue = element as string;
+                    tempValue = EditorGUILayout.TextField(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    element = (T)(object)tempValue;
+                }
+                else if (elementType == typeof(bool))
+                {
+                    bool tempValue = Convert.ToBoolean(element);
+                    tempValue = EditorGUILayout.Toggle(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    element = (T)(object)tempValue;
+                }
+                else if (elementType.IsEnum)
+                {
+                    Enum tempValue = (Enum)(object)element;
+                    tempValue = EditorGUILayout.EnumPopup(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    element = (T)(object)tempValue;
+                }
+            }
             else
             {
                 foreach (var field in elementType.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
                 {
                     object fieldValue = field.GetValue(element);
                     Type fieldType = field.FieldType;
-                    
+         
                     if (fieldType == typeof(int))
                     {
-                        fieldValue = EditorGUILayout.IntField(ObjectNames.NicifyVariableName(field.Name), (int)fieldValue);
+                        int tempValue = (int)fieldValue;
+                        tempValue = EditorGUILayout.IntField(ObjectNames.NicifyVariableName(field.Name), tempValue);
+                        field.SetValue(element, tempValue);
                     }
                     else if (fieldType == typeof(float))
                     {
-                        fieldValue = EditorGUILayout.FloatField(ObjectNames.NicifyVariableName(field.Name), (float)fieldValue);
+                        float tempValue = (float)fieldValue;
+                        tempValue = EditorGUILayout.FloatField(ObjectNames.NicifyVariableName(field.Name), tempValue);
+                        field.SetValue(element, tempValue);
                     }
                     else if (fieldType == typeof(string))
                     {
-                        fieldValue = EditorGUILayout.TextField(ObjectNames.NicifyVariableName(field.Name), (string)fieldValue);
+                        string tempValue = (string)fieldValue;
+                        tempValue = EditorGUILayout.TextField(ObjectNames.NicifyVariableName(field.Name), tempValue);
+                        field.SetValue(element, tempValue);
                     }
                     else if (fieldType.IsEnum)
                     {
-                        fieldValue = EditorGUILayout.EnumPopup(ObjectNames.NicifyVariableName(field.Name), (Enum)fieldValue);
+                        Enum tempValue = (Enum)fieldValue;
+                        tempValue = EditorGUILayout.EnumPopup(ObjectNames.NicifyVariableName(field.Name), tempValue);
+                        field.SetValue(element, tempValue);
                     }
                     else if (fieldType == typeof(bool))
                     {
-                        fieldValue = EditorGUILayout.Toggle(ObjectNames.NicifyVariableName(field.Name), (bool)fieldValue);
+                        bool tempValue = (bool)fieldValue;
+                        tempValue = EditorGUILayout.Toggle(ObjectNames.NicifyVariableName(field.Name), tempValue);
+                        field.SetValue(element, tempValue);
                     }
                     else if (typeof(UnityEngine.Object).IsAssignableFrom(fieldType))
                     {
-                        fieldValue = EditorGUILayout.ObjectField(ObjectNames.NicifyVariableName(field.Name), (UnityEngine.Object)fieldValue, fieldType, false);
+                        UnityEngine.Object tempValue = (UnityEngine.Object)fieldValue;
+                        tempValue = EditorGUILayout.ObjectField(ObjectNames.NicifyVariableName(field.Name), tempValue, fieldType, false);
+                        field.SetValue(element, tempValue);
                     }
                     else if (fieldType.IsGenericType && fieldType.GetGenericTypeDefinition() == typeof(List<>))
                     {
-                        // 리스트 타입 처리
+                        // Handle list types
                         EditorGUILayout.LabelField(ObjectNames.NicifyVariableName(field.Name), EditorStyles.boldLabel);
                         DisplayListFieldForCustomType(fieldValue as IList, fieldType.GetGenericArguments()[0]);
                     }
@@ -174,14 +221,12 @@ namespace Utils.Editor.Database
                     {
                         EditorGUILayout.LabelField(ObjectNames.NicifyVariableName(field.Name), EditorStyles.boldLabel);
                         EditorGUI.indentLevel++;
-                        fieldValue = DisplayCustomType(fieldValue);
+                        fieldValue = DisplayCustomType(ref fieldValue);
+                        field.SetValue(element, fieldValue);
                         EditorGUI.indentLevel--;
                     }
-
-                    // 필드 값 설정
-                    field.SetValue(element, fieldValue);
                 }
-            }
+            } 
             
             return element;
         }
@@ -190,7 +235,10 @@ namespace Utils.Editor.Database
         private static void DisplayListFieldForCustomType(IList list, Type elementType)
         {
             if (list == null || elementType == null)
+            {
                 return;
+            }
+                
 
             int removeIndex = -1;
             string typeName = elementType.Name;
@@ -244,7 +292,7 @@ namespace Utils.Editor.Database
                         {
                             EditorGUILayout.LabelField(ObjectNames.NicifyVariableName(field.Name), EditorStyles.boldLabel);
                             EditorGUI.indentLevel++;
-                            fieldValue = DisplayCustomType(fieldValue);
+                            fieldValue = DisplayCustomType(ref fieldValue);
                             EditorGUI.indentLevel--;
                         }
 

@@ -17,7 +17,7 @@ public class Manager_Object
 {
     private Dictionary<string, HashSet<GameObject>> _objects = new Dictionary<string, HashSet<GameObject>>();
 
-    public T Spawn<T>(Vector3 position,string name = null, bool keepInMemory = false) where T : MonoBehaviour
+    public T Spawn<T>(Vector3 position,Transform parent = null, string name = null, bool keepInMemory = false) where T : MonoBehaviour
     {
         if (name == null)
         {
@@ -25,6 +25,7 @@ public class Manager_Object
         }
 
         GameObject go = new GameObject(name);
+        go.transform.SetParent(parent);
         go.transform.position = position;
         go.AddComponent<T>();
 

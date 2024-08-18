@@ -10,6 +10,7 @@ using Controller;
 using CustomEvents;
 using Item;
 using Projectile;
+using Stages;
 using UI;
 using UnityEngine;
 using VFX;
@@ -79,29 +80,31 @@ namespace Utils
         /// <summary>
         /// SceneItemObject를 지정된 위치에 Spawn
         /// </summary>
+        /// <param name="stage">아이템이 소환되는 Stage</param>
         /// <param name="itemId">해당 아이템 Id</param>
         /// <param name="position">Spawn 위치</param>
         /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
-        public static SceneItemObject SpawnItem(int itemId,Vector3 position)
+        public static SceneItemObject SpawnItem(StageBase stage, int itemId,Vector3 position)
         {
             ItemData itemData = Managers.DataManager.GetItemData(itemId);
         
             if (itemData != null)
             {
-                SceneItemObject itemObject = Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
-                itemObject.Init(itemData);
-                return itemObject;
+                ItemInstance itemInstance = itemData.CreateItemInstance();
+                return SpawnItem(stage,itemInstance,position);
             }
 
             return null;
         }
+
         /// <summary>
         /// SceneItemObject를 지정된 위치에 Spawn
         /// </summary>
-        /// <param name="itemId">해당 아이템 Id</param>
+        /// <param name="itemInstance">해당 아이템 인스턴스</param>
         /// <param name="position">Spawn 위치</param>
+        /// <param name="stage">아이템이 소환되는 Stage</param>
         /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
-        public static SceneItemObject SpawnItem(ItemInstance itemInstance,Vector3 position)
+        public static SceneItemObject SpawnItem(StageBase stage,  ItemInstance itemInstance,Vector3 position)
         {
             if (itemInstance == null)
             {
@@ -112,7 +115,7 @@ namespace Utils
         
             if (itemData != null)
             {
-                SceneItemObject itemObject = Managers.ObjectManager.Spawn<SceneItemObject>(position, itemData.ItemName);
+                SceneItemObject itemObject = Managers.ObjectManager.Spawn<SceneItemObject>(position, stage?.transform, itemData.ItemName);
                 itemObject.Init(itemInstance);
                 return itemObject;
             }

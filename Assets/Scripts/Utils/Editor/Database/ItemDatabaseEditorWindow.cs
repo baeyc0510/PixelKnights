@@ -75,6 +75,7 @@ namespace Utils.Editor.Database
                         selectedRowIndex = i;
                         selectedData = itemData;
                         GUI.FocusControl("");
+                        EditorUtility.SetDirty(itemDatabase);
                     }
 
                     EditorGUILayout.LabelField(itemData.ItemName, GUILayout.MaxWidth(150));

@@ -12,7 +12,7 @@ namespace DialogueSystem
     [CreateAssetMenu(fileName = "DebugEvent", menuName = "Events/Debug/DebugEvent")]
     public class DebugEvent : CustomEvent
     {
-        public override void TriggerEvent()
+        public override void TriggerEvent(GameObject instigator = null)
         {
             base.TriggerEvent();
             Debug.Log("디버그 이벤트 트리거");

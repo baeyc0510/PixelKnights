@@ -8,6 +8,7 @@
 using Inventory;
 using Item;
 using Sound;
+using Stages;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -194,10 +195,12 @@ namespace UI.Inventory
                 if (results.Count == 0)
                 {
                     //맵에 아이템을 버림
-                    Debug.Log("DropItem");
                     ItemInstance itemToDrop = _itemSlots[_grabbedSlot].SlotItem;
                     itemToDrop.Owner = null;
-                    SceneItemObject droppedItem = GameplayLibrary.SpawnItem(itemToDrop, _inventory.transform.position + new Vector3(0.0f,0.1f,0.0f));
+                    StageBase currentStage = Managers.Gameplay.GetCurrentStage();
+                    Vector3 spawnPosition = _inventory.transform.position + new Vector3(0.0f, 0.1f, 0.0f);
+
+                    SceneItemObject droppedItem = GameplayLibrary.SpawnItem(currentStage, itemToDrop,spawnPosition );
                     droppedItem.ItemRigidbody.AddForce(new Vector2(0,1),ForceMode2D.Impulse);
                     
                     _grabbedSlot = -1;

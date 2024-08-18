@@ -35,7 +35,7 @@ namespace CustomEvents
         /// <summary>
         /// 이벤트 처리 로직 구현부
         /// </summary>
-        public virtual void TriggerEvent()
+        public virtual void TriggerEvent(GameObject instigator = null)
         {
             
         }

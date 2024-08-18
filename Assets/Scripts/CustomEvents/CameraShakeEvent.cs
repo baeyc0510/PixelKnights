@@ -19,7 +19,7 @@ namespace CustomEvents
         public float CameraShakeIntensity = 0.0f;
         public float CameraShakeFrequency = 1.0f;
 
-        public override void TriggerEvent()
+        public override void TriggerEvent(GameObject instigator = null)
         {
             base.TriggerEvent();
 

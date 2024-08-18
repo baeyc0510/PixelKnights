@@ -11,20 +11,122 @@ using Stages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using UnityEngine;
-using Utils;
-using Debug = System.Diagnostics.Debug;
+using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
+public class SaveBase
+{
+    public bool IsDirty { get; private set; }
+    public SaveBase()
+    {
+        IsDirty = false;
+    }
+
+    public void SetDirty()
+    {
+        IsDirty = true;
+    }
+
+    public bool IsGameObjectEnabled = false;
+    public bool HasDestroyed = false;
+}
+public class GameState
+{
+    private Dictionary<string, SaveBase> _states = new Dictionary<string, SaveBase>();
+    public int CurrentStage;
+    
+    public void SaveState(GameObject go, int id, SaveBase state)
+    {
+        if (go == null)
+        {
+            Debug.Log("Save Failed : GameObject is null");
+            return;
+        }
+
+        if (state == null)
+        {
+            Debug.Log("Save Failed : State is None");
+            return;
+        }
+
+        state.SetDirty();
+        string hash = GenerateHash(go, id);
+        _states[hash] = state;
+    }
+
+    public T LoadState<T>(GameObject go, int id) where T : SaveBase, new()
+    {
+        string hash = GenerateHash(go, id);
+        
+        if (_states.TryGetValue(hash, out SaveBase existingState))
+        {
+            T castedState = existingState as T;
+
+            if (castedState != null)
+            {
+                return castedState;
+            }
+        }
+        
+        T newState = new T();
+        _states[hash] = newState;
+        return newState;
+    }
+
+    private string GenerateHash(GameObject go, int id)
+    {
+        if (go == null)
+        {
+            return String.Empty;
+        }
+        
+        // 현재 게임 오브젝트의 이름
+        string objectName = go.name;
+        // 부모 오브젝트가 있는 경우 부모 이름, 없으면 빈 문자열
+        string parentName = go.transform.parent != null ? go.transform.parent.name : "";
+        // 해시 값을 생성할 문자열 조합
+        string input = id + objectName + parentName;
+        // 해시 값 생성
+        string hash = ComputeHash(input);
+
+        return hash;
+    }
+    private string ComputeHash(string input)
+    {
+        using (SHA256 sha256Hash = SHA256.Create())
+        {
+            byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(input));
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                builder.Append(bytes[i].ToString("x2"));
+            }
+            return builder.ToString();
+        }
+    }
+}
 public class Manager_Gameplay
 {
+    private GameState _gameState = new GameState();
+    
     private PlayerBase _player;
     private PlayerController _playerController;
     private StageBase _currentStage;
     private CameraController _cameraController;
     private List<StageBase> _stages = new List<StageBase>();
-    
+    private PlayableDirector _director;
     public event Action<int> OnStageChange;
+
+    public void SetGameState(GameState gameState)
+    {
+        //TODO: 구현, 플레이어 위치 조정, stage 활성화 / 비활성화 조정 등
+    }
+
+    public GameState GetGameState() { return _gameState;}
+    
     public PlayerBase GetPlayer()
     {
         if (_player == null)
@@ -47,7 +149,6 @@ public class Manager_Gameplay
     {
         _playerController = inController;
         _player = inController.PlayerCharacter;
-
     }
 
     public PlayerController GetPlayerController()
@@ -63,6 +164,10 @@ public class Manager_Gameplay
 
     public StageBase GetCurrentStage()
     {
+        if (_currentStage == null)
+        {
+            _currentStage = _stages[0];
+        }
         return _currentStage;
     }
 
@@ -76,34 +181,34 @@ public class Manager_Gameplay
         return _cameraController;
     }
 
+    public void RegisterStage(StageBase stage)
+    {
+        if (stage != null)
+        {
+            _stages.Add(stage);
+        }
+    }
+    
     public void ChangeStage(StageBase newStage)
     {
-
         if (newStage == null)
         {
             return;
         }
         
         newStage.gameObject.SetActive(true);
-
-
+        
         if (_currentStage != newStage)
         {
-            if (_currentStage != null)
+            foreach (StageBase stage in _stages)
             {
-                _currentStage.gameObject.SetActive(false);
+                if (stage != null && stage != newStage)
+                {
+                    stage.gameObject.SetActive(false);
+                }
             }
 
             OnStageChange?.Invoke(newStage.StageId);
-
-            // if(targetPos != Vector3.zero)
-            // {
-            //
-            //     // Managers.SaveManager.PlayerSaveData.CurrentStage = newStage.StageId;
-            //     // Managers.SaveManager.PlayerSaveData.PlayerPos = targetPos;
-            //
-            // }
-
 
             _currentStage = newStage;
             GetCameraController()?.FocusStage(newStage);
@@ -113,15 +218,12 @@ public class Manager_Gameplay
 
     public List<StageBase> GetStages()
     {
-        _stages.Clear();
-
-        //씬 다시 로딩시 에러
         if (_stages.Count == 0)
         {
             GameObject root = GameObject.Find("Stage");
             if (root != null)
             {
-                _stages.AddRange(root.GetComponentsInChildren<StageBase>());
+                _stages.AddRange(root.GetComponentsInChildren<StageBase>(true));
             }
         }
         
@@ -137,6 +239,24 @@ public class Manager_Gameplay
         else
         {
             return Managers.Instance.StartCoroutine(coroutine);
+        }
+    }
+
+    public void SetDirector(PlayableDirector director)
+    {
+        _director = director;
+    }
+
+    public PlayableDirector GetDirector()
+    {
+        return _director;
+    }
+
+    public void PlayTimeline(TimelineAsset timelineAsset)
+    {
+        if (_director != null)
+        {
+            _director.Play(timelineAsset);
         }
     }
 

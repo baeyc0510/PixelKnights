@@ -11,13 +11,6 @@ namespace CustomEvents
         OnCancelAbility,
         EndInteraction,
         Hit,
-        // Die,
-        // Jump,
-        // Move,
-        // MoveStart,
-        // MoveStop,
-        // Attack,
-        // Dash
     }
 
     public class HitResult

@@ -1,10 +1,12 @@
 /*
-* Class: Manager_File
-* Author: 최대원
-* Created: 2024년 4월 16일 화요일
-* Description: 파일 저장 불러오기를 관리하는 메니저
-*/
+ * Class: Manager_File
+ * Author: 최대원
+ * Created: 2024년 4월 16일 화요일
+ * Description: 파일 저장 불러오기를 관리하는 메니저
+ */
 
+
+using Newtonsoft.Json;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -36,7 +38,10 @@ public class Manager_File
         using(FileStream fs = File.Exists(fullPath) ? File.OpenWrite(fullPath) : File.Create(fullPath))
         {
 
-            var text = JsonUtility.ToJson(obj, true);
+            var text = JsonConvert.SerializeObject(obj, new JsonSerializerSettings
+            {
+                TypeNameHandling = TypeNameHandling.Auto
+            });
 
             fs.SetLength(0);
             fs.Write(Encoding.UTF8.GetBytes(text));
@@ -99,7 +104,10 @@ public class Manager_File
             var text = Encoding.UTF8.GetString(bytes);
             fs.Close();
 
-            return JsonUtility.FromJson<T>(text);
+            return JsonConvert.DeserializeObject<T>(text, new JsonSerializerSettings
+            {
+                TypeNameHandling = TypeNameHandling.Auto
+            });
 
         }
 

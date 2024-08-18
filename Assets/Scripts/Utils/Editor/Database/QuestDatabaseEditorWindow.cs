@@ -79,6 +79,7 @@ namespace Utils.Editor.Database
                         selectedRowIndex = i;
                         selectedData = questData;
                         GUI.FocusControl("");
+                        EditorUtility.SetDirty(questDatabase);
                     }
 
                     EditorGUILayout.LabelField(questData.QuestName, GUILayout.MaxWidth(150));

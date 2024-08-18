@@ -456,11 +456,38 @@ MonoBehaviour:
       - _abilityPrefab: {fileID: 0}
         AbilityLevel: 0
     _npcQuests:
-    - QuestId: 999
-      QuestState: 1
-      StartQuestDialogueId: 888
-      CompleteQuestDialogueId: 999
-    _npcChats: []
+    - QuestId: 101
+      QuestState: 2
+      StartQuestDialogueId: -1
+      CompleteQuestDialogueId: 101
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 102
+      QuestState: 0
+      StartQuestDialogueId: 111
+      CompleteQuestDialogueId: 112
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 103
+      QuestState: 0
+      StartQuestDialogueId: -1
+      CompleteQuestDialogueId: -1
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 104
+      QuestState: 0
+      StartQuestDialogueId: -1
+      CompleteQuestDialogueId: -1
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    _npcChats:
+    - ChatId: 1
+      Contents:
+      - Content: "\uD558\uD558\uD558 \uC5B4\uC11C\uC624\uAC8C \uD50C\uB808\uC774\uC5B4\uC5EC
+          ! \uC62C \uC904 \uC54C\uACE0 \uC788\uC5C8\uB2E4\uB124"
+      - Content: "\uC77C\uB2E8 \uAC00\uC7A5 \uAE30\uCD08\uBD80\uD130 \uC54C\uB824\uC8FC\uB3C4\uB85D
+          \uD558\uC9C0 (<key: Interact>\uD0A4\uB97C \uB20C\uB7EC \uB098\uC5D0\uAC8C
+          \uB9D0\uC744 \uAC78\uC5B4\uBCF4\uAC8C)"
   - _characterType: 10
     _characterID: 1001
     _characterName: "\uD29C\uD1A0\uB9AC\uC5BC \uACE0\uBE14\uB9B0"

@@ -81,6 +81,7 @@ namespace Utils.Editor.Database
                         selectedRowIndex = i;
                         selectedData = soundData;
                         GUI.FocusControl("");
+                        EditorUtility.SetDirty(soundDatabase);
                     }
 
                     EditorGUILayout.LabelField(soundData.SoundType.ToString(), GUILayout.MaxWidth(100));

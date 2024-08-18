@@ -85,6 +85,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Event_Camera_MoveToTarget = new GameplayTag();
         public static GameplayTag Event_Camera_MoveToTarget => _Event_Camera_MoveToTarget;
 
+        private static GameplayTag _Event_EquipItem = new GameplayTag();
+        public static GameplayTag Event_EquipItem => _Event_EquipItem;
+
 
         static GameplayTags()
         {
@@ -113,6 +116,7 @@ namespace Utils.GameplayTags
             Event.Init(EGameplayTag.Event,EmptyTag);
             Event_Camera.Init(EGameplayTag.Event_Camera,Event);
             Event_Camera_MoveToTarget.Init(EGameplayTag.Event_Camera_MoveToTarget,Event_Camera);
+            Event_EquipItem.Init(EGameplayTag.Event_EquipItem,Event);
             _enumToTagMap.Add(EGameplayTag.None, EmptyTag);
             _enumToTagMap.Add(EGameplayTag.Ability, Ability);
             _enumToTagMap.Add(EGameplayTag.Ability_Active, Ability_Active);
@@ -138,6 +142,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Event, Event);
             _enumToTagMap.Add(EGameplayTag.Event_Camera, Event_Camera);
             _enumToTagMap.Add(EGameplayTag.Event_Camera_MoveToTarget, Event_Camera_MoveToTarget);
+            _enumToTagMap.Add(EGameplayTag.Event_EquipItem, Event_EquipItem);
 
         }
     }
@@ -169,5 +174,6 @@ public enum EGameplayTag
     Event = 13,
     Event_Camera = 14,
     Event_Camera_MoveToTarget = 15,
+    Event_EquipItem = 27,
 }
 

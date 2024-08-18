@@ -18,12 +18,17 @@ using Object = UnityEngine.Object;
 
 namespace Character
 {
+    public class CharacterSaveData : SaveBase
+    {
+        
+    }
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
         [SerializeField] private int _characterId = -1;
         public int CharacterId => _characterId;
         private CharacterData _characterData;
+        private CharacterSaveData _saveData;
         
         /** Appearance */
         [Tooltip("FlipX를 하지 않았을 때 캐릭터가 오른쪽을 바라보고 있으면 True로 설정")]
@@ -105,7 +110,11 @@ namespace Character
         
         protected override bool Initialize()
         {
-            base.Initialize();
+            if (!base.Initialize())
+            {
+                return false;
+            }
+            
             CharacterSpriteRenderer = GetComponent<SpriteRenderer>();
             OriginalMaterial = CharacterSpriteRenderer.material;
             
@@ -131,7 +140,30 @@ namespace Character
                 return false;
             }
 
+            _saveData = Managers.Gameplay.GetGameState().LoadState<CharacterSaveData>(gameObject, _characterId);
+            if (_saveData.IsGameObjectEnabled)
+            {
+                gameObject.SetActive(true);
+            }
+        
+            if (_saveData.HasDestroyed)
+            {
+                Destroy(gameObject);
+                return false;
+            }
+            
             return true;
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            _saveData.IsGameObjectEnabled = true;
+        }
+        
+        protected virtual void OnDestroy()
+        {
+            _saveData.HasDestroyed = true;
         }
 
         protected override void Start()

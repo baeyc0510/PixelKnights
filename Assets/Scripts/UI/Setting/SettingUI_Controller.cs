@@ -47,7 +47,7 @@ public class SettingUI_Controller : UIElement
     private void SettingInput()
     {
 
-        _action = new();
+        _action = Managers.InputManager.GetInputs();
 
         var json = Managers.SaveManager.LoadInputData();
 

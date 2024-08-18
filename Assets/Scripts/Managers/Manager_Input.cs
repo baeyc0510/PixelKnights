@@ -47,7 +47,9 @@ public class Manager_Input
             foreach (var action in ActionMap)
             {
                 NameActionMap.TryAdd(action.name, action);
+                action.performed -= OnActionPerformed;
                 action.performed += OnActionPerformed;
+                action.canceled -= OnActionCanceled;
                 action.canceled += OnActionCanceled;
             }
         }
@@ -419,6 +421,17 @@ public class Manager_Input
             }
         }
     }
+
+
+
+    public DefaultInputs GetInputs()
+    {
+        if (_inputs == null)
+        {
+            _inputs = new DefaultInputs();
+        }
+        return _inputs;
+    }
     
     /// <summary>
     /// Get current input asset
@@ -429,6 +442,20 @@ public class Manager_Input
         return _inputs.asset;
     }
 
+    public string GetFirstBoundKey(string actionName)
+    {
+        if (_currentContext != null && _currentContext.NameActionMap.TryGetValue(actionName, out InputAction action))
+        {
+            if (action.bindings.Count > 0)
+            {
+                // 첫 번째 바인딩의 경로를 사람이 읽을 수 있는 문자열로 변환하여 반환
+                return InputControlPath.ToHumanReadableString(action.bindings[0].effectivePath, InputControlPath.HumanReadableStringOptions.OmitDevice);
+            }
+        }
+    
+        return "No Key Bound";
+    }
+    
     public void Clear()
     {
         _contexts.Clear();

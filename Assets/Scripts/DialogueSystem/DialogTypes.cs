@@ -19,15 +19,13 @@ namespace DialogueSystem
     [System.Serializable]
     public class Dialogue
     {
-        [SerializeField] private int _dialogueIndex;
         [SerializeField] private int _speakerId;
         [SerializeField] private ESpeakerPosition _speakerPosition;
         [SerializeField] private string _text;
-        [SerializeField] private List<Choice> _choices;
-        [SerializeField] private List<CustomEvent> _onStartDialogueEvents;  
-        [SerializeField] private List<CustomEvent> _onEndDialogueEvents;
+        [SerializeField] private List<Choice> _choices = new List<Choice>();
+        [SerializeField] private List<CustomEvent> _onStartDialogueEvents = new List<CustomEvent>();  
+        [SerializeField] private List<CustomEvent> _onEndDialogueEvents = new List<CustomEvent>();
         
-        public int DialogueIndex => _dialogueIndex;
         public int SpeakerId => _speakerId;
         public ESpeakerPosition SpeakerPosition => _speakerPosition;
         public string Text => _text;
@@ -39,8 +37,9 @@ namespace DialogueSystem
     [System.Serializable]
     public class Choice
     {
-        public string text;
-        public int nextDialogueId; // 다음 대화로 넘어가는 ID
+        public int ChoiceId;
+        public string Text;
+        public int NextDialogueId;
     }
 
     [System.Serializable]

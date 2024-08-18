@@ -28,9 +28,9 @@ public class ButtonElement : ImageElement
     protected override void Awake()
     {
         base.Awake();
-
-        UI_EventHandler.BindEvent(gameObject,HandleMouseDown,EUIEventType.PointerDown);
+        
         ButtonText =  FindElement<TextElement>();
+        UI_EventHandler.BindEvent(gameObject,HandleMouseDown,EUIEventType.PointerDown);
     }
 
     private void HandleMouseDown(PointerEventData evt)

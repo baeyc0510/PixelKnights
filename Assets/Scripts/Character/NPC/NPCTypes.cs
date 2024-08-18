@@ -26,6 +26,8 @@ namespace Character.NPC
         public ENPCQuestState QuestState;
         public int StartQuestDialogueId = -1;
         public int CompleteQuestDialogueId = -1;
+        public int StartChoiceId = -1;
+        public int CompleteChoiceId = -1;
     }
 
     [Serializable]
