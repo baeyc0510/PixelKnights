@@ -36,9 +36,19 @@ public class SaveBase
 public class GameState
 {
     private Dictionary<string, SaveBase> _states = new Dictionary<string, SaveBase>();
-    public int CurrentStage;
+    public int StageId { get; private set; }
+    public string StageName { get; private set; }
+
+    public void SetStage(StageBase stage)
+    {
+        if (stage != null)
+        {
+            StageId = stage.StageId;
+            StageName = stage.StageName;    
+        }
+    }
     
-    public void SaveState(GameObject go, int id, SaveBase state)
+    public void OverrideState(GameObject go, int id, SaveBase state)
     {
         if (go == null)
         {
@@ -61,7 +71,7 @@ public class GameState
     {
         string hash = GenerateHash(go, id);
         
-        if (_states.TryGetValue(hash, out SaveBase existingState))
+         if (_states.TryGetValue(hash, out SaveBase existingState))
         {
             T castedState = existingState as T;
 
@@ -167,6 +177,7 @@ public class Manager_Gameplay
         if (_currentStage == null)
         {
             _currentStage = _stages[0];
+            _gameState.SetStage(_currentStage);
         }
         return _currentStage;
     }
@@ -214,6 +225,7 @@ public class Manager_Gameplay
             GetCameraController()?.FocusStage(newStage);
             _currentStage.OnStageEnable();
         }
+        _gameState.SetStage(_currentStage);
     }
 
     public List<StageBase> GetStages()

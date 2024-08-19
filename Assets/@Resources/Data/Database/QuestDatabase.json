@@ -23,7 +23,7 @@
             "_unlockIdsOnComplete": [
                 102
             ],
-            "_autoCompleteWhenFulfill": false
+            "_autoCompleteWhenFulfill": true
         },
         {
             "_questId": 102,
@@ -103,6 +103,45 @@
             "_rewardGold": 100,
             "_unlockIdsOnComplete": [],
             "_autoCompleteWhenFulfill": false
+        },
+        {
+            "_questId": 105,
+            "_questName": "마을 구출",
+            "_questDescription": "몬스터를 처치하고 마을 주민들을 구출하자",
+            "_questConditions": [
+                {
+                    "_conditionName": "몬스터 처치",
+                    "_conditionType": 3,
+                    "_targetId": 1,
+                    "_targetTag": 0,
+                    "_quota": 16
+                },
+                {
+                    "_conditionName": "마을 주민 구출하기",
+                    "_conditionType": 6,
+                    "_targetId": 1002,
+                    "_targetTag": 0,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "마을 주민 구출하기",
+                    "_conditionType": 0,
+                    "_targetId": 1003,
+                    "_targetTag": 0,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "마을 주민 구출하기",
+                    "_conditionType": 0,
+                    "_targetId": 1004,
+                    "_targetTag": 0,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [],
+            "_rewardGold": 1000,
+            "_unlockIdsOnComplete": [],
+            "_autoCompleteWhenFulfill": true
         }
     ]
 }

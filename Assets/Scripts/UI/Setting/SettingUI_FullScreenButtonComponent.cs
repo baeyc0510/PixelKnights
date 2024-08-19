@@ -14,11 +14,9 @@ public class SettingUI_FullScreenButtonComponent : UIElementComponent
 
     protected override void Awake()
     {
-
         base.Awake();
 
-        GetComponent<EnableComponent>().Enable = Managers.SaveManager.Data.FullScreen;
-
+        GetComponent<EnableComponent>().Enable = Managers.SaveManager.Config.FullScreen;
     }
 
 }

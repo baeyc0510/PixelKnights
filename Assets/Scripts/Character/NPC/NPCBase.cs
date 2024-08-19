@@ -19,19 +19,24 @@ using UI.Quest;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class NPCSaveData : SaveBase
-{
-    public List<NPCQuest> QuestList = new List<NPCQuest>();
-    public int CurrentChatId = -1;
-}
-
 public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQuestSystemInterface
 {
     [SerializeField] private int _characterId = -1; 
     private CharacterData _characterData;
-
     private NPCSaveData _saveData;
-    
+
+    protected NPCSaveData SaveData
+    {
+        get
+        {
+            if (_saveData == null)
+            {
+                Debug.Log("Invalid save data, check character ID! ObjectName: "+gameObject.name);
+            }
+
+            return _saveData;
+        }
+    }
     private SceneObject _interactionTarget = null;
     [SerializeField] private int _defaultDialogueId = -1;
     private List<NPCQuest> _questList = new List<NPCQuest>();
@@ -44,11 +49,11 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     {
         get
         {
-            return _saveData.CurrentChatId;
+            return SaveData.CurrentChatId;
         }
         set
         {
-            _saveData.CurrentChatId = value;
+            SaveData.CurrentChatId = value;
         }
     }
     
@@ -93,11 +98,6 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
             }
         }
         
-        if (_saveData.IsGameObjectEnabled)
-        {
-            gameObject.SetActive(true);
-        }
-        
         if (_saveData.HasDestroyed)
         {
             Destroy(gameObject);
@@ -118,25 +118,32 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
         Managers.QuestManager.BindCallbackOnQuestUnlock(UnlockQuest);
         Managers.QuestManager.BindCallbackOnQuestCompleted(CompleteQuest);
         UpdateQuestIcon();
+        gameObject.SetActive(SaveData.IsGameObjectEnabled);
     }
 
     public void SetNpcEnable()
     {
         gameObject.SetActive(true);
-        _saveData.IsGameObjectEnabled = true;
+        SaveData.IsGameObjectEnabled = true;
     }
     
     protected override void OnEnable()
     {
         base.OnEnable();
-        _saveData.IsGameObjectEnabled = true;
+        SaveData.IsGameObjectEnabled = true;
     }
 
     protected virtual void OnDestroy()
     {
-        _saveData.HasDestroyed = true;
+        SaveData.HasDestroyed = true;
     }
 
+    public void DestroyNPC(float delay = 0.0f)
+    {
+        EndInteraction();
+        Destroy(gameObject,delay);
+    }
+    
     public virtual void Interact(SceneObject target)
     {
         if (target is not PlayerBase)
@@ -145,12 +152,55 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
             return;
         }
         
+        _chatBox.SetNpcChatAndPlay(null);
+        
         _interactionTarget = target;
         
         Managers.QuestManager.NotifyQuestEvent(new QuestNotify(EQuestConditionType.TalkNPC,_characterId));
         
         int dialogueId = _defaultDialogueId;
-        
+
+        foreach (NPCQuest quest in _questList)
+        {
+            if (quest.QuestState == ENPCQuestState.InProgress)
+            {
+                if (!quest.Chosen)
+                {
+                    dialogueId = quest.StartQuestDialogueId;    
+                }
+                else
+                {
+                    DialogueData dialogueData = Managers.DataManager.GetDialogueData(quest.StartQuestDialogueId);
+                    bool flag = false;
+                    
+                    foreach (var dialogue in dialogueData.Dialogues)
+                    {
+                        foreach (var choice in dialogue.Choices)
+                        {
+                            if (choice.ChoiceId == quest.StartChoiceId)
+                            {
+                                dialogueId = choice.NextDialogueId;
+                                flag = true;
+                                break;
+                            }
+                        }
+                        if (flag)
+                        {
+                            break;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        foreach (NPCQuest quest in _questList)
+        {
+            if (quest.QuestState == ENPCQuestState.Unlocked)
+            {
+                dialogueId =quest.StartQuestDialogueId;
+                break;
+            }
+        }
         foreach (NPCQuest quest in _questList)
         {
             if (quest.QuestState == ENPCQuestState.Completed)
@@ -172,20 +222,6 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
                 }
                 break;
             }
-            
-            if (quest.QuestState == ENPCQuestState.Unlocked)
-            {
-                dialogueId =quest.StartQuestDialogueId;
-                if (dialogueId == -1)
-                {
-                    Managers.QuestManager.GiveQuest(this,quest.QuestId);
-                    if (quest.QuestState == ENPCQuestState.Unlocked)
-                    {
-                        quest.QuestState = ENPCQuestState.InProgress;    
-                    }
-                }
-                break;
-            }
         }
 
         if (dialogueId > 0)
@@ -201,7 +237,6 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     {
         Managers.DialogueManager.BeginDialogue(this,dialogueId);
     }
-
     public virtual void EndDialogue(int dialogueId, int choiceId, bool hasNextDialogue)
     {
         foreach (NPCQuest quest in _questList)
@@ -218,7 +253,8 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
                 Managers.QuestManager.GiveQuest(this,quest.QuestId);
                 if (quest.QuestState == ENPCQuestState.Unlocked)
                 {
-                    quest.QuestState = ENPCQuestState.InProgress;    
+                    quest.QuestState = ENPCQuestState.InProgress;
+                    quest.Chosen = true;
                 }
                 break;
             }
@@ -232,17 +268,17 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
                 if (Managers.QuestManager.IsWaiting(quest.QuestId))
                 {
                     Managers.QuestManager.CompleteWaitingQuest(quest.QuestId);
+                }
+
+                if (Managers.QuestManager.IsCompleted(quest.QuestId))
+                {
+                    quest.QuestState = ENPCQuestState.Finished;
                     UI_QuestInfo infoUI = Managers.UIManager.GetUI<UI_QuestInfo>();
                     if (infoUI != null)
                     {
                         Managers.UIManager.ShowUI(infoUI);
                         infoUI.Init(quest.QuestId);
                     }
-                }
-
-                if (Managers.QuestManager.IsCompleted(quest.QuestId))
-                {
-                    quest.QuestState = ENPCQuestState.Finished;
                 }
                 break;
             }

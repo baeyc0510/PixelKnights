@@ -28,7 +28,7 @@ MonoBehaviour:
       _amount: 1
     _rewardGold: 0
     _unlockIdsOnComplete: 66000000
-    _autoCompleteWhenFulfill: 0
+    _autoCompleteWhenFulfill: 1
   - _questId: 102
     _questName: "\uBB34\uAE30\uB294 \uD544\uC218 !"
     _questDescription: "\uC544\uC774\uD15C \uB354\uBE14\uD074\uB9AD\uC744 \uD1B5\uD574
@@ -84,3 +84,32 @@ MonoBehaviour:
     _rewardGold: 100
     _unlockIdsOnComplete: 
     _autoCompleteWhenFulfill: 0
+  - _questId: 105
+    _questName: "\uB9C8\uC744 \uAD6C\uCD9C"
+    _questDescription: "\uBAAC\uC2A4\uD130\uB97C \uCC98\uCE58\uD558\uACE0 \uB9C8\uC744
+      \uC8FC\uBBFC\uB4E4\uC744 \uAD6C\uCD9C\uD558\uC790"
+    _questConditions:
+    - _conditionName: "\uBAAC\uC2A4\uD130 \uCC98\uCE58"
+      _conditionType: 3
+      _targetId: 1
+      _targetTag: 0
+      _quota: 16
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
+      _conditionType: 6
+      _targetId: 1002
+      _targetTag: 0
+      _quota: 1
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
+      _conditionType: 0
+      _targetId: 1003
+      _targetTag: 0
+      _quota: 1
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
+      _conditionType: 0
+      _targetId: 1004
+      _targetTag: 0
+      _quota: 1
+    _rewardItems: []
+    _rewardGold: 1000
+    _unlockIdsOnComplete: 
+    _autoCompleteWhenFulfill: 1

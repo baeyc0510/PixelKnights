@@ -9,11 +9,17 @@ using AbilitySystem;
 using Interaction;
 using Inventory;
 using Scene;
+using System;
 using UnityEngine;
 using Utils;
 
 namespace Character.Player
 {
+    [Serializable]
+    public class PlaySaveData : CharacterSaveData
+    {
+    }
+    
     public class PlayerBase : CharacterBase, IInventoryInterface
     {
         private InventoryComponent _inventory = null;
@@ -32,14 +38,12 @@ namespace Character.Player
 
         public override void Die()
         {
-
             if (ASC.HasTag(EGameplayTag.Ability_Die))
             {
                 return;
             }
 
-            ASC.TryActivateAbility(new AbilitySpec("PlayerDie"));
-
+            ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
         }
         protected override void Update()
         {

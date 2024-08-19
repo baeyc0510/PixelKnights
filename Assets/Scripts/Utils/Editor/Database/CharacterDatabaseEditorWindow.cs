@@ -18,7 +18,8 @@ namespace Utils.Editor.Database
         private Vector2 editorScrollPos;
         private int selectedRowIndex = -1;
         private CharacterData selectedData;
-
+        private SortableTable sortableTable = new SortableTable();
+        
         [MenuItem("Window/Database Editor/Character Database Editor")]
         public static void ShowWindow()
         {
@@ -50,9 +51,19 @@ namespace Utils.Editor.Database
 
                 // 테이블 헤더
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField("ID", EditorStyles.boldLabel, GUILayout.MaxWidth(50));
-                EditorGUILayout.LabelField("Name", EditorStyles.boldLabel, GUILayout.MaxWidth(150));
-                EditorGUILayout.LabelField("Type", EditorStyles.boldLabel, GUILayout.MaxWidth(100));
+                // 테이블 헤더 및 정렬
+                string[] headers = new string[] { "ID", "Name","Type" };
+                var sortSelectors = new Dictionary<string, Func<CharacterData, object>>
+                {
+                    { "ID", character => character.CharacterID },
+                    { "Name", character => character.CharacterName },
+                    { "Type", character => character.CharacterType }
+                };
+                sortableTable.DisplaySortableTableHeader(headers, characters, sortSelectors, new float[] { 50, 150,100 }, () =>
+                {
+                    // 정렬 후 데이터베이스 상태 변경
+                    EditorUtility.SetDirty(characterDatabase);
+                });
                 EditorGUILayout.EndHorizontal();
 
                 for (int i = 0; i < characters.Count; i++)

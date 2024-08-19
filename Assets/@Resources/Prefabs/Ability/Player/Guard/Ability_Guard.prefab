@@ -49,7 +49,7 @@ MonoBehaviour:
   AbilityType: 0
   Icon: {fileID: 21300000, guid: 9df7143faeaa14444b9ebb2bfff03f38, type: 3}
   ShouldGrantAbilityTags: 1
-  CoolDownDuration: 5
+  CoolDownDuration: 0.5
   AbilityTags:
     gameplayTags: 15000000
   BlockAbilityTags:
@@ -59,7 +59,7 @@ MonoBehaviour:
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
-  ParryingDuration: 0.3
+  ParryingDuration: 0.5
   ParryingDamage: 10
   GuardEffect: {fileID: 11400000, guid: 5f0e153bfa8db6041bfc07b92bdaa95d, type: 2}
   ParryEffect: {fileID: 11400000, guid: 2e2ce3a1dda67b34b9f0b94edbb789da, type: 2}

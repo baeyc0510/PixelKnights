@@ -5,138 +5,133 @@
 * Description: 게임 데이터 저장을 관리하는 매니저
 */
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
 [Serializable]
-public class SaveData
+public class Configs
 {
-
     public float MainVolume = 1;
     public float BGMVolume = 1;
     public float SFXVolume = 1;
     public bool FullScreen = true;
-
-
+    public string InputBindings = String.Empty;
 }
 
 [Serializable]
-public class PlayerData
+public class GameSave
 {
-
-    public int CurrentStage = 0;
-    public Vector3 PlayerPos;
-    public EnemySaveData EnemyData;
-
+    public DateTime CreatedTime;
+    public GameState SavedGameState;
+    public string CurrentStageName => SavedGameState.StageName;
+    
+    public GameSave()
+    {
+        CreatedTime = DateTime.Now;
+        SavedGameState = new GameState();
+    }
 }
 
-[Serializable]
-public class PlayerSaveData
+public class GameSaveFiles
 {
+    public List<GameSave> GameSaves;
 
-    public List<PlayerData> Datas = new List<PlayerData>();
+    public GameSave CreateSaveFile()
+    {
+        if (GameSaves == null)
+        {
+            GameSaves = new List<GameSave>();
+        }
 
+        GameSave newSave = new GameSave();
+        GameSaves.Add(newSave);
+        return newSave;
+    }
 }
+
 
 public class Manager_Save : IDisposable
 {
-
     private string _savePath => Path.Combine(Application.dataPath, "SaveData");
-    private string _fileName => "PlayerData";
-    private string _inputFileName => "InputData";
+    private const string _configFileName = "configs";
+    private const string _gameSaveFileName = "saves"; 
+    
+    private Configs _config;
+    
+    private GameSaveFiles _saveFiles;
 
-    public SaveData Data { get ; private set; }
-    public PlayerData PlayerSaveData => _playerSaveData.Datas[_currentSelectIdx];
+    public Configs Config
+    {
+        get
+        {
+            if (_config == null)
+            {
+                LoadConfig();
+            }
 
-    private PlayerSaveData _playerSaveData;
+            return _config;
+        }
+    }
+
     private int _currentSelectIdx;
 
-    public void SaveData()
+    public void SaveConfigs()
     {
-
-        Managers.FileManager?.SaveToJson(_savePath, _fileName, Data);
-        Managers.FileManager?.SaveToJson(_savePath, $"{_fileName}_Save", _playerSaveData);
-
+        Managers.FileManager?.SaveToJson(_savePath, _configFileName, Config);
     }
 
-    public void SaveInputData(string value)
+    public void LoadConfig()
     {
+        _config = Managers.FileManager.FileLoadToJson<Configs>(_savePath, _configFileName);
 
-        Managers.FileManager.Save(_savePath, _inputFileName, value);
-
-    }
-
-    public PlayerSaveData GetAllData()
-    {
-
-        return _playerSaveData;
-
-    }
-
-    public void LoadData()
-    {
-
-        Data = Managers.FileManager.FileLoadToJson<SaveData>(_savePath, _fileName);
-        _playerSaveData = Managers.FileManager.FileLoadToJson<PlayerSaveData>(_savePath, $"{_fileName}_Save");
-
-        if (Data == null)
+        if (_config == null)
         {
-
-            Data = new();
-
-        }
-
-        if(_playerSaveData == null)
-        {
-
-            _playerSaveData = new();
-
+            _config = new Configs();
         }
 
         int width = Screen.width;
         int height = Screen.height;
-        Screen.SetResolution(width, height, Data.FullScreen);
-
+        Screen.SetResolution(width, height, Config.FullScreen);
     }
 
+    private void LoadGameSaveFiles()
+    {
+        _saveFiles = Managers.FileManager.FileLoadToJson<GameSaveFiles>(_savePath, _configFileName);
+
+        if (_saveFiles == null)
+        {
+            _saveFiles = new GameSaveFiles();
+        }
+    }
+    
+    public GameSaveFiles GetSaveFiles()
+    {
+        if (_saveFiles == null)
+        {
+            LoadGameSaveFiles();
+        }
+
+        return _saveFiles;
+    }
+    
     public void SelectChange(int idx)
     {
-
-        if(_playerSaveData.Datas.Count <= idx)
-        {
-
-            _playerSaveData.Datas.Add(new());
-
-        }
         _currentSelectIdx = idx;
-
     }
+    
 
-    public string LoadInputData()
+    public void ResetConfig()
     {
-
-        return Managers.FileManager.FileLoad(_savePath, _inputFileName);
-
-    }
-
-    public void ResetData()
-    {
-
-        Data = new();
-
+        _config = new Configs();
         Managers.SoundManager.ResetVolume();
-        SaveData();
-        SaveInputData(string.Empty);
-
+        
+        SaveConfigs();
     }
 
     public void Dispose()
     {
-
-        SaveData();
-
+        
     }
 
 }

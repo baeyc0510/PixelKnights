@@ -152,7 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UI_InputConfig: {fileID: 11400000, guid: 8e2502f76a7b46c47bed5f3396cd976f, type: 2}
-  FloatingDamagePrefab: {fileID: 4384010337998221475, guid: e2eb18e62257d8e428b60412354b5281, type: 3}
+  PlayerDamagePrefab: {fileID: 4384010337998221475, guid: da16d535816820143b4f81b7821ded62, type: 3}
+  EnemyDamagePrefab: {fileID: 4384010337998221475, guid: e2eb18e62257d8e428b60412354b5281, type: 3}
   Ability_InputConfig: {fileID: 11400000, guid: b0883fee15fd6b14d9ae6769fac9db00, type: 2}
 --- !u!61 &5561757070749885981
 BoxCollider2D:

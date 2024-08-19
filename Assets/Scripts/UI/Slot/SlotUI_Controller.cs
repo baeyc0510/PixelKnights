@@ -12,14 +12,12 @@ public class SlotUI_Controller : UIElement
     private void OnEnable()
     {
 
-        var datas = Managers.SaveManager.GetAllData();
+        var saveFiles = Managers.SaveManager.GetSaveFiles();
 
         for(int i = 0; i < _enables.Count; i++)
         {
-
             var enable = _enables[i];
-            enable.Enable = datas.Datas.Count > i;
-
+            enable.Enable = saveFiles.GameSaves.Count > i;
         }
         
     }

@@ -136,8 +136,7 @@ public class Managers : MonoBehaviour
             onStatusChange?.Invoke($"Load Asset {key} ({count} / {totalCount})");
             if (count == totalCount)
             {
-                SaveManager.LoadData();
-                //QuestManager.Load();
+                SaveManager.LoadConfig();
                 SoundManager.Init();
 
                 DataManager.LoadAllData(((loaded, current, total) =>

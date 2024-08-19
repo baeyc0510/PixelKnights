@@ -66,6 +66,11 @@ public class Manager_Quest
         QuestData questData = Managers.DataManager.GetQuestData(questId);
         if (questData != null)
         {
+            if (IsInProgress(questId))
+            {
+                return;
+            }
+            
             QuestInstance questInstance = questData.CreateQuestInstance(source);
             _questStates.QuestsInProgress.Add(questInstance);
             OnUpdateQuestList();

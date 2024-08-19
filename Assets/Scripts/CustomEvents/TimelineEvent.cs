@@ -18,6 +18,7 @@ namespace CustomEvents
         public override void TriggerEvent(GameObject instigator = null)
         {
             base.TriggerEvent(instigator);
+            Managers.Gameplay.GetPlayerController()?.CloseAllUI();
             Managers.Gameplay.PlayTimeline(TimelineToPlay);
         }
     }

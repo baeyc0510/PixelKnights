@@ -22,7 +22,7 @@ public class SettingUI_Controller : UIElement
     [SerializeField] private List<string> _nonBinding;
 
     private List<SettingUI_VolumeSlider> _sliders;
-    private DefaultInputs _action;
+    private DefaultInputs _actionMaps;
     private PopUpUI_Controller _popUp;
 
     public bool IsBinding { get; set; }
@@ -47,18 +47,16 @@ public class SettingUI_Controller : UIElement
     private void SettingInput()
     {
 
-        _action = Managers.InputManager.GetInputs();
+        _actionMaps = Managers.InputManager.GetInputs();
 
-        var json = Managers.SaveManager.LoadInputData();
+        var json = Managers.SaveManager.Config.InputBindings;
 
         if(json != string.Empty)
         {
-
-            _action.LoadBindingOverridesFromJson(json);
-
+            _actionMaps.LoadBindingOverridesFromJson(json);
         }
 
-        foreach (var item in _action.Gameplay.Get())
+        foreach (var item in _actionMaps.Gameplay.Get())
         {
 
             if (_nonBinding.Contains(item.name)) continue;
@@ -92,7 +90,7 @@ public class SettingUI_Controller : UIElement
         void Accept()
         {
 
-            Managers.SaveManager.ResetData();
+            Managers.SaveManager.ResetConfig();
 
             _keyBindingParent.Clear();
             SettingInput();
@@ -119,15 +117,15 @@ public class SettingUI_Controller : UIElement
         void Accept()
         {
 
-            var data = Managers.SaveManager.Data;
+            var data = Managers.SaveManager.Config;
 
             data.MainVolume = Managers.SoundManager.GetMainVolume();
             data.BGMVolume = Managers.SoundManager.GetBGMVolume();
             data.SFXVolume = Managers.SoundManager.GetSFXVolume();
             data.FullScreen = _fullScreenBtn.Enable;
+            data.InputBindings = _actionMaps.SaveBindingOverridesAsJson();
 
-            Managers.SaveManager.SaveData();
-            Managers.SaveManager.SaveInputData(_action.SaveBindingOverridesAsJson());
+            Managers.SaveManager.SaveConfigs();
 
         }
 
@@ -142,12 +140,12 @@ public class SettingUI_Controller : UIElement
         {
 
 
-            var data = Managers.SaveManager.Data;
+            var config = Managers.SaveManager.Config;
 
-            SetMainVolume(data.MainVolume);
-            SetBGMVolume(data.BGMVolume);
-            SetSFXVolume(data.SFXVolume);
-            _fullScreenBtn.Enable = data.FullScreen;
+            SetMainVolume(config.MainVolume);
+            SetBGMVolume(config.BGMVolume);
+            SetSFXVolume(config.SFXVolume);
+            _fullScreenBtn.Enable = config.FullScreen;
 
             _keyBindingParent.Clear();
             SettingInput();

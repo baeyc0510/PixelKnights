@@ -13,10 +13,11 @@ namespace Stages
 {
     public class StageBase : SceneObject
     {
+        [field:SerializeField] public int StageId { get; protected set; }= -1;
+        public string StageName = String.Empty;
+        
         public Collider2D CameraConfinerShape;
         [SerializeField] private AudioClip _stageBGM;
-        [field:SerializeField] public int StageId { get; protected set; }= -1;
-
         protected override void Awake()
         {
             base.Awake();

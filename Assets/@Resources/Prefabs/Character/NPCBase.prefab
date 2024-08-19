@@ -178,7 +178,7 @@ Animator:
   m_GameObject: {fileID: 3022317438394835495}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f029d86e0df137b448cb04c67f457369, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e35f5797a8aa7c44b32a88f265ed4ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _characterId: 999
+  _characterId: -1
   _defaultDialogueId: -1
   _chatBox: {fileID: 9002919540895569704}
   _questNotification: {fileID: 3156252394813379945}

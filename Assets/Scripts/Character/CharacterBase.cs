@@ -6,15 +6,12 @@
  */
 using System;
 using AbilitySystem;
-using AbilitySystem.Effect;
 using Controller;
 using CustomEvents;
 using System.Collections.Generic;
-using System.Globalization;
 using UI;
 using UnityEngine;
 using Utils;
-using Object = UnityEngine.Object;
 
 namespace Character
 {
@@ -25,6 +22,7 @@ namespace Character
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
     {
+        /** Data */
         [SerializeField] private int _characterId = -1;
         public int CharacterId => _characterId;
         private CharacterData _characterData;
@@ -391,7 +389,16 @@ namespace Character
                 {
                     _cachedDamageText.Clear();
                 }
-                GameObject go = Instantiate (GameplayLibrary.GetPlayerController().FloatingDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);
+
+                GameObject go = null;
+                if (_characterData.CharacterType == ECharacterType.Player)
+                {
+                    go =Instantiate (GameplayLibrary.GetPlayerController().PlayerDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);    
+                }
+                else
+                {
+                    go =Instantiate (GameplayLibrary.GetPlayerController().EnemyDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);    
+                }
                 
                 if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
                 {

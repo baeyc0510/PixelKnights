@@ -21,7 +21,7 @@ public class InitializeManager : MonoBehaviour
             if (count == totalCount)
             {
 
-                Managers.SaveManager.LoadData();
+                Managers.SaveManager.LoadConfig();
                 Managers.SoundManager.Init();
                 Managers.DataManager.LoadAllData((_, _, _) =>
                 {

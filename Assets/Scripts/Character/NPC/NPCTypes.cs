@@ -28,6 +28,7 @@ namespace Character.NPC
         public int CompleteQuestDialogueId = -1;
         public int StartChoiceId = -1;
         public int CompleteChoiceId = -1;
+        public bool Chosen = false;
     }
 
     [Serializable]
@@ -40,5 +41,12 @@ namespace Character.NPC
     {
         public int ChatId = -1;
         public List<ChatContent> Contents = new List<ChatContent>();
+    }
+    
+    [Serializable]
+    public class NPCSaveData : SaveBase
+    {
+        public List<NPCQuest> QuestList = new List<NPCQuest>();
+        public int CurrentChatId = -1;
     }
 }

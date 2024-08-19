@@ -272,10 +272,8 @@ public class Manager_Input
     /// </summary>
     public void Enable()
     {
-
         LoadOverride();
         _inputs.Enable();
-
     }
 
     /// <summary>
@@ -293,8 +291,7 @@ public class Manager_Input
     /// </summary>
     private void LoadOverride()
     {
-        _contexts["Gameplay"].Inputs.LoadBindingOverridesFromJson(Managers.SaveManager.LoadInputData());
-
+        _contexts["Gameplay"].Inputs.LoadBindingOverridesFromJson(Managers.SaveManager.Config.InputBindings);
     }
 
     /// <summary>

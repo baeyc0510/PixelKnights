@@ -27,7 +27,8 @@ namespace Controller
 
         // UI
         public UIInputConfig UI_InputConfig;
-        public GameObject FloatingDamagePrefab;
+        public GameObject PlayerDamagePrefab;
+        public GameObject EnemyDamagePrefab;
         private UI_HUD _hud;
         
         // Ability
@@ -79,6 +80,18 @@ namespace Controller
                             Managers.UIManager.HideUI(uiName);
                         }
                     });
+                }
+            }
+        }
+
+        public void CloseAllUI()
+        {
+            if (UI_InputConfig != null)
+            {
+                foreach (UIInputInfo uiInputInfo in UI_InputConfig.UIInputInfos)
+                {
+                    string uiName = uiInputInfo.UIPrefab.name;
+                    Managers.UIManager.HideUI(uiName);
                 }
             }
         }

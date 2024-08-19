@@ -24,7 +24,7 @@ public class Manager_Dialogue
     
     
     // 현재 대화중인 상태인지 반환
-    public bool IsInConversation => _currentDialogueId > -1;
+    public bool IsInConversation => _currentDialogueId > 0;
 
     /// <summary>
     /// 대화 시작 함수
@@ -33,8 +33,9 @@ public class Manager_Dialogue
     /// <param name="dialogueId">DialogueId</param>
     public void BeginDialogue(IDialogueSystemInterface source, int dialogueId)
     {
-        if (dialogueId == -1)
+        if (dialogueId == -1 || IsInConversation)
         {
+            source.EndDialogue(-1);
             return;
         }
         _currentDialogueData = Managers.DataManager.GetDialogueData(dialogueId);
@@ -171,6 +172,11 @@ public class Manager_Dialogue
                 }
                 
                 _dialogueUIObject.SetSpeakerSprite(characterData.ProfileImage,dialogue.SpeakerPosition);
+            }
+            else
+            {
+                _dialogueUIObject.SetSpeakerName("None");
+                _dialogueUIObject.SetSpeakerSprite(null,ESpeakerPosition.Left);
             }
         }
     }

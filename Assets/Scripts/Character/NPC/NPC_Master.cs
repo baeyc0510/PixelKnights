@@ -10,6 +10,7 @@ using Character.Player;
 using QuestSystem;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Character.NPC
 {

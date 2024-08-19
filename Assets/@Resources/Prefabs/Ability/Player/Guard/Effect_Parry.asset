@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: Effect_Parry
   m_EditorClassIdentifier: 
   Data:
-    DurationPolicy: 0
+    DurationPolicy: 2
     Duration: 0
     Period: 0
     ExecutePeriodicOnApplication: 0
-    Modifiers: []
+    Modifiers:
+    - AttributeDef: 4
+      ModifierOp: 2
+      EffectCalcType: 0
+      FloatMagnitude: 100
+      AttributeBasedMagnitude:
+        BaseAttribute: 0
+        Coefficient: 0
+        PreMultiplyAdditive: 0
+        PostMultiplyAdditive: 0

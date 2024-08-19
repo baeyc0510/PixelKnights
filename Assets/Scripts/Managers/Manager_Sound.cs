@@ -106,11 +106,11 @@ public class Manager_Sound : MonoBehaviour
         _sfxMixer = _mainMixer.FindMatchingGroups("SFX")[0];
         _bgmMixer = _mainMixer.FindMatchingGroups("BGM")[0];
 
-        var data = Managers.SaveManager.Data;
+        var config = Managers.SaveManager.Config;
 
-        SetMainVolume(data.MainVolume);
-        SetBGMVolume(data.BGMVolume);
-        SetSFXVolume(data.SFXVolume);
+        SetMainVolume(config.MainVolume);
+        SetBGMVolume(config.BGMVolume);
+        SetSFXVolume(config.SFXVolume);
 
     }
 

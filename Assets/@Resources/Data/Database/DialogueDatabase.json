@@ -1,6 +1,6 @@
 {
     "DialogueUIPrefab": {
-        "instanceID": 46340
+        "instanceID": 40250
     },
     "_dialogues": [
         {
@@ -161,7 +161,11 @@
                     "_text": "잘했네 !! 정말 잘하는구만",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
-                    "_onEndDialogueEvents": []
+                    "_onEndDialogueEvents": [
+                        {
+                            "instanceID": 111804
+                        }
+                    ]
                 }
             ]
         },
@@ -170,8 +174,8 @@
             "_dialogueId": 141,
             "_dialogues": [
                 {
-                    "_speakerId": 0,
-                    "_speakerPosition": 0,
+                    "_speakerId": 1004,
+                    "_speakerPosition": 1,
                     "_text": "도와주세요 !! 마왕군이 마을을 습격했어요 !!",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
@@ -183,7 +187,11 @@
                     "_text": " 뭐라고 ? 플레이어여 아쉽지만 오늘 수업은 여기까지일세. 난 먼저 마을로 이동하도록 하겠네 ",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
-                    "_onEndDialogueEvents": []
+                    "_onEndDialogueEvents": [
+                        {
+                            "instanceID": -30676
+                        }
+                    ]
                 }
             ]
         },
@@ -192,7 +200,7 @@
             "_dialogueId": 151,
             "_dialogues": [
                 {
-                    "_speakerId": 999,
+                    "_speakerId": 1000,
                     "_speakerPosition": 0,
                     "_text": "후.. 마왕군의 숫자가 너무 많군.. 내가 길을 터줄터이니 나를 좀 도와줄 수 있겠나..?",
                     "_choices": [
@@ -217,7 +225,7 @@
             "_dialogueId": 152,
             "_dialogues": [
                 {
-                    "_speakerId": 999,
+                    "_speakerId": 1000,
                     "_speakerPosition": 0,
                     "_text": "고맙네. 먼저 갈테니 나를 따라오게.",
                     "_choices": [],
