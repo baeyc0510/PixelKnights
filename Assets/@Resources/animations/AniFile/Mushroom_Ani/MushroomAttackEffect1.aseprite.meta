@@ -79,7 +79,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -92,7 +92,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -102,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638510468582309907
+  platformSettingsDirtyTick: 638598806815371993
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: MushroomAttackEffect1_Frame_1
     originalName: 
-    pivot: {x: 0.33333337, y: -0.8947368}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 62, y: 198}
   - name: MushroomAttackEffect1_Frame_2
     originalName: 
-    pivot: {x: 0.27999997, y: -0.6956522}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 198}
   - name: MushroomAttackEffect1_Frame_3
     originalName: 
-    pivot: {x: 0.09999998, y: -0.7727273}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 146}
   - name: MushroomAttackEffect1_Frame_4
     originalName: 
-    pivot: {x: 0.085106365, y: -0.85}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -208,8 +208,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 98}
   - name: MushroomAttackEffect1_Frame_5
     originalName: 
-    pivot: {x: 0.07407406, y: -0.9444445}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -228,8 +228,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 54}
   - name: MushroomAttackEffect1_Frame_6
     originalName: 
-    pivot: {x: 0.075471684, y: -0.8095238}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -248,8 +248,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: MushroomAttackEffect1_Frame_0
     originalName: 
-    pivot: {x: 0.50000006, y: -3}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2

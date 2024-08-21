@@ -171,10 +171,10 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.02675438, y: -0.034435585}
+  m_Offset: {x: 0.02675438, y: 0.17873338}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.4827586, y: 0.6666667}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 0.58, y: 0.36}
     newSize: {x: 1.28, y: 1.28}
     adaptiveTilingThreshold: 0.5
@@ -182,7 +182,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.7151823, y: 0.42138258}
+  m_Size: {x: 0.7151823, y: 0.3678078}
   m_EdgeRadius: 0
 --- !u!114 &2961251752944162056
 MonoBehaviour:
@@ -331,11 +331,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8510313926030087280, guid: b9e29e6265e416d47952fb1f760701e7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.008
+      value: 0.011
       objectReference: {fileID: 0}
     - target: {fileID: 8510313926030087280, guid: b9e29e6265e416d47952fb1f760701e7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.41
+      value: 0.462
       objectReference: {fileID: 0}
     - target: {fileID: 8510313926030087280, guid: b9e29e6265e416d47952fb1f760701e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

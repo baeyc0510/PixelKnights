@@ -79,7 +79,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -92,7 +92,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -102,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638528566261086182
+  platformSettingsDirtyTick: 638598808255808561
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Open_Frame_0
     originalName: 
-    pivot: {x: 0.5166667, y: -0.5714286}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 150, y: 141}
   - name: Open_Frame_1
     originalName: 
-    pivot: {x: 0.5285714, y: -0.15384616}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 290, y: 359}
   - name: Open_Frame_2
     originalName: 
-    pivot: {x: 0.5113636, y: -0.0952381}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 150, y: 359}
   - name: Open_Frame_3
     originalName: 
-    pivot: {x: 0.5, y: -0.07017544}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -208,8 +208,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 180}
   - name: Open_Frame_4
     originalName: 
-    pivot: {x: 0.51086956, y: -0.071428575}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -228,8 +228,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Open_Frame_5
     originalName: 
-    pivot: {x: 0.51086956, y: -0.093023255}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -248,8 +248,8 @@ ScriptedImporter:
     uvTransform: {x: 150, y: 4}
   - name: Open_Frame_6
     originalName: 
-    pivot: {x: 0.51086956, y: -0.0952381}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -268,8 +268,8 @@ ScriptedImporter:
     uvTransform: {x: 147, y: 180}
   - name: Open_Frame_7
     originalName: 
-    pivot: {x: 0.51086956, y: -0.0952381}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -288,8 +288,8 @@ ScriptedImporter:
     uvTransform: {x: 293, y: 180}
   - name: Open_Frame_8
     originalName: 
-    pivot: {x: 0.51086956, y: -0.0952381}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -308,8 +308,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 359}
   - name: Open_Frame_9
     originalName: 
-    pivot: {x: 0.51086956, y: -0.093023255}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2

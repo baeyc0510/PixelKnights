@@ -68,9 +68,9 @@ namespace AbilitySystem.Ability
                     if (Time.time <= _guradStartTime + ParryingDuration)
                     {
                         Parry();
-                        HitResult hitResult = new HitResult();
-                        enemy.TakeDamage(hitResult, OwnerCharacter,ParryingDamage);
-                        if (hitResult.HitCount > 0 && CameraShake != null)
+                        DamageResult result = new DamageResult();
+                        enemy.TakeDamage(result, OwnerCharacter,ParryingDamage);
+                        if (result.DamageCount > 0 && CameraShake != null)
                         {
                             CameraShake.TriggerEvent();
                         }

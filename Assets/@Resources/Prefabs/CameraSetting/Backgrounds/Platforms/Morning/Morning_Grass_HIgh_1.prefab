@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 328019649875112874}
   - component: {fileID: 4833039345196332215}
   - component: {fileID: -6284512107978176877}
+  - component: {fileID: 5237127198460322088}
   m_Layer: 3
   m_Name: Morning_Grass_HIgh_1
   m_TagString: Untagged
@@ -112,3 +113,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 3
+--- !u!251 &5237127198460322088
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6022678919641376976}
+  m_Enabled: 1
+  m_UseColliderMask: 1
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 1
+  m_SurfaceArc: 160
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1

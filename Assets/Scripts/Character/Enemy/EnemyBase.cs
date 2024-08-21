@@ -70,9 +70,9 @@ namespace Character.Enemy
             return false;
         }
 
-        public override void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
+        public override void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
         {
-            base.TakeDamage(hitResult, sourceObject, incomingDamage, knockbackForce);
+            base.TakeDamage(damageResult, sourceObject, incomingDamage, knockbackForce);
 
             if (CharacterController is AIController aic)
             {

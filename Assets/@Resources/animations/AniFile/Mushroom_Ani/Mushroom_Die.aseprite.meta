@@ -79,7 +79,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -92,7 +92,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -102,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638510299722782597
+  platformSettingsDirtyTick: 638598806815361992
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Mushroom_Die_Frame_0
     originalName: 
-    pivot: {x: 0.47727272, y: -0.47222224}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 80}
   - name: Mushroom_Die_Frame_1
     originalName: 
-    pivot: {x: 0.37037036, y: -0.5}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Mushroom_Die_Frame_2
     originalName: 
-    pivot: {x: 0.33928573, y: -0.73913044}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 120, y: 4}
   - name: Mushroom_Die_Frame_3
     originalName: 
-    pivot: {x: 0.3584906, y: -0.7727273}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -208,8 +208,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 216}
   - name: Mushroom_Die_Frame_4
     originalName: 
-    pivot: {x: 0.38000003, y: -0.625}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -228,8 +228,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 160}
   - name: Mushroom_Die_Frame_5
     originalName: 
-    pivot: {x: 0.3584906, y: -0.7727273}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -248,8 +248,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 268}
   - name: Mushroom_Die_Frame_6
     originalName: 
-    pivot: {x: 0.3584906, y: -0.7727273}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2

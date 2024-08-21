@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4148264724835094590}
   - component: {fileID: 2033776356032609832}
   - component: {fileID: -5657896351003945956}
-  - component: {fileID: 6535226934977431094}
+  - component: {fileID: 6647549381412675859}
   m_Layer: 6
   m_Name: OgreCharacter
   m_TagString: Enemy
@@ -169,10 +169,10 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 1}
+  m_Offset: {x: 0, y: 0.6364725}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: -0.28125}
+    pivot: {x: 0.5, y: 0}
     oldSize: {x: 1.2, y: 1.28}
     newSize: {x: 0.48, y: 0.6}
     adaptiveTilingThreshold: 0.5
@@ -180,7 +180,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 1.2, y: 1.28}
+  m_Size: {x: 1.2, y: 1.3294045}
   m_EdgeRadius: 0
 --- !u!114 &-5657896351003945956
 MonoBehaviour:
@@ -195,13 +195,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _characterId: 301
-  IsLookingRight: 1
+  IsLookingRight: 0
   CanMove: 1
   WalkSpeed: 2.2
   JumpForce: 5
   KnockbackForce: 1
   DropGoldAmount: 0
---- !u!114 &6535226934977431094
+--- !u!114 &6647549381412675859
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -210,12 +210,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 8562128845341786637}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6ee8ce6373e546959b8bbd1c8e120e2c, type: 3}
+  m_Script: {fileID: 11500000, guid: 8475bc76f957433a8c8def9ecdc1a34a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   TickRate: 0.1
-  SearchRange: 2
-  MaxMoveRange: 2
-  MinAttackRange: 1
+  SearchRange: 4
+  MaxMoveRange: 3
+  MinAttackRange: 1.5
   AttackDelay: 1
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+  _slamPeriodPercent: 20
+  _swingHpPercent: 25

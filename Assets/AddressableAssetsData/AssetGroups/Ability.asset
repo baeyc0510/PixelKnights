@@ -213,6 +213,34 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b48eb9ad8a832944faf5b2ef9f157435
+    m_Address: Ability_OgreWeakAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 30b1a2d837721f141aeca09a41c9c4da
+    m_Address: Ability_OgreSlam
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 355c065bc8dfece4684208e3ea3258ee
+    m_Address: Ability_OgreSwing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1411db34522379a4a9a67a0ca86b1f4e
+    m_Address: Ability_Debuff_Stun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

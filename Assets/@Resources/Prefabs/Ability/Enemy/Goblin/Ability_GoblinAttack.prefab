@@ -56,6 +56,8 @@ MonoBehaviour:
     gameplayTags: 08000000
   CancelAbilityTags:
     gameplayTags: 
+  RestrictAbilityTags:
+    gameplayTags: 
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
@@ -63,6 +65,6 @@ MonoBehaviour:
   AttackCoeff: 1
   AttackKnockbackForce: 1
   AttackRange: 0.6
-  AttackOffset: {x: 0.2, y: 0, z: 0}
+  AttackOffset: {x: 0.2, y: 0.2, z: 0}
   CameraShake: {fileID: 0}
   ShowAttackRange: 1

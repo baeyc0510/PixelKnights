@@ -110,8 +110,8 @@ namespace AbilitySystem.Ability
                 {
                     Destroy(source.gameObject);
                 }));
-                HitResult hitResult = new HitResult();
-                other.gameObject.GetComponent<CharacterBase>()?.TakeDamage(hitResult,OwnerCharacter,attackPower,AttackKnockbackForce);
+                DamageResult result = new DamageResult();
+                other.gameObject.GetComponent<CharacterBase>()?.TakeDamage(result,OwnerCharacter,attackPower,AttackKnockbackForce);
                 source.LaunchSpeed = 0.0f;
                 source.Collider.enabled = false;
             }

@@ -263,7 +263,7 @@ namespace AbilitySystem
                 {
                     outSet.Add(abilityToActive);
                     // 어빌리티 활성화
-                    abilityToActive.ActivateAbility();
+                    return abilityToActive.ActivateAbility();
                 }
             }
             else if (abilityToActive.InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
@@ -281,7 +281,7 @@ namespace AbilitySystem
                         // 새로운 어빌리티 오브젝트 인스턴스 등록
                         outSet.Add(instance);
                         // 어빌리티 활성화
-                        instance.ActivateAbility();
+                        return instance.ActivateAbility();
                     }
                 }
             }
@@ -537,7 +537,24 @@ namespace AbilitySystem
         /// </summary>
         public bool HasTag(EGameplayTag gameplayTag)
         {
-            return _grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0;
+            if (_grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0)
+            {
+                return true;
+            }
+            
+            bool hasTag = false;
+            var classType = Managers.GameplayTags.FromEnum(gameplayTag);
+            
+            foreach (var child in classType.Childs)
+            {
+                if (_grantedTagStacks.TryGetValue(child, out int childStack) && childStack > 0)
+                {
+                    hasTag = true;
+                    break;
+                }
+            }
+            
+            return hasTag;
         }
         
         /// <summary>
@@ -609,6 +626,12 @@ namespace AbilitySystem
         public void RemoveGrantedTag(EGameplayTag gameplayTag)
         {
             DecreaseTagStack(_grantedTagStacks,gameplayTag);
+            
+            GameplayTag classType = Managers.GameplayTags.FromEnum(gameplayTag);
+            foreach (EGameplayTag childTag in classType.Childs)
+            {
+                DecreaseTagStack(_grantedTagStacks,childTag);
+            }
         }
 
         /// <summary>
@@ -662,6 +685,11 @@ namespace AbilitySystem
         {
             EffectExecutionInfo executionInfo = new EffectExecutionInfo(effect);
             
+            if (effect == null)
+            {
+                return new EffectHandle(-1);
+            }
+            
             if (effect.DurationPolicy == EEffectDurationPolicy.Instant)
             {
                 ExecuteInstantEffect(effect);
@@ -670,6 +698,11 @@ namespace AbilitySystem
             {
                 EffectHandle handle = new EffectHandle(++_effectCounter);
                 _appliedEffects.Add(handle,executionInfo);
+                
+                foreach (EGameplayTag tagToGrant in effect.TagsToGrant)
+                {
+                    GrantTag(tagToGrant);
+                }
 
                 if (executionInfo.IsPeriodic && executionInfo.ExecutePeriodicOnApplication)
                 {
@@ -688,6 +721,13 @@ namespace AbilitySystem
         /// <param name="handle">EffectHandle of applied effect data to remove</param>
         public void RemoveEffect(EffectHandle handle)
         {
+            if (_appliedEffects.TryGetValue(handle, out EffectExecutionInfo effect))
+            {
+                foreach (EGameplayTag tagToRelease in effect.Data.TagsToGrant)
+                {
+                    RemoveGrantedTag(tagToRelease);
+                }
+            }
             _appliedEffects.Remove(handle);
         }
 
@@ -727,6 +767,7 @@ namespace AbilitySystem
                         break;
                 }
             }
+            Attributes.UpdateAttributeCurrentValue();
         }
         // HasDuration과 Infinite타입 이펙트를 적용시킴
         private void ExecuteEffect(EffectExecutionInfo executionInfo,EModifierOp modifierOp)
@@ -822,7 +863,7 @@ namespace AbilitySystem
             {
                 foreach (EffectHandle handle in _effectsToFinish)
                 {
-                    _appliedEffects.Remove(handle);
+                    RemoveEffect(handle);
                 }
                 _effectsToFinish.Clear();
             }

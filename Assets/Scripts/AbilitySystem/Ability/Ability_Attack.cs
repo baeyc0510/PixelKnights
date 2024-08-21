@@ -38,13 +38,6 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         { 
             PlayAttackAndWaitEvent(AttackAnimName);
-
-            if (_waitTask != null)
-            {
-                StopCoroutine(_waitTask);
-                _waitTask = null;
-            }
-            _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
         }
 
         /// <summary>
@@ -61,6 +54,12 @@ namespace AbilitySystem.Ability
                     Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
                     
                 }));
+            if (_waitTask != null)
+            {
+                StopCoroutine(_waitTask);
+                _waitTask = null;
+            }
+            _waitTask = EndAbilityOnAnimationEnded(attackAnimName);
         }
 
         /// <summary>
@@ -70,23 +69,24 @@ namespace AbilitySystem.Ability
         /// <param name="attackRange">공격 범위(지름)</param>
         /// <param name="attackOffset">판정 시작 위치(offset)</param>
         /// <param name="knockbackForce">넉백 강도</param>
-        protected virtual void Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
+        protected virtual DamageResult Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
         {
             // 공격 판정
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
-            
-            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection*attackOffset, attackRange / 2,GameplayLibrary.CreatureLayer);
-            HitResult hitResult = new HitResult();
+
+            Vector2 offset = new Vector2(OwnerCharacter.ForwardDirection * attackOffset.x, attackOffset.y);
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( (Vector2)OwnerCharacter.transform.position + offset, attackRange / 2,GameplayLibrary.CreatureLayer);
+            DamageResult damageResult = new DamageResult();
             
             foreach (var enemy in hitEnemies)
             {
                 if (enemy.gameObject.CompareTag(targetTag))
                 {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(hitResult, OwnerCharacter, attackPower,knockbackForce);
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(damageResult, OwnerCharacter, attackPower,knockbackForce);
                 }
             }
 
-            if (hitResult.HitCount > 0 && CameraShake != null)
+            if (damageResult.DamageCount > 0 && CameraShake != null)
             {
                 CameraShake.TriggerEvent();
             }
@@ -101,6 +101,8 @@ namespace AbilitySystem.Ability
                 });
             }
         #endif
+
+            return damageResult;
         }
 
     #if UNITY_EDITOR
@@ -113,8 +115,9 @@ namespace AbilitySystem.Ability
             if (_shouldShowAttackRange)
             {
                 Gizmos.color = Color.magenta;
-                Gizmos.DrawWireSphere((OwnerCharacter.transform.position + OwnerCharacter.ForwardDirection * AttackOffset),
-                    AttackRange/2);    
+                Vector3 offset = new Vector3(OwnerCharacter.ForwardDirection * AttackOffset.x, AttackOffset.y, AttackOffset.z);
+                Gizmos.DrawWireSphere((OwnerCharacter.transform.position + offset),
+                    AttackRange/2);
             }
         }
         

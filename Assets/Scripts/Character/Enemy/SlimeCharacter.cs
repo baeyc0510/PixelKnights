@@ -19,9 +19,9 @@ namespace Character.Enemy
             ASC.TryActivateAbility(new AbilitySpec("Jump"));
         }
 
-        public override void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce)
+        public override void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce)
         {
-            base.TakeDamage(hitResult,sourceObject, incomingDamage,knockbackForce);
+            base.TakeDamage(damageResult,sourceObject, incomingDamage,knockbackForce);
             if (incomingDamage > 0)
             {
                 GameplayTagContainer container = new GameplayTagContainer();

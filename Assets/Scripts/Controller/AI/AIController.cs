@@ -162,6 +162,9 @@ namespace Controller.AI
                 
                 switch (CharacterState)
                 {
+                    case ECharacterState.Intro :
+                        DoIntro();
+                        break;
                     case ECharacterState.Idle :
                         DoIdle();
                         break;
@@ -247,11 +250,15 @@ namespace Controller.AI
 
         protected virtual void DoIntro()
         {
-            
+            CharacterState = ECharacterState.Idle;
         }
         
         protected virtual void DoIdle()
         {
+            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            {
+                return;
+            }
             if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");

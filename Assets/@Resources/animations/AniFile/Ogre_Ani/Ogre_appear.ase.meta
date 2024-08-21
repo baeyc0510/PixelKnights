@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: Ogre_appear_Clip
-    second: {fileID: 7400000, guid: e6cd9a50d18abab4680d7ac74c9d07dd, type: 2}
+    second: {fileID: 7400000, guid: 79957e6750e28f245bc66b0e5c33b710, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -79,30 +79,30 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
-    generateModelPrefab: 1
+    generateModelPrefab: 0
     generateAnimationClips: 1
-    addSortingGroup: 1
+    addSortingGroup: 0
     addShadowCasters: 0
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
     spritePadding: 0
-    generateModelPrefab: 1
+    generateModelPrefab: 0
     generateAnimationClips: 1
-    addSortingGroup: 1
+    addSortingGroup: 0
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638512317067282139
+  platformSettingsDirtyTick: 638598810773347335
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Ogre_appear_Frame_0
     originalName: 
-    pivot: {x: 0.78571427, y: -4.230769}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -137,7 +137,7 @@ ScriptedImporter:
       y: 78
       width: 28
       height: 26
-    spriteID: 080e1265b7197bd428d01f5816c1f323
+    spriteID: d093d90f55f6913488f4cb7adc8a018a
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 462, y: 78}
   - name: Ogre_appear_Frame_1
     originalName: 
-    pivot: {x: 0.6818182, y: -2.3809524}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -157,7 +157,7 @@ ScriptedImporter:
       y: 78
       width: 44
       height: 42
-    spriteID: cfdb8e345cdea134886cccfc04200a0b
+    spriteID: 8cb1117eb2aad7049b28f2cd024d20d5
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 410, y: 78}
   - name: Ogre_appear_Frame_2
     originalName: 
-    pivot: {x: 0.6129032, y: -1.3636363}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -177,7 +177,7 @@ ScriptedImporter:
       y: 4
       width: 62
       height: 66
-    spriteID: 981694e36ba2c894bafb190a48c4da7d
+    spriteID: 6cca4151175b7a143a93720368e45eb4
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 410, y: 4}
   - name: Ogre_appear_Frame_3
     originalName: 
-    pivot: {x: 0.4931507, y: -0.7307692}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -197,7 +197,7 @@ ScriptedImporter:
       y: 778
       width: 146
       height: 104
-    spriteID: af4dcee938243e8459adeafea4f992f6
+    spriteID: 1d3822ad5a17517488a0eef27b80720e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -208,8 +208,8 @@ ScriptedImporter:
     uvTransform: {x: 212, y: 778}
   - name: Ogre_appear_Frame_4
     originalName: 
-    pivot: {x: 0.4736842, y: -0.28}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -217,7 +217,7 @@ ScriptedImporter:
       y: 684
       width: 190
       height: 150
-    spriteID: bb48d1531a2858543bb5f44aeae0d1bf
+    spriteID: 554d2185edf18694abf4ad0f80ae20cb
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -228,8 +228,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 684}
   - name: Ogre_appear_Frame_5
     originalName: 
-    pivot: {x: 0.4736842, y: -0.28}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -237,7 +237,7 @@ ScriptedImporter:
       y: 842
       width: 190
       height: 150
-    spriteID: 106b98c76801a124eb272f208832eb92
+    spriteID: 512b2902ffdee3d40b879dd303555fbc
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -248,8 +248,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 842}
   - name: Ogre_appear_Frame_6
     originalName: 
-    pivot: {x: 0.4736842, y: -0.28}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -257,7 +257,7 @@ ScriptedImporter:
       y: 4
       width: 190
       height: 150
-    spriteID: 915bd8b868528c94d8064ec66654c859
+    spriteID: f6f4f270dc4ef444ebe8f06b323e3b0b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -268,8 +268,8 @@ ScriptedImporter:
     uvTransform: {x: 212, y: 4}
   - name: Ogre_appear_Frame_7
     originalName: 
-    pivot: {x: 0.4736842, y: -0.28}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -277,7 +277,7 @@ ScriptedImporter:
       y: 162
       width: 190
       height: 150
-    spriteID: 595de4f9e3f632c47b3ab8922d87c991
+    spriteID: 867af8b35d231b04680af6d086be7e2d
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -288,8 +288,8 @@ ScriptedImporter:
     uvTransform: {x: 212, y: 162}
   - name: Ogre_appear_Frame_8
     originalName: 
-    pivot: {x: 0.4736842, y: -0.28}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -297,7 +297,7 @@ ScriptedImporter:
       y: 320
       width: 190
       height: 150
-    spriteID: 964da5531cce6fa4492049935faa602f
+    spriteID: 502248ee2ae90d34db6c8c03fd0f4d6f
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -308,8 +308,8 @@ ScriptedImporter:
     uvTransform: {x: 212, y: 320}
   - name: Ogre_appear_Frame_9
     originalName: 
-    pivot: {x: 0.51000005, y: -0.07954545}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -317,7 +317,7 @@ ScriptedImporter:
       y: 4
       width: 200
       height: 176
-    spriteID: 652168366ba7bca48b5ddbe9e4a03f1e
+    spriteID: 7c54c43256820284b9112da818227b1e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -328,8 +328,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Ogre_appear_Frame_10
     originalName: 
-    pivot: {x: 0.51000005, y: -0.012658227}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -337,7 +337,7 @@ ScriptedImporter:
       y: 356
       width: 200
       height: 158
-    spriteID: 4a24c2dd1e2f89d44b4768b19f645101
+    spriteID: 46308fb66a1258d4686a989808ac2c6d
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -348,8 +348,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 356}
   - name: Ogre_appear_Frame_11
     originalName: 
-    pivot: {x: 0.51000005, y: -0.025974026}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -357,7 +357,7 @@ ScriptedImporter:
       y: 522
       width: 200
       height: 154
-    spriteID: 7e43f1c48626d284581980d2d3ae9af4
+    spriteID: f7151a526cdff4b45a468440e3fb8b18
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -368,8 +368,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 522}
   - name: Ogre_appear_Frame_12
     originalName: 
-    pivot: {x: 0.51000005, y: -0.012499999}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -377,7 +377,7 @@ ScriptedImporter:
       y: 188
       width: 200
       height: 160
-    spriteID: d78976903924ff844a060efb4d1e3339
+    spriteID: 85ccbc12bd600b540857582b8e630a51
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -388,8 +388,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 188}
   - name: Ogre_appear_Frame_13
     originalName: 
-    pivot: {x: 0.48051947, y: -0.051282052}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -397,7 +397,7 @@ ScriptedImporter:
       y: 478
       width: 154
       height: 156
-    spriteID: de77353506971e44cb55ebc1bb28fee1
+    spriteID: 672fa7a5fcecdc34b90cdd69d0f82747
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -408,8 +408,8 @@ ScriptedImporter:
     uvTransform: {x: 212, y: 478}
   - name: Ogre_appear_Frame_14
     originalName: 
-    pivot: {x: 0.5, y: -0.28125}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -417,7 +417,7 @@ ScriptedImporter:
       y: 642
       width: 120
       height: 128
-    spriteID: 11f0047ca64a32c4ea8dc165f0d7b235
+    spriteID: e4c592ba8aa5963428fd75014f28a372
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -442,7 +442,7 @@ ScriptedImporter:
         y: 110
         width: 28
         height: 26
-      spriteId: 080e1265b7197bd428d01f5816c1f323
+      spriteId: d093d90f55f6913488f4cb7adc8a018a
     - name: Ogre_appear_Frame_1
       frameIndex: 1
       cellRect:
@@ -450,7 +450,7 @@ ScriptedImporter:
         y: 100
         width: 44
         height: 42
-      spriteId: cfdb8e345cdea134886cccfc04200a0b
+      spriteId: 8cb1117eb2aad7049b28f2cd024d20d5
     - name: Ogre_appear_Frame_2
       frameIndex: 2
       cellRect:
@@ -458,7 +458,7 @@ ScriptedImporter:
         y: 90
         width: 62
         height: 66
-      spriteId: 981694e36ba2c894bafb190a48c4da7d
+      spriteId: 6cca4151175b7a143a93720368e45eb4
     - name: Ogre_appear_Frame_3
       frameIndex: 3
       cellRect:
@@ -466,7 +466,7 @@ ScriptedImporter:
         y: 76
         width: 146
         height: 104
-      spriteId: af4dcee938243e8459adeafea4f992f6
+      spriteId: 1d3822ad5a17517488a0eef27b80720e
     - name: Ogre_appear_Frame_4
       frameIndex: 4
       cellRect:
@@ -474,7 +474,7 @@ ScriptedImporter:
         y: 42
         width: 190
         height: 150
-      spriteId: bb48d1531a2858543bb5f44aeae0d1bf
+      spriteId: 554d2185edf18694abf4ad0f80ae20cb
     - name: Ogre_appear_Frame_5
       frameIndex: 5
       cellRect:
@@ -482,7 +482,7 @@ ScriptedImporter:
         y: 42
         width: 190
         height: 150
-      spriteId: 106b98c76801a124eb272f208832eb92
+      spriteId: 512b2902ffdee3d40b879dd303555fbc
     - name: Ogre_appear_Frame_6
       frameIndex: 6
       cellRect:
@@ -490,7 +490,7 @@ ScriptedImporter:
         y: 42
         width: 190
         height: 150
-      spriteId: 915bd8b868528c94d8064ec66654c859
+      spriteId: f6f4f270dc4ef444ebe8f06b323e3b0b
     - name: Ogre_appear_Frame_7
       frameIndex: 7
       cellRect:
@@ -498,7 +498,7 @@ ScriptedImporter:
         y: 42
         width: 190
         height: 150
-      spriteId: 595de4f9e3f632c47b3ab8922d87c991
+      spriteId: 867af8b35d231b04680af6d086be7e2d
     - name: Ogre_appear_Frame_8
       frameIndex: 8
       cellRect:
@@ -506,7 +506,7 @@ ScriptedImporter:
         y: 42
         width: 190
         height: 150
-      spriteId: 964da5531cce6fa4492049935faa602f
+      spriteId: 502248ee2ae90d34db6c8c03fd0f4d6f
     - name: Ogre_appear_Frame_9
       frameIndex: 9
       cellRect:
@@ -514,7 +514,7 @@ ScriptedImporter:
         y: 14
         width: 200
         height: 176
-      spriteId: 652168366ba7bca48b5ddbe9e4a03f1e
+      spriteId: 7c54c43256820284b9112da818227b1e
     - name: Ogre_appear_Frame_10
       frameIndex: 10
       cellRect:
@@ -522,7 +522,7 @@ ScriptedImporter:
         y: 2
         width: 200
         height: 158
-      spriteId: 4a24c2dd1e2f89d44b4768b19f645101
+      spriteId: 46308fb66a1258d4686a989808ac2c6d
     - name: Ogre_appear_Frame_11
       frameIndex: 11
       cellRect:
@@ -530,7 +530,7 @@ ScriptedImporter:
         y: 4
         width: 200
         height: 154
-      spriteId: 7e43f1c48626d284581980d2d3ae9af4
+      spriteId: f7151a526cdff4b45a468440e3fb8b18
     - name: Ogre_appear_Frame_12
       frameIndex: 12
       cellRect:
@@ -538,7 +538,7 @@ ScriptedImporter:
         y: 2
         width: 200
         height: 160
-      spriteId: d78976903924ff844a060efb4d1e3339
+      spriteId: 85ccbc12bd600b540857582b8e630a51
     - name: Ogre_appear_Frame_13
       frameIndex: 13
       cellRect:
@@ -546,7 +546,7 @@ ScriptedImporter:
         y: 8
         width: 154
         height: 156
-      spriteId: de77353506971e44cb55ebc1bb28fee1
+      spriteId: 672fa7a5fcecdc34b90cdd69d0f82747
     - name: Ogre_appear_Frame_14
       frameIndex: 14
       cellRect:
@@ -554,7 +554,7 @@ ScriptedImporter:
         y: 36
         width: 120
         height: 128
-      spriteId: 11f0047ca64a32c4ea8dc165f0d7b235
+      spriteId: e4c592ba8aa5963428fd75014f28a372
     linkedCells: []
     parentIndex: -1
   platformSettings:

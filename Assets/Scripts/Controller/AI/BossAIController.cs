@@ -6,6 +6,7 @@
  */
 
 using Character;
+using System.Collections;
 using UnityEngine;
 using Utils;
 
@@ -13,6 +14,12 @@ namespace Controller.AI
 {
     public class BossAIController : AIController
     {
+        protected override IEnumerator CoUpdateAI()
+        {
+            return base.CoUpdateAI();
+        }
+        
+
         protected override void Start()
         {
             base.Start();
@@ -20,25 +27,23 @@ namespace Controller.AI
             CharacterASC.BlockAbilityTag(EGameplayTag.Ability);
         }
 
-        protected override void DoIntro()
+        public void StartIntro()
         {
-            base.DoIntro();
-
-            if (ControlledCharacter.IsAnimPlaying("Intro"))
-            {
-                return;
-            }
-            
-            ControlledCharacter.PlayAnimation("Intro");
-            this.WaitSeconds(ControlledCharacter.GetAnimationLength("Intro"), () =>
-            {
-                CharacterState = ECharacterState.Idle;
-            });
+            CharacterState = ECharacterState.Intro;
+            DoIntro();
         }
 
-        private void Update()
+        protected override void DoIntro()
         {
-            Debug.Log(ControlledCharacter.GetAnimationLength("Intro"));
+            if (!ControlledCharacter.IsAnimPlaying("Intro"))
+            {
+                ControlledCharacter.PlayAnimation("Intro");
+                this.WaitSeconds(ControlledCharacter.GetAnimationLength("Intro"), () =>
+                {
+                    CharacterState = ECharacterState.Idle;
+                    CharacterASC.EnableAbilityTag(EGameplayTag.Ability);
+                });
+            }
         }
     }
 }

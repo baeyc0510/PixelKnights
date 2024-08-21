@@ -15,15 +15,11 @@ using Utils.GameplayTags;
 public class Managers : MonoBehaviour
 {
     public static bool Initialized { get; set; } = false;
-    public static bool Destroyed { get; private set; }
     private static Managers _instance;
     public static Managers Instance
     {
         get 
         {
-
-            if (Destroyed) return null;
-
             Init();
             return _instance;
         }
@@ -37,11 +33,10 @@ public class Managers : MonoBehaviour
     private Manager_Save _saveManager = new Manager_Save();
     private Manager_Data _dataManager = new Manager_Data();
     private Manager_Gameplay _gameplay = new Manager_Gameplay();
-    private GameplayTags _gameplayTagDefs = new GameplayTags();
     private Manager_Sound _soundManager;
     private Manager_Dialogue _dialogueManager = new Manager_Dialogue();
     private Manager_Quest _questManager = new Manager_Quest();
-
+    private GameplayTags _gameplayTags = new GameplayTags();
 
     public static Manager_UI UIManager
     {
@@ -97,10 +92,13 @@ public class Managers : MonoBehaviour
         get { return Instance?._questManager; }
     }
 
+    public static GameplayTags GameplayTags
+    {
+        get { return Instance?._gameplayTags; }
+    }
+
     private static void Init()
     {
-
-        Destroyed = false;
         Initialized = true;
 
         if (_instance == null)
@@ -150,11 +148,10 @@ public class Managers : MonoBehaviour
     {
         _dataManager.Dispose();
         _saveManager.Dispose();
-        _instance = null;
-
-        Destroyed = true;
-        Initialized = false;
-
     }
 
+    private void OnApplicationQuit()
+    {
+        
+    }
 }

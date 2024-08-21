@@ -50,18 +50,16 @@ namespace Stages
                 return;
             }
             
-            if (_bossCharacter != null && !_entered)
+            if (!_entered &&_bossCharacter != null)
             {
                 _bossCharacter.gameObject.SetActive(true);
                 if (_bossCharacter.gameObject.TryGetComponent<BossAIController>(out var controller))
                 {
                     controller.CanTick = true;
-                    controller.CharacterState = ECharacterState.None;
-                    controller.ControlledCharacter.PlayAnimation("Intro");
-                    this.WaitSeconds(controller.ControlledCharacter.GetAnimationLength("Intro"),
-                        () => { controller.CharacterState = ECharacterState.Idle;});
+                    controller.StartIntro();
                 }
                 _entered = true;
+                Destroy(_bossEnterArea.gameObject);
             }
         }
     }

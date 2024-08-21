@@ -15,8 +15,6 @@ using UnityEngine.SceneManagement;
 
 public class PauseUI_Controller : UIElement
 {
-
-    [SerializeField] private QuestUI_QuestPanel _questPanel;
     [SerializeField] private UIElement _panelRoot;
     [SerializeField] private UIElement _panel;
     [SerializeField] private AudioClip _pauseSound;

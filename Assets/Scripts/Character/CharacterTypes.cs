@@ -16,7 +16,8 @@ namespace Character
         Attack,
         Hurt,
         Die,
-        Sleep
+        Sleep,
+        Intro
     }
 
     public enum ECharacterType

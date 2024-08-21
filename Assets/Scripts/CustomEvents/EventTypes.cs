@@ -13,9 +13,9 @@ namespace CustomEvents
         Hit,
     }
 
-    public class HitResult
+    public class DamageResult
     {
-        public List<SceneObject> HitObjects = new List<SceneObject>();
-        public int HitCount = 0;
+        public HashSet<SceneObject> DamagedObjects = new HashSet<SceneObject>();
+        public int DamageCount = 0;
     }
 }

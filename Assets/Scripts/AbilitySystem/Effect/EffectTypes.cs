@@ -77,6 +77,7 @@ namespace AbilitySystem.Effect
         public List<EffectModifier> AddModifiers = new List<EffectModifier>();
         public List<EffectModifier> MultiplyModifiers = new List<EffectModifier>();
         public List<EffectModifier> OverrideModifiers = new List<EffectModifier>();
+        public EffectData Data => _effectData;
         public long ExecutionCount;
         public float FirstExecutionTime;
         public float LastExecutionTime;

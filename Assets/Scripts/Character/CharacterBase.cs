@@ -36,6 +36,8 @@ namespace Character
         // 초기 설정된 Sprite Material
         public Material OriginalMaterial { get; private set; }
         
+        public Animator ConditionAnimator { get; private set; }
+        
         /** Controller */
         public ControllerBase CharacterController { get; private set; }
         
@@ -120,6 +122,12 @@ namespace Character
 
             CharacterRigidbody = GetComponent<Rigidbody2D>();
             CharacterCollider = GetComponent<BoxCollider2D>();
+
+            Transform conditionTransform = transform.Find("ConditionSprite");
+            if (conditionTransform != null)
+            {
+                ConditionAnimator = conditionTransform.GetComponent<Animator>();
+            }
             
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
             Attributes = gameObject.AddOrGetComponent<AttributeSet>();
@@ -150,6 +158,7 @@ namespace Character
                 return false;
             }
             
+            InitAttributes();
             return true;
         }
 
@@ -168,9 +177,11 @@ namespace Character
         {
             base.Start();
             CanMove = true;
-            
-            InitAttributes();
             GiveDefaultAbilities();
+            if (ConditionAnimator != null)
+            {
+                ConditionAnimator.gameObject.SetActive(false);    
+            }
         }
         
         /// <summary>
@@ -245,7 +256,17 @@ namespace Character
         {
             IsMoving = Mathf.Abs(CharacterRigidbody.velocity.x) > 0.5f;
             CharacterAnimator.SetBool(_movingId,IsMoving);
+            UpdateConditionAbility();
         }
+
+        protected virtual void UpdateConditionAbility()
+        {
+            if (ASC.HasTag(EGameplayTag.Status_Debuff_Stun))
+            {
+                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Debuff_Stun);
+            }
+        }
+        
         /// <summary>
         /// direction 값에 따른 캐릭터 이동
         /// </summary>
@@ -344,7 +365,7 @@ namespace Character
         /// </summary>
         /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
         /// <param name="incomingDamage">데미지 크기</param>
-        public virtual void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
+        public virtual void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
             if (incomingDamage <= 0 || CurrentHealth < 0.000001f)
             {
@@ -360,10 +381,10 @@ namespace Character
             
             if(totalDamage > 0.1f)
             {
-                if (hitResult != null)
+                if (damageResult != null)
                 {
-                    hitResult.HitObjects.Add(this);
-                    hitResult.HitCount++;
+                    damageResult.DamagedObjects.Add(this);
+                    damageResult.DamageCount++;
                 }
                 
                 if (knockbackForce > 0.01f)

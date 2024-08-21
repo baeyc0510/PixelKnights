@@ -120,7 +120,7 @@ namespace AbilitySystem.Ability
                     
                         if (enemy.CompareTag("Enemy"))
                         {
-                            enemy.GetComponent<CharacterBase>()?.TakeDamage(new HitResult(), OwnerCharacter, OwnerCharacter.AttackPower * DashDamageCoeff);
+                            enemy.GetComponent<CharacterBase>()?.TakeDamage(new DamageResult(), OwnerCharacter, OwnerCharacter.AttackPower * DashDamageCoeff);
                         }
                     }
                 }

@@ -87,7 +87,9 @@ namespace AbilitySystem.Ability
         // 이미 활성중인 다른 어빌리티의 AbilityTags에 CancelAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 캔슬함
         [Tooltip("이미 활성중인 다른 어빌리티의 AbilityTags에 CancelAbilityTags의 Tag가 포함된 경우 해당 어빌리티를 캔슬함")]
         public GameplayTagContainer CancelAbilityTags = new GameplayTagContainer();
-
+        [Tooltip("이 어빌리티의 활성화를 차단하는")]
+        public GameplayTagContainer RestrictAbilityTags = new GameplayTagContainer();
+        
         // 인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.
         [Tooltip("인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.")]
         public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
@@ -151,17 +153,25 @@ namespace AbilitySystem.Ability
         /// <summary>
         /// 어빌리티 활성화
         /// </summary>
-        public void ActivateAbility()
+        public bool ActivateAbility()
         {
             if (OwnerASC == null)
             {
-                return;
+                return false;
+            }
+
+            foreach (EGameplayTag blockTag in RestrictAbilityTags.Tags)
+            {
+                if (OwnerASC.HasTag(blockTag))
+                {
+                    return false;
+                }
             }
 
             // 이미 활성화중이고 종료되지 않은 어빌리티인 경우 다시 활성화하지 않고 무시
             if (_isActived)
             {
-                return;
+                return true;
             }
 
             _isActived = true;
@@ -192,6 +202,8 @@ namespace AbilitySystem.Ability
             }
             
             OnActivateAbility();
+
+            return true;
         }
 
         /// <summary>
@@ -385,7 +397,7 @@ namespace AbilitySystem.Ability
         {
             if (OwnerCharacter != null)
             {
-                return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), () => { EndAbility(); });
+                return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), EndAbility);
             }
 
             return null;

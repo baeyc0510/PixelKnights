@@ -12,9 +12,9 @@ namespace Character.Enemy
 {
     public class TlantCharacter : EnemyBase
     {
-        public override void TakeDamage(HitResult hitResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
+        public override void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
         {
-            base.TakeDamage(hitResult, sourceObject, incomingDamage, 0.0f);
+            base.TakeDamage(damageResult, sourceObject, incomingDamage, 0.0f);
         }
 
         public override void PlayAnimation(string animationName)

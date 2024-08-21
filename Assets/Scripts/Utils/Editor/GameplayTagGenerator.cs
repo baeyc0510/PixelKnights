@@ -113,6 +113,7 @@ namespace Utils.GameplayTags
         string tagDefs = $"        private static GameplayTag _EmptyTag = new GameplayTag();\n        public static GameplayTag EmptyTag => _EmptyTag;\n\n";
         string tagsInitializer = "            EmptyTag.Init(EGameplayTag.None,null);\n";
         string enumMapper = "            _enumToTagMap.Add(EGameplayTag.None, EmptyTag);\n";
+        
         foreach (string tagName in tagNames)
         {
             string def = $"        private static GameplayTag _{tagName} = new GameplayTag();\n        public static GameplayTag {tagName} => _{tagName};\n\n";
@@ -135,14 +136,14 @@ namespace Utils.GameplayTags
             enumNames += $"    {tagName} = {enumIndex},\n";
             tagDefs += def;
             tagsInitializer += initializer;
-            enumMapper += $"            _enumToTagMap.Add(EGameplayTag.{tagName}, {tagName});\n";
+            enumMapper += $"            _enumToTagMap[EGameplayTag.{tagName}]={tagName};\n";
         }
 
         string enumContent = enumInitialContent + enumNames + "}\n";
         string classContent = classInitialContent + tagDefs + @"
         static GameplayTags()
         {
-" + tagsInitializer + enumMapper + @"
+" + enumMapper+ tagsInitializer  + @"
         }
     }
 }";

@@ -59,6 +59,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 4514700423194314525, guid: e6d65d973a2896243897e97d683bbb72, type: 3}
@@ -87,6 +88,10 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 5934989462737429670, guid: 698fc477518125943a93225a56186243, type: 3}
         AbilityLevel: 0
+      - _abilityPrefab: {fileID: 4221240839339200279, guid: 6c27d9ebc84f4f14899227bf9f070078, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 5257384272914224298, guid: 1411db34522379a4a9a67a0ca86b1f4e, type: 3}
+        AbilityLevel: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -102,7 +107,7 @@ MonoBehaviour:
       - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 100
+        FloatMagnitude: 5
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -111,7 +116,7 @@ MonoBehaviour:
       - AttributeDef: 2
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 100
+        FloatMagnitude: 5
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -135,6 +140,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 3926512755057122906, guid: ab8a10f99c41f8f409dc2c53791cd1b3, type: 3}
@@ -195,6 +201,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 2280170599407586117, guid: c247aabe77b742f4aaec5a21f4de9940, type: 3}
@@ -253,6 +260,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 2280170599407586117, guid: c247aabe77b742f4aaec5a21f4de9940, type: 3}
@@ -311,6 +319,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 9040157063045805365, guid: 9ac70e58b70a9dd4883e9bdccfe38577, type: 3}
@@ -369,6 +378,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 5668868921419722865, guid: bf2a80c7c4e0e384ab8344f34813d555, type: 3}
@@ -389,7 +399,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers:
-      - AttributeDef: 1
+      - AttributeDef: 2
         ModifierOp: 2
         EffectCalcType: 0
         FloatMagnitude: 100
@@ -398,7 +408,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
-      - AttributeDef: 2
+      - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
         FloatMagnitude: 100
@@ -425,15 +435,18 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
-      - _abilityPrefab: {fileID: 3926512755057122906, guid: ab8a10f99c41f8f409dc2c53791cd1b3, type: 3}
-        AbilityLevel: 0
-      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
-        AbilityLevel: 0
       - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 3935264314056310723, guid: 30b1a2d837721f141aeca09a41c9c4da, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2878649210267158557, guid: 355c065bc8dfece4684208e3ea3258ee, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6934973673290625314, guid: b48eb9ad8a832944faf5b2ef9f157435, type: 3}
         AbilityLevel: 0
     _npcQuests: []
     _npcChats: []
@@ -465,6 +478,7 @@ MonoBehaviour:
           Coefficient: 0
           PreMultiplyAdditive: 0
           PostMultiplyAdditive: 0
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
@@ -483,6 +497,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities:
       - _abilityPrefab: {fileID: 0}
@@ -538,6 +553,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests:
@@ -558,6 +574,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests:
@@ -578,6 +595,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests: []
@@ -592,6 +610,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests: []
@@ -606,6 +625,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests: []
@@ -620,6 +640,7 @@ MonoBehaviour:
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers: []
+      TagsToGrant: 
     _defaultAbilities:
       Abilities: []
     _npcQuests: []

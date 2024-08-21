@@ -62,7 +62,7 @@ namespace AbilitySystem.Ability
             }
             
             // 이동 방향을 바라보도록 방향 조정
-            if (_moveDirection * OwnerCharacter.ForwardDirection < 0 && OwnerCharacter.IsGrounded)
+            if (OwnerCharacter.IsGrounded)
             {
                 OwnerCharacter.ForwardDirection = _moveDirection;
             }

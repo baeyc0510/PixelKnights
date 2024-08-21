@@ -15,26 +15,45 @@ namespace AbilitySystem.Ability
     public class Ability_EnemyAttack : Ability_Attack
     {
         private Coroutine _waitTask;
+        private AIController _controller;
+        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        {
+            base.Init(ownerASC, spec);
+            _controller = OwnerCharacter.GetController<AIController>();
+        }
+
         protected override void OnActivateAbility()
         {
-            if (!OwnerCharacter.TryGetComponent(out AIController controller))
+            if (_controller == null)
             {
                 return;
             }
 
-            controller.FacingToTarget();
+            _controller.FacingToTarget();
 
-            if (_waitTask is not null)
+            
+            PlayAttackAndWaitEvent(AttackAnimName);
+            
+            if (_waitTask != null)
             {
                 StopCoroutine(_waitTask);
                 _waitTask = null;
             }
-            PlayAttackAndWaitEvent(AttackAnimName);
             _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength(AttackAnimName), (() =>
             {
-                controller.CharacterState = ECharacterState.Idle;
-                EndAbility();
+                _controller.CharacterState = ECharacterState.Idle;
             }));
+        }
+
+        protected override void OnEndAbility()
+        {
+            base.OnEndAbility();
+        }
+
+        protected override void OnCanceledAbility(SceneObject instigator)
+        {
+            base.OnCanceledAbility(instigator);
+            Debug.Log(gameObject.name +" Canceled");
         }
     }
 }
