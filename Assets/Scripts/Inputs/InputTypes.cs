@@ -27,6 +27,7 @@ namespace Inputs
         Pause = 15,
         CancelAbility = 16,
         QuestList = 17,
+        UsePortal = 18,
         Console = 990,
         Test = 999,
     }

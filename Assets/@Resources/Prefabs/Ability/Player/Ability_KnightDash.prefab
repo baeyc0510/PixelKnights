@@ -47,7 +47,7 @@ MonoBehaviour:
   AbilityName: KnightDash
   AbilityDescription: 
   AbilityType: 0
-  Icon: {fileID: 21300000, guid: 0aaf1e9c748da6646b69f5beeff5b261, type: 3}
+  Icon: {fileID: 21300000, guid: 6b6b77a2d5af8bf4cbda2925cc568cd7, type: 3}
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 3
   AbilityTags:

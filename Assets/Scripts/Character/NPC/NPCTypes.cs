@@ -18,7 +18,7 @@ namespace Character.NPC
         Completed,
         Finished
     }
-    
+
     [Serializable]
     public class NPCQuest
     {
@@ -28,7 +28,19 @@ namespace Character.NPC
         public int CompleteQuestDialogueId = -1;
         public int StartChoiceId = -1;
         public int CompleteChoiceId = -1;
-        public bool Chosen = false;
+        private bool _chosen = false;
+
+        public bool Chosen
+        {
+            get
+            {
+                return _chosen;
+            }
+            set
+            {
+                _chosen = value;
+            }
+        }
     }
 
     [Serializable]

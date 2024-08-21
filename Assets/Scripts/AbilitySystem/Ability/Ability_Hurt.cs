@@ -18,7 +18,6 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
-        public Material CharacterMaterial;
         public bool BlinkOnHit = false;
         private Coroutine _waitTask;
         private ControllerBase _controller;

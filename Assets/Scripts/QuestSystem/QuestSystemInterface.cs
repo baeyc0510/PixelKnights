@@ -9,6 +9,6 @@ namespace QuestSystem
 {
     public interface IQuestSystemInterface
     {
-        public void CompleteQuest(int sourceId, int questId);
+        public void CompleteQuest(int questId);
     }
 }

@@ -159,11 +159,8 @@ public class TextElement : UIElement
                     // 태그 이름과 값을 추출
                     var (tagName, tagValue) = ExtractTagNameAndValue(tagContent);
 
-                    Debug.Log("Tag:"+tagName);
-
                     _currentText += GetTextMatchTag(tagName, tagValue);
-
-                    // 다른 태그에 대한 처리를 추가할 수 있음
+                    
                 }
                 continue; // 태그 내에서는 텍스트 업데이트를 하지 않음
             }
@@ -207,6 +204,10 @@ public class TextElement : UIElement
         }
         else if (!String.IsNullOrEmpty(tagName))
         {
+            if (!String.IsNullOrEmpty(tagValue))
+            {
+                return $"<{tagName}:{tagValue}>";
+            }
             return $"<{tagName}>";
         }
         

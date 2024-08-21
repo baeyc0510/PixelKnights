@@ -11,21 +11,33 @@
             "_soundName": 1,
             "SoundType": 0,
             "PlayType": 0,
-            "Clips": [],
+            "Clips": [
+                {
+                    "instanceID": 39960
+                }
+            ],
             "SelectRandom": false
         },
         {
             "_soundName": 2,
             "SoundType": 0,
             "PlayType": 0,
-            "Clips": [],
+            "Clips": [
+                {
+                    "instanceID": 40076
+                }
+            ],
             "SelectRandom": false
         },
         {
             "_soundName": 3,
             "SoundType": 0,
             "PlayType": 0,
-            "Clips": [],
+            "Clips": [
+                {
+                    "instanceID": 39958
+                }
+            ],
             "SelectRandom": false
         },
         {
@@ -36,12 +48,34 @@
             "SelectRandom": false
         },
         {
+            "_soundName": 5,
+            "SoundType": 0,
+            "PlayType": 0,
+            "Clips": [
+                {
+                    "instanceID": 39962
+                }
+            ],
+            "SelectRandom": false
+        },
+        {
+            "_soundName": 6,
+            "SoundType": 0,
+            "PlayType": 0,
+            "Clips": [
+                {
+                    "instanceID": 40064
+                }
+            ],
+            "SelectRandom": false
+        },
+        {
             "_soundName": 101,
             "SoundType": 0,
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 40010
+                    "instanceID": 39964
                 }
             ],
             "SelectRandom": false
@@ -52,7 +86,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 39998
+                    "instanceID": 39966
                 }
             ],
             "SelectRandom": false
@@ -63,7 +97,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 33536
+                    "instanceID": 39968
                 }
             ],
             "SelectRandom": false
@@ -74,7 +108,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34326
+                    "instanceID": 36340
                 }
             ],
             "SelectRandom": false
@@ -85,7 +119,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 33224
+                    "instanceID": 33326
                 }
             ],
             "SelectRandom": false
@@ -96,7 +130,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 33394
+                    "instanceID": 33520
                 }
             ],
             "SelectRandom": false
@@ -107,7 +141,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 33394
+                    "instanceID": 33520
                 }
             ],
             "SelectRandom": false
@@ -139,7 +173,7 @@
             "PlayType": 1,
             "Clips": [
                 {
-                    "instanceID": 37028
+                    "instanceID": 39970
                 }
             ],
             "SelectRandom": false
@@ -150,7 +184,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 37032
+                    "instanceID": 39972
                 }
             ],
             "SelectRandom": false
@@ -161,7 +195,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 37030
+                    "instanceID": 39974
                 }
             ],
             "SelectRandom": false
@@ -172,7 +206,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 37034
+                    "instanceID": 39976
                 }
             ],
             "SelectRandom": false
@@ -183,7 +217,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 37036
+                    "instanceID": 39978
                 }
             ],
             "SelectRandom": false
@@ -191,10 +225,10 @@
         {
             "_soundName": 306,
             "SoundType": 0,
-            "PlayType": 0,
+            "PlayType": 1,
             "Clips": [
                 {
-                    "instanceID": 37038
+                    "instanceID": 39980
                 }
             ],
             "SelectRandom": false
@@ -205,7 +239,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 37040
+                    "instanceID": 39982
                 }
             ],
             "SelectRandom": false
@@ -216,7 +250,18 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 38254
+                    "instanceID": 135254
+                }
+            ],
+            "SelectRandom": false
+        },
+        {
+            "_soundName": 309,
+            "SoundType": 0,
+            "PlayType": 0,
+            "Clips": [
+                {
+                    "instanceID": 156528
                 }
             ],
             "SelectRandom": false
@@ -227,7 +272,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34350
+                    "instanceID": 39984
                 }
             ],
             "SelectRandom": false
@@ -238,10 +283,10 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34352
+                    "instanceID": 39986
                 },
                 {
-                    "instanceID": 34354
+                    "instanceID": 39988
                 }
             ],
             "SelectRandom": true
@@ -252,7 +297,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34356
+                    "instanceID": 39990
                 }
             ],
             "SelectRandom": false
@@ -263,7 +308,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34288
+                    "instanceID": 39992
                 }
             ],
             "SelectRandom": false
@@ -274,10 +319,10 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34290
+                    "instanceID": 39994
                 },
                 {
-                    "instanceID": 34292
+                    "instanceID": 39996
                 }
             ],
             "SelectRandom": true
@@ -288,7 +333,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34294
+                    "instanceID": 39998
                 }
             ],
             "SelectRandom": false
@@ -299,13 +344,13 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34080
+                    "instanceID": 40000
                 },
                 {
-                    "instanceID": 34082
+                    "instanceID": 40002
                 },
                 {
-                    "instanceID": 34084
+                    "instanceID": 40004
                 }
             ],
             "SelectRandom": true
@@ -323,10 +368,10 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34092
+                    "instanceID": 40006
                 },
                 {
-                    "instanceID": 34094
+                    "instanceID": 40008
                 }
             ],
             "SelectRandom": true
@@ -337,7 +382,7 @@
             "PlayType": 0,
             "Clips": [
                 {
-                    "instanceID": 34086
+                    "instanceID": 40010
                 }
             ],
             "SelectRandom": false
@@ -346,7 +391,11 @@
             "_soundName": 431,
             "SoundType": 0,
             "PlayType": 0,
-            "Clips": [],
+            "Clips": [
+                {
+                    "instanceID": 40012
+                }
+            ],
             "SelectRandom": false
         },
         {
@@ -354,6 +403,17 @@
             "SoundType": 0,
             "PlayType": 0,
             "Clips": [],
+            "SelectRandom": false
+        },
+        {
+            "_soundName": 433,
+            "SoundType": 0,
+            "PlayType": 0,
+            "Clips": [
+                {
+                    "instanceID": 40014
+                }
+            ],
             "SelectRandom": false
         }
     ]

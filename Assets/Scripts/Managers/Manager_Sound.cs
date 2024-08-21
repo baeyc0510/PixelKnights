@@ -121,29 +121,36 @@ public class Manager_Sound : MonoBehaviour
             return;
         }
         SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
-        if (sfxInfo == null)
+        if (sfxInfo == null||sfxInfo.Clips.Count == 0)
         {
             return;
         }
 
+        var clip = sfxInfo.GetClip();
+        if (clip == null)
+        {
+            return;
+        }
+        
         string instigatorName = instigator != null ? $"_{instigator.name}({instigator.GetInstanceID()})" : "";
         
         if (sfxInfo.PlayType == ESoundPlayType.Loop)
         {
-            Managers.SoundManager.PlaySound(sfxInfo.GetClip(), ESoundType.SFX, $"{sfxInfo.GetClip().name}{instigatorName}", true);
+            Managers.SoundManager.PlaySound(clip, ESoundType.SFX, $"{clip.name}{instigatorName}", true);
         }
         else
         {
             if (sfxInfo.Clips.Count > 1 && !sfxInfo.SelectRandom)
             {
-                foreach (var clip in sfxInfo.Clips)
+                foreach (var selectedClip in sfxInfo.Clips)
                 {
-                    Managers.SoundManager.PlaySound(clip, ESoundType.SFX, $"{clip.name}{instigatorName}", false);
+                    Managers.SoundManager.PlaySound(selectedClip, ESoundType.SFX, $"{selectedClip.name}{instigatorName}", false);
                 }
             }
             else
             {
-                Managers.SoundManager.PlaySound(sfxInfo.GetClip(), ESoundType.SFX, $"{sfxInfo.GetClip().name}{instigatorName}", false);
+                
+                Managers.SoundManager.PlaySound(clip, ESoundType.SFX, $"{clip.name}{instigatorName}", false);
             }
         }
     }
@@ -155,7 +162,7 @@ public class Manager_Sound : MonoBehaviour
             return;
         }
         SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
-        if (sfxInfo == null)
+        if (sfxInfo == null || sfxInfo.Clips.Count == 0)
         {
             return;
         }

@@ -160,7 +160,7 @@ MonoBehaviour:
   - _dialogueName: "Q5_\uB9C8\uC744 \uC0AC\uB78C\uB4E4\uC744 \uC0B4\uB824\uC918 (1)"
     _dialogueId: 141
     _dialogues:
-    - _speakerId: 1004
+    - _speakerId: 1011
       _speakerPosition: 1
       _text: "\uB3C4\uC640\uC8FC\uC138\uC694 !! \uB9C8\uC655\uAD70\uC774 \uB9C8\uC744\uC744
         \uC2B5\uACA9\uD588\uC5B4\uC694 !!"
@@ -205,7 +205,7 @@ MonoBehaviour:
   - _dialogueName: "Q6_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 1 (NPC1)"
     _dialogueId: 153
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 1014
       _speakerPosition: 0
       _text: "\uC73C\uC545 \uB108\uBB34 \uC544\uD30C.. \uC8FD\uC744\uBED4 \uD588\uC5B4.."
       _choices: []
@@ -214,7 +214,7 @@ MonoBehaviour:
   - _dialogueName: "Q6_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 1 (NPC2)"
     _dialogueId: 154
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 1013
       _speakerPosition: 0
       _text: "\uB3C4\uC640\uC918\uC11C \uACE0\uB9C8\uC6CC.."
       _choices: []
@@ -223,10 +223,63 @@ MonoBehaviour:
   - _dialogueName: "Q6_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 1 (NPC3)"
     _dialogueId: 155
     _dialogues:
-    - _speakerId: 0
+    - _speakerId: 1012
       _speakerPosition: 0
       _text: "\uC544\uC9C1 \uB9C8\uC744\uC5D0 \uAC07\uD78C \uC774\uB4E4\uC774 \uB108\uBB34
         \uB9CE\uC544\uC694.. \uAD6C\uD574\uC8FC\uC138\uC694 \uC81C\uBC1C.."
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (1)"
+    _dialogueId: 161
+    _dialogues:
+    - _speakerId: 1001
+      _speakerPosition: 0
+      _text: "\uD50C\uB808\uC774\uC5B4\uC5EC \uBBF8\uC548\uD558\uC9C0\uB9CC \uC774\uBC88\uC5D0\uB3C4
+        \uBD80\uD0C1\uD558\uB124.. \uB0B4\uAC00 \uAE38\uC744 \uD130\uC904\uD130\uC774\uB2C8
+        \uC0AC\uB78C\uB4E4\uC744 \uAD6C\uD574\uC8FC\uAC8C"
+      _choices:
+      - ChoiceId: 0
+        Text: "\uB3C4\uC640\uC900\uB2E4"
+        NextDialogueId: 0
+      - ChoiceId: 1
+        Text: "\uB3C4\uC640\uC8FC\uC9C0 \uC54A\uB294\uB2E4"
+        NextDialogueId: 0
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (\uC218\uB77D)"
+    _dialogueId: 162
+    _dialogues:
+    - _speakerId: 1001
+      _speakerPosition: 0
+      _text: "\uACE0\uB9D9\uB124. \uB098\uB294 \uC11C\uB458\uB7EC \uAC00\uBCF4\uACA0\uB124."
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (NPC1)"
+    _dialogueId: 163
+    _dialogues:
+    - _speakerId: 1012
+      _speakerPosition: 0
+      _text: "\uACE0\uB9C8\uC6CC.. \uBB34\uC11C\uC6E0\uC5B4,,"
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (NPC2)"
+    _dialogueId: 164
+    _dialogues:
+    - _speakerId: 1013
+      _speakerPosition: 0
+      _text: "\uD5C9\uD5C9 \uC8FD\uC744\uBED4 \uD588\uC5B4.. \uB355\uBD84\uC5D0 \uC0B4\uC558\uC5B4.."
+      _choices: []
+      _onStartDialogueEvents: []
+      _onEndDialogueEvents: []
+  - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (NPC3)"
+    _dialogueId: 165
+    _dialogues:
+    - _speakerId: 1014
+      _speakerPosition: 0
+      _text: "\uB355\uBD84\uC5D0 \uC0B4\uC558\uB124 \uACE0\uB9D9\uB124 \uACE0\uB9C8\uC6CC!!"
       _choices: []
       _onStartDialogueEvents: []
       _onEndDialogueEvents: []

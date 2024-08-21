@@ -199,6 +199,20 @@ MonoBehaviour:
     - PreLoad
     - Ability
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4bfec1b1a9852d43a2fdf5c94dbc6df
+    m_Address: Ability_TlantHurt
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 698fc477518125943a93225a56186243
+    m_Address: Ability_UsePortal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    - Ability
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

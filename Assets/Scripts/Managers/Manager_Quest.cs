@@ -21,10 +21,11 @@ public class Manager_Quest
     public List<QuestInstance> WaitingQuests => _questStates.WaitingQuests;
     public List<QuestInstance> QuestsInProgress => _questStates.QuestsInProgress;
 
-    private event Action<int,int> _onQuestCompleted;
+    private Dictionary<int, Action<int>> _onQuestCompletedCallbacks = new Dictionary<int, Action<int>>();
     private event Action _onQuestListUpdate;
     private event Action _onQuestProgressUpdate; 
     public event Action<int> _onUnlockQuest;
+    public event Action<int> _onFinishQuest;
 
     public bool IsInProgress(int questId)
     {
@@ -115,10 +116,23 @@ public class Manager_Quest
         _onUnlockQuest += callback;
     }
     
-    public void BindCallbackOnQuestCompleted(Action<int,int> callback)
+    public void BindCallbackOnQuestFinished(Action<int> callback)
     {
-        _onQuestCompleted -= callback;
-        _onQuestCompleted += callback;
+        _onFinishQuest -= callback;
+        _onFinishQuest += callback;
+    }
+    
+    public void BindCallbackOnSourceQuestCompleted(int sourceId, Action<int> callback)
+    {
+        if (_onQuestCompletedCallbacks.ContainsKey(sourceId))
+        {
+            _onQuestCompletedCallbacks[sourceId] -= callback;
+            _onQuestCompletedCallbacks[sourceId] += callback;
+        }
+        else
+        {
+            _onQuestCompletedCallbacks[sourceId] = callback;
+        }
     }
 
     public void NotifyQuestEvent(QuestNotify notify)
@@ -206,8 +220,9 @@ public class Manager_Quest
         if (removed > 0)
         {
             _questStates.FinishedQuests.Add(questId);
+            OnFinishQuest(questId);
+            OnUpdateQuestList();
         }
-        OnUpdateQuestList();
     }
     
     private bool TryGiveQuestReward( QuestData questData)
@@ -281,6 +296,14 @@ public class Manager_Quest
     
     private void OnCompleteQuest(int sourceId, int questId)
     {
-        _onQuestCompleted?.Invoke(sourceId,questId);
+        if (_onQuestCompletedCallbacks.ContainsKey(sourceId))
+        {
+            _onQuestCompletedCallbacks[sourceId]?.Invoke(questId);
+        }
+    }
+
+    private void OnFinishQuest(int questId)
+    {
+        _onFinishQuest?.Invoke(questId);
     }
 }

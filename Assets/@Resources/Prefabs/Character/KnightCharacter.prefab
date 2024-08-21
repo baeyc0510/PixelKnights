@@ -266,6 +266,16 @@ MonoBehaviour:
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
+  - AbilityTag: 21
+    SoundNameToPlay: 308
+    PlayOnActivation: 1
+    PlayOnEnd: 0
+    PlayOnCancel: 0
+  - AbilityTag: 23
+    SoundNameToPlay: 309
+    PlayOnActivation: 0
+    PlayOnEnd: 1
+    PlayOnCancel: 0
 --- !u!114 &6276358658203283827
 MonoBehaviour:
   m_ObjectHideFlags: 0

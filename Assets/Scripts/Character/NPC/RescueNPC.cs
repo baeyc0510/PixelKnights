@@ -19,6 +19,14 @@ namespace Character.NPC
             {
                 Managers.QuestManager.NotifyQuestEvent(new QuestNotify(EQuestConditionType.RescueNPC,CharacterId));
             }
+            
+            Destroy(gameObject);
+        }
+
+        public override void UpdateQuestIcon()
+        {
+            base.UpdateQuestIcon();
+            SetNotificationActive(true);
         }
     }
 }

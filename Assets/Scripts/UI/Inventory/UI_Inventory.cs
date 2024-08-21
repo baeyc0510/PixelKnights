@@ -233,6 +233,10 @@ namespace UI.Inventory
                 }
                 else if (_doubleClicked)
                 {
+                    if (_inventory.GetItemGroupInSlot(selectedSlotIndex) == EItemGroup.Equipment)
+                    {
+                        Managers.SoundManager.PlaySound(ESoundName.UI_EquipItem);
+                    }
                     // 아이템 더블 클릭
                     _inventory.UseItemInSlot(selectedSlotIndex);
                     _doubleClicked = false;

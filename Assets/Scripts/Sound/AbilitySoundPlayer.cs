@@ -74,7 +74,7 @@ namespace Sound
         // 루프타입일 경우 End Ability 이벤트에서 호출될 함수
         private void EndLoopSound(AbilitySFXInfo sfxInfo)
         {
-            Managers.SoundManager.StopLoopSFX(sfxInfo.SoundNameToPlay,gameObject);
+            Managers.SoundManager?.StopLoopSFX(sfxInfo.SoundNameToPlay,gameObject);
         }
     }
 }

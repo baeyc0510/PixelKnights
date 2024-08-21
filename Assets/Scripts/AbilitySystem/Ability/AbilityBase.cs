@@ -90,7 +90,7 @@ namespace AbilitySystem.Ability
 
         // 인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.
         [Tooltip("인스턴스 생성 방식, InstancePerActivation은 어빌리티를 실행할 때마다 해당 어빌리티 객체를 생성함.")]
-        public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerActivation;
+        public EAbilityInstancingPolicy InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
 
         // 어빌리티의 활성을 알리는 이벤트 발생 여부
         [Tooltip("어빌리티의 활성을 알리는 이벤트 발생 여부")]

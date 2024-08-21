@@ -85,6 +85,8 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 4896528736585820720, guid: e0730347375916d46afd09bea8e16c33, type: 3}
         AbilityLevel: 0
+      - _abilityPrefab: {fileID: 5934989462737429670, guid: 698fc477518125943a93225a56186243, type: 3}
+        AbilityLevel: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -435,67 +437,8 @@ MonoBehaviour:
         AbilityLevel: 0
     _npcQuests: []
     _npcChats: []
-  - _characterType: 20
-    _characterID: 999
-    _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
-    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
-    _defaultAttributes:
-      DurationPolicy: 0
-      Duration: 0
-      Period: 0
-      ExecutePeriodicOnApplication: 0
-      Modifiers: []
-    _defaultAbilities:
-      Abilities:
-      - _abilityPrefab: {fileID: 0}
-        AbilityLevel: 0
-      - _abilityPrefab: {fileID: 0}
-        AbilityLevel: 0
-      - _abilityPrefab: {fileID: 0}
-        AbilityLevel: 0
-      - _abilityPrefab: {fileID: 0}
-        AbilityLevel: 0
-      - _abilityPrefab: {fileID: 0}
-        AbilityLevel: 0
-    _npcQuests:
-    - QuestId: 101
-      QuestState: 2
-      StartQuestDialogueId: -1
-      CompleteQuestDialogueId: 101
-      StartChoiceId: -1
-      CompleteChoiceId: -1
-      Chosen: 0
-    - QuestId: 102
-      QuestState: 0
-      StartQuestDialogueId: 111
-      CompleteQuestDialogueId: 112
-      StartChoiceId: -1
-      CompleteChoiceId: -1
-      Chosen: 0
-    - QuestId: 103
-      QuestState: 0
-      StartQuestDialogueId: 121
-      CompleteQuestDialogueId: 122
-      StartChoiceId: -1
-      CompleteChoiceId: -1
-      Chosen: 0
-    - QuestId: 104
-      QuestState: 0
-      StartQuestDialogueId: 131
-      CompleteQuestDialogueId: 132
-      StartChoiceId: -1
-      CompleteChoiceId: -1
-      Chosen: 0
-    _npcChats:
-    - ChatId: 1
-      Contents:
-      - Content: "\uD558\uD558\uD558 \uC5B4\uC11C\uC624\uAC8C \uD50C\uB808\uC774\uC5B4\uC5EC
-          ! <br> \uC62C \uC904 \uC54C\uACE0 \uC788\uC5C8\uB2E4\uB124"
-      - Content: "\uC77C\uB2E8 \uAC00\uC7A5 \uAE30\uCD08\uBD80\uD130 \uC54C\uB824\uC8FC\uB3C4\uB85D
-          \uD558\uC9C0<br> (<key: Interact>\uD0A4\uB97C \uB20C\uB7EC \uB098\uC5D0\uAC8C
-          \uB9D0\uC744 \uAC78\uC5B4\uBCF4\uAC8C)"
   - _characterType: 10
-    _characterID: 1001
+    _characterID: 900
     _characterName: "\uD29C\uD1A0\uB9AC\uC5BC \uACE0\uBE14\uB9B0"
     _profileImage: {fileID: -218079976162062754, guid: 6f295074337f0164ba9229d736ac1793, type: 3}
     _defaultAttributes:
@@ -531,6 +474,61 @@ MonoBehaviour:
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
+    _characterID: 999
+    _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
+    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 0}
+        AbilityLevel: 0
+    _npcQuests:
+    - QuestId: 101
+      QuestState: 2
+      StartQuestDialogueId: -1
+      CompleteQuestDialogueId: 101
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 102
+      QuestState: 0
+      StartQuestDialogueId: 111
+      CompleteQuestDialogueId: 112
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 103
+      QuestState: 0
+      StartQuestDialogueId: 121
+      CompleteQuestDialogueId: 122
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    - QuestId: 104
+      QuestState: 0
+      StartQuestDialogueId: 131
+      CompleteQuestDialogueId: 132
+      StartChoiceId: -1
+      CompleteChoiceId: -1
+    _npcChats:
+    - ChatId: 1
+      Contents:
+      - Content: "\uD558\uD558\uD558 \uC5B4\uC11C\uC624\uAC8C \uD50C\uB808\uC774\uC5B4\uC5EC
+          ! <br> \uC62C \uC904 \uC54C\uACE0 \uC788\uC5C8\uB2E4\uB124"
+      - Content: "\uC77C\uB2E8 \uAC00\uC7A5 \uAE30\uCD08\uBD80\uD130 \uC54C\uB824\uC8FC\uB3C4\uB85D
+          \uD558\uC9C0<br> (<key: Interact>\uD0A4\uB97C \uB20C\uB7EC \uB098\uC5D0\uAC8C
+          \uB9D0\uC744 \uAC78\uC5B4\uBCF4\uAC8C)"
+  - _characterType: 20
     _characterID: 1000
     _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
     _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
@@ -549,10 +547,43 @@ MonoBehaviour:
       CompleteQuestDialogueId: -1
       StartChoiceId: 0
       CompleteChoiceId: -1
-      Chosen: 0
     _npcChats: []
   - _characterType: 20
-    _characterID: 1002
+    _characterID: 1001
+    _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
+    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+    _defaultAbilities:
+      Abilities: []
+    _npcQuests:
+    - QuestId: 106
+      QuestState: 1
+      StartQuestDialogueId: 161
+      CompleteQuestDialogueId: -1
+      StartChoiceId: 0
+      CompleteChoiceId: -1
+    _npcChats: []
+  - _characterType: 20
+    _characterID: 1011
+    _characterName: "\uB9C8\uC744 \uC8FC\uBBFC"
+    _profileImage: {fileID: 21300000, guid: e4edae06c79e0034595dfce3f1e3575f, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+    _defaultAbilities:
+      Abilities: []
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 20
+    _characterID: 1012
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 1"
     _profileImage: {fileID: 21300000, guid: 4634f5fe5c174774685cbf797b86b5db, type: 3}
     _defaultAttributes:
@@ -566,7 +597,7 @@ MonoBehaviour:
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
-    _characterID: 1003
+    _characterID: 1013
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 2"
     _profileImage: {fileID: 21300000, guid: 7b127a6cc0765354690bd885f5484c36, type: 3}
     _defaultAttributes:
@@ -580,7 +611,7 @@ MonoBehaviour:
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
-    _characterID: 1004
+    _characterID: 1014
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 3"
     _profileImage: {fileID: 21300000, guid: e4edae06c79e0034595dfce3f1e3575f, type: 3}
     _defaultAttributes:

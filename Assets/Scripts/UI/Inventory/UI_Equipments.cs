@@ -10,6 +10,7 @@ using Character;
 using Interaction;
 using Inventory;
 using Item;
+using Sound;
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -209,6 +210,10 @@ namespace UI.Inventory
             {
                 if (_inventory != null)
                 {
+                    if (_inventory.GetItemGroupInSlot(selectedSlot.SlotIndex) == EItemGroup.Equipment)
+                    {
+                        Managers.SoundManager.PlaySound(ESoundName.UI_EquipItem);
+                    }
                     _inventory.UnEquipItem(selectedSlot.SlotIndex);
                 }
             }

@@ -21,22 +21,37 @@ MonoBehaviour:
   - _soundName: 1
     SoundType: 0
     PlayType: 0
-    Clips: []
+    Clips:
+    - {fileID: 8300000, guid: ab376aba722dc4c4ca7bcbca11836e41, type: 3}
     SelectRandom: 0
   - _soundName: 2
     SoundType: 0
     PlayType: 0
-    Clips: []
+    Clips:
+    - {fileID: 8300000, guid: fdd56c0d43d79014a9dd72f50d8016f9, type: 3}
     SelectRandom: 0
   - _soundName: 3
     SoundType: 0
     PlayType: 0
-    Clips: []
+    Clips:
+    - {fileID: 8300000, guid: e972a9601d9d22448a8fc139fe375f3d, type: 3}
     SelectRandom: 0
   - _soundName: 4
     SoundType: 0
     PlayType: 0
     Clips: []
+    SelectRandom: 0
+  - _soundName: 5
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 66993533bdfa68f42a93a57e5b572f29, type: 3}
+    SelectRandom: 0
+  - _soundName: 6
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 995c3fabcb2089f49a7a46e303f67e3a, type: 3}
     SelectRandom: 0
   - _soundName: 101
     SoundType: 0
@@ -127,7 +142,7 @@ MonoBehaviour:
     SelectRandom: 0
   - _soundName: 306
     SoundType: 0
-    PlayType: 0
+    PlayType: 1
     Clips:
     - {fileID: 8300000, guid: dcad413947b104c4c92ab587ec1c80a6, type: 3}
     SelectRandom: 0
@@ -141,7 +156,13 @@ MonoBehaviour:
     SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: 868f09b7ff083bd47b5bdbf915f82c5a, type: 3}
+    - {fileID: 8300000, guid: 7707741a4be1d3549b19105c7731f5e4, type: 3}
+    SelectRandom: 0
+  - _soundName: 309
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: afd4bf7d4ec720641b1c41c216d81711, type: 3}
     SelectRandom: 0
   - _soundName: 401
     SoundType: 0
@@ -210,10 +231,17 @@ MonoBehaviour:
   - _soundName: 431
     SoundType: 0
     PlayType: 0
-    Clips: []
+    Clips:
+    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
     SelectRandom: 0
   - _soundName: 432
     SoundType: 0
     PlayType: 0
     Clips: []
+    SelectRandom: 0
+  - _soundName: 433
+    SoundType: 0
+    PlayType: 0
+    Clips:
+    - {fileID: 8300000, guid: 282d173241955624f9dd28079eeeae44, type: 3}
     SelectRandom: 0

@@ -81,8 +81,6 @@ namespace AbilitySystem.Ability
 
         private void Guard()
         {
-            Debug.Log("Guard Start");
-            
             _guradStartTime = Time.time;
             
             // Guard Damage

@@ -30,7 +30,7 @@ namespace Sound
         public ESoundName SoundName => _soundName;
         public ESoundType SoundType = ESoundType.SFX;
         public ESoundPlayType PlayType = ESoundPlayType.Once;
-        public List<AudioClip> Clips;
+        public List<AudioClip> Clips = new List<AudioClip>();
         public bool SelectRandom = false;
 
         public SFXInfo() { }
@@ -88,6 +88,8 @@ namespace Sound
         UI_Open = 2,
         UI_Close = 3,
         UI_MoveItem = 4,
+        UI_Hover = 5,
+        UI_EquipItem = 6,
 
         EVT_GameOver = 101,
         EVT_QuestAccept = 111,
@@ -108,7 +110,8 @@ namespace Sound
         KnightDash = 305,
         KnightRelayAttack = 306,
         KnightJump = 307,
-        KnightGurad = 308,
+        KnightGuard = 308,
+        KnightSwordWoosh = 309,
 
 
         GoblinHit = 401,
@@ -126,5 +129,6 @@ namespace Sound
 
         TlantHit = 431,
         TlantAttack = 432,
+        TlantDie = 433,
     }
 }

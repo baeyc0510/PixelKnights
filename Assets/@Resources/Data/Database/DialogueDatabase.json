@@ -1,6 +1,6 @@
 {
     "DialogueUIPrefab": {
-        "instanceID": 40250
+        "instanceID": 47522
     },
     "_dialogues": [
         {
@@ -163,7 +163,7 @@
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": [
                         {
-                            "instanceID": 111804
+                            "instanceID": 31320
                         }
                     ]
                 }
@@ -174,7 +174,7 @@
             "_dialogueId": 141,
             "_dialogues": [
                 {
-                    "_speakerId": 1004,
+                    "_speakerId": 1011,
                     "_speakerPosition": 1,
                     "_text": "도와주세요 !! 마왕군이 마을을 습격했어요 !!",
                     "_choices": [],
@@ -189,7 +189,7 @@
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": [
                         {
-                            "instanceID": -30676
+                            "instanceID": 31796
                         }
                     ]
                 }
@@ -239,7 +239,7 @@
             "_dialogueId": 153,
             "_dialogues": [
                 {
-                    "_speakerId": 0,
+                    "_speakerId": 1014,
                     "_speakerPosition": 0,
                     "_text": "으악 너무 아파.. 죽을뻔 했어..",
                     "_choices": [],
@@ -253,7 +253,7 @@
             "_dialogueId": 154,
             "_dialogues": [
                 {
-                    "_speakerId": 0,
+                    "_speakerId": 1013,
                     "_speakerPosition": 0,
                     "_text": "도와줘서 고마워..",
                     "_choices": [],
@@ -267,9 +267,90 @@
             "_dialogueId": 155,
             "_dialogues": [
                 {
-                    "_speakerId": 0,
+                    "_speakerId": 1012,
                     "_speakerPosition": 0,
                     "_text": "아직 마을에 갇힌 이들이 너무 많아요.. 구해주세요 제발..",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q7_기사단장의 부탁 2 (1)",
+            "_dialogueId": 161,
+            "_dialogues": [
+                {
+                    "_speakerId": 1001,
+                    "_speakerPosition": 0,
+                    "_text": "플레이어여 미안하지만 이번에도 부탁하네.. 내가 길을 터줄터이니 사람들을 구해주게",
+                    "_choices": [
+                        {
+                            "ChoiceId": 0,
+                            "Text": "도와준다",
+                            "NextDialogueId": 162
+                        },
+                        {
+                            "ChoiceId": 1,
+                            "Text": "도와주지 않는다",
+                            "NextDialogueId": 0
+                        }
+                    ],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q7_기사단장의 부탁 2 (수락)",
+            "_dialogueId": 162,
+            "_dialogues": [
+                {
+                    "_speakerId": 1001,
+                    "_speakerPosition": 0,
+                    "_text": "고맙네. 나는 서둘러 가보겠네.",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q7_기사단장의 부탁 2 (NPC1)",
+            "_dialogueId": 163,
+            "_dialogues": [
+                {
+                    "_speakerId": 1012,
+                    "_speakerPosition": 0,
+                    "_text": "고마워.. 무서웠어,,",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q7_기사단장의 부탁 2 (NPC2)",
+            "_dialogueId": 164,
+            "_dialogues": [
+                {
+                    "_speakerId": 1013,
+                    "_speakerPosition": 0,
+                    "_text": "헉헉 죽을뻔 했어.. 덕분에 살았어..",
+                    "_choices": [],
+                    "_onStartDialogueEvents": [],
+                    "_onEndDialogueEvents": []
+                }
+            ]
+        },
+        {
+            "_dialogueName": "Q7_기사단장의 부탁 2 (NPC3)",
+            "_dialogueId": 165,
+            "_dialogues": [
+                {
+                    "_speakerId": 1014,
+                    "_speakerPosition": 0,
+                    "_text": "덕분에 살았네 고맙네 고마워!!",
                     "_choices": [],
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": []

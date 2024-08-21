@@ -199,6 +199,21 @@ public class Manager_Gameplay
             _stages.Add(stage);
         }
     }
+
+    public void ChangeStage(int stageId)
+    {
+        StageBase targetStage = null;
+        foreach (StageBase stage in GetStages())
+        {
+            if (stage.StageId == stageId)
+            {
+                targetStage = stage;
+                break;
+            }
+        }
+        
+        ChangeStage(targetStage);
+    }
     
     public void ChangeStage(StageBase newStage)
     {

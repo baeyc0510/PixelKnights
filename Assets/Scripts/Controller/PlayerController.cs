@@ -11,6 +11,7 @@ using Inventory;
 using TMPro;
 using Inputs;
 using Interaction;
+using Sound;
 using System.Collections.Generic;
 using UI;
 using UI.Inventory;
@@ -74,10 +75,12 @@ namespace Controller
                         if(!Managers.UIManager.IsInScene(uiName))
                         {
                             Managers.UIManager.ShowUI(uiInputInfo.UIPrefab);
+                            Managers.SoundManager.PlaySound(ESoundName.UI_Open);
                         }
                         else
                         {
                             Managers.UIManager.HideUI(uiName);
+                            Managers.SoundManager.PlaySound(ESoundName.UI_Close);
                         }
                     });
                 }

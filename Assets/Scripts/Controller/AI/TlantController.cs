@@ -19,7 +19,6 @@ namespace Controller.AI
         {
             while (true)
             {
-                
                 switch (CharacterState)
                 {
                     case ECharacterState.Sleep :
@@ -67,6 +66,7 @@ namespace Controller.AI
             if (!_isOpened)
             {
                 Character.PlayAnimation("Waiting");
+                healthBarCanvas?.gameObject.SetActive(false);
                 
                 if (IsCloseToAttack())
                 {
@@ -75,6 +75,7 @@ namespace Controller.AI
                     this.WaitSeconds(Character.GetAnimationLength("Open"), (() =>
                     {
                         CharacterState = ECharacterState.Idle;
+                        healthBarCanvas?.gameObject.SetActive(_isOpened);
                     }));
                 }
             }

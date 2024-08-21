@@ -14,6 +14,7 @@ namespace Item
 {
     public enum EItemGroup
     {
+        None,
         Equipment,
         Consumable,
         Quest,

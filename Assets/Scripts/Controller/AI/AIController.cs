@@ -30,6 +30,8 @@ namespace Controller.AI
         public float DestX { get; set;}
         public float MoveDirection { get; set; }
 
+        protected UI_EnemyHealthBar healthBar;
+        protected Transform healthBarCanvas;
         private bool isFollowingTarget = false;
         
         public GameObject FollowTarget
@@ -115,8 +117,9 @@ namespace Controller.AI
                 };
 
             // Temp
-            Transform healthBarTransform = ControlledCharacter.transform.Find("HealthBar/Image_HealthBar");
-            UI_EnemyHealthBar healthBar = healthBarTransform?.GetComponent<UI_EnemyHealthBar>();
+            healthBarCanvas = ControlledCharacter.transform.Find("HealthBar");
+            
+            healthBar = healthBarCanvas?.GetComponentInChildren<UI_EnemyHealthBar>(true);
 
             _character.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {

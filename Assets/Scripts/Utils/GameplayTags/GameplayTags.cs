@@ -58,6 +58,9 @@ namespace Utils.GameplayTags
         private static GameplayTag _Ability_Interaction = new GameplayTag();
         public static GameplayTag Ability_Interaction => _Ability_Interaction;
 
+        private static GameplayTag _Ability_Interaction_UsePortal = new GameplayTag();
+        public static GameplayTag Ability_Interaction_UsePortal => _Ability_Interaction_UsePortal;
+
         private static GameplayTag _Ability_Movement = new GameplayTag();
         public static GameplayTag Ability_Movement => _Ability_Movement;
 
@@ -107,6 +110,7 @@ namespace Utils.GameplayTags
             Ability_Debug_Console.Init(EGameplayTag.Ability_Debug_Console,Ability_Debug);
             Ability_Die.Init(EGameplayTag.Ability_Die,Ability);
             Ability_Interaction.Init(EGameplayTag.Ability_Interaction,Ability);
+            Ability_Interaction_UsePortal.Init(EGameplayTag.Ability_Interaction_UsePortal,Ability_Interaction);
             Ability_Movement.Init(EGameplayTag.Ability_Movement,Ability);
             Ability_Movement_Jump.Init(EGameplayTag.Ability_Movement_Jump,Ability_Movement);
             Ability_Movement_Move.Init(EGameplayTag.Ability_Movement_Move,Ability_Movement);
@@ -133,6 +137,7 @@ namespace Utils.GameplayTags
             _enumToTagMap.Add(EGameplayTag.Ability_Debug_Console, Ability_Debug_Console);
             _enumToTagMap.Add(EGameplayTag.Ability_Die, Ability_Die);
             _enumToTagMap.Add(EGameplayTag.Ability_Interaction, Ability_Interaction);
+            _enumToTagMap.Add(EGameplayTag.Ability_Interaction_UsePortal, Ability_Interaction_UsePortal);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement, Ability_Movement);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Jump, Ability_Movement_Jump);
             _enumToTagMap.Add(EGameplayTag.Ability_Movement_Move, Ability_Movement_Move);
@@ -165,6 +170,7 @@ public enum EGameplayTag
     Ability_Debug_Console = 26,
     Ability_Die = 7,
     Ability_Interaction = 19,
+    Ability_Interaction_UsePortal = 28,
     Ability_Movement = 8,
     Ability_Movement_Jump = 9,
     Ability_Movement_Move = 10,

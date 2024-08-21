@@ -17,14 +17,11 @@ namespace Character.NPC
     public class NPC_Master : NPCBase
     {
         private List<Action> _handles = new List<Action>();
-        public override void CompleteQuest(int sourceId, int questId)
+        public override void CompleteQuest(int questId)
         {
-            base.CompleteQuest(sourceId, questId);
+            base.CompleteQuest(questId);
             
-            if (sourceId == CharacterId)
-            {
-                CurrentChatId = -1;
-            }
+            CurrentChatId = -1;
         }
 
         protected override void Start()

@@ -106,7 +106,7 @@
         },
         {
             "_questId": 105,
-            "_questName": "마을 구출",
+            "_questName": "마을 구출 (1)",
             "_questDescription": "몬스터를 처치하고 마을 주민들을 구출하자",
             "_questConditions": [
                 {
@@ -119,27 +119,66 @@
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
-                    "_targetId": 1002,
+                    "_targetId": 1012,
                     "_targetTag": 0,
                     "_quota": 1
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
-                    "_conditionType": 0,
-                    "_targetId": 1003,
+                    "_conditionType": 6,
+                    "_targetId": 1013,
                     "_targetTag": 0,
                     "_quota": 1
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
-                    "_conditionType": 0,
-                    "_targetId": 1004,
+                    "_conditionType": 6,
+                    "_targetId": 1014,
                     "_targetTag": 0,
                     "_quota": 1
                 }
             ],
             "_rewardItems": [],
             "_rewardGold": 1000,
+            "_unlockIdsOnComplete": [],
+            "_autoCompleteWhenFulfill": true
+        },
+        {
+            "_questId": 106,
+            "_questName": "마을 구출 (2)",
+            "_questDescription": "몬스터를 처치하고 마을 주민들을 구출하자",
+            "_questConditions": [
+                {
+                    "_conditionName": "몬스터 처치",
+                    "_conditionType": 3,
+                    "_targetId": 2,
+                    "_targetTag": 0,
+                    "_quota": 11
+                },
+                {
+                    "_conditionName": "마을 주민 구출하기",
+                    "_conditionType": 6,
+                    "_targetId": 1012,
+                    "_targetTag": 0,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "마을 주민 구출하기",
+                    "_conditionType": 6,
+                    "_targetId": 1013,
+                    "_targetTag": 0,
+                    "_quota": 1
+                },
+                {
+                    "_conditionName": "대장장이 브리드 구하기",
+                    "_conditionType": 6,
+                    "_targetId": 1014,
+                    "_targetTag": 0,
+                    "_quota": 1
+                }
+            ],
+            "_rewardItems": [],
+            "_rewardGold": 500,
             "_unlockIdsOnComplete": [],
             "_autoCompleteWhenFulfill": true
         }

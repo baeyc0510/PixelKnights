@@ -130,6 +130,11 @@ namespace Utils.Editor.Database
 
             Type elementType = element.GetType();
             
+            if (!elementType.IsPublic && elementType.GetCustomAttribute<SerializeField>() == null)
+            {
+                return element;
+            }
+            
             if (typeof(ScriptableObject).IsAssignableFrom(elementType) || typeof(AudioClip).IsAssignableFrom(elementType))
             {
                 element = (T)(object)EditorGUILayout.ObjectField(ObjectNames.NicifyVariableName(elementType.Name), (UnityEngine.Object)(object)element, elementType, false);
@@ -174,7 +179,11 @@ namespace Utils.Editor.Database
                 {
                     object fieldValue = field.GetValue(element);
                     Type fieldType = field.FieldType;
-         
+                    
+                    if (!field.IsPublic && field.GetCustomAttribute<SerializeField>() == null)
+                    {
+                        continue;
+                    }
                     if (fieldType == typeof(int))
                     {
                         int tempValue = (int)fieldValue;

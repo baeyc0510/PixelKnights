@@ -1,10 +1,11 @@
 /*
-* Class: ButtonElement
-* Author: 최대원
-* Created: 2024년 4월 17일 수요일
-* Description: 버튼기능을 하는 UI요소
-*/
+ * Class: ButtonElement
+ * Author: 최대원
+ * Created: 2024년 4월 17일 수요일
+ * Description: 버튼기능을 하는 UI요소
+ */
 
+using Sound;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -17,6 +18,7 @@ using Utils;
 public class ButtonElement : ImageElement
 {
 
+    [SerializeField] private ESoundName _clickSound = ESoundName.UI_DefaultClick;
     /// <summary>
     /// 클릭 시 이밴트
     /// </summary>
@@ -39,11 +41,9 @@ public class ButtonElement : ImageElement
         
         if(inputBtn == PointerEventData.InputButton.Left)
         {
-
             _clickEvent?.Invoke();
-
+            Managers.SoundManager.PlaySound(_clickSound);
         }
-
     }
 
     public void BindClickEvent(UnityAction onClickAction)

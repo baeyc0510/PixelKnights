@@ -170,6 +170,15 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""UsePortal"",
+                    ""type"": ""Button"",
+                    ""id"": ""3a82a6b3-4050-4261-81f6-43f2af26c955"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -370,6 +379,17 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
                     ""action"": ""QuestList"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""973b1b33-acc8-404e-bb35-c65c63b217dc"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": ""Press"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""UsePortal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -462,6 +482,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         m_Gameplay_Pause = m_Gameplay.FindAction("Pause", throwIfNotFound: true);
         m_Gameplay_Console = m_Gameplay.FindAction("Console", throwIfNotFound: true);
         m_Gameplay_QuestList = m_Gameplay.FindAction("QuestList", throwIfNotFound: true);
+        m_Gameplay_UsePortal = m_Gameplay.FindAction("UsePortal", throwIfNotFound: true);
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_Return = m_Debug.FindAction("Return", throwIfNotFound: true);
@@ -544,6 +565,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
     private readonly InputAction m_Gameplay_Pause;
     private readonly InputAction m_Gameplay_Console;
     private readonly InputAction m_Gameplay_QuestList;
+    private readonly InputAction m_Gameplay_UsePortal;
     public struct GameplayActions
     {
         private @DefaultInputs m_Wrapper;
@@ -564,6 +586,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         public InputAction @Pause => m_Wrapper.m_Gameplay_Pause;
         public InputAction @Console => m_Wrapper.m_Gameplay_Console;
         public InputAction @QuestList => m_Wrapper.m_Gameplay_QuestList;
+        public InputAction @UsePortal => m_Wrapper.m_Gameplay_UsePortal;
         public InputActionMap Get() { return m_Wrapper.m_Gameplay; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -621,6 +644,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @QuestList.started += instance.OnQuestList;
             @QuestList.performed += instance.OnQuestList;
             @QuestList.canceled += instance.OnQuestList;
+            @UsePortal.started += instance.OnUsePortal;
+            @UsePortal.performed += instance.OnUsePortal;
+            @UsePortal.canceled += instance.OnUsePortal;
         }
 
         private void UnregisterCallbacks(IGameplayActions instance)
@@ -673,6 +699,9 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
             @QuestList.started -= instance.OnQuestList;
             @QuestList.performed -= instance.OnQuestList;
             @QuestList.canceled -= instance.OnQuestList;
+            @UsePortal.started -= instance.OnUsePortal;
+            @UsePortal.performed -= instance.OnUsePortal;
+            @UsePortal.canceled -= instance.OnUsePortal;
         }
 
         public void RemoveCallbacks(IGameplayActions instance)
@@ -770,6 +799,7 @@ public partial class @DefaultInputs: IInputActionCollection2, IDisposable
         void OnPause(InputAction.CallbackContext context);
         void OnConsole(InputAction.CallbackContext context);
         void OnQuestList(InputAction.CallbackContext context);
+        void OnUsePortal(InputAction.CallbackContext context);
     }
     public interface IDebugActions
     {

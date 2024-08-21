@@ -37,10 +37,7 @@ namespace Scene
         private IEnumerator Start()
         {
             _stages = Managers.Gameplay.GetStages();
-            if (Managers.Gameplay.GetCurrentStage() == null)
-            {
-                Managers.Gameplay.ChangeStage(_stages[0]);
-            }
+            Managers.Gameplay.ChangeStage(0);
             foreach (var stage in _stages)
             {
                 if (stage.StageId != Managers.Gameplay.GetCurrentStage().StageId)

@@ -10,6 +10,7 @@ using System.Linq;
 using Character;
 using Item;
 using QuestSystem;
+using Sound;
 using UnityEngine;
 
 namespace Inventory
@@ -172,6 +173,17 @@ namespace Inventory
                 return instance;
             }
             return null;
+        }
+
+        public EItemGroup GetItemGroupInSlot(int slotIndex)
+        {
+            var item = GetItemInstanceInSlot(slotIndex);
+            if (item != null)
+            {
+                return item.Data.GetItemGroup();
+            }
+
+            return EItemGroup.None;
         }
 
         public void SetSlotEmpty(int slotIndex)

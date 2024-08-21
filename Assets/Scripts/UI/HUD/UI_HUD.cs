@@ -12,5 +12,10 @@ namespace UI
         {
             transform.SetParent(UIBase.Root.transform);
         }
+
+        private void Start()
+        {
+            gameObject.SetActive(true);
+        }
     }
 }

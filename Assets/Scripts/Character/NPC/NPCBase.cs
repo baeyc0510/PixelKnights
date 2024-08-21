@@ -40,8 +40,8 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     private SceneObject _interactionTarget = null;
     [SerializeField] private int _defaultDialogueId = -1;
     private List<NPCQuest> _questList = new List<NPCQuest>();
-    [SerializeField] private UI_ChatBox _chatBox;
-    [SerializeField] private Image _questNotification;
+    private UI_ChatBox _chatBox;
+    private Image _questNotification;
     public int CharacterId => _characterId;
 
     [SerializeField] private int _startupChatId = -1;
@@ -64,6 +64,26 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
             return false;
         }
 
+        Canvas canvas = GetComponentInChildren<Canvas>();
+        Transform noti = canvas.transform.Find("Image_Notification");
+        if (noti == null)
+        {
+            Debug.Log("Image_Notification should be added");
+        }
+        else
+        {
+            _questNotification = noti.GetComponent<Image>();    
+        }
+        Transform chat = canvas.transform.Find("ChatBox");
+        if (chat == null)
+        {
+            Debug.Log("ChatBox should be added");
+        }
+        else
+        {
+            _chatBox = chat.GetComponent<UI_ChatBox>();    
+        }
+        
         CharacterData characterData = Managers.DataManager.GetCharacterData(CharacterId);
         if (characterData == null)
         {
@@ -116,10 +136,13 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     {
         base.Start();
         Managers.QuestManager.BindCallbackOnQuestUnlock(UnlockQuest);
-        Managers.QuestManager.BindCallbackOnQuestCompleted(CompleteQuest);
+        Managers.QuestManager.BindCallbackOnSourceQuestCompleted(CharacterId,CompleteQuest);
+        Managers.QuestManager.BindCallbackOnQuestFinished(OnQuestFinished);
         UpdateQuestIcon();
         gameObject.SetActive(SaveData.IsGameObjectEnabled);
     }
+
+
 
     public void SetNpcEnable()
     {
@@ -215,7 +238,8 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
                         Managers.UIManager.ShowUI(infoUI);
                         infoUI.Init(quest.QuestId);
                     }
-                    if (Managers.QuestManager.IsCompleted(quest.QuestId))
+
+                    if (Managers.QuestManager.IsCompletedOrFinished(quest.QuestId))
                     {
                         quest.QuestState = ENPCQuestState.Finished;
                     }
@@ -302,23 +326,38 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
         _interactionTarget = null;
     }
 
-    public virtual void CompleteQuest(int sourceId,int questId)
+    public virtual void CompleteQuest(int questId)
     {
-        if (sourceId == _characterId)
+        foreach (NPCQuest quest in _questList)
         {
-            foreach (NPCQuest quest in _questList)
+            if (quest.QuestState != ENPCQuestState.Finished &&  quest.QuestId == questId)
             {
-                if (questId == quest.QuestId)
-                {
-                    quest.QuestState = ENPCQuestState.Completed;
-                }
-            }    
+                quest.QuestState = ENPCQuestState.Completed;
+            }
         }
 
         UpdateQuestIcon();
     }
     
-    public void UpdateQuestIcon()
+    private void OnQuestFinished(int questId)
+    {
+        bool found = false;
+        foreach (NPCQuest quest in _questList)
+        {
+            if (questId == quest.QuestId)
+            {
+                quest.QuestState = ENPCQuestState.Finished;
+                found = true;
+            }
+        }
+
+        if (found)
+        {
+            UpdateQuestIcon();    
+        }
+    }
+    
+    public virtual void UpdateQuestIcon()
     {
         bool shouldShowIcon = false;
         
@@ -338,7 +377,15 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
 
         if (_questNotification != null)
         {
-            _questNotification.gameObject.SetActive(shouldShowIcon);
+            SetNotificationActive(shouldShowIcon);
+        }
+    }
+
+    protected void SetNotificationActive(bool shouldActive)
+    {
+        if (_questNotification != null)
+        {
+            _questNotification.gameObject.SetActive(shouldActive);
         }
     }
 

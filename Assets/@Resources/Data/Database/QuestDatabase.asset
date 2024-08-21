@@ -85,7 +85,7 @@ MonoBehaviour:
     _unlockIdsOnComplete: 
     _autoCompleteWhenFulfill: 0
   - _questId: 105
-    _questName: "\uB9C8\uC744 \uAD6C\uCD9C"
+    _questName: "\uB9C8\uC744 \uAD6C\uCD9C (1)"
     _questDescription: "\uBAAC\uC2A4\uD130\uB97C \uCC98\uCE58\uD558\uACE0 \uB9C8\uC744
       \uC8FC\uBBFC\uB4E4\uC744 \uAD6C\uCD9C\uD558\uC790"
     _questConditions:
@@ -96,20 +96,49 @@ MonoBehaviour:
       _quota: 16
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
-      _targetId: 1002
+      _targetId: 1012
       _targetTag: 0
       _quota: 1
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
-      _conditionType: 0
-      _targetId: 1003
+      _conditionType: 6
+      _targetId: 1013
       _targetTag: 0
       _quota: 1
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
-      _conditionType: 0
-      _targetId: 1004
+      _conditionType: 6
+      _targetId: 1014
       _targetTag: 0
       _quota: 1
     _rewardItems: []
     _rewardGold: 1000
+    _unlockIdsOnComplete: 
+    _autoCompleteWhenFulfill: 1
+  - _questId: 106
+    _questName: "\uB9C8\uC744 \uAD6C\uCD9C (2)"
+    _questDescription: "\uBAAC\uC2A4\uD130\uB97C \uCC98\uCE58\uD558\uACE0 \uB9C8\uC744
+      \uC8FC\uBBFC\uB4E4\uC744 \uAD6C\uCD9C\uD558\uC790"
+    _questConditions:
+    - _conditionName: "\uBAAC\uC2A4\uD130 \uCC98\uCE58"
+      _conditionType: 3
+      _targetId: 2
+      _targetTag: 0
+      _quota: 11
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
+      _conditionType: 6
+      _targetId: 1012
+      _targetTag: 0
+      _quota: 1
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
+      _conditionType: 6
+      _targetId: 1013
+      _targetTag: 0
+      _quota: 1
+    - _conditionName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC \uAD6C\uD558\uAE30"
+      _conditionType: 6
+      _targetId: 1014
+      _targetTag: 0
+      _quota: 1
+    _rewardItems: []
+    _rewardGold: 500
     _unlockIdsOnComplete: 
     _autoCompleteWhenFulfill: 1

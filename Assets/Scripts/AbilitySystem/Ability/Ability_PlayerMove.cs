@@ -9,6 +9,7 @@ using CustomEvents;
 using Sound;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utils;
 
 namespace AbilitySystem.Ability
 {
@@ -87,14 +88,37 @@ namespace AbilitySystem.Ability
             {
                 OwnerCharacter.ForwardDirection = _moveDirection;
             }
-        
-            // 캐릭터 이동
-            OwnerCharacter.UpdateMove(_moveDirection);
-
-            if (Mathf.Approximately(OwnerCharacter.CharacterRigidbody.velocity.x, 0.0f))
+            
+            if (Mathf.Approximately(_moveDirection, 0.0f))
             {
                 EndAbility();
             }
+            
+            var bounds = OwnerCharacter.CharacterCollider.bounds;
+            Vector2 origin;
+            
+            if (_moveDirection < 0)
+            {
+                origin =  new Vector2(bounds.min.x, bounds.min.y);
+            }
+            else
+            {
+                origin = new Vector2(bounds.max.x, bounds.min.y);
+            }
+            
+            RaycastHit2D hit = Physics2D.Raycast(origin, new Vector2(_moveDirection,0.0f), 0.1f, GameplayLibrary.GroundLayer);
+            
+            if (hit.collider != null)
+            {
+                OwnerCharacter.UpdateMove(0.0f);
+            }
+            else
+            {
+                // 캐릭터 이동
+                OwnerCharacter.UpdateMove(_moveDirection);    
+            }
+            
+            
 
             if (OwnerCharacter.IsGrounded)
             {
