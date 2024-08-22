@@ -219,7 +219,7 @@ MonoBehaviour:
     SoundType: 0
     PlayType: 0
     Clips:
-    - {fileID: 8300000, guid: d19cd35ebbc2e904385304b5fb102d6d, type: 3}
+    - {fileID: 8300000, guid: eb392edcc8bd18544abdac0558f8a7de, type: 3}
     - {fileID: 8300000, guid: f8554b0f5ec3000478880070fedf7368, type: 3}
     SelectRandom: 1
   - _soundName: 424
