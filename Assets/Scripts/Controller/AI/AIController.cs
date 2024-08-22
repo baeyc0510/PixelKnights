@@ -24,8 +24,6 @@ namespace Controller.AI
         public float MaxMoveRange = 2.0f;
         public float MinAttackRange = 1.0f;
         public float AttackDelay = 1f;
-        public GameObject GoldUIPrefab;
-        
         public EnemyBase ControlledCharacter => _character;
         public float DestX { get; set;}
         public float MoveDirection { get; set; }
@@ -356,20 +354,6 @@ namespace Controller.AI
         public void OnHit()
         {
             isFollowingTarget = true;
-        }
-        
-        public void ShowDropGoldAnimation()
-        {
-            if (GoldUIPrefab != null)
-            {
-                if (_character is IEnemyInterface enemyInterface)
-                {
-                    int droppedGold = enemyInterface.GetDropGold();
-                    GameObject go = GameObject.Instantiate(GoldUIPrefab, _character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
-                    UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
-                    floatingText.SetTextAndPlay("+"+droppedGold.ToString(),"DropGoldAnim");
-                }
-            }
         }
 
         protected override void OnDisable()

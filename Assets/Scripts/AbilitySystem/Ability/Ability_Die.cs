@@ -82,7 +82,8 @@ namespace AbilitySystem.Ability
                 if (controller.FollowTarget != null)
                 {
                     CharacterBase targetCharacter = controller.FollowTarget.GetComponent<CharacterBase>();
-                
+                    PlayerController pc = targetCharacter.GetController<PlayerController>();
+                    
                     if (targetCharacter is IInventoryInterface inventoryInterface)
                     {
                         InventoryComponent inventory = inventoryInterface.GetInventory();
@@ -91,6 +92,7 @@ namespace AbilitySystem.Ability
                         {
                             int droppedGold = enemyInterface.GetDropGold();
                             inventory.Gold += droppedGold;
+                            pc.ShowDropGoldAnimation(droppedGold);
                         }
                     }
                 }

@@ -13,10 +13,10 @@ GameObject:
   - component: {fileID: 5753825878015445945}
   - component: {fileID: 860820797759579945}
   - component: {fileID: 3129923033890164993}
-  - component: {fileID: 5561757070749885981}
   - component: {fileID: 2357973070709972804}
   - component: {fileID: 3291141048204148448}
   - component: {fileID: 6276358658203283827}
+  - component: {fileID: 5561757070749885981}
   m_Layer: 6
   m_Name: KnightCharacter
   m_TagString: Player
@@ -155,52 +155,8 @@ MonoBehaviour:
   UI_InputConfig: {fileID: 11400000, guid: 8e2502f76a7b46c47bed5f3396cd976f, type: 2}
   PlayerDamagePrefab: {fileID: 4384010337998221475, guid: da16d535816820143b4f81b7821ded62, type: 3}
   EnemyDamagePrefab: {fileID: 4384010337998221475, guid: e2eb18e62257d8e428b60412354b5281, type: 3}
+  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
   Ability_InputConfig: {fileID: 11400000, guid: b0883fee15fd6b14d9ae6769fac9db00, type: 2}
---- !u!61 &5561757070749885981
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1085254465156067176}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.03866124, y: 0.0015715361}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.92, y: 1.92}
-    newSize: {x: 1.92, y: 1.92}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.49493313, y: 0.895774}
-  m_EdgeRadius: 0
 --- !u!114 &2357973070709972804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289,6 +245,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!61 &5561757070749885981
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085254465156067176}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0.03866124, y: 0.0015715361}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.92, y: 1.92}
+    newSize: {x: 1.92, y: 1.92}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 0.49493313, y: 0.895774}
+  m_EdgeRadius: 0
 --- !u!1 &8699991311473650449
 GameObject:
   m_ObjectHideFlags: 0

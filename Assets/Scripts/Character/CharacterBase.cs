@@ -24,9 +24,10 @@ namespace Character
     {
         /** Data */
         [SerializeField] private int _characterId = -1;
-        public int CharacterId => _characterId;
         private CharacterData _characterData;
         private CharacterSaveData _saveData;
+        public int CharacterId => _characterId;
+        public CharacterData Data => _characterData;
         
         /** Appearance */
         [Tooltip("FlipX를 하지 않았을 때 캐릭터가 오른쪽을 바라보고 있으면 True로 설정")]
@@ -411,21 +412,9 @@ namespace Character
                     _cachedDamageText.Clear();
                 }
 
-                GameObject go = null;
-                if (_characterData.CharacterType == ECharacterType.Player)
-                {
-                    go =Instantiate (GameplayLibrary.GetPlayerController().PlayerDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);    
-                }
-                else
-                {
-                    go =Instantiate (GameplayLibrary.GetPlayerController().EnemyDamagePrefab,  transform.position + new Vector3(0,0.5f,0), Quaternion.identity);    
-                }
-                
-                if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
-                {
-                    floatingText.SetTextAndPlay(((int)totalDamage).ToString());
-                }
 
+                GameObject go = GameplayLibrary.GetPlayerController().ShowDamageText(_characterData.CharacterType,
+                    transform.position + new Vector3(0, 0.5f, 0), totalDamage);
                 _lastDamagedTime = Time.time;
                 _cachedDamageText.Add(go);
             }

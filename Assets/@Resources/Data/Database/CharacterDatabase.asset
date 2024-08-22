@@ -92,6 +92,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 5257384272914224298, guid: 1411db34522379a4a9a67a0ca86b1f4e, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -153,6 +154,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 8759955962656079289, guid: 5b7f619ac3df0bf4c97165abb8d093fc, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 10
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -212,6 +214,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 15
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -271,6 +274,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 15
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -330,6 +334,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 20
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -387,6 +392,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 25
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -402,7 +408,7 @@ MonoBehaviour:
       - AttributeDef: 2
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 100
+        FloatMagnitude: 1000
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -411,7 +417,7 @@ MonoBehaviour:
       - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 100
+        FloatMagnitude: 1000
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -450,6 +456,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 6178980517795149647, guid: b7d4abd8064303a438089522a1df6004, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 200
     _npcQuests: []
     _npcChats: []
   - _characterType: 10
@@ -487,6 +494,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 2609194308538851069, guid: db401b5d6c2fccc4ba9722bff5fc9d68, type: 3}
         AbilityLevel: 0
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
@@ -512,6 +520,7 @@ MonoBehaviour:
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 0}
         AbilityLevel: 0
+    _enemyDropGold: 0
     _npcQuests:
     - QuestId: 101
       QuestState: 2
@@ -558,6 +567,7 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests:
     - QuestId: 105
       QuestState: 1
@@ -579,6 +589,7 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests:
     - QuestId: 106
       QuestState: 1
@@ -600,6 +611,7 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
@@ -615,6 +627,7 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
@@ -630,6 +643,7 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []
   - _characterType: 20
@@ -645,5 +659,6 @@ MonoBehaviour:
       TagsToGrant: 
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
     _npcQuests: []
     _npcChats: []

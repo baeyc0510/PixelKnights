@@ -36,6 +36,7 @@ namespace Character
         [SerializeField] private Sprite _profileImage; // 캐릭터 프로필 이미지
         [SerializeField] private EffectData _defaultAttributes; // 기본 스탯
         [SerializeField] private AbilitySet _defaultAbilities;
+        [SerializeField] private int _enemyDropGold;
         [SerializeField] private List<NPCQuest> _npcQuests;
         [SerializeField] private List<NPCChat> _npcChats;
         
@@ -45,6 +46,7 @@ namespace Character
         public Sprite ProfileImage => _profileImage;
         public EffectData DefaultAttributes => _defaultAttributes;
         public AbilitySet DefaultAbilities => _defaultAbilities;
+        public int EnemyDropGold => _enemyDropGold;
         public List<NPCQuest> NpcQuests => _npcQuests;
         public List<NPCChat> NpcChats => _npcChats;
     }

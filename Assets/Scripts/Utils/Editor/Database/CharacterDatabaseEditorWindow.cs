@@ -131,11 +131,25 @@ namespace Utils.Editor.Database
                     EditorGUILayout.LabelField($"Edit Character : {selectedData.CharacterName}", EditorStyles.boldLabel);
                     editorScrollPos = EditorGUILayout.BeginScrollView(editorScrollPos);
                     
-                     EditorUtilityHelper.SetPrivateField("_characterID", EditorGUILayout.IntField("ID", selectedData.CharacterID), selectedData);
-                     EditorUtilityHelper.SetPrivateField("_characterName", EditorGUILayout.TextField("Name", selectedData.CharacterName), selectedData);
-                     EditorUtilityHelper.SetPrivateField("_characterType", (ECharacterType)EditorGUILayout.EnumPopup("Type", selectedData.CharacterType), selectedData);
-                     EditorUtilityHelper.SetPrivateField("_profileImage", (Sprite)EditorGUILayout.ObjectField("Profile Image", selectedData.ProfileImage, typeof(Sprite), false), selectedData);
+                    EditorUtilityHelper.SetPrivateField("_characterID", EditorGUILayout.IntField("ID", selectedData.CharacterID), selectedData);
+                    EditorUtilityHelper.SetPrivateField("_characterName", EditorGUILayout.TextField("Name", selectedData.CharacterName), selectedData);
+                    EditorUtilityHelper.SetPrivateField("_characterType", (ECharacterType)EditorGUILayout.EnumPopup("Type", selectedData.CharacterType), selectedData);
+                    EditorUtilityHelper.SetPrivateField("_profileImage", (Sprite)EditorGUILayout.ObjectField("Profile Image", selectedData.ProfileImage, typeof(Sprite), false), selectedData);
+                    
 
+                    if (selectedData.CharacterType == ECharacterType.Enemy)
+                    {
+                        EditorUtilityHelper.SetPrivateField("_enemyDropGold", EditorGUILayout.IntField("Drop Gold Amount", selectedData.EnemyDropGold), selectedData);
+                    }
+                    
+                    EditorGUILayout.LabelField("");
+                    
+                    if (selectedData.CharacterType == ECharacterType.NPC)
+                    {
+                        EditorUtilityHelper.DisplayListField<NPCQuest>(selectedData, "_npcQuests", "NPC Quests");    
+                        EditorUtilityHelper.DisplayListField<NPCChat>(selectedData, "_npcChats", "NPC Chats");    
+                    }
+                     
                     if (selectedData.CharacterType != ECharacterType.NPC)
                     {
                         EditorGUILayout.LabelField("Default Attributes", EditorStyles.boldLabel);
@@ -147,11 +161,6 @@ namespace Utils.Editor.Database
                     }
                     
 
-                    if (selectedData.CharacterType == ECharacterType.NPC)
-                    {
-                        EditorUtilityHelper.DisplayListField<NPCQuest>(selectedData, "_npcQuests", "NPC Quests");    
-                        EditorUtilityHelper.DisplayListField<NPCChat>(selectedData, "_npcChats", "NPC Chats");    
-                    }
 
                     EditorGUILayout.EndScrollView();
 

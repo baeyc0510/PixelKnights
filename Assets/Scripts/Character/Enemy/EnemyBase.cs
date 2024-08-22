@@ -17,18 +17,19 @@ namespace Character.Enemy
 {
     public class EnemyBase : CharacterBase, IEnemyInterface
     {
-        // 사망시 드랍하는 골드 양
-        public int DropGoldAmount = 0;
-        
         public Bounds GroundBound { get; private set; }
         
-        // ~Begin EnemyInterface
+        /** EnemyInterface */
         public int GetDropGold()
         {
-            return DropGoldAmount;
+            if (Data != null)
+            {
+                return Data.EnemyDropGold;
+            }
+            return 0;
         }
-        // ~End EnemyInterface
 
+        /** MonoBehaviour Interface */
         protected override void Start()
         {
             base.Start();
@@ -45,31 +46,7 @@ namespace Character.Enemy
             }
         }
 
-        protected virtual void LateUpdate()
-        {
-            Vector2 currentPos = CharacterRigidbody.position;
-            if (currentPos.x > GroundBound.max.x)
-            {
-                CharacterRigidbody.velocity = new Vector2(0.0f, CharacterRigidbody.velocity.y);
-                CharacterRigidbody.position = new Vector2(GroundBound.max.x,currentPos.y);
-            }
-            else if (transform.position.x < GroundBound.min.x)
-            {
-                CharacterRigidbody.velocity = new Vector2(0.0f, CharacterRigidbody.velocity.y);
-                CharacterRigidbody.position = new Vector2(GroundBound.min.x, currentPos.y);
-            }
-        }
-
-        public bool IsOverGroundLimit(Vector2 position)
-        {
-            if (position.x > GroundBound.max.x || position.x  < GroundBound.min.x)
-            {
-                return true;
-            }
-
-            return false;
-        }
-
+        /** CharacterBase Interface */
         public override void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0)
         {
             base.TakeDamage(damageResult, sourceObject, incomingDamage, knockbackForce);
@@ -78,6 +55,18 @@ namespace Character.Enemy
             {
                 aic.OnHit();
             }
+        }
+        
+        
+        /** EnemyBase Interface */
+        public bool IsOverGroundLimit(Vector2 position)
+        {
+            if (position.x > GroundBound.max.x || position.x  < GroundBound.min.x)
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }

@@ -6,6 +6,7 @@
  */
 
 using AbilitySystem;
+using Character;
 using Character.Player;
 using Inventory;
 using TMPro;
@@ -30,6 +31,7 @@ namespace Controller
         public UIInputConfig UI_InputConfig;
         public GameObject PlayerDamagePrefab;
         public GameObject EnemyDamagePrefab;
+        public GameObject GoldUIPrefab;
         private UI_HUD _hud;
         
         // Ability
@@ -213,6 +215,36 @@ namespace Controller
                 skillHUD.Init(skills);
             }
             
+        }
+
+
+        public GameObject ShowDamageText(ECharacterType characterType, Vector3 position,float totalDamage)
+        {
+            GameObject go = null;
+            if (characterType == ECharacterType.Player)
+            {
+                go =Instantiate (PlayerDamagePrefab,  position, Quaternion.identity);    
+            }
+            else
+            {
+                go =Instantiate (EnemyDamagePrefab,  position, Quaternion.identity);    
+            }
+                
+            if (go.TryGetComponent<UI_FloatingText>(out var floatingText))
+            {
+                floatingText.SetTextAndPlay(((int)totalDamage).ToString());
+            }
+
+            return go;
+        }
+        public void ShowDropGoldAnimation(int droppedGold)
+        {
+            if (GoldUIPrefab != null)
+            {
+                GameObject go = GameObject.Instantiate(GoldUIPrefab, Character.transform.position + new Vector3(0.3f,0.3f,0f), Quaternion.identity);
+                UI_FloatingText floatingText = go.GetComponentInChildren<UI_FloatingText>();
+                floatingText.SetTextAndPlay("+"+droppedGold.ToString(),"DropGoldAnim");
+            }
         }
     }
 }
