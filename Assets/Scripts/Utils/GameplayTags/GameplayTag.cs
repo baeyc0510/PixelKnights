@@ -47,7 +47,7 @@ public class GameplayTag
     // 내가 other 태그와 일치하거나 other 태그의 자손 태그인 경우 true 반환
     public bool MatachesTag(GameplayTag other)
     {
-        if (other == null || other == Managers.GameplayTags.FromEnum(EGameplayTag.None))
+        if (other == null || other == GameplayTags.FromEnum(EGameplayTag.None))
         {
             return false; 
         }

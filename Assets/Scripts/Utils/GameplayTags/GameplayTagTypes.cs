@@ -60,7 +60,7 @@ namespace Utils.GameplayTags
         {
             _tags.Add(gameplayTag);
             
-            GameplayTag tagToAdd = Managers.GameplayTags.FromEnum(gameplayTag);
+            GameplayTag tagToAdd = GameplayTags.FromEnum(gameplayTag);
             HashSet<EGameplayTag> familyTags = tagToAdd.GetParents();
             familyTags.Add(gameplayTag);
             

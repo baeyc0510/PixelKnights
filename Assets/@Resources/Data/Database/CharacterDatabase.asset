@@ -107,7 +107,7 @@ MonoBehaviour:
       - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 5
+        FloatMagnitude: 20
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -116,7 +116,7 @@ MonoBehaviour:
       - AttributeDef: 2
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 5
+        FloatMagnitude: 20
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -447,6 +447,8 @@ MonoBehaviour:
       - _abilityPrefab: {fileID: 2878649210267158557, guid: 355c065bc8dfece4684208e3ea3258ee, type: 3}
         AbilityLevel: 0
       - _abilityPrefab: {fileID: 6934973673290625314, guid: b48eb9ad8a832944faf5b2ef9f157435, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 6178980517795149647, guid: b7d4abd8064303a438089522a1df6004, type: 3}
         AbilityLevel: 0
     _npcQuests: []
     _npcChats: []

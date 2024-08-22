@@ -20,10 +20,13 @@ public class Managers : MonoBehaviour
     {
         get 
         {
+            if (_destroyed) return null;
+            
             Init();
             return _instance;
         }
     }
+    private static bool _destroyed = false;
 
     private Manager_UI _uiManager = new Manager_UI();
     private Manager_Object _objManager = new Manager_Object();
@@ -36,7 +39,6 @@ public class Managers : MonoBehaviour
     private Manager_Sound _soundManager;
     private Manager_Dialogue _dialogueManager = new Manager_Dialogue();
     private Manager_Quest _questManager = new Manager_Quest();
-    private GameplayTags _gameplayTags = new GameplayTags();
 
     public static Manager_UI UIManager
     {
@@ -91,11 +93,7 @@ public class Managers : MonoBehaviour
     {
         get { return Instance?._questManager; }
     }
-
-    public static GameplayTags GameplayTags
-    {
-        get { return Instance?._gameplayTags; }
-    }
+    
 
     private static void Init()
     {
@@ -148,10 +146,10 @@ public class Managers : MonoBehaviour
     {
         _dataManager.Dispose();
         _saveManager.Dispose();
-    }
+        _dataManager.Dispose();
+        _saveManager.Dispose();
+        _instance = null;
 
-    private void OnApplicationQuit()
-    {
-        
+        _destroyed = true;
     }
 }

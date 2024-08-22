@@ -14,10 +14,6 @@ namespace AbilitySystem.Ability
     {
         public int MaxJumpCount = 1;
         private int _jumpStack = 0;
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
-        {
-            base.OnGrantedAbility(ownerASC, spec, activationInfo);
-        }
 
         protected override void OnActivateAbility()
         {

@@ -18,6 +18,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_Hurt : AbilityBase
     {
+        public bool ShouldPlayHurt = true;
         public bool BlinkOnHit = false;
         private Coroutine _waitTask;
         private ControllerBase _controller;
@@ -40,23 +41,35 @@ namespace AbilitySystem.Ability
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
+            
             if (OwnerCharacter != null)
             {
-                OwnerCharacter.PlayAnimation("Hurt");
-                _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
-                {
-                    EndAbility();
-                });
-
                 if (_controller is AIController aiController)
                 {
                     aiController.CharacterState = ECharacterState.Idle;
                 }
-
-                // if (CharacterMaterial != null)
-                // {
-                //     _spriteRenderer.material = CharacterMaterial;
-                // }
+                
+                if (ShouldPlayHurt)
+                {
+                    OwnerCharacter.PlayAnimation("Hurt");
+                    _waitTask = this.WaitSeconds(OwnerCharacter.GetAnimationLength("Hurt"), () =>
+                    {
+                        EndAbility();
+                    });    
+                }
+                else if (BlinkOnHit)
+                {
+                    _waitTask = this.WaitSeconds(BlinkDuration, () =>
+                    {
+                        EndAbility();
+                    });
+                }
+                else
+                {
+                    EndAbility();
+                }
+                
+                
                 _spriteRenderer.SetTint(0.0f,BlinkColor);
             }
         }

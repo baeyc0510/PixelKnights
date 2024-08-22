@@ -73,11 +73,27 @@ namespace Utils.GameplayTags
     using System.Collections.Generic;
     public class GameplayTags
     {
-        private static Dictionary<EGameplayTag, GameplayTag> _enumToTagMap = new Dictionary<EGameplayTag, GameplayTag>();
+        private Dictionary<EGameplayTag, GameplayTag> _enumToTagMap = new Dictionary<EGameplayTag, GameplayTag>();
+        
+        private static GameplayTags _instance;
+
+        public static GameplayTags Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = new GameplayTags();
+                    _instance.Init();
+                }
+
+                return _instance;
+            }
+        }
     
         public static GameplayTag FromEnum(EGameplayTag enumValue)
         {
-            return _enumToTagMap[enumValue];
+            return Instance._enumToTagMap[enumValue];
         }
 ";
 
@@ -110,13 +126,13 @@ namespace Utils.GameplayTags
         }
         
         string enumNames = "    None,\n";
-        string tagDefs = $"        private static GameplayTag _EmptyTag = new GameplayTag();\n        public static GameplayTag EmptyTag => _EmptyTag;\n\n";
+        string tagDefs = $"        private GameplayTag _EmptyTag = new GameplayTag();\n        public GameplayTag EmptyTag => Instance._EmptyTag;\n\n";
         string tagsInitializer = "            EmptyTag.Init(EGameplayTag.None,null);\n";
         string enumMapper = "            _enumToTagMap.Add(EGameplayTag.None, EmptyTag);\n";
         
         foreach (string tagName in tagNames)
         {
-            string def = $"        private static GameplayTag _{tagName} = new GameplayTag();\n        public static GameplayTag {tagName} => _{tagName};\n\n";
+            string def = $"        private GameplayTag _{tagName} = new GameplayTag();\n        public GameplayTag {tagName} => Instance._{tagName};\n\n";
             // 부모 태그 이름
             string parentName = DetachLast(tagName);
             // 생성자에서 ParentTag를 초기화
@@ -136,12 +152,12 @@ namespace Utils.GameplayTags
             enumNames += $"    {tagName} = {enumIndex},\n";
             tagDefs += def;
             tagsInitializer += initializer;
-            enumMapper += $"            _enumToTagMap[EGameplayTag.{tagName}]={tagName};\n";
+            enumMapper += $"            _enumToTagMap.Add(EGameplayTag.{tagName},{tagName});\n";
         }
 
         string enumContent = enumInitialContent + enumNames + "}\n";
         string classContent = classInitialContent + tagDefs + @"
-        static GameplayTags()
+        public void Init()
         {
 " + enumMapper+ tagsInitializer  + @"
         }

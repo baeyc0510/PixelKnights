@@ -13,7 +13,7 @@ namespace Controller.AI
     public class OgreController : BossAIController
     {
         [SerializeField] private float _slamPeriodPercent = 20.0f;
-        [SerializeField] private float _swingHpPercent = 25.0f;
+        [SerializeField] private float _swingPeriodPercent = 25.0f;
         
         private float _nextSlamThreshold;
         private float _nextSwingThreshold;
@@ -22,8 +22,8 @@ namespace Controller.AI
         {
             base.Start();
             Debug.Log($"{gameObject.name} Start Game");
-            _nextSlamThreshold = ControlledCharacter.MaxHealth - (ControlledCharacter.MaxHealth * 0.2f);
-            _nextSwingThreshold = ControlledCharacter.MaxHealth * (_swingHpPercent / 100.0f);
+            _nextSlamThreshold = ControlledCharacter.MaxHealth - (ControlledCharacter.MaxHealth * _slamPeriodPercent / 100.0f);
+            _nextSwingThreshold = ControlledCharacter.MaxHealth - (ControlledCharacter.MaxHealth * _swingPeriodPercent / 100.0f);
         }
 
         protected override void DoAttack()
@@ -43,7 +43,7 @@ namespace Controller.AI
                 // Swing
                 if (CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Ultimate))
                 {
-                    _nextSwingThreshold = 0.0f;
+                    _nextSwingThreshold -= (ControlledCharacter.MaxHealth * _swingPeriodPercent / 100.0f);
                     return;
                 }
             }
@@ -53,7 +53,7 @@ namespace Controller.AI
                 // Slam
                 if (CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Strong))
                 {
-                    _nextSlamThreshold -= 0.2f * ControlledCharacter.MaxHealth;
+                    _nextSlamThreshold -= (ControlledCharacter.MaxHealth * _slamPeriodPercent / 100.0f);
                     return;
                 }
             }

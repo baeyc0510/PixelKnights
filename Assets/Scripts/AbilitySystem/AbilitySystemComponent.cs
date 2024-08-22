@@ -543,7 +543,7 @@ namespace AbilitySystem
             }
             
             bool hasTag = false;
-            var classType = Managers.GameplayTags.FromEnum(gameplayTag);
+            var classType = GameplayTags.FromEnum(gameplayTag);
             
             foreach (var child in classType.Childs)
             {
@@ -627,7 +627,7 @@ namespace AbilitySystem
         {
             DecreaseTagStack(_grantedTagStacks,gameplayTag);
             
-            GameplayTag classType = Managers.GameplayTags.FromEnum(gameplayTag);
+            GameplayTag classType = GameplayTags.FromEnum(gameplayTag);
             foreach (EGameplayTag childTag in classType.Childs)
             {
                 DecreaseTagStack(_grantedTagStacks,childTag);

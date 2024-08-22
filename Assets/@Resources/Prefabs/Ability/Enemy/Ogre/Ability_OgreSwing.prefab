@@ -53,7 +53,7 @@ MonoBehaviour:
   AbilityTags:
     gameplayTags: 18000000
   BlockAbilityTags:
-    gameplayTags: 0800000006000000
+    gameplayTags: 08000000
   CancelAbilityTags:
     gameplayTags: 
   RestrictAbilityTags:
