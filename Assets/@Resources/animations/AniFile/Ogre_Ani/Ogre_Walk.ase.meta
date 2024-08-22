@@ -1,0 +1,572 @@
+fileFormatVersion: 2
+guid: 10d00a6ee8c96cd45a6daf58fd563b45
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:AnimationClip
+      assembly: UnityEngine.AnimationModule
+      name: Walk_Clip
+    second: {fileID: 7400000, guid: 9d03657e03d28e74baf8ce0737c701d3, type: 2}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  previousAsepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+  asepriteImporterSettings:
+    fileImportMode: 1
+    importHiddenLayers: 0
+    layerImportMode: 1
+    defaultPivotSpace: 0
+    defaultPivotAlignment: 7
+    customPivotPosition: {x: 0.5, y: 0.5}
+    mosaicPadding: 4
+    spritePadding: 0
+    generateModelPrefab: 1
+    generateAnimationClips: 1
+    addSortingGroup: 1
+    addShadowCasters: 0
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 638599374605045187
+  textureAssetName: 
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: 
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+  animatedSpriteImportData:
+  - name: Ogre_Walk_Frame_0
+    originalName: 
+    pivot: {x: 0.5, y: -0.27419356}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 406
+      width: 120
+      height: 124
+    spriteID: 1117f9e4e2a190c40a2eafcec6b12777
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 406}
+  - name: Ogre_Walk_Frame_1
+    originalName: 
+    pivot: {x: 0.5, y: -0.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 120
+      height: 128
+    spriteID: 676b357b5acd5e04b9603f7a5520e9cc
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+  - name: Ogre_Walk_Frame_2
+    originalName: 
+    pivot: {x: 0.6, y: -0.2903226}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 538
+      width: 120
+      height: 124
+    spriteID: 0db4e86af7315cc4a9024619dbac2b67
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 538}
+  - name: Ogre_Walk_Frame_3
+    originalName: 
+    pivot: {x: 0.6666666, y: -0.2857143}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 820
+      width: 120
+      height: 126
+    spriteID: 75678fbf661f9f947acdd55123a226ab
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 820}
+  - name: Ogre_Walk_Frame_4
+    originalName: 
+    pivot: {x: 0.6333333, y: -0.28125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 140
+      width: 120
+      height: 128
+    spriteID: 46777945650c6d54ca3c46fa07af1a70
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 140}
+  - name: Ogre_Walk_Frame_5
+    originalName: 
+    pivot: {x: 0.56666666, y: -0.28125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 276
+      width: 120
+      height: 128
+    spriteID: c51293ec772f2ea4aac3a84a020438ce
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 276}
+  - name: Ogre_Walk_Frame_6
+    originalName: 
+    pivot: {x: 0.5, y: -0.2857143}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 4
+      width: 120
+      height: 126
+    spriteID: 0fb13263d6840ae4081dc097360f8f46
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 4}
+  - name: Ogre_Walk_Frame_7
+    originalName: 
+    pivot: {x: 0.5, y: -0.27419356}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 670
+      width: 120
+      height: 124
+    spriteID: a24a0327bf63abd4db3f83a76167cf05
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 670}
+  - name: Ogre_Walk_Frame_8
+    originalName: 
+    pivot: {x: 0.5, y: -0.25}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 412
+      width: 120
+      height: 128
+    spriteID: f67204e9826ded643913627e6281ac9d
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 412}
+  - name: Ogre_Walk_Frame_9
+    originalName: 
+    pivot: {x: 0.6, y: -0.2903226}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 802
+      width: 120
+      height: 124
+    spriteID: f52f88d3c01216241800a55951af9fc2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 802}
+  - name: Ogre_Walk_Frame_10
+    originalName: 
+    pivot: {x: 0.6666666, y: -0.2857143}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 138
+      width: 120
+      height: 126
+    spriteID: 53864c54cc82d874091524c2588ed68f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 138}
+  - name: Ogre_Walk_Frame_11
+    originalName: 
+    pivot: {x: 0.6333333, y: -0.28125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 548
+      width: 120
+      height: 128
+    spriteID: 4fc9587d86441854abb4d63e0c70fa39
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 548}
+  - name: Ogre_Walk_Frame_12
+    originalName: 
+    pivot: {x: 0.56666666, y: -0.28125}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 684
+      width: 120
+      height: 128
+    spriteID: e1a9997ece85bed4399afd407cadf05a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 684}
+  - name: Ogre_Walk_Frame_13
+    originalName: 
+    pivot: {x: 0.5, y: -0.2857143}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    rect:
+      serializedVersion: 2
+      x: 132
+      y: 272
+      width: 120
+      height: 126
+    spriteID: 77bd1d62c8e95c849bc630e51055df6f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 132, y: 272}
+  spriteSheetImportData: []
+  asepriteLayers:
+  - layerIndex: 0
+    guid: 545015749
+    name: Ogre_Walk
+    layerFlags: 0
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: Ogre_Walk_Frame_0
+      frameIndex: 0
+      cellRect:
+        x: 60
+        y: 34
+        width: 120
+        height: 124
+      spriteId: 1117f9e4e2a190c40a2eafcec6b12777
+    - name: Ogre_Walk_Frame_1
+      frameIndex: 1
+      cellRect:
+        x: 60
+        y: 32
+        width: 120
+        height: 128
+      spriteId: 676b357b5acd5e04b9603f7a5520e9cc
+    - name: Ogre_Walk_Frame_2
+      frameIndex: 2
+      cellRect:
+        x: 48
+        y: 36
+        width: 120
+        height: 124
+      spriteId: 0db4e86af7315cc4a9024619dbac2b67
+    - name: Ogre_Walk_Frame_3
+      frameIndex: 3
+      cellRect:
+        x: 40
+        y: 36
+        width: 120
+        height: 126
+      spriteId: 75678fbf661f9f947acdd55123a226ab
+    - name: Ogre_Walk_Frame_4
+      frameIndex: 4
+      cellRect:
+        x: 44
+        y: 36
+        width: 120
+        height: 128
+      spriteId: 46777945650c6d54ca3c46fa07af1a70
+    - name: Ogre_Walk_Frame_5
+      frameIndex: 5
+      cellRect:
+        x: 52
+        y: 36
+        width: 120
+        height: 128
+      spriteId: c51293ec772f2ea4aac3a84a020438ce
+    - name: Ogre_Walk_Frame_6
+      frameIndex: 6
+      cellRect:
+        x: 60
+        y: 36
+        width: 120
+        height: 126
+      spriteId: 0fb13263d6840ae4081dc097360f8f46
+    - name: Ogre_Walk_Frame_7
+      frameIndex: 7
+      cellRect:
+        x: 60
+        y: 34
+        width: 120
+        height: 124
+      spriteId: a24a0327bf63abd4db3f83a76167cf05
+    - name: Ogre_Walk_Frame_8
+      frameIndex: 8
+      cellRect:
+        x: 60
+        y: 32
+        width: 120
+        height: 128
+      spriteId: f67204e9826ded643913627e6281ac9d
+    - name: Ogre_Walk_Frame_9
+      frameIndex: 9
+      cellRect:
+        x: 48
+        y: 36
+        width: 120
+        height: 124
+      spriteId: f52f88d3c01216241800a55951af9fc2
+    - name: Ogre_Walk_Frame_10
+      frameIndex: 10
+      cellRect:
+        x: 40
+        y: 36
+        width: 120
+        height: 126
+      spriteId: 53864c54cc82d874091524c2588ed68f
+    - name: Ogre_Walk_Frame_11
+      frameIndex: 11
+      cellRect:
+        x: 44
+        y: 36
+        width: 120
+        height: 128
+      spriteId: 4fc9587d86441854abb4d63e0c70fa39
+    - name: Ogre_Walk_Frame_12
+      frameIndex: 12
+      cellRect:
+        x: 52
+        y: 36
+        width: 120
+        height: 128
+      spriteId: e1a9997ece85bed4399afd407cadf05a
+    - name: Ogre_Walk_Frame_13
+      frameIndex: 13
+      cellRect:
+        x: 60
+        y: 36
+        width: 120
+        height: 126
+      spriteId: 77bd1d62c8e95c849bc630e51055df6f
+    linkedCells: []
+    parentIndex: -1
+  platformSettings:
+  - name: DefaultTexturePlatform
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Standalone
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  - name: Android
+    overridden: 0
+    ignorePlatformSupport: 0
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    androidETC2FallbackOverride: 0
+  generatePhysicsShape: 0
+  secondarySpriteTextures: []
+  spritePackingTag: 
+  canvasSize: {x: 240, y: 200}
