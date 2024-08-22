@@ -377,7 +377,11 @@ namespace Character
             hitEvent.OptionalObject = sourceObject;
             ASC.NotifyEvent(EEventNames.Hit,hitEvent);
             
-            float totalDamage = (1.0f - Attributes.Armor / 100.0f) * incomingDamage;
+            // 방어력의 60% 만큼 데미지 감소
+            float totalDamage = (1.0f - 0.6f*(Attributes.Armor / 100.0f)) * incomingDamage;
+            // 데미지 감소율만큼 데미지 감소
+            totalDamage *= (1.0f - Attributes.DamageReduction / 100.0f);
+            
             CurrentHealth -= totalDamage;
             
             if(totalDamage > 0.1f)

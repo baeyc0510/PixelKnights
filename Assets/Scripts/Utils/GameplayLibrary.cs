@@ -84,13 +84,14 @@ namespace Utils
         /// <param name="itemId">해당 아이템 Id</param>
         /// <param name="position">Spawn 위치</param>
         /// <returns>소환된 오브젝트의 SceneItemObject 컴포넌트</returns>
-        public static SceneItemObject SpawnItem(StageBase stage, int itemId,Vector3 position)
+        public static SceneItemObject SpawnItem(StageBase stage, int itemId,Vector3 position, int amount = 1)
         {
             ItemData itemData = Managers.DataManager.GetItemData(itemId);
         
             if (itemData != null)
             {
                 ItemInstance itemInstance = itemData.CreateItemInstance();
+                itemInstance.StackCount = amount;
                 return SpawnItem(stage,itemInstance,position);
             }
 

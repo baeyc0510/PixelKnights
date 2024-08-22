@@ -21,7 +21,6 @@ namespace Controller.AI
         protected override void Start()
         {
             base.Start();
-            Debug.Log($"{gameObject.name} Start Game");
             _nextSlamThreshold = ControlledCharacter.MaxHealth - (ControlledCharacter.MaxHealth * _slamPeriodPercent / 100.0f);
             _nextSwingThreshold = ControlledCharacter.MaxHealth - (ControlledCharacter.MaxHealth * _swingPeriodPercent / 100.0f);
         }

@@ -123,6 +123,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Sounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7f966b51ed865b4db5816701ab47e8d
+    m_Address: ItemDropDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ItemDrops
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

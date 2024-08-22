@@ -1,0 +1,294 @@
+{
+    "_itemDropTables": [
+        {
+            "TableId": 1000,
+            "TableName": "일반몬스터 드랍1 (유물)",
+            "IndependentTrials": false,
+            "ItemDropRates": [
+                {
+                    "ItemId": 2001,
+                    "DropRate": 3.3299999237060549,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2004,
+                    "DropRate": 3.3299999237060549,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2007,
+                    "DropRate": 3.3299999237060549,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2002,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2005,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2008,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33000001311302187,
+                    "DropAmount": 1
+                }
+            ]
+        },
+        {
+            "TableId": 1001,
+            "TableName": "일반몬스터 드랍2 (유물)",
+            "IndependentTrials": false,
+            "ItemDropRates": [
+                {
+                    "ItemId": 2001,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2004,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2007,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2002,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2005,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2008,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                }
+            ]
+        },
+        {
+            "TableId": 1002,
+            "TableName": "미니 보스 드랍1 (유물)",
+            "IndependentTrials": false,
+            "ItemDropRates": [
+                {
+                    "ItemId": 2001,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2004,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2007,
+                    "DropRate": 5.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2002,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2005,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2008,
+                    "DropRate": 3.3333001136779787,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 0.33329999446868899,
+                    "DropAmount": 1
+                }
+            ]
+        },
+        {
+            "TableId": 1003,
+            "TableName": "최종 보스 드랍1 (유물)",
+            "IndependentTrials": false,
+            "ItemDropRates": [
+                {
+                    "ItemId": 2001,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2004,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2007,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2002,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2005,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2008,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 2003,
+                    "DropRate": 8.33329963684082,
+                    "DropAmount": 1
+                }
+            ]
+        },
+        {
+            "TableId": 1004,
+            "TableName": "일반몬스터 아이템 드랍 (장비,포션)",
+            "IndependentTrials": true,
+            "ItemDropRates": [
+                {
+                    "ItemId": 1001,
+                    "DropRate": 3.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1002,
+                    "DropRate": 3.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1003,
+                    "DropRate": 3.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1004,
+                    "DropRate": 3.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1005,
+                    "DropRate": 2.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1006,
+                    "DropRate": 2.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1007,
+                    "DropRate": 2.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1008,
+                    "DropRate": 2.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1009,
+                    "DropRate": 1.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1010,
+                    "DropRate": 1.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1011,
+                    "DropRate": 1.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 1012,
+                    "DropRate": 1.0,
+                    "DropAmount": 1
+                },
+                {
+                    "ItemId": 3001,
+                    "DropRate": 5.0,
+                    "DropAmount": 3
+                },
+                {
+                    "ItemId": 3002,
+                    "DropRate": 4.0,
+                    "DropAmount": 3
+                },
+                {
+                    "ItemId": 3003,
+                    "DropRate": 3.0,
+                    "DropAmount": 3
+                }
+            ]
+        }
+    ]
+}

@@ -14,7 +14,7 @@ namespace Database
     [CreateAssetMenu(fileName = "ItemDatabase", menuName = "Database/ItemDatabase")]
     public class ItemDatabase : DatabaseScriptableObject
     {
-        [SerializeField] private List<ItemData> _items;
+        [SerializeField] private List<ItemData> _items = new List<ItemData>();
         
         public List<ItemData> Items => _items;
         

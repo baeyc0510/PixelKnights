@@ -30,7 +30,7 @@ namespace Item
         [SerializeField] private Sprite _itemSprite;
         [SerializeField] private string _descriptionText;
         [SerializeField] private int _sellCost;
-        [SerializeField] private int _maxStackSize;
+        [SerializeField] private int _maxStackSize = 1;
         [SerializeField] private List<EffectData> _itemEffects = new List<EffectData>();
         [SerializeField] private List<AbilityGrantInfo> _abilitiesToGrant = new List<AbilityGrantInfo>();
         [SerializeField] private List<int> _sellItem = new(); //아이템을 구매하기 위하여 필요한 아이템의 코드

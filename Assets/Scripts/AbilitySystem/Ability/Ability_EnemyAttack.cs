@@ -53,7 +53,6 @@ namespace AbilitySystem.Ability
         protected override void OnCanceledAbility(SceneObject instigator)
         {
             base.OnCanceledAbility(instigator);
-            Debug.Log(gameObject.name +" Canceled");
         }
     }
 }

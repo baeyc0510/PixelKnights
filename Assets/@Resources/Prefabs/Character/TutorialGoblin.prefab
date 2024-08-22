@@ -129,7 +129,7 @@ Animator:
   m_GameObject: {fileID: 661762385413787880}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 6402776dc2c422f4fba47e5a6ab4730b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 8eedf5e64dbb7794ea34cac1a3a99376, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -203,7 +203,6 @@ MonoBehaviour:
   WalkSpeed: 0
   JumpForce: 0
   KnockbackForce: 0
-  DropGoldAmount: 0
 --- !u!114 &4412618730707538606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,7 +220,6 @@ MonoBehaviour:
   MaxMoveRange: 2
   MinAttackRange: 0.5
   AttackDelay: 1
-  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!114 &8740644329416272071
 MonoBehaviour:
   m_ObjectHideFlags: 0

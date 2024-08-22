@@ -16,7 +16,8 @@ namespace AbilitySystem
         Health,
         MaxHealth,
         AttackPower,
-        Armor
+        Armor,
+        DamageReduction
     }
 
     public class Attribute
@@ -91,6 +92,7 @@ namespace AbilitySystem
                 return value;
             };
             GetAttribute(EAttributeDef.Armor).PreAttributeChanged = (value) => Mathf.Clamp(value, 0.0f, 100.0f);
+            GetAttribute(EAttributeDef.DamageReduction).PreAttributeChanged = (value) => Mathf.Clamp(value, 0.0f, 100.0f);
             return true;
         }
         public float Health
@@ -130,6 +132,17 @@ namespace AbilitySystem
             set
             {
                 Attribute attribute = GetAttribute(EAttributeDef.Armor);
+                attribute.BaseValue = value;
+                attribute.Value = value;
+            }
+        }
+
+        public float DamageReduction
+        {
+            get => GetAttribute(EAttributeDef.DamageReduction).Value;
+            set
+            {
+                Attribute attribute = GetAttribute(EAttributeDef.DamageReduction);
                 attribute.BaseValue = value;
                 attribute.Value = value;
             }

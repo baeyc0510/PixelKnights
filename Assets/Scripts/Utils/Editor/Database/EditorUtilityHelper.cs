@@ -59,6 +59,7 @@ namespace Utils.Editor.Database
                     EditorGUILayout.LabelField(displayName, EditorStyles.boldLabel);
                     int removeIndex = -1;
                     string typeName = typeof(T).Name;
+                    typeName = typeof(T) == typeof(int) ? "Integer" : typeName;
 
                     Color originalColor = GUI.backgroundColor;
                     for (int i = 0; i < list.Count; i++)
@@ -145,7 +146,7 @@ namespace Utils.Editor.Database
                 if (elementType == typeof(int))
                 {
                     int tempValue = Convert.ToInt32(element);
-                    tempValue = EditorGUILayout.IntField(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
+                    tempValue = EditorGUILayout.IntField("Integer", tempValue);
                     element = (T)(object)tempValue;
                 }
                 else if (elementType == typeof(float))

@@ -37,6 +37,7 @@ namespace Character
         [SerializeField] private EffectData _defaultAttributes; // 기본 스탯
         [SerializeField] private AbilitySet _defaultAbilities;
         [SerializeField] private int _enemyDropGold;
+        [SerializeField] private List<int> _dropTableIDs = new List<int>();
         [SerializeField] private List<NPCQuest> _npcQuests;
         [SerializeField] private List<NPCChat> _npcChats;
         
@@ -47,6 +48,7 @@ namespace Character
         public EffectData DefaultAttributes => _defaultAttributes;
         public AbilitySet DefaultAbilities => _defaultAbilities;
         public int EnemyDropGold => _enemyDropGold;
+        public List<int> DropTableIDs => _dropTableIDs;
         public List<NPCQuest> NpcQuests => _npcQuests;
         public List<NPCChat> NpcChats => _npcChats;
     }

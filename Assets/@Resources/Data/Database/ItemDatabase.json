@@ -1,11 +1,1227 @@
 {
     "_items": [
         {
+            "_itemId": 1001,
+            "_itemType": 1,
+            "_itemName": "나무 검",
+            "_itemSprite": {
+                "instanceID": 79972
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1002,
+            "_itemType": 2,
+            "_itemName": "가죽 투구",
+            "_itemSprite": {
+                "instanceID": 80064
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 5.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1003,
+            "_itemType": 3,
+            "_itemName": "가죽 갑옷",
+            "_itemSprite": {
+                "instanceID": 80048
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 5.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1004,
+            "_itemType": 4,
+            "_itemName": "가죽 신발",
+            "_itemSprite": {
+                "instanceID": 80012
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 5.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1005,
+            "_itemType": 1,
+            "_itemName": "철 검",
+            "_itemSprite": {
+                "instanceID": 79992
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1006,
+            "_itemType": 2,
+            "_itemName": "철 투구",
+            "_itemSprite": {
+                "instanceID": 80004
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1007,
+            "_itemType": 3,
+            "_itemName": "철 갑옷",
+            "_itemSprite": {
+                "instanceID": 79996
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1008,
+            "_itemType": 4,
+            "_itemName": "철 신발",
+            "_itemSprite": {
+                "instanceID": 80028
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1009,
+            "_itemType": 1,
+            "_itemName": "금 검",
+            "_itemSprite": {
+                "instanceID": 80036
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 30.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1010,
+            "_itemType": 2,
+            "_itemName": "금 투구",
+            "_itemSprite": {
+                "instanceID": 79988
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1011,
+            "_itemType": 3,
+            "_itemName": "금 갑옷",
+            "_itemSprite": {
+                "instanceID": 79976
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 5.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1012,
+            "_itemType": 4,
+            "_itemName": "금 신발",
+            "_itemSprite": {
+                "instanceID": 80040
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1013,
+            "_itemType": 1,
+            "_itemName": "전설 검",
+            "_itemSprite": {
+                "instanceID": 80052
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 40.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1014,
+            "_itemType": 2,
+            "_itemName": "전설 투구",
+            "_itemSprite": {
+                "instanceID": 80044
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 0,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 25.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1015,
+            "_itemType": 3,
+            "_itemName": "전설 갑옷",
+            "_itemSprite": {
+                "instanceID": 80032
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 25.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 1016,
+            "_itemType": 4,
+            "_itemName": "전설 신발",
+            "_itemSprite": {
+                "instanceID": 80056
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 25.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2001,
+            "_itemType": 5,
+            "_itemName": "하급 힘의 유물",
+            "_itemSprite": {
+                "instanceID": 80008
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2002,
+            "_itemType": 5,
+            "_itemName": "중급 힘의 유물",
+            "_itemSprite": {
+                "instanceID": 79980
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2003,
+            "_itemType": 5,
+            "_itemName": "상급 힘의 유물",
+            "_itemSprite": {
+                "instanceID": 79968
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 3,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 30.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2004,
+            "_itemType": 7,
+            "_itemName": "하급 활력의 유물",
+            "_itemSprite": {
+                "instanceID": 80068
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2005,
+            "_itemType": 7,
+            "_itemName": "중급 활력의 유물",
+            "_itemSprite": {
+                "instanceID": 80024
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2006,
+            "_itemType": 7,
+            "_itemName": "상급 활력의 유물",
+            "_itemSprite": {
+                "instanceID": 80076
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 2,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 30.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2007,
+            "_itemType": 6,
+            "_itemName": "하급 수호의 유물",
+            "_itemSprite": {
+                "instanceID": 79984
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 5,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 5.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2008,
+            "_itemType": 6,
+            "_itemName": "중급 수호의 유물",
+            "_itemSprite": {
+                "instanceID": 80020
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 5,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 2009,
+            "_itemType": 6,
+            "_itemName": "상급 수호의 유물",
+            "_itemSprite": {
+                "instanceID": 80016
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 1,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 2,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 4,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 30.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        },
+                        {
+                            "AttributeDef": 5,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 15.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 3001,
+            "_itemType": 8,
+            "_itemName": "하급 포션",
+            "_itemSprite": {
+                "instanceID": 79964
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 30,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 0,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 1,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 10.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 3002,
+            "_itemType": 8,
+            "_itemName": "중급 포션",
+            "_itemSprite": {
+                "instanceID": 80060
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 30,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 0,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 1,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 20.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
+            "_itemId": 3003,
+            "_itemType": 8,
+            "_itemName": "상급 포션",
+            "_itemSprite": {
+                "instanceID": 80000
+            },
+            "_descriptionText": "",
+            "_sellCost": 0,
+            "_maxStackSize": 30,
+            "_itemEffects": [
+                {
+                    "DurationPolicy": 0,
+                    "Duration": 0.0,
+                    "Period": 0.0,
+                    "ExecutePeriodicOnApplication": false,
+                    "Modifiers": [
+                        {
+                            "AttributeDef": 1,
+                            "ModifierOp": 0,
+                            "EffectCalcType": 0,
+                            "FloatMagnitude": 30.0,
+                            "AttributeBasedMagnitude": {
+                                "BaseAttribute": 0,
+                                "Coefficient": 0.0,
+                                "PreMultiplyAdditive": 0.0,
+                                "PostMultiplyAdditive": 0.0
+                            }
+                        }
+                    ],
+                    "TagsToGrant": []
+                }
+            ],
+            "_abilitiesToGrant": [],
+            "_sellItem": [],
+            "_maxBuyCount": 0
+        },
+        {
             "_itemId": 10001,
             "_itemType": 1,
             "_itemName": "검1",
             "_itemSprite": {
-                "instanceID": 39704
+                "instanceID": 40874
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -29,7 +1245,8 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [],
@@ -41,7 +1258,7 @@
             "_itemType": 1,
             "_itemName": "검2",
             "_itemSprite": {
-                "instanceID": 39704
+                "instanceID": 40874
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -65,14 +1282,17 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [
                 {
                     "AbilityGrantPolicy": 0,
                     "AbilityToGrant": {
-                        "_abilityName": "TestAbility",
+                        "_abilityPrefab": {
+                            "instanceID": 0
+                        },
                         "AbilityLevel": 0
                     }
                 }
@@ -85,7 +1305,7 @@
             "_itemType": 1,
             "_itemName": "검3",
             "_itemSprite": {
-                "instanceID": 39704
+                "instanceID": 40874
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -109,7 +1329,8 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [],
@@ -121,7 +1342,7 @@
             "_itemType": 2,
             "_itemName": "금투구",
             "_itemSprite": {
-                "instanceID": 39706
+                "instanceID": 40876
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -145,7 +1366,8 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [],
@@ -157,7 +1379,7 @@
             "_itemType": 5,
             "_itemName": "유",
             "_itemSprite": {
-                "instanceID": 39708
+                "instanceID": 40878
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -181,7 +1403,8 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [],
@@ -193,7 +1416,7 @@
             "_itemType": 4,
             "_itemName": "신발",
             "_itemSprite": {
-                "instanceID": 39710
+                "instanceID": 40880
             },
             "_descriptionText": "신발이다.",
             "_sellCost": 0,
@@ -217,7 +1440,8 @@
                                 "PostMultiplyAdditive": 0.0
                             }
                         }
-                    ]
+                    ],
+                    "TagsToGrant": []
                 }
             ],
             "_abilitiesToGrant": [],

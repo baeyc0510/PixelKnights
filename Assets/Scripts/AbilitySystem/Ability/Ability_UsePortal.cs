@@ -23,8 +23,6 @@ namespace AbilitySystem.Ability
             Transform characterTransform = OwnerCharacter.transform;
             // 특정 위치를 중심으로 상호작용 반경 내의 모든 콜라이더를 검색
             Collider2D[] colliders = Physics2D.OverlapCircleAll(characterTransform.position, 0.5f, GameplayLibrary.InteractionLayer);
-
-            bool foundInteractable = false;
             
             foreach (Collider2D collider in colliders)
             {

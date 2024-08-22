@@ -177,7 +177,7 @@ namespace Controller
 
                 if(vitalText != null) 
                 {
-                    vitalText.text = $"{PlayerCharacter.CurrentHealth} / {PlayerCharacter.MaxHealth}";
+                    vitalText.text = $"{(int)PlayerCharacter.CurrentHealth} / {(int)PlayerCharacter.MaxHealth}";
                 }
 
             };
@@ -190,7 +190,7 @@ namespace Controller
 
                 if (vitalText != null)
                 {
-                    vitalText.text = $"{PlayerCharacter.CurrentHealth} / {PlayerCharacter.MaxHealth}";
+                    vitalText.text = $"{(int)PlayerCharacter.CurrentHealth} / {(int)PlayerCharacter.MaxHealth}";
                 }
             };
             

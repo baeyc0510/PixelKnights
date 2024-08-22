@@ -140,6 +140,7 @@ namespace Utils.Editor.Database
                     if (selectedData.CharacterType == ECharacterType.Enemy)
                     {
                         EditorUtilityHelper.SetPrivateField("_enemyDropGold", EditorGUILayout.IntField("Drop Gold Amount", selectedData.EnemyDropGold), selectedData);
+                        EditorUtilityHelper.DisplayListField<int>(selectedData,"_dropTableIDs","Item Drop Table IDs");
                     }
                     
                     EditorGUILayout.LabelField("");

@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e42442116ff84492b47259ff9bae41d8, type: 3}
+  m_Name: ItemDropDatabase
+  m_EditorClassIdentifier: 
+  _itemDropTables:
+  - TableId: 1000
+    TableName: "\uC77C\uBC18\uBAAC\uC2A4\uD130 \uB4DC\uB78D1 (\uC720\uBB3C,\uB0AE\uC740
+      \uD655\uB960)"
+    IndependentTrials: 0
+    ItemDropRates:
+    - ItemId: 2001
+      DropRate: 3.33
+      DropAmount: 1
+    - ItemId: 2004
+      DropRate: 3.33
+      DropAmount: 1
+    - ItemId: 2007
+      DropRate: 3.33
+      DropAmount: 1
+    - ItemId: 2002
+      DropRate: 0.33
+      DropAmount: 1
+    - ItemId: 2005
+      DropRate: 0.33
+      DropAmount: 1
+    - ItemId: 2008
+      DropRate: 0.33
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.33
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.33
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.33
+      DropAmount: 1
+  - TableId: 1001
+    TableName: "\uC77C\uBC18\uBAAC\uC2A4\uD130 \uB4DC\uB78D2 (\uC720\uBB3C,\uC911\uAC04
+      \uD655\uB960)"
+    IndependentTrials: 0
+    ItemDropRates:
+    - ItemId: 2001
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2004
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2007
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2002
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2005
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2008
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+  - TableId: 1002
+    TableName: "\uBBF8\uB2C8 \uBCF4\uC2A4 \uB4DC\uB78D1 (\uC720\uBB3C)"
+    IndependentTrials: 0
+    ItemDropRates:
+    - ItemId: 2001
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2004
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2007
+      DropRate: 5
+      DropAmount: 1
+    - ItemId: 2002
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2005
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2008
+      DropRate: 3.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 0.3333
+      DropAmount: 1
+  - TableId: 1003
+    TableName: "\uCD5C\uC885 \uBCF4\uC2A4 \uB4DC\uB78D1 (\uC720\uBB3C)"
+    IndependentTrials: 0
+    ItemDropRates:
+    - ItemId: 2001
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2004
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2007
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2002
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2005
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2008
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 8.3333
+      DropAmount: 1
+    - ItemId: 2003
+      DropRate: 8.3333
+      DropAmount: 1
+  - TableId: 1004
+    TableName: "\uC77C\uBC18\uBAAC\uC2A4\uD130 \uC544\uC774\uD15C \uB4DC\uB78D (\uC7A5\uBE44,\uD3EC\uC158)"
+    IndependentTrials: 1
+    ItemDropRates:
+    - ItemId: 1001
+      DropRate: 3
+      DropAmount: 1
+    - ItemId: 1002
+      DropRate: 3
+      DropAmount: 1
+    - ItemId: 1003
+      DropRate: 3
+      DropAmount: 1
+    - ItemId: 1004
+      DropRate: 3
+      DropAmount: 1
+    - ItemId: 1005
+      DropRate: 2
+      DropAmount: 1
+    - ItemId: 1006
+      DropRate: 2
+      DropAmount: 1
+    - ItemId: 1007
+      DropRate: 2
+      DropAmount: 1
+    - ItemId: 1008
+      DropRate: 2
+      DropAmount: 1
+    - ItemId: 1009
+      DropRate: 1
+      DropAmount: 1
+    - ItemId: 1010
+      DropRate: 1
+      DropAmount: 1
+    - ItemId: 1011
+      DropRate: 1
+      DropAmount: 1
+    - ItemId: 1012
+      DropRate: 1
+      DropAmount: 1
+    - ItemId: 3001
+      DropRate: 5
+      DropAmount: 3
+    - ItemId: 3002
+      DropRate: 4
+      DropAmount: 3
+    - ItemId: 3003
+      DropRate: 3
+      DropAmount: 3

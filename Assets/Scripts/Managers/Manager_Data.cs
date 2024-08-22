@@ -29,6 +29,19 @@ public class Manager_Data : IDisposable
     // QuestId,QuestData 
     private DialogueDatabase _dialogueDatabase;
     private SoundDatabase _soundDatabase;
+    private ItemDropDatabase _itemDropDatabase;
+    
+    
+    public ItemDropDatabase GetItemDropDatabase()
+    {
+        if (_itemDropDatabase == null)
+        {
+            Managers.AssetManager.LoadSynchronous<ItemDropDatabase>("ItemDropDatabase");
+            var loaded = Managers.AssetManager.GetLoadedAsset<ItemDropDatabase>("ItemDropDatabase");
+            InitDatabase<ItemDropDatabase>(loaded);
+        }
+        return _itemDropDatabase;
+    }
     
     public CharacterDatabase GetCharacterDatabase()
     {
@@ -92,18 +105,20 @@ public class Manager_Data : IDisposable
     private Dictionary<int, QuestData> _quests= new Dictionary<int, QuestData>();
     private Dictionary<int, DialogueData> _dialogues= new Dictionary<int, DialogueData>();
     private Dictionary<ESoundName, SFXInfo> _sounds= new Dictionary<ESoundName, SFXInfo>();
+    private Dictionary<int, ItemDropTableData> _dropTables= new Dictionary<int, ItemDropTableData>();
     
     
     public void LoadAllData(Action<string, int, int> progress)
     {
         int loadCount = 0;
-        int totalCount = 5; 
+        int totalCount = 6; 
         
         LoadDatabase<ItemDatabase>(() => { loadCount++; progress.Invoke("Load Character Data", loadCount, totalCount);},"Characters");
         LoadDatabase<ItemDatabase>(() => { loadCount++; progress.Invoke("Load Item Data", loadCount, totalCount);},"Items");
         LoadDatabase<QuestDatabase>(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);},"Quests");
         LoadDatabase<DialogueDatabase>(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);},"Dialogues");
         LoadDatabase<SoundDatabase>(() => { loadCount++; progress.Invoke("Load Sound Data",loadCount,totalCount);},"Sounds");
+        LoadDatabase<ItemDropDatabase>(() => { loadCount++; progress.Invoke("Load Table Data",loadCount,totalCount);},"ItemDrops");
     }
 
     private void LoadDatabase<T>(Action onCompleted, string label) where T : ScriptableObject
@@ -185,7 +200,28 @@ public class Manager_Data : IDisposable
                     }
                 }
             }
+            else if (typeof(T) == typeof(ItemDropDatabase))
+            {
+                _itemDropDatabase = database as ItemDropDatabase;
+                if (_itemDropDatabase != null)
+                {
+                    foreach (var data in _itemDropDatabase.ItemDropTables)
+                    {
+                        _dropTables.TryAdd(data.TableId, data);
+                    }
+                }
+            }
         }
+    }
+
+    public ItemDropTableData GetItemDropTable(int tableId)
+    {
+        if (GetItemDropDatabase() == null)
+        {
+            Debug.Log("Cannot Load ItemDropDatabase");
+        }
+
+        return _dropTables.GetValueOrDefault(tableId, null);
     }
     public CharacterData GetCharacterData(int characterId)
     {

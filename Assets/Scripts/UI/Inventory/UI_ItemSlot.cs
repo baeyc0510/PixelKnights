@@ -7,6 +7,7 @@
 
 using Item;
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -32,15 +33,23 @@ namespace UI.Inventory
         }
         private RectTransform _rectTransform = null;
         private ItemInstance _itemInstance = null;
-        private Image _itemImage = null;
-
+        [SerializeField] private Image _itemImage;
+        [SerializeField] private TMP_Text _amountText;
         public GameObject ItemDescriptionObject => _itemDescription;
 
         protected override void Awake()
         {
             base.Awake();
             _rectTransform = gameObject.AddOrGetComponent<RectTransform>();
-            _itemImage = GetChildComponent<Image>("Image_ItemIcon");
+            if (_itemImage == null)
+            {
+                _itemImage = GetChildComponent<Image>("Image_ItemImage");
+            }
+
+            if (_amountText == null)
+            {
+                _amountText = GetChildComponent<TMP_Text>("Text_ItemAmount");
+            }
             UI_EventHandler.BindEvent(gameObject,OnItemSlotPointerEnter,EUIEventType.PointerEnter);
             UI_EventHandler.BindEvent(gameObject,OnItemSlotPointerExit,EUIEventType.PointerExit);
         }
@@ -54,16 +63,27 @@ namespace UI.Inventory
             set
             {
                 _itemInstance = value;
-                // ToDo : 아이템 이미지 및 아이템 개수 표시
+                
                 if (value != null)
                 {
                     _itemImage.sprite = _itemInstance.Data.ItemSprite;
                     _itemImage.gameObject.SetActive(true);
+                    if (value is EquipmentItemInstance)
+                    {
+                        _amountText.gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        _amountText.text = _itemInstance.StackCount.ToString();
+                        _amountText.gameObject.SetActive(true);  
+                    }
                 }
                 else
                 {
                     _itemImage.sprite = null;
                     _itemImage.gameObject.SetActive(false);
+                    _amountText.text = String.Empty;
+                    _amountText.gameObject.SetActive(false);
                 }
             }
         }

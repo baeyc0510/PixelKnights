@@ -196,16 +196,24 @@ namespace Inventory
 
         public int FindAvailableSlot(ItemInstance itemInstance)
         {
-            // ToDo : 겹치기?
+            int found = -1;
             for (int i = 0; i < MaxSlotNumber; i++)
             {
-                if (!_itemList.ContainsKey(i))
+                if (_itemList.TryGetValue(i, out var exists))
                 {
-                    return i;
+                    if (exists.ItemId == itemInstance.ItemId
+                        && (exists.StackCount + itemInstance.StackCount <= exists.Data.MaxStackSize))
+                    {
+                        return i;
+                    }
+                }
+                else if (found == -1)
+                {
+                    found = i;
                 }
             }
             
-            return -1;
+            return found;
         }
         public bool IsValidSlotIndex(int slotIndex)
         {
@@ -214,6 +222,31 @@ namespace Inventory
 
         private void AddToItemList(int slotIndex, ItemInstance itemInstance, bool shouldNotifyQuest = false)
         {
+            if (_itemList.ContainsKey(slotIndex) && _itemList[slotIndex].ItemId == itemInstance.ItemId)
+            {
+                var exists = _itemList[slotIndex];
+                if (exists.StackCount + itemInstance.StackCount <= exists.Data.MaxStackSize)
+                {
+                    exists.StackCount += itemInstance.StackCount;
+                    
+                    OnInventoryChanged?.Invoke(slotIndex);
+
+                    if (shouldNotifyQuest)
+                    {
+                        QuestNotify questNotify = new QuestNotify();
+                        questNotify.ConditionType = EQuestConditionType.CollectItem;
+                        questNotify.TargetId = itemInstance.ItemId;
+
+                        for (int i = 0; i < itemInstance.StackCount; i++)
+                        {
+                            Managers.QuestManager.NotifyQuestEvent(questNotify);
+                        }
+                    }
+
+                    return;
+                }
+            }
+            
             itemInstance.SlotIndex = slotIndex;
             
             if (_itemList.TryAdd(slotIndex,itemInstance))

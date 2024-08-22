@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 2531ef3a3a230f3459573c32d81c4ed6
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 667f6ed8ba29edf96a42d9e68edd8461
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_BundleLocalCatalog: 0
@@ -101,6 +101,7 @@ MonoBehaviour:
     - Characters
     - Dialogues
     - Sounds
+    - ItemDrops
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 0c61bdfc3b3f38e439c2705a893240c9, type: 2}
