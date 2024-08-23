@@ -7,7 +7,7 @@
 
 using Character;
 using Interaction;
-using Inventory;
+using InventorySystem;
 using Item;
 using Sound;
 using UnityEngine;

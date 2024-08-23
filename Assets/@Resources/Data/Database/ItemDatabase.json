@@ -5,7 +5,7 @@
             "_itemType": 1,
             "_itemName": "나무 검",
             "_itemSprite": {
-                "instanceID": 79972
+                "instanceID": 41802
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -42,7 +42,7 @@
             "_itemType": 2,
             "_itemName": "가죽 투구",
             "_itemSprite": {
-                "instanceID": 80064
+                "instanceID": 41804
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -91,7 +91,7 @@
             "_itemType": 3,
             "_itemName": "가죽 갑옷",
             "_itemSprite": {
-                "instanceID": 80048
+                "instanceID": 41806
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -140,7 +140,7 @@
             "_itemType": 4,
             "_itemName": "가죽 신발",
             "_itemSprite": {
-                "instanceID": 80012
+                "instanceID": 41808
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -189,7 +189,7 @@
             "_itemType": 1,
             "_itemName": "철 검",
             "_itemSprite": {
-                "instanceID": 79992
+                "instanceID": 41810
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -226,7 +226,7 @@
             "_itemType": 2,
             "_itemName": "철 투구",
             "_itemSprite": {
-                "instanceID": 80004
+                "instanceID": 41812
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -275,7 +275,7 @@
             "_itemType": 3,
             "_itemName": "철 갑옷",
             "_itemSprite": {
-                "instanceID": 79996
+                "instanceID": 41814
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -324,7 +324,7 @@
             "_itemType": 4,
             "_itemName": "철 신발",
             "_itemSprite": {
-                "instanceID": 80028
+                "instanceID": 41816
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -373,7 +373,7 @@
             "_itemType": 1,
             "_itemName": "금 검",
             "_itemSprite": {
-                "instanceID": 80036
+                "instanceID": 41818
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -410,7 +410,7 @@
             "_itemType": 2,
             "_itemName": "금 투구",
             "_itemSprite": {
-                "instanceID": 79988
+                "instanceID": 41820
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -459,7 +459,7 @@
             "_itemType": 3,
             "_itemName": "금 갑옷",
             "_itemSprite": {
-                "instanceID": 79976
+                "instanceID": 41822
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -508,7 +508,7 @@
             "_itemType": 4,
             "_itemName": "금 신발",
             "_itemSprite": {
-                "instanceID": 80040
+                "instanceID": 41824
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -557,7 +557,7 @@
             "_itemType": 1,
             "_itemName": "전설 검",
             "_itemSprite": {
-                "instanceID": 80052
+                "instanceID": 41826
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -594,7 +594,7 @@
             "_itemType": 2,
             "_itemName": "전설 투구",
             "_itemSprite": {
-                "instanceID": 80044
+                "instanceID": 41828
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -643,7 +643,7 @@
             "_itemType": 3,
             "_itemName": "전설 갑옷",
             "_itemSprite": {
-                "instanceID": 80032
+                "instanceID": 41830
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -692,7 +692,7 @@
             "_itemType": 4,
             "_itemName": "전설 신발",
             "_itemSprite": {
-                "instanceID": 80056
+                "instanceID": 41832
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -741,7 +741,7 @@
             "_itemType": 5,
             "_itemName": "하급 힘의 유물",
             "_itemSprite": {
-                "instanceID": 80008
+                "instanceID": 41834
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -778,7 +778,7 @@
             "_itemType": 5,
             "_itemName": "중급 힘의 유물",
             "_itemSprite": {
-                "instanceID": 79980
+                "instanceID": 41836
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -815,7 +815,7 @@
             "_itemType": 5,
             "_itemName": "상급 힘의 유물",
             "_itemSprite": {
-                "instanceID": 79968
+                "instanceID": 41838
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -852,7 +852,7 @@
             "_itemType": 7,
             "_itemName": "하급 활력의 유물",
             "_itemSprite": {
-                "instanceID": 80068
+                "instanceID": 41840
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -889,7 +889,7 @@
             "_itemType": 7,
             "_itemName": "중급 활력의 유물",
             "_itemSprite": {
-                "instanceID": 80024
+                "instanceID": 41842
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -926,7 +926,7 @@
             "_itemType": 7,
             "_itemName": "상급 활력의 유물",
             "_itemSprite": {
-                "instanceID": 80076
+                "instanceID": 41844
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -963,7 +963,7 @@
             "_itemType": 6,
             "_itemName": "하급 수호의 유물",
             "_itemSprite": {
-                "instanceID": 79984
+                "instanceID": 41846
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1012,7 +1012,7 @@
             "_itemType": 6,
             "_itemName": "중급 수호의 유물",
             "_itemSprite": {
-                "instanceID": 80020
+                "instanceID": 41848
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1061,7 +1061,7 @@
             "_itemType": 6,
             "_itemName": "상급 수호의 유물",
             "_itemSprite": {
-                "instanceID": 80016
+                "instanceID": 41850
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1110,15 +1110,15 @@
             "_itemType": 8,
             "_itemName": "하급 포션",
             "_itemSprite": {
-                "instanceID": 79964
+                "instanceID": 41852
             },
             "_descriptionText": "",
             "_sellCost": 0,
             "_maxStackSize": 30,
             "_itemEffects": [
                 {
-                    "DurationPolicy": 0,
-                    "Duration": 0.0,
+                    "DurationPolicy": 1,
+                    "Duration": 3.0,
                     "Period": 0.0,
                     "ExecutePeriodicOnApplication": false,
                     "Modifiers": [
@@ -1126,7 +1126,7 @@
                             "AttributeDef": 1,
                             "ModifierOp": 0,
                             "EffectCalcType": 0,
-                            "FloatMagnitude": 10.0,
+                            "FloatMagnitude": -10.0,
                             "AttributeBasedMagnitude": {
                                 "BaseAttribute": 0,
                                 "Coefficient": 0.0,
@@ -1147,7 +1147,7 @@
             "_itemType": 8,
             "_itemName": "중급 포션",
             "_itemSprite": {
-                "instanceID": 80060
+                "instanceID": 41854
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1184,7 +1184,7 @@
             "_itemType": 8,
             "_itemName": "상급 포션",
             "_itemSprite": {
-                "instanceID": 80000
+                "instanceID": 41856
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1221,7 +1221,7 @@
             "_itemType": 1,
             "_itemName": "검1",
             "_itemSprite": {
-                "instanceID": 40874
+                "instanceID": 41858
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1258,7 +1258,7 @@
             "_itemType": 1,
             "_itemName": "검2",
             "_itemSprite": {
-                "instanceID": 40874
+                "instanceID": 41858
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1305,7 +1305,7 @@
             "_itemType": 1,
             "_itemName": "검3",
             "_itemSprite": {
-                "instanceID": 40874
+                "instanceID": 41858
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1342,7 +1342,7 @@
             "_itemType": 2,
             "_itemName": "금투구",
             "_itemSprite": {
-                "instanceID": 40876
+                "instanceID": 41860
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1379,7 +1379,7 @@
             "_itemType": 5,
             "_itemName": "유",
             "_itemSprite": {
-                "instanceID": 40878
+                "instanceID": 41862
             },
             "_descriptionText": "",
             "_sellCost": 0,
@@ -1416,7 +1416,7 @@
             "_itemType": 4,
             "_itemName": "신발",
             "_itemSprite": {
-                "instanceID": 40880
+                "instanceID": 41864
             },
             "_descriptionText": "신발이다.",
             "_sellCost": 0,

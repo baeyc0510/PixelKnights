@@ -17,7 +17,6 @@ namespace Character
 {
     public class CharacterSaveData : SaveBase
     {
-        
     }
     
     public class CharacterBase : SceneObject, IAbilitySystemInterface
@@ -37,19 +36,18 @@ namespace Character
         // 초기 설정된 Sprite Material
         public Material OriginalMaterial { get; private set; }
         
-        public Animator ConditionAnimator { get; private set; }
-        
         /** Controller */
+        
+        public Animator ConditionAnimator { get; private set; }
         public ControllerBase CharacterController { get; private set; }
         
         /** Movement */
-        [HideInInspector]
-        public bool CanMove = true;
+        [HideInInspector] public bool CanMove = true;
         public float WalkSpeed = 3.0f;
         public float JumpForce = 5.0f;
         private float _forwardDirection = 1f;
         public bool IsMoving { get; protected set; }
-
+        
         /// <summary>
         ///  캐릭터가 바라보고 있는 X축 방향 
         /// </summary>
@@ -219,20 +217,52 @@ namespace Character
         {
             IsGrounded = CheckIsGround();
             CharacterAnimator.SetBool(_groundedId, IsGrounded);
+            UpdateCanMove();
+        }
+        
+        private void UpdateCanMove()
+        {
+            
+            var bounds = CharacterCollider.bounds;
+            Vector2 origin = new Vector2();
+            Vector2 direction = new Vector2();
+            
+            if (CharacterRigidbody.velocity.x < -0.0001f)
+            {
+                // 왼쪽
+                origin =  new Vector2(bounds.min.x-0.1f, bounds.min.y-0.1f);
+                direction.x = -1.0f;
+            }
+            else if (CharacterRigidbody.velocity.x > 0.0001f)
+            {
+                // 오른쪽
+                origin = new Vector2(bounds.max.x+0.1f, bounds.min.y-0.1f);
+                direction.x = +1.0f;
+            }
+            
+            RaycastHit2D hit = Physics2D.Raycast(origin, direction, 0.1f, GameplayLibrary.GroundLayer);
+            
+            if (hit.collider != null)
+            {
+                CanMove = false;
+            }
+            else
+            {
+                CanMove = true;
+            }
         }
 
         /// <summary>
         /// Raycast를 통한 Ground Check
         /// </summary>
-        /// <returns>Is Character Grounded</returns>
         protected bool CheckIsGround()
         {
             // BoxCollider2D의 바닥 중심점 위치 계산
             Bounds bounds = CharacterCollider.bounds;
             
             // 아래로 향하는 레이캐스트
-            RaycastHit2D hitLeft = Physics2D.Raycast(new Vector2(bounds.min.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
-            RaycastHit2D hitRight = Physics2D.Raycast(new Vector2(bounds.max.x,bounds.min.y), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hitLeft = Physics2D.Raycast(new Vector2(bounds.min.x-0.1f,bounds.min.y-0.1f), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hitRight = Physics2D.Raycast(new Vector2(bounds.max.x+0.1f,bounds.min.y-0.1f), Vector2.down, 0.1f, GameplayLibrary.GroundLayer);
             RaycastHit2D hit = hitLeft ? hitLeft : hitRight;
             
             if (hit.collider != null)
@@ -294,7 +324,6 @@ namespace Character
         /// <summary>
         /// Character Animator의 애니메이션 재생
         /// </summary>
-        /// <param name="animationName">anim state name</param>
         public virtual void PlayAnimation(string animationName)
         {
             CharacterAnimator.Play(animationName);
@@ -303,8 +332,6 @@ namespace Character
         /// <summary>
         /// animationName에 해당하는 현재 캐릭터의 애니메이션 길이를 반환
         /// </summary>
-        /// <param name="animationName">애니메이션 이름</param>
-        /// <returns>애니메이션 길이</returns>
         public float GetAnimationLength(string animationName)
         {
             return CharacterAnimator.GetAnimLength(animationName);
@@ -313,8 +340,6 @@ namespace Character
         /// <summary>
         /// 애니메이션 재생 여부 확인
         /// </summary>
-        /// <param name="animationName">확인할 애니메이션 이름</param>
-        /// <returns>애니메이션 재생 여부</returns>
         public bool IsAnimPlaying(string animationName)
         {
             return CharacterAnimator.IsAnimPlaying(animationName);
@@ -322,50 +347,29 @@ namespace Character
 
         public float AttackPower
         {
-            get
-            {
-                return Attributes.AttackPower;
-            }
-            set
-            {
-                Attributes.AttackPower = value;
-            }
+            get => Attributes.AttackPower;
+            set => Attributes.AttackPower = value;
         }
         public float MaxHealth
         {
-            get
-            {
-                return Attributes.MaxHealth;
-            }
-            set
-            {
-                Attributes.MaxHealth = value;
-            }
+            get => Attributes.MaxHealth;
+            set => Attributes.MaxHealth = value;
         }
         public float CurrentHealth
         {
-            get
-            {
-                return Attributes.Health;
-            }
-            set
-            {
-                Attributes.Health = value;
-            }
+            get => Attributes.Health;
+            set => Attributes.Health = value;
         }
         
-        public float KnockbackForce = 1f;
         private static readonly int _groundedId = Animator.StringToHash("IsGrounded");
         private static readonly int _movingId = Animator.StringToHash("IsMoving");
 
         private float _lastDamagedTime;
         private List<GameObject> _cachedDamageText = new List<GameObject>();
-
+        
         /// <summary>
         /// 데미지를 "입는" 함수
         /// </summary>
-        /// <param name="sourceObject">데미지를 발생시킨 오브젝트</param>
-        /// <param name="incomingDamage">데미지 크기</param>
         public virtual void TakeDamage(DamageResult damageResult, SceneObject sourceObject, float incomingDamage, float knockbackForce = 0.0f)
         {
             if (incomingDamage <= 0 || CurrentHealth < 0.000001f)
@@ -394,7 +398,7 @@ namespace Character
                 
                 if (knockbackForce > 0.01f)
                 {
-                    float knockbackDirection = (sourceObject.transform.position.x - transform.position.x) > 0 ? -1f : 1f;
+                    float knockbackDirection = sourceObject.transform.position.x > transform.position.x ? -1f : 1f;
                     CharacterRigidbody.velocity = Vector2.zero;
                     CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
                 }
@@ -434,10 +438,10 @@ namespace Character
                 return;
             }
             
-            ASC.TryActivateAbility(new AbilitySpec("Die"));
+            ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
         }
 
-        // ~ Begin AbilitySystemInterface
+        /** AbilitySystemInterface */
         public AbilitySystemComponent GetAbilitySystemComponent()
         {
             return ASC;
@@ -447,7 +451,6 @@ namespace Character
         {
             return Attributes;
         }
-        // ~ End AbilitySystemInterface
         
         // 캐릭터의 컨트롤러 설정
         public void SetController(ControllerBase controller)
@@ -458,8 +461,6 @@ namespace Character
         /// <summary>
         /// 캐릭터 컨트롤러가 T 타입이면 해당 타입으로 반환
         /// </summary>
-        /// <typeparam name="T">컨트롤러 타입</typeparam>
-        /// <returns>반환된 T타입 컨트롤러, null이 될 수 있음.</returns>
         public T GetController<T>() where T : ControllerBase
         {
             if (CharacterController is T)

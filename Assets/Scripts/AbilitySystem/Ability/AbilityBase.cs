@@ -16,7 +16,7 @@ using CustomEvent = CustomEvents.CustomEvent;
 
 namespace AbilitySystem.Ability
 {
-    public class AbilityBase : SceneObject
+    public class AbilityBase : MonoBehaviour
     {
         // 어빌리티 인스턴스 Id
         private static long s_idGenerator;
@@ -38,45 +38,35 @@ namespace AbilitySystem.Ability
         // true일 경우 활성화시 ASC에 어빌리티 태그를 부여
         [Tooltip("true일 경우 활성화시 ASC에 어빌리티 태그를 부여")]
         public bool ShouldGrantAbilityTags = true;
+        
+        // 어빌리티를 소유하는 ASC
+        public AbilitySystemComponent OwnerASC { get; private set; }
 
-        private AbilitySystemComponent _ownerASC;
-        /// <summary>
-        /// 어빌리티를 소유하는 ASC
-        /// </summary>
-        public AbilitySystemComponent OwnerASC
-        {
-            get { return _ownerASC; }
-        }
-
+        private IAbilitySystemInterface _owner;
         private CharacterBase _ownerCharacter;
-        /// <summary>
-        /// 어빌리티를 소유하는 캐릭터
-        /// </summary>
+        
+        // 어빌리티를 소유하는 캐릭터
         public CharacterBase OwnerCharacter
         {
-            get { return _ownerCharacter; }
+            get
+            {
+                if (_ownerCharacter == null)
+                { 
+                    _ownerCharacter = _owner as CharacterBase;
+                }
+                return _ownerCharacter;
+            }
         }
 
-        private AbilitySpec _abilitySpec;
-        /// <summary>
         /// 현재 어빌리티 스펙
-        /// </summary>
-        public AbilitySpec Spec
-        {
-            get { return _abilitySpec; }
-        }
-
-        private bool _isActived;
+        public AbilitySpec Spec { get; private set; }
         
         // 쿨타임 설정값
         [Tooltip("쿨타임 설정값")]
         public float CoolDownDuration;
         
         // Activate시 true가 되며, EndAbility에서 false가 된다.
-        public bool IsActived
-        {
-            get { return _isActived; }
-        }
+        public bool IsActived { get; private set; }
 
         // 이 어빌리티를 나타내는 태그
         [Tooltip("이 어빌리티를 나타내는 태그")]
@@ -108,32 +98,27 @@ namespace AbilitySystem.Ability
         
         // 어빌리티 활성 정보
         protected AbilityActivationInfo ActivationInfo;
-
-        protected override bool Initialize()
-        {
-            base.Initialize();
-            InstanceId = ++s_idGenerator;
-            AbilityTags.Init();
-            return true;
-        }
-
+        
         private bool _isInitialized;
 
-        // ASC와 캐릭터 정보를 저장
+        protected virtual void Awake()
+        {
+            InstanceId = ++s_idGenerator;
+            AbilityTags.Init();
+        }
+        
+        // ASC와 Owner 정보를 저장
         public virtual void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
         {
-            _ownerASC = ownerASC;
-            _ownerCharacter = _ownerASC.OwnerCharacter;
-            _abilitySpec = spec;
+            OwnerASC = ownerASC;
+            Spec = spec;
+            _owner = ownerASC.Owner;
             _isInitialized = true;
         }
 
         /// <summary>
         /// AbilitySystemComponent에 어빌리티가 부여된 후 호출되어 Init함수 실행
         /// </summary>
-        /// <param name="ownerASC">어빌리티를 소유한 ASC</param>
-        /// <param name="spec">부여된 어빌리티 Spec</param>
-        /// <param name="activationInfo">활성 정보</param>
         public virtual void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
         {
             if (!_isInitialized)
@@ -160,6 +145,7 @@ namespace AbilitySystem.Ability
                 return false;
             }
 
+            // Owner가 제한 태그를 가지고 있으면 활성화하지 않음
             foreach (EGameplayTag blockTag in RestrictAbilityTags.Tags)
             {
                 if (OwnerASC.HasTag(blockTag))
@@ -169,28 +155,93 @@ namespace AbilitySystem.Ability
             }
 
             // 이미 활성화중이고 종료되지 않은 어빌리티인 경우 다시 활성화하지 않고 무시
-            if (_isActived)
+            if (IsActived)
             {
                 return true;
             }
-
-            _isActived = true;
+            IsActived = true;
             
+            // CancelAbilityTags에 해당하는 어빌리티들을 취소
             if (CancelAbilityTags.Tags.Count > 0)
             {
                 OwnerASC.CancelAbilityByTag(CancelAbilityTags,OwnerCharacter);    
             }
-
+            // BlockAbilityTags에 해당하는 어빌리티들을 이 어빌리티 활성화동안 Block
             if (BlockAbilityTags.Tags.Count > 0)
             {
                 OwnerASC.BlockAbilityTag(BlockAbilityTags);    
             }
-            
             if (ShouldGrantAbilityTags)
             {
                 OwnerASC.GrantTag(AbilityTags);
             }
 
+            NotifyAbilityActivateEvent();
+            OnActivateAbility();
+            return true;
+        }
+
+        /// <summary>
+        /// 어빌리티의 실행 동작의 구현
+        /// </summary>
+        protected virtual void OnActivateAbility()
+        {
+        }
+
+        /// <summary>
+        /// 어빌리티를 종료, 명시적으로 호출되어야 함
+        /// </summary>
+        protected void EndAbility()
+        {
+            if (IsActived)
+            {
+                OnEndAbility();
+                FinalizeAbility();
+            }
+        }
+        
+        /// <summary>
+        /// 어빌리티 종료시 동작의 구현
+        /// </summary>
+        protected virtual void OnEndAbility()
+        {
+        }
+
+        // OnEndAbility 작업 후 호출되어, 정리작업을 수행
+        private void FinalizeAbility()
+        {
+            if (!IsActived)
+            {
+                return;
+            }
+            
+            IsActived = false;
+
+            if (OwnerASC == null)
+            {
+                return;
+            }
+            
+            // ASC에서 Wait이벤트로 등록된 콜백 제거
+            UnregisterWaitEvents();
+            
+            if (ShouldGrantAbilityTags)
+            {
+                OwnerASC.RemoveGrantedTag(AbilityTags);
+            }
+            
+            OwnerASC.EnableAbilityTag(BlockAbilityTags);
+            NotifyAbilityEndEvent();
+            OwnerASC.RemoveFromActivatedAbilities(this);
+            
+            if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || !OwnerASC.HasAbility(Spec))
+            {
+                Destroy(gameObject);
+            }
+        }
+        // 어빌리티 활성 이벤트를 ASC에 알림
+        private void NotifyAbilityActivateEvent()
+        {
             if (ShouldNotifyActivation)
             {
                 AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
@@ -200,132 +251,60 @@ namespace AbilitySystem.Ability
                 activationEvent.CancelAbilityTags = CancelAbilityTags;
                 OwnerASC.NotifyEvent(activationEvent);
             }
-            
-            OnActivateAbility();
-
-            return true;
-        }
-
-        /// <summary>
-        /// 어빌리티의 실행 동작의 구현
-        /// </summary>
-        protected virtual void OnActivateAbility()
-        {
-
-        }
-
-        /// <summary>
-        /// 어빌리티를 종료, 명시적으로 호출되어야 함
-        /// </summary>
-        protected void EndAbility()
-        {
-            if (_isActived)
-            {
-                OnEndAbility();
-                Internal_EndAbility();    
-            }
         }
         
-        /// <summary>
-        /// 어빌리티 종료시 동작의 구현
-        /// </summary>
-        protected virtual void OnEndAbility()
+        // 어빌리티 종료 이벤트를 ASC에 알림
+        private void NotifyAbilityEndEvent()
         {
-            
-        }
-
-        // OnEndAbility 작업 후 호출되어, 정리작업을 수행
-        private void Internal_EndAbility()
-        {
-            if (_isActived)
+            if (ShouldNotifyEnd)
             {
-                _isActived = false;
-
-                if (OwnerASC == null)
-                {
-                    return;
-                }
-
-                // ~정리 작업
-                
-                // ASC에서 Wait이벤트로 등록된 콜백 제거
-                UnregisterWaitEvents();
-                
-                if (ShouldGrantAbilityTags)
-                {
-                    OwnerASC.RemoveGrantedTag(AbilityTags);
-                }
-                
-                OwnerASC.EnableAbilityTag(BlockAbilityTags);
-
-                if (ShouldNotifyEnd)
-                {
-                    AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
-                    activationEvent.EventType = EEventNames.OnEndAbility;
-                    activationEvent.AbilityTags = AbilityTags;
-                    activationEvent.BlockAbilityTags = BlockAbilityTags;
-                    activationEvent.CancelAbilityTags = CancelAbilityTags;
-                    OwnerASC.NotifyEvent(activationEvent);
-                }
-                
-                OwnerASC.RemoveActiveAbilityGameObject(this);
-                
-                if (InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation || !OwnerASC.HasAbility(Spec))
-                {
-                    Destroy(gameObject);
-                }
+                AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
+                activationEvent.EventType = EEventNames.OnEndAbility;
+                activationEvent.AbilityTags = AbilityTags;
+                activationEvent.BlockAbilityTags = BlockAbilityTags;
+                activationEvent.CancelAbilityTags = CancelAbilityTags;
+                OwnerASC.NotifyEvent(activationEvent);
             }
         }
 
         /// <summary>
         /// 어빌리티 실행을 취소시키고 유발자를 전달 받음
         /// </summary>
-        /// <param name="instigator">취소 유발자</param>
-        public void CancelAbility(SceneObject instigator)
+        public void CancelAbility(MonoBehaviour instigator)
         {
             OnCanceledAbility(instigator);
-            if (ShouldNotifyEnd)
-            {
-                AbilityEvent activationEvent = ScriptableObject.CreateInstance<AbilityEvent>();
-                activationEvent.EventType = EEventNames.OnCancelAbility;
-                activationEvent.AbilityTags = AbilityTags;
-                activationEvent.BlockAbilityTags = BlockAbilityTags;
-                activationEvent.CancelAbilityTags = CancelAbilityTags;
-                OwnerASC.NotifyEvent(activationEvent);
-            }
+            NotifyAbilityEndEvent();
             EndAbility();
         }
         
         /// <summary>
-        ///  // 어빌리티 실행 취소 동작의 구현
+        /// 어빌리티 실행 취소 동작의 구현
         /// </summary>
-        /// <param name="instigator">취소 유발자</param>
-        protected virtual void OnCanceledAbility(SceneObject instigator)
+        protected virtual void OnCanceledAbility(MonoBehaviour instigator)
         {
-            
         }
 
         // UpdateAbility를 호출하며, 어빌리티는 UpdateAbility를 상속받아 사용
         private void Update()
         {
-            if (_isActived)
+            if (!IsActived)
             {
-                // Passive 어빌리티일 경우 Block되었으면 Update를 실행하지 않음
-                if (AbilityType == EAbilityActivationType.Passive && !OwnerASC.IsActivatable(Spec))
-                {
-                    return;
-                }
-                
-                UpdateAbility();
+                return;
             }
+            // Passive 어빌리티일 경우 Block되었으면 Update를 실행하지 않음
+            if (AbilityType == EAbilityActivationType.Passive && !OwnerASC.IsActivatable(Spec))
+            {
+                return;
+            }
+            
+            UpdateAbility();
         }
 
         /// <summary>
-        /// 어빌리티의 Update 함수
+        /// 어빌리티의 Update 함수 구현
         /// </summary>
         protected virtual void UpdateAbility()
         {
-            
         }
 
         // Id를 기반으로 GetHashCode 오버라이드
@@ -341,13 +320,11 @@ namespace AbilitySystem.Ability
             {
                 return this.InstanceId == other.InstanceId;
             }
-
             return false;
         }
 
-        protected override void OnDisable()
+        protected virtual void OnDisable()
         {
-            base.OnDisable();
             EndAbility();
         }
 
@@ -356,8 +333,6 @@ namespace AbilitySystem.Ability
         /// <summary>
         /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행
         /// </summary>
-        /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
-        /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(string eventName, Action<CustomEvent> callback)
         {
             if (OwnerASC != null)
@@ -369,8 +344,6 @@ namespace AbilitySystem.Ability
         /// <summary>
         /// ASC에 이벤트를 등록하고 해당 이벤트를 ASC가 전달받으면 콜백함수 실행, 어빌리티 종료시 등록된 콜백은 자동으로 제거된다.
         /// </summary>
-        /// <param name="eventName">발생을 기다리는 이벤트 이름</param>
-        /// <param name="callback">이벤트 발생후 실행할 콜백</param>
         protected void WaitEvent(EEventNames eventName, Action<CustomEvent> callback)
         {
             if (OwnerASC != null)
@@ -380,7 +353,7 @@ namespace AbilitySystem.Ability
         }
 
         // 이벤트에 대해 등록한 콜백을 제거
-        protected void UnregisterWaitEvents()
+        private void UnregisterWaitEvents()
         {
             if (_unregisterOps != null)
             {
@@ -392,14 +365,12 @@ namespace AbilitySystem.Ability
         /// <summary>
         /// 애니메이션 재생시간이 지나면 어빌리티 종료
         /// </summary>
-        /// <param name="animationName"></param>
         protected Coroutine EndAbilityOnAnimationEnded(string animationName)
         {
             if (OwnerCharacter != null)
             {
                 return this.WaitSeconds(OwnerCharacter.GetAnimationLength(animationName), EndAbility);
             }
-
             return null;
         }
     }

@@ -56,13 +56,16 @@ MonoBehaviour:
   BlockAbilityTags:
     gameplayTags: 0800000002000000
   CancelAbilityTags:
-    gameplayTags: 02000000
+    gameplayTags: 0200000008000000
+  RestrictAbilityTags:
+    gameplayTags: 
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
+  DestroyOnDie: 1
   ShouldShowOutline: 1
   OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-  OutlineWidth: 0.02
+  PixelOutlineWidth: 2
 --- !u!114 &5067447829523398858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76,31 +79,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _abilitySounds:
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: c4ce820a36345634bbd9a44b921a53c7, type: 3}
-    - {fileID: 8300000, guid: 5cf68e3b87475eb43b5e2205904010f8, type: 3}
-    SelectRandom: 1
-    AbilityTag: 3
+  - AbilityTag: 3
+    SoundNameToPlay: 0
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: 535cd952e4d4e8f49b3bbb6eff570e22, type: 3}
-    SelectRandom: 0
-    AbilityTag: 7
+  - AbilityTag: 7
+    SoundNameToPlay: 0
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - SoundType: 0
-    PlayType: 0
-    Clips:
-    - {fileID: 8300000, guid: ee8e0713f2d5a22449f1a6b9ac76048c, type: 3}
-    SelectRandom: 0
-    AbilityTag: 6
+  - AbilityTag: 6
+    SoundNameToPlay: 0
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0

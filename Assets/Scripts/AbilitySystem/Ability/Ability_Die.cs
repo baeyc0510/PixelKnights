@@ -10,7 +10,7 @@ using Controller;
 using Controller.AI;
 using CustomEvents;
 using Interaction;
-using Inventory;
+using InventorySystem;
 using Item;
 using QuestSystem;
 using Sound;
@@ -50,7 +50,7 @@ namespace AbilitySystem.Ability
             Die();
         }
 
-        protected override void OnCanceledAbility(SceneObject instigator)
+        protected override void OnCanceledAbility(MonoBehaviour instigator)
         {
             if (_dieTask != null)
             {
@@ -75,11 +75,10 @@ namespace AbilitySystem.Ability
             
             if (OwnerCharacter.CompareTag("Enemy"))
             {
-                this.WaitSeconds(OwnerCharacter.GetAnimationLength("Die")/1.2f, (() =>
-                {
-                    DropGold();
-                    DropItem();
-                }));
+                DropGold();
+                
+                this.WaitSeconds(OwnerCharacter.GetAnimationLength("Die")/1.2f, (DropItem));
+                
                 // 퀘스트 업데이트
                 {
                     QuestNotify notify = new QuestNotify
@@ -118,75 +117,83 @@ namespace AbilitySystem.Ability
             {
                 return;
             }
-            if (controller.FollowTarget != null)
+            if (controller.FollowTarget == null)
             {
-                CharacterBase targetCharacter = controller.FollowTarget.GetComponent<CharacterBase>();
-                PlayerController pc = targetCharacter.GetController<PlayerController>();
-                 
-                // 캐릭터 사망시 플레이어에게 골드 지급
-                if (targetCharacter is IInventoryInterface inventoryInterface)
-                {
-                    InventoryComponent inventory = inventoryInterface.GetInventory();
-
-                    if (OwnerCharacter is IEnemyInterface enemyInterface)
-                    {
-                        int droppedGold = enemyInterface.GetDropGold();
-                        inventory.Gold += droppedGold;
-                        pc.ShowDropGoldAnimation(droppedGold);
-                    }
-                }
+                return;
             }
+
+            CharacterBase targetCharacter = controller.FollowTarget.GetComponent<CharacterBase>();
+            PlayerController pc = targetCharacter.GetController<PlayerController>();
+                 
+            // 캐릭터 사망시 플레이어에게 골드 지급
+            if (targetCharacter is not IInventoryInterface inventoryInterface)
+            {
+                return;
+            }
+            if (OwnerCharacter is not IEnemyInterface enemyInterface)
+            {
+                return;
+            }
+            
+            InventoryComponent inventory = inventoryInterface.GetInventory();
+            int droppedGold = enemyInterface.GetDropGold();
+            inventory.Gold += droppedGold;
+            pc.ShowDropGoldAnimation(droppedGold);
         }
 
         private void DropItem()
         {
             //아이템 드랍
-            var characterData = Managers.DataManager.GetCharacterData(OwnerCharacter.CharacterId);
-            if (characterData != null)
+            CharacterData characterData = Managers.DataManager.GetCharacterData(OwnerCharacter.CharacterId);
+            if (characterData == null)
             {
-                List<ItemDrop> droppedItems = new List<ItemDrop>();
-                foreach (int tableId in characterData.DropTableIDs)
+                return;
+            }
+
+            List<ItemDrop> droppedItems = new List<ItemDrop>();
+            foreach (int tableId in characterData.DropTableIDs)
+            {
+                ItemDropTableData tableData = Managers.DataManager.GetItemDropTable(tableId);
+                if (tableData != null)
                 {
-                    var tableData = Managers.DataManager.GetItemDropTable(tableId);
-                    if (tableData != null)
-                    {
-                        droppedItems.AddRange(tableData.GetDroppedItems());
-                    }
+                    droppedItems.AddRange(tableData.GetDroppedItems());
+                }
+            }
+
+            if (droppedItems.Count <= 0)
+            {
+                return;
+            }
+
+            int total = droppedItems.Count;
+            float spacing = 0.3f;
+            float startX = OwnerCharacter.transform.position.x - (total - 1) / 2f * spacing;
+
+            StageBase stage = Managers.Gameplay.GetCurrentStage();
+            LayerMask groundLayer = GameplayLibrary.GroundLayer;
+            float checkRadius = 0.15f; // 충돌 체크를 위한 반지름
+
+            for (int i = 0; i < total; i++)
+            {
+                int itemId = droppedItems[i].ItemId;
+                int amount = droppedItems[i].DropAmount;
+
+                // 각 오브젝트의 위치 계산
+                float spawnX = startX + i * spacing;
+                var ownerPosition = OwnerCharacter.transform.position;
+                Vector3 spawnPosition = new Vector3(spawnX, ownerPosition.y + 0.2f, ownerPosition.z);
+
+                // 충돌 감지 (Ground 레이어와의 충돌 체크)
+                if (Physics2D.OverlapCircle(spawnPosition, checkRadius, groundLayer))
+                {
+                    spawnPosition = ownerPosition;
                 }
 
-                if (droppedItems.Count > 0)
+                // 오브젝트 생성
+                var spawned = GameplayLibrary.SpawnItem(stage, itemId, spawnPosition, amount);
+                if (spawned != null)
                 {
-                    int total = droppedItems.Count;
-                    float spacing = 0.3f;
-                    float startX = OwnerCharacter.transform.position.x - (total - 1) / 2f * spacing;
-
-                    StageBase stage = Managers.Gameplay.GetCurrentStage();
-                    LayerMask groundLayer = GameplayLibrary.GroundLayer;
-                    float checkRadius = 0.15f; // 충돌 체크를 위한 반지름
-
-                    for (int i = 0; i < total; i++)
-                    {
-                        int itemId = droppedItems[i].ItemId;
-                        int amount = droppedItems[i].DropAmount;
-
-                        // 각 오브젝트의 위치 계산
-                        float spawnX = startX + i * spacing;
-                        var ownerPosition = OwnerCharacter.transform.position;
-                        Vector3 spawnPosition = new Vector3(spawnX, ownerPosition.y + 0.2f, ownerPosition.z);
-
-                        // 충돌 감지 (Ground 레이어와의 충돌 체크)
-                        if (Physics2D.OverlapCircle(spawnPosition, checkRadius, groundLayer))
-                        {
-                            spawnPosition = ownerPosition;
-                        }
-
-                        // 오브젝트 생성
-                        var spawned = GameplayLibrary.SpawnItem(stage, itemId, spawnPosition, amount);
-                        if (spawned != null)
-                        {
-                            spawned.ItemRigidbody.AddForce(new Vector2(0, 1.0f), ForceMode2D.Impulse);
-                        }
-                    }
+                    spawned.ItemRigidbody.AddForce(new Vector2(0, 1.0f), ForceMode2D.Impulse);
                 }
             }
         }

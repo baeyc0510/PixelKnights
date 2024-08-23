@@ -171,7 +171,7 @@ BoxCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.00049345195, y: 0.31535488}
+  m_Offset: {x: 0.0000012144446, y: 0.30030105}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -182,8 +182,8 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.51901305, y: 0.59721327}
-  m_EdgeRadius: 0
+  m_Size: {x: 0.30862945, y: 0.4316203}
+  m_EdgeRadius: 0.1
 --- !u!114 &7322220975018019646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,8 +201,6 @@ MonoBehaviour:
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 5
-  KnockbackForce: 1
-  DropGoldAmount: 0
 --- !u!114 &1004317264886491032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,7 +218,6 @@ MonoBehaviour:
   MaxMoveRange: 2
   MinAttackRange: 1
   AttackDelay: 1
-  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!114 &-7716548175375640317
 MonoBehaviour:
   m_ObjectHideFlags: 0

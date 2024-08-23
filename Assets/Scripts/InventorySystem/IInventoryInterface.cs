@@ -1,6 +1,4 @@
-using Inventory;
-
-namespace Interaction
+namespace InventorySystem
 {
     public interface IInventoryInterface
     {

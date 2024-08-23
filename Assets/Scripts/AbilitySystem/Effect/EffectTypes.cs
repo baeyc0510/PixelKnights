@@ -4,6 +4,8 @@
  * Created: 2024년 4월 18일 목요일
  * Description: Effect의 Data Types
  */
+
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,6 +23,14 @@ namespace AbilitySystem.Effect
         SetFloatMagnitude,
         AttributeBased
     }
+    
+    public enum EEffectDurationPolicy
+    {
+        Instant,
+        HasDuration,
+        Infinite
+    }
+    
     [System.Serializable]
     public struct AttributeBasedMagnitudeInfo
     {
@@ -36,16 +46,12 @@ namespace AbilitySystem.Effect
         public EAttributeDef AttributeDef;
         public EModifierOp ModifierOp;
         public EEffectCalcType EffectCalcType;
-        // if EffectcalcType == SetFloatMagnitude
-        public float FloatMagnitude;
-        // if EffectcalcType == AttributeBased
-        public AttributeBasedMagnitudeInfo AttributeBasedMagnitude;
+        public float FloatMagnitude;    // if EffectcalcType == SetFloatMagnitude
+        public AttributeBasedMagnitudeInfo AttributeBasedMagnitude;    // if EffectcalcType == AttributeBased
         
         /// <summary>
-        /// Modifier의 적용 값
+        /// Modifier의 적용 값을 반환
         /// </summary>
-        /// <param name="attributeSet">Target Attribute Set</param>
-        /// <returns>Calculated Magnitude</returns>
         public float GetMagnitude(AttributeSet attributeSet)
         {
             if (EffectCalcType == EEffectCalcType.SetFloatMagnitude)
@@ -63,60 +69,34 @@ namespace AbilitySystem.Effect
         }
     }
 
-    public enum EEffectDurationPolicy
-    {
-        Instant,
-        HasDuration,
-        Infinite
-    }
-
     // Applied Effect의 실행 정보
     public class EffectExecutionInfo
     {
         private EffectData _effectData;
-        public List<EffectModifier> AddModifiers = new List<EffectModifier>();
-        public List<EffectModifier> MultiplyModifiers = new List<EffectModifier>();
-        public List<EffectModifier> OverrideModifiers = new List<EffectModifier>();
+        private bool _executed = false;
+        private Dictionary<EModifierOp, List<EffectModifier>> _modifierOpListMap =
+            new Dictionary<EModifierOp, List<EffectModifier>>();
         public EffectData Data => _effectData;
-        public long ExecutionCount;
         public float FirstExecutionTime;
         public float LastExecutionTime;
-
-        public delegate void OnEffectExecuteSignature(EffectModifier modifier);
-        public OnEffectExecuteSignature OnEffectExecute = null;
+        public delegate void OnEffectExecuteSignature(EffectData effectData);
+        public OnEffectExecuteSignature OnEffectExecute;
         
-        public void UpdateExecutionTime()
-        {
-            if (ExecutionCount == 0)
-            {
-                FirstExecutionTime = Time.time;
-            }
-
-            LastExecutionTime = Time.time;
-            ExecutionCount++;
-        }
         public EffectExecutionInfo(EffectData data)
         {
             FirstExecutionTime = 0.0f;
             _effectData = data;
+
+            foreach (EModifierOp modifierOp in Enum.GetValues(typeof(EModifierOp)))
+            {
+                _modifierOpListMap[modifierOp] =new List<EffectModifier>();
+            }
             
             foreach (var modifier in _effectData.Modifiers)
             {
-                if (modifier.ModifierOp == EModifierOp.Add)
-                {
-                    AddModifiers.Add(modifier);
-                }
-                else if(modifier.ModifierOp == EModifierOp.Multiply)
-                {
-                    MultiplyModifiers.Add(modifier);
-                }
-                else if (modifier.ModifierOp == EModifierOp.Override)
-                {
-                    OverrideModifiers.Add(modifier);
-                }
+                _modifierOpListMap[modifier.ModifierOp].Add(modifier);
             }
         }
-        
         
         public EEffectDurationPolicy DurationPolicy => _effectData.DurationPolicy;
         public bool IsPeriodic => _effectData.IsPeriodic;
@@ -126,8 +106,45 @@ namespace AbilitySystem.Effect
         public float Period => _effectData.Period;
 
         public bool ExecutePeriodicOnApplication => _effectData.ExecutePeriodicOnApplication;
+        
+        public List<EffectModifier> AddModifiers
+        {
+            get
+            {
+                return _modifierOpListMap.GetValueOrDefault(EModifierOp.Add, new List<EffectModifier>());
+            }
+        }
+        public List<EffectModifier> MultiplyModifiers
+        {
+            get
+            {
+                return _modifierOpListMap.GetValueOrDefault(EModifierOp.Multiply, new List<EffectModifier>());
+            }
+        }
+        public List<EffectModifier> OverrideModifiers
+        {
+            get
+            {
+                return _modifierOpListMap.GetValueOrDefault(EModifierOp.Override, new List<EffectModifier>());
+            }
+        }
+        
+        public void UpdateExecutionTime()
+        {
+            if (!_executed)
+            {
+                FirstExecutionTime = Time.time;
+                _executed = true;
+            }
 
-        public SceneObject SourceObject = null;
+            LastExecutionTime = Time.time;
+        }
+
+        public void OnExecute()
+        {
+            UpdateExecutionTime();
+            OnEffectExecute?.Invoke(_effectData);
+        }
     }
 
     public struct EffectHandle

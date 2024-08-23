@@ -7,7 +7,7 @@
 
 using AbilitySystem;
 using Interaction;
-using Inventory;
+using InventorySystem;
 using Scene;
 using System;
 using UnityEngine;
@@ -44,15 +44,6 @@ namespace Character.Player
             }
 
             ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
-        }
-        protected override void Update()
-        {
-            base.Update();
-        }
-
-        public override void UpdateMove(float direction)
-        {
-            base.UpdateMove(direction);
         }
     }
 }

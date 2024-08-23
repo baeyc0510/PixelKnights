@@ -5,7 +5,7 @@
  * Description: 인벤토리 UI 클래스
  */
 
-using Inventory;
+using InventorySystem;
 using Item;
 using Sound;
 using Stages;

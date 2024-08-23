@@ -5,7 +5,7 @@
  * Description: 씬에 배치되는 아이템 오브젝트의 컴포넌트
  */
 
-using Inventory;
+using InventorySystem;
 using UnityEngine;
 using Utils;
 

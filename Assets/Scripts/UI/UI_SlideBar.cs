@@ -5,6 +5,8 @@
  * Description: 체력바 등의 UI를 위한 SlideBar 클래스
  */
 
+using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace UI
@@ -12,10 +14,37 @@ namespace UI
     public class UI_SlideBar : UIBase
     {
         private Image _image;
-    
-        public float CurrentValue = 0f;
-        public float MaxValue = 0f;
-        public float CurrentRatio = 0f;
+        [SerializeField] private TMP_Text valueText;
+
+        private float _currentValue;
+        private float _maxValue;
+
+        public float CurrentValue
+        {
+            get => _currentValue;
+            set
+            {
+                _currentValue = value;
+                if (valueText != null)
+                {
+                    valueText.text = $"{(int)_currentValue}/{(int)_maxValue}";
+                }
+            }
+        }
+
+        public float MaxValue
+        {
+            get => _maxValue;
+            set
+            {
+                _maxValue = value;
+                if (valueText != null)
+                {
+                    valueText.text = $"{(int)_currentValue}/{(int)_maxValue}";
+                }
+            }
+        }
+        public float CurrentRatio { get; private set; }
 
         protected override void Awake()
         {

@@ -7,6 +7,7 @@
 
 using Inputs;
 using Interaction;
+using InventorySystem;
 using Item;
 using Props;
 using Stages;

@@ -8,10 +8,10 @@
 using AbilitySystem;
 using Character;
 using Character.Player;
-using Inventory;
 using TMPro;
 using Inputs;
 using Interaction;
+using InventorySystem;
 using Sound;
 using System.Collections.Generic;
 using UI;
@@ -166,7 +166,6 @@ namespace Controller
         {
             // 체력 UI 바인딩
             UI_SlideBar healthBar = _hud.Vital.PlayerHealthBar;
-            TMP_Text vitalText = _hud.Vital.VitalText;
 
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -175,22 +174,12 @@ namespace Controller
                     healthBar.CurrentValue = currentValue;    
                 }
 
-                if(vitalText != null) 
-                {
-                    vitalText.text = $"{(int)PlayerCharacter.CurrentHealth} / {(int)PlayerCharacter.MaxHealth}";
-                }
-
             };
             PlayerCharacter.GetAttributeSet().GetAttribute(EAttributeDef.MaxHealth).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
                 if (healthBar != null)
                 {
                     healthBar.MaxValue = currentValue;
-                }
-
-                if (vitalText != null)
-                {
-                    vitalText.text = $"{(int)PlayerCharacter.CurrentHealth} / {(int)PlayerCharacter.MaxHealth}";
                 }
             };
             

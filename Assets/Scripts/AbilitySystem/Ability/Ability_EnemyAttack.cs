@@ -44,15 +44,5 @@ namespace AbilitySystem.Ability
                 _controller.CharacterState = ECharacterState.Idle;
             }));
         }
-
-        protected override void OnEndAbility()
-        {
-            base.OnEndAbility();
-        }
-
-        protected override void OnCanceledAbility(SceneObject instigator)
-        {
-            base.OnCanceledAbility(instigator);
-        }
     }
 }

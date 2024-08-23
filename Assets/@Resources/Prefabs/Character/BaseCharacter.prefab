@@ -87,7 +87,7 @@ SpriteRenderer:
   m_Size: {x: 1.28, y: 1.28}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!50 &9214670664700972774
@@ -150,15 +150,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6052bf6acf4ebd04dbefdd7fdcb697ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _characterId: -1
+  IsLookingRight: 1
   CanMove: 1
   WalkSpeed: 1
   JumpForce: 2
-  DefaultAbilities: {fileID: 11400000, guid: 4d4bc7902ccf3fa418e645ecce992ec2, type: 2}
-  DefaultAttributes: {fileID: 11400000, guid: 3051a5d1c74b4f64bad4b98374853c2e, type: 2}
-  AttackRange: 0.5
-  KnockbackForce: 2
-  FloatingTextPrefab: {fileID: 4384010337998221475, guid: d9f3cf21ab39cab48b223fc720b67931, type: 3}
-  DropGoldAmount: 50
 --- !u!61 &2033776356032609832
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -203,7 +199,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   serializedVersion: 2
   m_Size: {x: 0.48, y: 0.6}
-  m_EdgeRadius: 0
+  m_EdgeRadius: 0.1
 --- !u!114 &6560875937783920597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,12 +212,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89ab471757290a54d994609e47004262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DestX: 0
-  MoveDirection: 0
-  SearchRange: 1.5
   TickRate: 0.1
+  SearchRange: 1.5
+  MaxMoveRange: 2
+  MinAttackRange: 1
   AttackDelay: 1
-  GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
 --- !u!1001 &2019844377606889115
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@
  */
 
 
-using Inventory;
+using InventorySystem;
 using Item;
 using System.Collections.Generic;
 using QuestSystem;
@@ -14,7 +14,7 @@ using System;
 
 public class Manager_Quest
 {
-    private QuestStates _questStates = new QuestStates();
+    private readonly QuestStates _questStates = new QuestStates();
 
     public List<int> FinishedQuest => _questStates.FinishedQuests;
     public List<int> CompletedQuests => _questStates.CompletedQuests;
@@ -29,12 +29,7 @@ public class Manager_Quest
 
     public bool IsInProgress(int questId)
     {
-        if (QuestsInProgress.FindIndex((instance => instance.Id == questId)) != -1)
-        {
-            return true;
-        }
-
-        return false;
+        return QuestsInProgress.FindIndex((instance => instance.Id == questId)) != -1;
     }
 
     public bool IsCompleted(int questId)
@@ -44,12 +39,7 @@ public class Manager_Quest
 
     public bool IsWaiting(int questId)
     {
-        if (WaitingQuests.FindIndex((instance => instance.Id == questId)) != -1)
-        {
-            return true;
-        }
-
-        return false;
+        return WaitingQuests.FindIndex((instance => instance.Id == questId)) != -1;
     }
 
     public bool IsFinished(int questId)
@@ -65,35 +55,37 @@ public class Manager_Quest
     public void GiveQuest(IQuestSystemInterface source, int questId)
     {
         QuestData questData = Managers.DataManager.GetQuestData(questId);
-        if (questData != null)
+        if (questData == null)
         {
-            if (IsInProgress(questId))
-            {
-                return;
-            }
+            return;
+        }
+
+        if (IsInProgress(questId))
+        {
+            return;
+        }
             
-            QuestInstance questInstance = questData.CreateQuestInstance(source);
-            _questStates.QuestsInProgress.Add(questInstance);
-            OnUpdateQuestList();
+        QuestInstance questInstance = questData.CreateQuestInstance(source);
+        _questStates.QuestsInProgress.Add(questInstance);
+        OnUpdateQuestList();
 
-            foreach (QuestProgress questProgress in questInstance.QuestProgresses)
+        foreach (QuestProgress questProgress in questInstance.QuestProgresses)
+        {
+            if (questProgress.Condition.ConditionType == EQuestConditionType.CollectItem)
             {
-                if (questProgress.Condition.ConditionType == EQuestConditionType.CollectItem)
+                InventoryComponent inventory = Managers.Gameplay.GetPlayer()?.GetInventory();
+
+                if (inventory != null)
                 {
-                    InventoryComponent inventory = Managers.Gameplay.GetPlayer()?.GetInventory();
-
-                    if (inventory != null)
+                    List<ItemInstance> list = inventory.GetAllItemsMatchId(questProgress.Condition.TargetId);
+                    foreach (var itemInstance in list)
                     {
-                        List<ItemInstance> list = inventory.GetAllItemsMatchId(questProgress.Condition.TargetId);
-                        foreach (var itemInstance in list)
-                        {
-                            questProgress.CurrentCount += itemInstance.StackCount;
-                        }
+                        questProgress.CurrentCount += itemInstance.StackCount;
+                    }
 
-                        if (list.Count > 0)
-                        {
-                            NotifyQuestEvent(new QuestNotify(EQuestConditionType.CollectItem,questProgress.Condition.TargetId));
-                        }
+                    if (list.Count > 0)
+                    {
+                        NotifyQuestEvent(new QuestNotify(EQuestConditionType.CollectItem,questProgress.Condition.TargetId));
                     }
                 }
             }
@@ -137,30 +129,35 @@ public class Manager_Quest
 
     public void NotifyQuestEvent(QuestNotify notify)
     {
-        foreach (var questInstance in _questStates.QuestsInProgress)
+        foreach (QuestInstance questInstance in _questStates.QuestsInProgress)
         {
             if (questInstance.NotifyQuestEventAndCheck(notify))
             {
                 OnUpdateQuestProgress();
             }
-            
-            if (questInstance.IsCompletedAll)
+
+            if (!questInstance.IsCompletedAll)
             {
-                if (questInstance.Data.AutoCompleteWhenFulfill||Managers.DataManager.GetCharacterData(questInstance.QuestSourceId)==null)
-                {
-                    CompletedQuests.Add(questInstance.Id);
-                }
-                else
-                {
-                    WaitingQuests.Add(questInstance);
-                }
+                continue;
+            }
+            
+            // 완료된 퀘스트 처리
+            
+            // AutoCompleteWhenFulfill이 false면 CompletedQuests가 아닌 WaitingQuests에 등록
+            if (questInstance.Data.AutoCompleteWhenFulfill||Managers.DataManager.GetCharacterData(questInstance.QuestSourceId)==null)
+            {
+                CompletedQuests.Add(questInstance.Id);
+            }
+            else
+            {
+                WaitingQuests.Add(questInstance);
+            }
+            
+            OnCompleteQuest(questInstance.QuestSourceId,questInstance.Id);
                 
-                OnCompleteQuest(questInstance.QuestSourceId,questInstance.Id);
-                
-                foreach (int idToUnlock in questInstance.Data.UnlockIdsOnComplete)
-                {
-                    OnUnlockQuest(idToUnlock);
-                }
+            foreach (int idToUnlock in questInstance.Data.UnlockIdsOnComplete)
+            {
+                OnUnlockQuest(idToUnlock);
             }
         }
         
@@ -174,12 +171,14 @@ public class Manager_Quest
     public void CompleteWaitingQuest(int questId)
     {
         int removedCnt = WaitingQuests.RemoveAll((instance => instance.Id == questId));
-        
-        if (removedCnt > 0)
+
+        if (removedCnt <= 0)
         {
-            CompletedQuests.Add(questId);
-            OnUpdateQuestList();
+            return;
         }
+
+        CompletedQuests.Add(questId);
+        OnUpdateQuestList();
     }
 
     /// <param name="questId">QuestId to finish</param>
@@ -217,12 +216,14 @@ public class Manager_Quest
     private void FinishQuest(int questId)
     {
         int removed = _questStates.CompletedQuests.RemoveAll((id => id == questId));
-        if (removed > 0)
+        if (removed <= 0)
         {
-            _questStates.FinishedQuests.Add(questId);
-            OnFinishQuest(questId);
-            OnUpdateQuestList();
+            return;
         }
+
+        _questStates.FinishedQuests.Add(questId);
+        OnFinishQuest(questId);
+        OnUpdateQuestList();
     }
     
     private bool TryGiveQuestReward( QuestData questData)
@@ -231,54 +232,53 @@ public class Manager_Quest
         {
             return false;
         }
-
         if (!CompletedQuests.Contains(questData.QuestId) || FinishedQuest.Contains(questData.QuestId))
         {
             return false;
         }
             
         InventoryComponent inventory = Managers.Gameplay.GetPlayer()?.GetInventory();
-
-        if (inventory != null)
+        if (inventory == null)
         {
-            List<QuestRewardItem> givenItems = new List<QuestRewardItem>();
-            bool notEnoughSpace = false;
-                
-            foreach (var reward in questData.RewardItems)
-            {
-                ItemData itemData = Managers.DataManager.GetItemData(reward.ItemId);
-                if (itemData == null)
-                {
-                    continue;
-                }
-
-                ItemInstance instance = itemData.CreateItemInstance(reward.Amount);
-                if (inventory.TryAddItem(instance))
-                {
-                    givenItems.Add(reward);
-                }
-                else
-                {
-                    notEnoughSpace = true;
-                    break;
-                }
-            }
-
-            if (notEnoughSpace)
-            {
-                foreach (QuestRewardItem givenItem in givenItems)
-                {
-                    inventory.RemoveItem(givenItem.ItemId,givenItem.Amount);
-                }
-
-                return false;
-            }
-
-            inventory.Gold += questData.RewardGold;
-            return true;
+            return false;
         }
 
-        return false;
+        List<QuestRewardItem> givenItems = new List<QuestRewardItem>();
+        bool notEnoughSpace = false;
+                
+        foreach (QuestRewardItem reward in questData.RewardItems)
+        {
+            ItemData itemData = Managers.DataManager.GetItemData(reward.ItemId);
+            if (itemData == null)
+            {
+                continue;
+            }
+
+            ItemInstance instance = itemData.CreateItemInstance(reward.Amount);
+            if (inventory.TryAddItem(instance))
+            {
+                givenItems.Add(reward);
+            }
+            else
+            {
+                notEnoughSpace = true;
+                break;
+            }
+        }
+
+        if (notEnoughSpace)
+        {
+            foreach (QuestRewardItem givenItem in givenItems)
+            {
+                inventory.RemoveItem(givenItem.ItemId,givenItem.Amount);
+            }
+
+            return false;
+        }
+
+        inventory.Gold += questData.RewardGold;
+        return true;
+
     }
 
     private void OnUpdateQuestList()

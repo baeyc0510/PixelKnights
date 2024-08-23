@@ -38,11 +38,26 @@ namespace Character.Enemy
             Bounds bounds = CharacterCollider.bounds;
             Vector2 characterColliderBottomCenter = new Vector2(bounds.center.x, bounds.min.y);
             // 아래로 향하는 레이캐스트
-            RaycastHit2D hit = Physics2D.Raycast(characterColliderBottomCenter, Vector2.down, 1.0f, GameplayLibrary.GroundLayer);
+            RaycastHit2D hit = Physics2D.Raycast(characterColliderBottomCenter, Vector2.down, 1.5f, GameplayLibrary.GroundLayer);
 
             if (hit.collider != null)
             {
                 GroundBound = hit.collider.bounds;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            Vector2 currentPos = CharacterRigidbody.position;
+            if (currentPos.x > GroundBound.max.x)
+            {
+                CharacterRigidbody.velocity = new Vector2(0.0f, CharacterRigidbody.velocity.y);
+                CharacterRigidbody.position = new Vector2(GroundBound.max.x,currentPos.y);
+            }
+            else if (transform.position.x < GroundBound.min.x)
+            {
+                CharacterRigidbody.velocity = new Vector2(0.0f, CharacterRigidbody.velocity.y);
+                CharacterRigidbody.position = new Vector2(GroundBound.min.x, currentPos.y);
             }
         }
 

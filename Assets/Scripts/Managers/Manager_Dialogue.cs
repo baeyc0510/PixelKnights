@@ -29,8 +29,6 @@ public class Manager_Dialogue
     /// <summary>
     /// 대화 시작 함수
     /// </summary>
-    /// <param name="source">대화 유발자</param>
-    /// <param name="dialogueId">DialogueId</param>
     public void BeginDialogue(IDialogueSystemInterface source, int dialogueId)
     {
         if (dialogueId == -1 || IsInConversation)
@@ -56,9 +54,6 @@ public class Manager_Dialogue
     /// <summary>
     /// 대화 종료 함수
     /// </summary>
-    /// <param name="shouldSkip">true일 경우 남은 대화가 있어도 바로 종료</param>
-    /// <param name="choiceId">선택지에 의해 대화가 종료된 경우 choiceId 전달</param>
-    /// <param name="hasNextDialogue">선택지에 의해 다음 대화가 존재하는 경우 true</param>
     public void EndDialogue(bool shouldSkip = false, int choiceId = -1, bool hasNextDialogue = false)
     {
         if (_currentDialogueData != null)
@@ -66,7 +61,7 @@ public class Manager_Dialogue
             if (_currentDialogueData.Dialogues.IsValidIndex(_currentDialogueIndex))
             {
                 Dialogue dialogue = _currentDialogueData.Dialogues[_currentDialogueIndex];
-                MonoBehaviour mono = (MonoBehaviour)_source;
+                MonoBehaviour mono = _source as MonoBehaviour;
                 GameObject go = mono?.gameObject;
                 
                 foreach (CustomEvent evt in dialogue.OnEndDialogueEvents)
@@ -117,18 +112,20 @@ public class Manager_Dialogue
             evt.TriggerEvent(go);
         }
 
-        if (dialogue.Choices.Count > 0)
+        if (dialogue.Choices.Count <= 0)
         {
-            foreach (Choice choice in dialogue.Choices)
+            return;
+        }
+
+        foreach (Choice choice in dialogue.Choices)
+        {
+            _dialogueUIObject.AddChoice(choice.Text,(() =>
             {
-                _dialogueUIObject?.AddChoice(choice.Text,(() =>
-                {
-                    _dialogueUIObject.ClearChoices();
-                    IDialogueSystemInterface source = _source;
-                    EndDialogue(true,choice.ChoiceId,choice.NextDialogueId >0);
-                    BeginDialogue(source,choice.NextDialogueId);
-                }));
-            }    
+                _dialogueUIObject.ClearChoices();
+                IDialogueSystemInterface source = _source;
+                EndDialogue(true,choice.ChoiceId,choice.NextDialogueId >0);
+                BeginDialogue(source,choice.NextDialogueId);
+            }));
         }
     }
     
@@ -141,45 +138,38 @@ public class Manager_Dialogue
         }
         
         DialogueDatabase dialogueDatabase = Managers.DataManager.GetDialogueDatabase();
-        
-        if (dialogueDatabase != null)
-        {
-            _dialogueUIObject = Managers.UIManager.ShowUI<DialogueUI>(dialogueDatabase.DialogueUIPrefab);
 
-            if (_dialogueUIObject == null)
-            {
-                return;
-            }
+        if (dialogueDatabase == null)
+        {
+            return;
+        }
+
+        _dialogueUIObject = Managers.UIManager.ShowUI<DialogueUI>(dialogueDatabase.DialogueUIPrefab);
+
+        if (_dialogueUIObject == null)
+        {
+            return;
+        }
+        
+        if (dialogIndex == 0)
+        {
+            _dialogueUIObject.ClearUI();
+        }
             
-            if (dialogIndex == 0)
-            {
-                _dialogueUIObject.ClearUI();
-            }
-            
-            Dialogue dialogue = _currentDialogueData.Dialogues[dialogIndex];
-            CharacterData characterData = Managers.DataManager.GetCharacterData(dialogue.SpeakerId);
-            
-            _dialogueUIObject.SetDialogueText(dialogue.Text);
-            if (characterData != null)
-            {
-                if (dialogue.SpeakerId == 0)
-                {
-                    _dialogueUIObject.SetSpeakerName("나");
-                }
-                else
-                {
-                    _dialogueUIObject.SetSpeakerName(characterData.CharacterName);
-                }
-                
-                _dialogueUIObject.SetSpeakerSprite(characterData.ProfileImage,dialogue.SpeakerPosition);
-            }
-            else
-            {
-                _dialogueUIObject.SetSpeakerName("None");
-                _dialogueUIObject.SetSpeakerSprite(null,ESpeakerPosition.Left);
-            }
+        Dialogue dialogue = _currentDialogueData.Dialogues[dialogIndex];
+        CharacterData characterData = Managers.DataManager.GetCharacterData(dialogue.SpeakerId);
+        
+        _dialogueUIObject.SetDialogueText(dialogue.Text);
+        
+        if (characterData != null)
+        {
+            _dialogueUIObject.SetSpeakerName(dialogue.SpeakerId == 0 ? "나" : characterData.CharacterName);
+            _dialogueUIObject.SetSpeakerSprite(characterData.ProfileImage,dialogue.SpeakerPosition);
+        }
+        else
+        {
+            _dialogueUIObject.SetSpeakerName("None");
+            _dialogueUIObject.SetSpeakerSprite(null,ESpeakerPosition.Left);
         }
     }
-    
-    
 }

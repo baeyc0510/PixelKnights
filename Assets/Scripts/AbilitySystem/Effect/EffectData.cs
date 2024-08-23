@@ -1,8 +1,8 @@
 /*
- * Class: Effect
+ * Class: EffectData
  * Author: Yuchan Bae
  * Created: 2024년 4월 18일 목요일
- * Description: 이펙트 효과를 정의하는 스크립터블 오브젝트
+ * Description: 이펙트 효과를 정의하는 데이터
  */
 
 using System.Collections.Generic;
@@ -30,7 +30,7 @@ namespace AbilitySystem.Effect
         {
             get
             {
-                return (DurationPolicy != EEffectDurationPolicy.Instant && Period > 0.000001f);
+                return (DurationPolicy != EEffectDurationPolicy.Instant && Period > 0.00001f);
             }
         }
     }

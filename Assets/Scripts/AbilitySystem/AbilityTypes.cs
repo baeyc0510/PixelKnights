@@ -91,42 +91,19 @@ namespace AbilitySystem
     public class AbilityActivationInfo
     {
         public AbilitySystemComponent Owner { get; private set; }
-        public AbilitySpec Spec
-        {
-            get;
-            private set;
-        }
-        public AbilityBase Ability
-        {
-            get;
-            private set;
-        }
-        
-        public GameplayTagContainer AbilityTags
-        {
-            get;
-            private set;
-        }
-        
-        public GameplayTagContainer AbilityBlockTags
-        {
-            get;
-            private set;
-        }
-        public GameplayTagContainer AbilityCancelTags
-        {
-            get;
-            private set;
-        }
-
+        public AbilitySpec Spec { get; private set; }
+        public AbilityBase Ability { get; private set; }
+        public GameplayTagContainer AbilityTags { get; private set; }
+        public GameplayTagContainer AbilityBlockTags { get; private set; }
+        public GameplayTagContainer AbilityCancelTags { get; private set; }
         public long ActivationCount { get; private set; } = 0;
+        
+        /** 쿨타임 */
         private float _lastActivateTime = 0.0f;
         private float _remain;
         public float CoolDownFactor = 0.0f;
-
-        /// <summary>
+        
         /// 어빌리티의 쿨타임 설정값
-        /// </summary>
         public float CoolDownDuration
         {
             get
@@ -140,9 +117,7 @@ namespace AbilitySystem
             }
         }
         
-        /// <summary>
         /// 어빌리티의 남은 쿨타임
-        /// </summary>
         public float CoolTimeRemaining
         {
             get
@@ -180,14 +155,12 @@ namespace AbilitySystem
             Spec = spec;
             
             GameObject go = GameplayLibrary.InstantiatePrefab($"{Spec.AbilityName}", Owner.AbilityRoot.transform);
-            
             if (go == null)
             {
                 return false;
             }
             
             AbilityBase instance = go.GetComponent<AbilityBase>();
-
             if (instance == null)
             {
                 GameplayLibrary.Destroy(go);

@@ -5,15 +5,13 @@
  * Description: 캐릭터가 소유하는 인벤토리 컴포넌트
  */
 
-using System.Collections.Generic;
-using System.Linq;
 using Character;
 using Item;
 using QuestSystem;
-using Sound;
-using UnityEngine;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace Inventory
+namespace InventorySystem
 {
     public class InventoryComponent : InitBase
     {

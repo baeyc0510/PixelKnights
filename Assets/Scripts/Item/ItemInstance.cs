@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using AbilitySystem;
 using AbilitySystem.Effect;
 using Interaction;
-using Inventory;
+using InventorySystem;
 using UnityEngine;
 
 namespace Item

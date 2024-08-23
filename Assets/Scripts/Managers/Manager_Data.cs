@@ -126,7 +126,7 @@ public class Manager_Data : IDisposable
         Managers.AssetManager.LoadAllAsync<T>(label, (key, count, totalCount) =>
         {
             T loaded = Managers.AssetManager.GetLoadedAsset<T>(key);
-            InitDatabase<T>(loaded);
+            InitDatabase(loaded);
 
             if (count == totalCount)
             {

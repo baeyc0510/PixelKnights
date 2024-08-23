@@ -6,6 +6,7 @@
  */
 
 using Character;
+using Character.Enemy;
 using Controller.AI;
 using CustomEvents;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace AbilitySystem.Ability
 {
     public class Ability_EnemyMove : AbilityBase
     {
+        private EnemyBase _enemyCharacter; 
         private AIController _controller;
         private float _moveDirection = 0;
         
@@ -21,13 +23,14 @@ namespace AbilitySystem.Ability
         {
             base.Init(ownerASC, spec);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
+            _controller = OwnerCharacter.GetController<AIController>();
+            _enemyCharacter = OwnerCharacter as EnemyBase;
         }
 
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();
             
-            _controller = OwnerCharacter.GetController<AIController>();
 
             if (_controller == null)
             {
@@ -71,6 +74,14 @@ namespace AbilitySystem.Ability
             if (_controller.IsCloseToAttack())
             {
                 _controller.CharacterState = ECharacterState.Attack;
+                EndAbility();
+                return;
+            }
+            
+            if (_controller.DestX > _enemyCharacter.GroundBound.max.x ||
+                _controller.DestX < _enemyCharacter.GroundBound.min.x)
+            {
+                _controller.CharacterState = ECharacterState.Idle;
                 EndAbility();
                 return;
             }

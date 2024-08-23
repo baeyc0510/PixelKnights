@@ -806,15 +806,15 @@ MonoBehaviour:
     _sellCost: 0
     _maxStackSize: 30
     _itemEffects:
-    - DurationPolicy: 0
-      Duration: 0
+    - DurationPolicy: 1
+      Duration: 3
       Period: 0
       ExecutePeriodicOnApplication: 0
       Modifiers:
       - AttributeDef: 1
         ModifierOp: 0
         EffectCalcType: 0
-        FloatMagnitude: 10
+        FloatMagnitude: -10
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0

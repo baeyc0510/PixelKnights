@@ -7,6 +7,5 @@ namespace UI
     {
         public Image PlayerImage;
         public UI_SlideBar PlayerHealthBar;
-        public TMP_Text VitalText;
     }
 }

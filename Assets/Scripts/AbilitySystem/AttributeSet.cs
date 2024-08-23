@@ -88,7 +88,10 @@ namespace AbilitySystem
             };
             GetAttribute(EAttributeDef.MaxHealth).PreAttributeChanged = value =>
             {
-                Health = Mathf.Clamp(Health, 0.0f, value);
+                var health = GetAttribute(EAttributeDef.Health);
+                health.BaseValue = Mathf.Clamp(health.BaseValue, 0.0f, value);
+                health.CurrentValue = Mathf.Clamp(health.CurrentValue, 0.0f, value);
+                health.Value = Mathf.Clamp(health.Value, 0.0f, value);
                 return value;
             };
             GetAttribute(EAttributeDef.Armor).PreAttributeChanged = (value) => Mathf.Clamp(value, 0.0f, 100.0f);
