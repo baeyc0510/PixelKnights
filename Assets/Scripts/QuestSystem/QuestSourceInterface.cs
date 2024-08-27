@@ -7,8 +7,8 @@
 
 namespace QuestSystem
 {
-    public interface IQuestSystemInterface
+    public interface IQuestSourceInterface
     {
-        public void CompleteQuest(int questId);
+        public void OnCompleteQuest(int questId);
     }
 }

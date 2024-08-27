@@ -31,7 +31,7 @@ namespace QuestSystem
         public List<int> UnlockIdsOnComplete => _unlockIdsOnComplete;
         public bool AutoCompleteWhenFulfill => _autoCompleteWhenFulfill;
         
-        public QuestInstance CreateQuestInstance(IQuestSystemInterface source)
+        public QuestInstance CreateQuestInstance(IQuestSourceInterface source)
         {
             int sourceId = -1;
             

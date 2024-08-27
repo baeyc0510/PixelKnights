@@ -19,7 +19,7 @@ using UI.Quest;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQuestSystemInterface
+public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQuestSourceInterface
 {
     [SerializeField] private int _characterId = -1; 
     private CharacterData _characterData;
@@ -136,7 +136,7 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     {
         base.Start();
         Managers.QuestManager.BindCallbackOnQuestUnlock(UnlockQuest);
-        Managers.QuestManager.BindCallbackOnSourceQuestCompleted(CharacterId,CompleteQuest);
+        Managers.QuestManager.BindCallbackOnSourceQuestCompleted(CharacterId,OnCompleteQuest);
         Managers.QuestManager.BindCallbackOnQuestFinished(OnQuestFinished);
         UpdateQuestIcon();
         gameObject.SetActive(SaveData.IsGameObjectEnabled);
@@ -326,7 +326,7 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
         _interactionTarget = null;
     }
 
-    public virtual void CompleteQuest(int questId)
+    public virtual void OnCompleteQuest(int questId)
     {
         foreach (NPCQuest quest in _questList)
         {

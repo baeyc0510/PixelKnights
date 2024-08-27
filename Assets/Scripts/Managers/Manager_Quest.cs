@@ -52,7 +52,7 @@ public class Manager_Quest
         return IsCompleted(questId) || IsFinished(questId);
     }
 
-    public void GiveQuest(IQuestSystemInterface source, int questId)
+    public void GiveQuest(IQuestSourceInterface source, int questId)
     {
         QuestData questData = Managers.DataManager.GetQuestData(questId);
         if (questData == null)

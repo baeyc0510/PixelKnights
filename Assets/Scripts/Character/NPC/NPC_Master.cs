@@ -17,9 +17,9 @@ namespace Character.NPC
     public class NPC_Master : NPCBase
     {
         private List<Action> _handles = new List<Action>();
-        public override void CompleteQuest(int questId)
+        public override void OnCompleteQuest(int questId)
         {
-            base.CompleteQuest(questId);
+            base.OnCompleteQuest(questId);
             
             CurrentChatId = -1;
         }
