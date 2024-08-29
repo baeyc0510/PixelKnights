@@ -27,10 +27,6 @@ namespace CustomEvents
         {
             EventName = eventName;
         }
-        public virtual void SetEventName(EEventNames eventName)
-        {
-            EventName = eventName.ToString();
-        }
         
         /// <summary>
         /// 이벤트 처리 로직 구현부

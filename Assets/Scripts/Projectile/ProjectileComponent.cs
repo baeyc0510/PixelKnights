@@ -48,7 +48,7 @@ namespace Projectile
         protected override void Start()
         {
             base.Start();
-            gameObject.layer = LayerMask.NameToLayer("VFX");
+            gameObject.layer = LayerMask.NameToLayer("Projectile");
         }
 
         /// <summary>

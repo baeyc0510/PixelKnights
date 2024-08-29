@@ -21,9 +21,9 @@ namespace AbilitySystem.Ability
         public AudioClip PlayClip;
         public float PickUpRange = 1.0f;
         private InventoryComponent _inventory;
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             AbilityType = EAbilityActivationType.Active;
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             

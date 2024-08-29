@@ -2,17 +2,12 @@ using System.Collections.Generic;
 
 namespace CustomEvents
 {
-    public enum EEventNames
+    public enum EAnimationEvent
     {
-        None,
-        AnimNotify,
-        OnActivateAbility,
-        OnEndAbility,
-        OnCancelAbility,
-        EndInteraction,
-        Hit,
+        Attack,
+        Breath,
+        Poison,
     }
-
     public class DamageResult
     {
         public HashSet<SceneObject> DamagedObjects = new HashSet<SceneObject>();

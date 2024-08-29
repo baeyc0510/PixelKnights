@@ -8,6 +8,8 @@ using System;
 using AbilitySystem;
 using Controller;
 using CustomEvents;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
 using System.Collections.Generic;
 using UI;
 using UnityEngine;
@@ -103,8 +105,9 @@ namespace Character
                 return _abilitySystemComponent;
             }
         }
-        protected AttributeSet Attributes;
+        protected PK_AttributeSet Attributes;
 
+        public readonly List<AbilitySpecHandle> AbilityHandles = new List<AbilitySpecHandle>();
 
         
         protected override bool Initialize()
@@ -129,7 +132,7 @@ namespace Character
             }
             
             _abilitySystemComponent = gameObject.AddOrGetComponent<AbilitySystemComponent>();
-            Attributes = gameObject.AddOrGetComponent<AttributeSet>();
+            Attributes = gameObject.AddOrGetComponent<PK_AttributeSet>();
             
             Attributes.GetAttribute(EAttributeDef.Health).OnAttributeValueChanged += (oldValue, currentValue) =>
             {
@@ -197,7 +200,7 @@ namespace Character
             {
                 foreach (AbilitySpec spec in _characterData.DefaultAbilities.Abilities)
                 {
-                    ASC.GiveAbility(spec);
+                    AbilityHandles.Add(ASC.GiveAbility(spec));
                 }
             }
         }
@@ -292,9 +295,9 @@ namespace Character
 
         protected virtual void UpdateConditionAbility()
         {
-            if (ASC.HasTag(EGameplayTag.Status_Debuff_Stun))
+            if (ASC.HasTag(GameplayTags.Status_Debuff_Stun))
             {
-                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Debuff_Stun);
+                ASC.TryActivateAbilityByTag(GameplayTags.Ability_Debuff_Stun);
             }
         }
         
@@ -376,10 +379,9 @@ namespace Character
             {
                 return;
             }
-            
-            CustomEvent hitEvent = ScriptableObject.CreateInstance<CustomEvent>();
-            hitEvent.OptionalObject = sourceObject;
-            ASC.NotifyEvent(EEventNames.Hit,hitEvent);
+
+            GameplayEvent hitEvent = new GameplayEvent(GameplayTags.Event_Hit, sourceObject, this);
+            GameplayEventManager.SendGameplayEvent(gameObject,hitEvent);
             
             // 방어력의 60% 만큼 데미지 감소
             float totalDamage = (1.0f - 0.6f*(Attributes.Armor / 100.0f)) * incomingDamage;
@@ -403,7 +405,7 @@ namespace Character
                     CharacterRigidbody.AddForce(new Vector2(knockbackDirection,1f) * (knockbackForce * CharacterRigidbody.mass),ForceMode2D.Impulse);    
                 }
                 
-                ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Hurt);
+                ASC.TryActivateAbilityByTag(GameplayTags.Ability_Active_Hurt);
 
                 if (Mathf.Approximately(_lastDamagedTime, Time.time))
                 {
@@ -433,12 +435,12 @@ namespace Character
         /// </summary>
         public virtual void Die()
         {
-            if (ASC.HasTag(EGameplayTag.Ability_Die))
+            if (ASC.HasTag(GameplayTags.Ability_Die))
             {
                 return;
             }
             
-            ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
+            ASC.TryActivateAbilityByTag(GameplayTags.Ability_Die);
         }
 
         /** AbilitySystemInterface */
@@ -447,7 +449,7 @@ namespace Character
             return ASC;
         }
 
-        public AttributeSet GetAttributeSet()
+        public AttributeSetComponent GetAttributeSet()
         {
             return Attributes;
         }
@@ -469,42 +471,6 @@ namespace Character
             }
 
             return null;
-        }
-
-        /// <summary>
-        /// AnimationEvent를 ASC에 전달
-        /// </summary>
-        public void RouteAnimEventToASC(AnimationEvent animEvent)
-        {
-            if (ASC == null)
-            {
-                return;
-            }
-            
-            string eventName = String.Empty;
-            
-            CustomEvent customEvent = animEvent.objectReferenceParameter as CustomEvent;
-
-            if (customEvent == null)
-            {
-                customEvent = ScriptableObject.CreateInstance<CustomEvent>();
-                customEvent.StringValue = animEvent.stringParameter;
-                customEvent.FloatValue = animEvent.floatParameter;
-                customEvent.IntValue = animEvent.intParameter;
-                customEvent.OptionalObject = animEvent.objectReferenceParameter;
-            }
-            
-            if (customEvent != null)
-            {
-                eventName = customEvent.EventName;
-            }
-            
-            if (animEvent.stringParameter != null)
-            {
-                eventName = animEvent.stringParameter;
-            }
-            
-            ASC.NotifyEvent(eventName, customEvent);
         }
     }
 }

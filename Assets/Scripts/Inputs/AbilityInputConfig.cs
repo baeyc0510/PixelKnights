@@ -5,6 +5,7 @@
  * Description: 입력에 대응되는 어빌리티 태그를 매핑
  */
 
+using GameplayTagSystem;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ namespace Inputs
     public struct AbilityInputInfo
     {
         public EInputAction InputAction;
-        public EGameplayTag AbilityTag;
+        public GameplayTag AbilityTag;
     }
     [CreateAssetMenu(fileName = "AbilityInputConfig", menuName = "Inputs/Ability", order = 0)]
     public class AbilityInputConfig : ScriptableObject

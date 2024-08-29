@@ -26,9 +26,9 @@ namespace AbilitySystem.Ability
 
         private Coroutine _waitTask;
         
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             _controller = OwnerCharacter.GetController<AIController>();
         }
 
@@ -39,20 +39,21 @@ namespace AbilitySystem.Ability
             _controller.FacingToTarget();
             OwnerCharacter.PlayAnimation(AttackAnimName);
             
-            _waitTask = EndAbilityOnAnimationEnded(AttackAnimName);
+            _waitTask = ReserveEndWithAnimation(AttackAnimName);
             
-            WaitEvent("Breath", (evt) =>
+            WaitEvent(EAnimationEvent.Breath, (evt) =>
             {
                 VFXComponent breathVfx = GameplayLibrary.SpawnVFX(PoisonBreathPrefab, OwnerCharacter.transform, new Vector3(0.2f,-0.15f,0.0f) * OwnerCharacter.ForwardDirection);
                 breathVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
                 breathVfx.Activate(true);
             });
             
-            WaitEvent("Poison", (evt) =>
+            WaitEvent(EAnimationEvent.Poison, (evt) =>
             {
                 var pos = new Vector3(PoisonSpawnOffset.x * OwnerCharacter.ForwardDirection, PoisonSpawnOffset.y, 0);
                 VFXComponent poisonVfx = GameplayLibrary.SpawnVFX(PoisonPrefab,
                     OwnerCharacter.transform.position + pos);
+                
                 
                 poisonVfx.VFXRenderer.flipX = !(OwnerCharacter.ForwardDirection > 0.0f);
                 poisonVfx.Activate(false,true,PoisonDuration);

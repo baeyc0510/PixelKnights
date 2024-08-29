@@ -231,17 +231,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _abilitySounds:
-  - AbilityTag: 6
+  - AbilityTag:
+      _literalTag: Ability.Active.Hurt
     SoundNameToPlay: 421
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - AbilityTag: 7
+  - AbilityTag:
+      _literalTag: Ability.Die
     SoundNameToPlay: 424
     PlayOnActivation: 1
     PlayOnEnd: 0
     PlayOnCancel: 0
-  - AbilityTag: 9
+  - AbilityTag:
+      _literalTag: Ability.Movement.Jump
     SoundNameToPlay: 423
     PlayOnActivation: 1
     PlayOnEnd: 0

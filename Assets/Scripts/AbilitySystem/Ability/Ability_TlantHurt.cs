@@ -24,13 +24,15 @@ namespace AbilitySystem.Ability
         private float _elapsedTime = 0.0f;
 
         private Color _originalTint;
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             _controller = OwnerCharacter.GetController<ControllerBase>();
             _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;
         }
+        
         protected override void OnActivateAbility()
         {
             base.OnActivateAbility();

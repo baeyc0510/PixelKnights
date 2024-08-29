@@ -7,6 +7,7 @@
 
 using AbilitySystem;
 using AbilitySystem.Effect;
+using GameplayTagSystem;
 using System;
 using UI;
 using UnityEngine;
@@ -64,7 +65,7 @@ namespace DamageObjects
 
         private void OnApplyDamage(EffectData effectData)
         {
-            if (_targetASC == null || _targetASC.HasTag(EGameplayTag.Ability_Die))
+            if (_targetASC == null || _targetASC.HasTag(GameplayTags.Ability_Die))
             {
                 return;
             }
@@ -74,7 +75,7 @@ namespace DamageObjects
             {
                 if (modifier.AttributeDef == EAttributeDef.Health)
                 {
-                    magnitude += modifier.GetMagnitude(_targetASC.GetAttributeSet());
+                    magnitude += modifier.GetMagnitude(_targetASC.AttributeSet);
                 }
             }
             

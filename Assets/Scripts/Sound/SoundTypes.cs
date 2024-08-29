@@ -1,9 +1,11 @@
 /*
-* Class: SoundTypes
-* Author: Yuchan Bae
-* Created: 2024년 6월 2일 일요일
-* Description: Sound 관련 Types
-*/
+ * Class: SoundTypes
+ * Author: Yuchan Bae
+ * Created: 2024년 6월 2일 일요일
+ * Description: Sound 관련 Types
+ */
+
+using GameplayTagSystem;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -73,7 +75,7 @@ namespace Sound
     [System.Serializable]
     public class AbilitySFXInfo
     {
-        public EGameplayTag AbilityTag = EGameplayTag.None;
+        public GameplayTag AbilityTag = new GameplayTag();
         public ESoundName SoundNameToPlay = ESoundName.None;
         public bool PlayOnActivation = true;
         public bool PlayOnEnd = false;

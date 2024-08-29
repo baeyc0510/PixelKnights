@@ -51,14 +51,17 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 3
   AbilityTags:
-    gameplayTags: 10000000
+    _serializedTags: []
   BlockAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
   CancelAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 1
   ShouldNotifyActivation: 0
   ShouldNotifyEnd: 0
   TestVFX: {fileID: 954414952856423410, guid: b5d7a0f394fc9be42997aa7be6802bb7, type: 3}
   AttachToCharacter: 1
+  FlipToForwardDirection: 0
   SpawnOffset: {x: 0, y: 0, z: 0}

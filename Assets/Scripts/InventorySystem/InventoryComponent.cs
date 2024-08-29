@@ -142,8 +142,8 @@ namespace InventorySystem
                 {
                     if (TryEquipItem(instance as EquipmentItemInstance))
                     {
-                        QuestNotify questNotify = new QuestNotify(EQuestConditionType.EquipItem,instance.ItemId,EGameplayTag.Event_EquipItem);
-                        Managers.QuestManager.NotifyQuestEvent(questNotify);
+                        //QuestNotify questNotify = new QuestNotify(EQuestConditionType.EquipItem,instance.ItemId,EGameplayTag.Event_EquipItem);
+                        //Managers.QuestManager.NotifyQuestEvent(questNotify);
                     }
                 }
                 else

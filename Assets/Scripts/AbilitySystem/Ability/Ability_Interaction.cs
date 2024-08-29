@@ -5,17 +5,14 @@
 * Description: 플레이어 상호작용 어빌리티
 */
 
-using AbilitySystem.Ability;
 using CustomEvents;
+using GameplayTagSystem;
 using Interaction;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
 namespace AbilitySystem.Ability
 {
-
     public class Ability_Interaction : AbilityBase
     {
         protected override void OnActivateAbility()
@@ -36,7 +33,7 @@ namespace AbilitySystem.Ability
                 {
                     foundInteractable = true;
                     
-                    WaitEvent(EEventNames.EndInteraction, (evt) =>
+                    WaitEvent(GameplayTags.Event_EndInteraction, (evt) =>
                     {
                         EndAbility();
                     });

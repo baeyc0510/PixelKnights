@@ -5,7 +5,7 @@
             "_characterID": 101,
             "_characterName": "기사",
             "_profileImage": {
-                "instanceID": 35498
+                "instanceID": 34382
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -62,97 +62,99 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40412
+                            "instanceID": 40662
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40414
+                            "instanceID": 40664
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40416
+                            "instanceID": 40666
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40418
+                            "instanceID": 40668
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40420
+                            "instanceID": 40670
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40422
+                            "instanceID": 40672
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40424
+                            "instanceID": 40674
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40426
+                            "instanceID": 40676
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40428
+                            "instanceID": 40678
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40430
+                            "instanceID": 40262
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40432
+                            "instanceID": 40680
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40434
+                            "instanceID": 40682
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40436
+                            "instanceID": 40684
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40438
+                            "instanceID": 40686
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40440
+                            "instanceID": 40260
                         },
                         "AbilityLevel": 0
                     }
@@ -168,7 +170,7 @@
             "_characterID": 201,
             "_characterName": "슬라임",
             "_profileImage": {
-                "instanceID": 40442
+                "instanceID": 40688
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -225,37 +227,39 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40444
+                            "instanceID": 40690
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40448
+                            "instanceID": 40694
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40452
+                            "instanceID": 40698
                         },
                         "AbilityLevel": 0
                     }
@@ -274,7 +278,7 @@
             "_characterID": 202,
             "_characterName": "고블린(몽둥이)",
             "_profileImage": {
-                "instanceID": 39808
+                "instanceID": 39842
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -331,31 +335,33 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40454
+                            "instanceID": 40700
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40448
+                            "instanceID": 40694
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     }
@@ -374,7 +380,7 @@
             "_characterID": 203,
             "_characterName": "고블린(검)",
             "_profileImage": {
-                "instanceID": 33914
+                "instanceID": 34420
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -431,31 +437,33 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40454
+                            "instanceID": 40700
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40448
+                            "instanceID": 40694
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     }
@@ -474,7 +482,7 @@
             "_characterID": 204,
             "_characterName": "독버섯",
             "_profileImage": {
-                "instanceID": 38644
+                "instanceID": 38574
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -531,31 +539,33 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40456
+                            "instanceID": 40702
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40448
+                            "instanceID": 40694
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     }
@@ -574,7 +584,7 @@
             "_characterID": 205,
             "_characterName": "식물",
             "_profileImage": {
-                "instanceID": 38474
+                "instanceID": 38240
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -631,25 +641,27 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40458
+                            "instanceID": 40704
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     }
@@ -665,10 +677,208 @@
         },
         {
             "_characterType": 10,
+            "_characterID": 206,
+            "_characterName": "스켈레톤(검)",
+            "_profileImage": {
+                "instanceID": 54904
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ],
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40690
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40692
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40694
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40696
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_enemyDropGold": 0,
+            "_dropTableIDs": [],
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
+            "_characterID": 207,
+            "_characterName": "스켈레톤(활)",
+            "_profileImage": {
+                "instanceID": 40342
+            },
+            "_defaultAttributes": {
+                "DurationPolicy": 0,
+                "Duration": 0.0,
+                "Period": 0.0,
+                "ExecutePeriodicOnApplication": false,
+                "Modifiers": [
+                    {
+                        "AttributeDef": 1,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 2,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 100.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 3,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    },
+                    {
+                        "AttributeDef": 4,
+                        "ModifierOp": 2,
+                        "EffectCalcType": 0,
+                        "FloatMagnitude": 10.0,
+                        "AttributeBasedMagnitude": {
+                            "BaseAttribute": 0,
+                            "Coefficient": 0.0,
+                            "PreMultiplyAdditive": 0.0,
+                            "PostMultiplyAdditive": 0.0
+                        }
+                    }
+                ],
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
+            },
+            "_defaultAbilities": {
+                "Abilities": [
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 57150
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40692
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40694
+                        },
+                        "AbilityLevel": 0
+                    },
+                    {
+                        "_abilityPrefab": {
+                            "instanceID": 40696
+                        },
+                        "AbilityLevel": 0
+                    }
+                ]
+            },
+            "_enemyDropGold": 0,
+            "_dropTableIDs": [],
+            "_npcQuests": [],
+            "_npcChats": []
+        },
+        {
+            "_characterType": 10,
             "_characterID": 301,
             "_characterName": "오우거",
             "_profileImage": {
-                "instanceID": 38792
+                "instanceID": 39024
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -725,43 +935,45 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40448
+                            "instanceID": 40694
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40450
+                            "instanceID": 40696
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40460
+                            "instanceID": 40706
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40462
+                            "instanceID": 40708
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40464
+                            "instanceID": 40710
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40466
+                            "instanceID": 40712
                         },
                         "AbilityLevel": 0
                     }
@@ -780,7 +992,7 @@
             "_characterID": 900,
             "_characterName": "튜토리얼 고블린",
             "_profileImage": {
-                "instanceID": 33994
+                "instanceID": 37384
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -813,19 +1025,21 @@
                         }
                     }
                 ],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40446
+                            "instanceID": 40692
                         },
                         "AbilityLevel": 0
                     },
                     {
                         "_abilityPrefab": {
-                            "instanceID": 40468
+                            "instanceID": 40714
                         },
                         "AbilityLevel": 0
                     }
@@ -841,7 +1055,7 @@
             "_characterID": 999,
             "_characterName": "기사단장",
             "_profileImage": {
-                "instanceID": 40470
+                "instanceID": 40716
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -849,7 +1063,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": [
@@ -940,7 +1156,7 @@
             "_characterID": 1000,
             "_characterName": "기사단장",
             "_profileImage": {
-                "instanceID": 40470
+                "instanceID": 40716
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -948,7 +1164,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []
@@ -972,7 +1190,7 @@
             "_characterID": 1001,
             "_characterName": "기사단장",
             "_profileImage": {
-                "instanceID": 40470
+                "instanceID": 40716
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -980,7 +1198,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []
@@ -1004,7 +1224,7 @@
             "_characterID": 1011,
             "_characterName": "마을 주민",
             "_profileImage": {
-                "instanceID": 34468
+                "instanceID": 34010
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -1012,7 +1232,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []
@@ -1027,7 +1249,7 @@
             "_characterID": 1012,
             "_characterName": "마을 주민 1",
             "_profileImage": {
-                "instanceID": 34048
+                "instanceID": 36546
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -1035,7 +1257,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []
@@ -1050,7 +1274,7 @@
             "_characterID": 1013,
             "_characterName": "마을 주민 2",
             "_profileImage": {
-                "instanceID": 37412
+                "instanceID": 34120
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -1058,7 +1282,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []
@@ -1073,7 +1299,7 @@
             "_characterID": 1014,
             "_characterName": "마을 주민 3",
             "_profileImage": {
-                "instanceID": 34468
+                "instanceID": 34010
             },
             "_defaultAttributes": {
                 "DurationPolicy": 0,
@@ -1081,7 +1307,9 @@
                 "Period": 0.0,
                 "ExecutePeriodicOnApplication": false,
                 "Modifiers": [],
-                "TagsToGrant": []
+                "TagsToGrant": {
+                    "_serializedTags": []
+                }
             },
             "_defaultAbilities": {
                 "Abilities": []

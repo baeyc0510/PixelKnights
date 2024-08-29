@@ -8,9 +8,6 @@
 using Character;
 using Controller;
 using Controller.AI;
-using CustomEvents;
-using Sound;
-using System.Collections.Generic;
 using UnityEngine;
 using Utils;
 
@@ -31,9 +28,9 @@ namespace AbilitySystem.Ability
 
         private Color _originalTint;
         
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             _controller = OwnerCharacter.GetController<ControllerBase>();
             _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;

@@ -22,17 +22,13 @@ namespace AbilitySystem.Ability
         public float AttackKnockbackForce = 1.0f;
         public float AttackRange = 1.0f;
         public Vector3 AttackOffset = new Vector3(0.5f,0.0f,0.0f);
+        public GameObject ProjectilePrefab;
+        public float ProjectileSpeed = 1.0f;
         public CameraShakeEvent CameraShake;
-
+        
 #if UNITY_EDITOR
         public bool ShowAttackRange;
 #endif
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
-        {
-
-            base.Init(ownerASC, spec);
-        }
-
 
         private Coroutine _waitTask;
         protected override void OnActivateAbility()
@@ -48,10 +44,10 @@ namespace AbilitySystem.Ability
         {
             OwnerCharacter.PlayAnimation(attackAnimName);
 
-            WaitEvent("Attack",
+            WaitEvent(EAnimationEvent.Attack,
                 (@event => 
                 {
-                    Attack(AttackCoeff * OwnerCharacter.AttackPower, AttackRange, AttackOffset,AttackKnockbackForce);
+                    Attack();
                     
                 }));
             if (_waitTask != null)
@@ -59,7 +55,7 @@ namespace AbilitySystem.Ability
                 StopCoroutine(_waitTask);
                 _waitTask = null;
             }
-            _waitTask = EndAbilityOnAnimationEnded(attackAnimName);
+            _waitTask = ReserveEndWithAnimation(attackAnimName);
         }
 
         /// <summary>
@@ -69,26 +65,21 @@ namespace AbilitySystem.Ability
         /// <param name="attackRange">공격 범위(지름)</param>
         /// <param name="attackOffset">판정 시작 위치(offset)</param>
         /// <param name="knockbackForce">넉백 강도</param>
-        protected virtual DamageResult Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1.0f)
+        protected virtual DamageResult Attack()
         {
             // 공격 판정
             string targetTag = OwnerCharacter.gameObject.CompareTag("Player") ? "Enemy" : "Player";
-
-            Vector2 offset = new Vector2(OwnerCharacter.ForwardDirection * attackOffset.x, attackOffset.y);
-            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( (Vector2)OwnerCharacter.transform.position + offset, attackRange / 2,GameplayLibrary.CreatureLayer);
+            float attackPower = AttackCoeff * OwnerCharacter.AttackPower;
+            Vector3 offsetPosition = new Vector3(OwnerCharacter.ForwardDirection * AttackOffset.x, AttackOffset.y,AttackOffset.z) + OwnerCharacter.transform.position;
             DamageResult damageResult = new DamageResult();
             
-            foreach (var enemy in hitEnemies)
+            if (ProjectilePrefab != null)
             {
-                if (enemy.gameObject.CompareTag(targetTag))
-                {
-                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(damageResult, OwnerCharacter, attackPower,knockbackForce);
-                }
+                RangeAttack(targetTag,attackPower,offsetPosition);
             }
-
-            if (damageResult.DamageCount > 0 && CameraShake != null)
+            else
             {
-                CameraShake.TriggerEvent();
+                MeleeAttack(targetTag,attackPower,offsetPosition,damageResult);
             }
             
         #if UNITY_EDITOR
@@ -105,11 +96,37 @@ namespace AbilitySystem.Ability
             return damageResult;
         }
 
+        private void MeleeAttack(string targetTag ,float attackPower,Vector3 offsetPosition,DamageResult damageResult)
+        {
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll( offsetPosition, AttackRange / 2,GameplayLibrary.CreatureLayer);
+            foreach (var enemy in hitEnemies)
+            {
+                if (enemy.gameObject.CompareTag(targetTag))
+                {
+                    enemy.gameObject.GetComponent<CharacterBase>()?.TakeDamage(damageResult, OwnerCharacter, attackPower,AttackKnockbackForce);
+                }
+            }
+
+            if (damageResult.DamageCount > 0 && CameraShake != null)
+            {
+                CameraShake.TriggerEvent();
+            }
+        }
+
+        private void RangeAttack(string targetTag, float attackPower, Vector3 offsetPosition)
+        {
+            Vector3 direction = new Vector3(OwnerCharacter.ForwardDirection,0.0f);
+            direction.Normalize();
+            
+            GameObject go = Instantiate(ProjectilePrefab, offsetPosition,Quaternion.identity);
+            if (go.TryGetComponent(out Projectile.Projectile projectile ))
+            {
+                projectile.Init(targetTag,ProjectileSpeed*direction,attackPower,5.0f);
+            }
+        }
+        
     #if UNITY_EDITOR
         private bool _shouldShowAttackRange = false;
-
-
-
         private void OnDrawGizmos()
         {
             if (_shouldShowAttackRange)
@@ -122,7 +139,7 @@ namespace AbilitySystem.Ability
         }
         
     #endif
-
+        
         protected override void OnEndAbility()
         {
             base.OnEndAbility();

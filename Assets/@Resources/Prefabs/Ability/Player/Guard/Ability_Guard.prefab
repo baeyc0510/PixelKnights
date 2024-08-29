@@ -51,11 +51,17 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0.5
   AbilityTags:
-    gameplayTags: 15000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Guard
   BlockAbilityTags:
-    gameplayTags: 0800000006000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Attack
+    - _literalTag: Ability.Movement
   CancelAbilityTags:
-    gameplayTags: 03000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Attack
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0

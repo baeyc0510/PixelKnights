@@ -6,6 +6,7 @@
  */
 
 using AbilitySystem;
+using GameplayTagSystem;
 using Interaction;
 using InventorySystem;
 using Scene;
@@ -38,12 +39,12 @@ namespace Character.Player
 
         public override void Die()
         {
-            if (ASC.HasTag(EGameplayTag.Ability_Die))
+            if (ASC.HasTag(GameplayTags.Ability_Die))
             {
                 return;
             }
 
-            ASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
+            ASC.TryActivateAbilityByTag(GameplayTags.Ability_Die);
         }
     }
 }

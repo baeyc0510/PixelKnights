@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Class: EffectTypes
  * Author: Yuchan Bae
  * Created: 2024년 4월 18일 목요일
@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AbilitySystem.Effect
+namespace AbilitySystem
 {
     public enum EModifierOp
     {
@@ -52,16 +52,16 @@ namespace AbilitySystem.Effect
         /// <summary>
         /// Modifier의 적용 값을 반환
         /// </summary>
-        public float GetMagnitude(AttributeSet attributeSet)
+        public float GetMagnitude(AttributeSetComponent attributeSetComponent)
         {
             if (EffectCalcType == EEffectCalcType.SetFloatMagnitude)
             {
                 return FloatMagnitude;
             }
-            else if (EffectCalcType == EEffectCalcType.AttributeBased && attributeSet != null)
+            else if (EffectCalcType == EEffectCalcType.AttributeBased && attributeSetComponent != null)
             {
                 AttributeBasedMagnitudeInfo info = AttributeBasedMagnitude;
-                Attribute attribute = attributeSet.GetAttribute(info.BaseAttribute);
+                Attribute attribute = attributeSetComponent.GetAttribute(info.BaseAttribute);
                 return (info.Coefficient * (attribute.Value + info.PreMultiplyAdditive) + info.PostMultiplyAdditive);
             }
 
@@ -147,6 +147,7 @@ namespace AbilitySystem.Effect
         }
     }
 
+    
     public struct EffectHandle
     {
         private int _id;

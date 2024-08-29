@@ -29,10 +29,6 @@ namespace AbilitySystem.Ability
         private int _hitCount;
         private EffectHandle _effectHandle;
         private GameObject _particle;
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
-        {
-            base.Init(ownerASC, spec);
-        }
 
         protected override void OnActivateAbility()
         {
@@ -56,18 +52,18 @@ namespace AbilitySystem.Ability
                 _effectHandle = OwnerASC.ApplyEffect(AbilityEffect.Data);
             }
 
-            WaitEvent("Attack", (evt) =>
+            WaitEvent(EAnimationEvent.Attack, (evt) =>
             {
                 for (int i = 0; i < HitCountPerAttack; i++)
                 {
                     if (++_hitCount == MaxHitCount)
                     {
-                        Attack(OwnerCharacter.AttackPower*AttackCoeff, AttackRange,AttackOffset,LastAttackKnockbackForce);
+                        Attack();
                         EndAbility();
                         break;
                     }
                     
-                    Attack(OwnerCharacter.AttackPower*AttackCoeff, AttackRange,AttackOffset,AttackKnockbackForce);
+                    Attack();
                 }
             });
         }

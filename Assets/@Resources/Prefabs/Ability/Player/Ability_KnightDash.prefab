@@ -51,11 +51,15 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 3
   AbilityTags:
-    gameplayTags: 16000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Dash
   BlockAbilityTags:
-    gameplayTags: 08000000030000001500000006000000
+    _serializedTags: []
   CancelAbilityTags:
-    gameplayTags: 03000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Attack
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0

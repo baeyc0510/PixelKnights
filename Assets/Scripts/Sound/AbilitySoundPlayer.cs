@@ -49,18 +49,18 @@ namespace Sound
             {
                 if (sfxInfo.PlayOnActivation)
                 {
-                    _asc.WaitOnActivateAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
-                    _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => EndLoopSound(sfxInfo)));
+                    _asc.WaitAbilityEvent(EAbilityEventType.OnActivate, sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
+                    _asc.WaitAbilityEvent(EAbilityEventType.OnEnd, sfxInfo.AbilityTag,(() => EndLoopSound(sfxInfo)));
                 }
 
                 if (sfxInfo.PlayOnEnd)
                 {
-                    _asc.WaitOnEndAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
+                    _asc.WaitAbilityEvent(EAbilityEventType.OnEnd,sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
                 }
                 
                 if (sfxInfo.PlayOnCancel)
                 {
-                    _asc.WaitOnCancelAbility(sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
+                    _asc.WaitAbilityEvent(EAbilityEventType.OnCancel,sfxInfo.AbilityTag,(() => PlaySound(sfxInfo)));
                 }
             }
         }

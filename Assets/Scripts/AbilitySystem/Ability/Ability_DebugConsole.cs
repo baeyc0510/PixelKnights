@@ -31,9 +31,10 @@ namespace AbilitySystem.Ability
         private string _prevCommand = String.Empty;
         private GUIStyle _textStyle;
         
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
+
             _textStyle = new GUIStyle();
             _textStyle.fontSize = 20; // 폰트 크기 설정
             _textStyle.normal.textColor = Color.white; // 텍스트 색상 설정

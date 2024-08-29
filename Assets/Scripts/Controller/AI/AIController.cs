@@ -9,6 +9,7 @@ using System.Collections;
 using AbilitySystem;
 using Character;
 using Character.Enemy;
+using GameplayTagSystem;
 using Interaction;
 using System;
 using UI;
@@ -108,7 +109,7 @@ namespace Controller.AI
             CharacterState = ECharacterState.Idle;
             
             CharacterASC = _character.GetAbilitySystemComponent();
-            CharacterASC.GetAttributeSet().GetAttribute(EAttributeDef.Health).OnAttributeValueChanged +=
+            CharacterASC.AttributeSet.GetAttribute(EAttributeDef.Health).OnAttributeValueChanged +=
                 (value, currentValue) =>
                 {
                     if (currentValue < 0.000001f) CharacterState = ECharacterState.Die;
@@ -253,11 +254,11 @@ namespace Controller.AI
         
         protected virtual void DoIdle()
         {
-            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack))
             {
                 return;
             }
-            if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt) && _character.IsGrounded)
+            if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(GameplayTags.Ability_Active_Hurt) && _character.IsGrounded)
             {
                 _character.PlayAnimation("Idle");
             }
@@ -298,12 +299,12 @@ namespace Controller.AI
 
         protected virtual void DoMove()
         {
-            if (CharacterASC.HasTag(EGameplayTag.Ability_Movement))
+            if (CharacterASC.HasTag(GameplayTags.Ability_Movement))
             {
                 return;
             }
 
-            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Movement_Move))
+            if (!CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Movement_Move))
             {
                 CharacterState = ECharacterState.Idle;
             }
@@ -312,12 +313,12 @@ namespace Controller.AI
 
         protected virtual void DoAttack()
         {
-            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack))
             {
                 return;
             }
 
-            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack))
+            if (!CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Active_Attack))
             {
                 CharacterState = ECharacterState.Idle;
             }
@@ -325,7 +326,7 @@ namespace Controller.AI
         
         protected virtual void DoDie()
         {
-            CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Die);
+            CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Die);
             CanTick = false;
         }
         

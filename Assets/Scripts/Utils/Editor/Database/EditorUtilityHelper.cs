@@ -6,6 +6,7 @@
  */
 
 using AbilitySystem;
+using GameplayTagSystem;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -135,8 +136,18 @@ namespace Utils.Editor.Database
             {
                 return element;
             }
-            
-            if (typeof(ScriptableObject).IsAssignableFrom(elementType) || typeof(AudioClip).IsAssignableFrom(elementType))
+
+            if (elementType == typeof(GameplayTagContainer))
+            {
+                GameplayTagContainerWrapper wrapper = ScriptableObject.CreateInstance<GameplayTagContainerWrapper>();
+                wrapper.Tags = (GameplayTagContainer)(object)element;
+                SerializedObject serializedObject = new SerializedObject(wrapper);
+                SerializedProperty property = serializedObject.FindProperty("Tags");
+                EditorGUILayout.PropertyField(property, GUIContent.none);
+                serializedObject.ApplyModifiedProperties();
+                element = (T)(object)wrapper.Tags;
+            }
+            else if (typeof(ScriptableObject).IsAssignableFrom(elementType) || typeof(AudioClip).IsAssignableFrom(elementType))
             {
                 element = (T)(object)EditorGUILayout.ObjectField(ObjectNames.NicifyVariableName(elementType.Name), (UnityEngine.Object)(object)element, elementType, false);
             }
@@ -173,6 +184,16 @@ namespace Utils.Editor.Database
                     tempValue = EditorGUILayout.EnumPopup(ObjectNames.NicifyVariableName(elementType.Name), tempValue);
                     element = (T)(object)tempValue;
                 }
+                else if (elementType == typeof(GameplayTag))
+                {
+                    GameplayTagWrapper wrapper = ScriptableObject.CreateInstance<GameplayTagWrapper>();
+                    wrapper.gameplayTag = (GameplayTag)(object)element;
+                    SerializedObject serializedObject = new SerializedObject(wrapper);
+                    SerializedProperty property = serializedObject.FindProperty("gameplayTag");
+                    EditorGUILayout.PropertyField(property, GUIContent.none);
+                    serializedObject.ApplyModifiedProperties();
+                    element = (T)(object)wrapper.gameplayTag;
+                }
             }
             else
             {
@@ -191,7 +212,7 @@ namespace Utils.Editor.Database
                         tempValue = EditorGUILayout.IntField(ObjectNames.NicifyVariableName(field.Name), tempValue);
                         field.SetValue(element, tempValue);
                     }
-                    else if (fieldType == typeof(float))
+                    else if (fieldType == typeof(float))// GameplayTag 처리
                     {
                         float tempValue = (float)fieldValue;
                         tempValue = EditorGUILayout.FloatField(ObjectNames.NicifyVariableName(field.Name), tempValue);
@@ -230,10 +251,8 @@ namespace Utils.Editor.Database
                     else if (fieldType.IsClass || (fieldType.IsValueType && !fieldType.IsPrimitive))
                     {
                         EditorGUILayout.LabelField(ObjectNames.NicifyVariableName(field.Name), EditorStyles.boldLabel);
-                        EditorGUI.indentLevel++;
                         fieldValue = DisplayCustomType(ref fieldValue);
                         field.SetValue(element, fieldValue);
-                        EditorGUI.indentLevel--;
                     }
                 }
             } 
@@ -399,7 +418,16 @@ namespace Utils.Editor.Database
             AssetDatabase.ImportAsset(path);
         }
         
-        
+        [Serializable]
+        public class GameplayTagWrapper  : ScriptableObject
+        {
+            public GameplayTag  gameplayTag;
+        }
+        [Serializable]
+        public class GameplayTagContainerWrapper : ScriptableObject
+        {
+            public GameplayTagContainer Tags;
+        }
     }
     
 }

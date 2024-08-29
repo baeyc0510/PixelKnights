@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3926512755057122906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6090235272178913912}
+  - component: {fileID: 3771396121298854548}
+  m_Layer: 0
+  m_Name: Ability_BowAttack
+  m_TagString: Ability
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6090235272178913912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926512755057122906}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3771396121298854548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926512755057122906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e079b28066994d77a15a34d6852019d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AbilityName: BowAttack
+  AbilityDescription: 
+  AbilityType: 0
+  Icon: {fileID: 0}
+  ShouldGrantAbilityTags: 1
+  CoolDownDuration: 0
+  AbilityTags:
+    _serializedTags:
+    - _literalTag: Ability.Active.Attack
+  BlockAbilityTags:
+    _serializedTags:
+    - _literalTag: Ability.Movement.Move
+  CancelAbilityTags:
+    _serializedTags: []
+  RestrictAbilityTags:
+    _serializedTags: []
+  InstancingPolicy: 0
+  ShouldNotifyActivation: 1
+  ShouldNotifyEnd: 0
+  AttackAnimName: Attack1
+  AttackCoeff: 1
+  AttackKnockbackForce: 2
+  AttackRange: 2
+  AttackOffset: {x: 0.2, y: 0.2, z: 0}
+  ProjectilePrefab: {fileID: 3175733750102357162, guid: 2cebefac970462041a5a96b4a17a61b8, type: 3}
+  ProjectileSpeed: 1
+  CameraShake: {fileID: 0}
+  ShowAttackRange: 1

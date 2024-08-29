@@ -10,6 +10,6 @@ namespace AbilitySystem
     public interface IAbilitySystemInterface
     {
         public AbilitySystemComponent GetAbilitySystemComponent();
-        public AttributeSet GetAttributeSet();
+        public AttributeSetComponent GetAttributeSet();
     }
 }

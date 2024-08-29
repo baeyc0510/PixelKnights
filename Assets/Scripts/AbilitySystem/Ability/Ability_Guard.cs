@@ -8,6 +8,7 @@
 using AbilitySystem.Effect;
 using Character.Enemy;
 using CustomEvents;
+using GameplayTagSystem;
 using Sound;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -30,10 +31,9 @@ namespace AbilitySystem.Ability
         private EffectHandle _parryEffectHandle;
 
 
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
+        public override void OnGrantedAbility(AbilityActivationInfo activationInfo)
         {
-            base.OnGrantedAbility(ownerASC, spec, activationInfo);
-            
+            base.OnGrantedAbility(activationInfo);
             // 가드키를 떼면 어빌리티 종료
             OnAbilityInputCanceled += GuardCanceled;
         }
@@ -43,7 +43,7 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             Guard();
             
-            WaitEvent(EEventNames.Hit, (evt) =>
+            WaitEvent(GameplayTags.Event_Hit, (evt) =>
             {
                 if (evt.OptionalObject is not EnemyBase enemy)
                 {
@@ -62,7 +62,7 @@ namespace AbilitySystem.Ability
                 {
                     // 가드 중 피격시 Guard_hit 애니메이션 재생
                     OwnerCharacter.PlayAnimation("Guard_Hit");
-                    EndAbilityOnAnimationEnded("Guard_Hit");
+                    ReserveEndWithAnimation("Guard_Hit");
             
                     // 가드 시작 후 ParryingDuration 안에 피격시 패링 발동
                     if (Time.time <= _guradStartTime + ParryingDuration)

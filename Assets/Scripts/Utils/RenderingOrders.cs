@@ -17,6 +17,7 @@
         EnemyCharacter = 100,
         Item = 150,
         PlayerCharacter = 200,
+        Projectile = 250,
         VFX = 300
     }
 

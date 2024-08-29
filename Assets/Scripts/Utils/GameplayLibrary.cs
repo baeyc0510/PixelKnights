@@ -8,6 +8,8 @@
 using AbilitySystem;
 using Controller;
 using CustomEvents;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
 using Item;
 using Projectile;
 using Stages;
@@ -246,10 +248,7 @@ namespace Utils
 
         public static void EndInteraction(SceneObject target)
         {
-            if (target is IAbilitySystemInterface ASI)
-            {
-                ASI.GetAbilitySystemComponent()?.NotifyEvent(EEventNames.EndInteraction);
-            }
+            GameplayEventManager.SendGameplayEvent(target.gameObject,new GameplayEvent(GameplayTags.Event_EndInteraction));
         }
         
         // Meta

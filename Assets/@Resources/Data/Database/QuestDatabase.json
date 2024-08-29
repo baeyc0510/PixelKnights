@@ -9,7 +9,9 @@
                     "_conditionName": "기사단장에게 말 걸기",
                     "_conditionType": 7,
                     "_targetId": 999,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 }
             ],
@@ -34,7 +36,9 @@
                     "_conditionName": "아이템 장착",
                     "_conditionType": 5,
                     "_targetId": -1,
-                    "_targetTag": 27,
+                    "_targetTag": {
+                        "_literalTag": "Event.EquipItem"
+                    },
                     "_quota": 1
                 }
             ],
@@ -54,14 +58,18 @@
                     "_conditionName": "약 공격 사용하기",
                     "_conditionType": 4,
                     "_targetId": -1,
-                    "_targetTag": 5,
+                    "_targetTag": {
+                        "_literalTag": "Ability.Active.Attack.Weak"
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "강 공격 사용하기",
                     "_conditionType": 4,
                     "_targetId": -1,
-                    "_targetTag": 4,
+                    "_targetTag": {
+                        "_literalTag": "Ability.Active.Attack.Strong"
+                    },
                     "_quota": 1
                 }
             ],
@@ -81,21 +89,27 @@
                     "_conditionName": "가드 스킬 사용",
                     "_conditionType": 4,
                     "_targetId": -1,
-                    "_targetTag": 21,
+                    "_targetTag": {
+                        "_literalTag": "Ability.Active.Guard"
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "돌진 스킬 사용",
                     "_conditionType": 4,
                     "_targetId": -1,
-                    "_targetTag": 22,
+                    "_targetTag": {
+                        "_literalTag": "Ability.Active.Dash"
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "검무 스킬 사용",
                     "_conditionType": 4,
                     "_targetId": -1,
-                    "_targetTag": 23,
+                    "_targetTag": {
+                        "_literalTag": "Ability.Active.Attack.Relay"
+                    },
                     "_quota": 1
                 }
             ],
@@ -113,28 +127,36 @@
                     "_conditionName": "몬스터 처치",
                     "_conditionType": 3,
                     "_targetId": 1,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 16
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
                     "_targetId": 1012,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
                     "_targetId": 1013,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
                     "_targetId": 1014,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 }
             ],
@@ -152,28 +174,36 @@
                     "_conditionName": "몬스터 처치",
                     "_conditionType": 3,
                     "_targetId": 2,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 11
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
                     "_targetId": 1012,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
                     "_conditionType": 6,
                     "_targetId": 1013,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 },
                 {
                     "_conditionName": "대장장이 브리드 구하기",
                     "_conditionType": 6,
                     "_targetId": 1014,
-                    "_targetTag": 0,
+                    "_targetTag": {
+                        "_literalTag": ""
+                    },
                     "_quota": 1
                 }
             ],

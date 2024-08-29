@@ -13,25 +13,36 @@ MonoBehaviour:
   m_Name: AbilityInputConfig
   m_EditorClassIdentifier: 
   AbilityInputInfos:
-  - InputAction: 4
-    AbilityTag: 9
-  - InputAction: 5
-    AbilityTag: 5
-  - InputAction: 6
-    AbilityTag: 4
-  - InputAction: 11
-    AbilityTag: 19
-  - InputAction: 10
-    AbilityTag: 20
-  - InputAction: 13
-    AbilityTag: 21
-  - InputAction: 12
-    AbilityTag: 22
-  - InputAction: 14
-    AbilityTag: 23
-  - InputAction: 990
-    AbilityTag: 26
   - InputAction: 1
-    AbilityTag: 10
+    AbilityTag:
+      _literalTag: Ability.Movement.Move
+  - InputAction: 4
+    AbilityTag:
+      _literalTag: Ability.Movement.Jump
+  - InputAction: 5
+    AbilityTag:
+      _literalTag: Ability.Active.Attack.Weak
+  - InputAction: 6
+    AbilityTag:
+      _literalTag: Ability.Active.Attack.Strong
+  - InputAction: 11
+    AbilityTag:
+      _literalTag: Ability.Interaction
+  - InputAction: 10
+    AbilityTag:
+      _literalTag: Ability.Active.PickUpItem
+  - InputAction: 12
+    AbilityTag:
+      _literalTag: Ability.Active.Dash
+  - InputAction: 13
+    AbilityTag:
+      _literalTag: Ability.Active.Guard
+  - InputAction: 14
+    AbilityTag:
+      _literalTag: Ability.Active.Attack.Relay
+  - InputAction: 990
+    AbilityTag:
+      _literalTag: Ability.Debug.Console
   - InputAction: 18
-    AbilityTag: 28
+    AbilityTag:
+      _literalTag: Ability.Interaction.UsePortal

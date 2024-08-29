@@ -22,22 +22,20 @@ namespace AbilitySystem.Ability
         // 캐릭터가 이동해야 하는 방향
         private float _moveDirection;
         private bool _isMovingStart = true;
-
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             AbilityType = EAbilityActivationType.Passive;
         }
 
-
-        public override void OnGrantedAbility(AbilitySystemComponent ownerASC, AbilitySpec spec, AbilityActivationInfo activationInfo)
+        public override void OnGrantedAbility(AbilityActivationInfo activationInfo)
         {
-            base.OnGrantedAbility(ownerASC, spec, activationInfo);
+            base.OnGrantedAbility(activationInfo);
             OnAbilityInputPerformed += OnMove;
             OnAbilityInputCanceled += OnCancelMove;
         }
-
 
         protected override void OnEndAbility()
         {

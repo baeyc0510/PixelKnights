@@ -6,6 +6,7 @@
  */
 
 using Character;
+using GameplayTagSystem;
 using System.Collections;
 using UnityEngine;
 using Utils;
@@ -24,7 +25,7 @@ namespace Controller.AI
         {
             base.Start();
 
-            CharacterASC.BlockAbilityTag(EGameplayTag.Ability);
+            CharacterASC.BlockAbilityTag(GameplayTags.Ability);
         }
 
         public void StartIntro()
@@ -41,7 +42,7 @@ namespace Controller.AI
                 this.WaitSeconds(ControlledCharacter.GetAnimationLength("Intro"), () =>
                 {
                     CharacterState = ECharacterState.Idle;
-                    CharacterASC.EnableAbilityTag(EGameplayTag.Ability);
+                    CharacterASC.EnableAbilityTag(GameplayTags.Ability);
                 });
             }
         }

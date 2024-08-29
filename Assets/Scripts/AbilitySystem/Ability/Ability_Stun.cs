@@ -5,6 +5,7 @@
  * Description: (Write DESCRIPTION)
  */
 
+using GameplayTagSystem;
 using UnityEngine;
 
 namespace AbilitySystem.Ability
@@ -13,9 +14,9 @@ namespace AbilitySystem.Ability
     {
         private Animator _conditionAnimator;
 
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             _conditionAnimator = OwnerCharacter.ConditionAnimator;
         }
 
@@ -33,7 +34,7 @@ namespace AbilitySystem.Ability
         protected override void UpdateAbility()
         {
             base.UpdateAbility();
-            if (!OwnerASC.HasTag(EGameplayTag.Status_Debuff_Stun))
+            if (!OwnerASC.HasTag(GameplayTags.Status_Debuff_Stun))
             {
                 EndAbility();
             }

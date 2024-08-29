@@ -5,6 +5,7 @@
  * Description: (Write DESCRIPTION)
  */
 
+using GameplayTagSystem;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,9 +28,9 @@ namespace QuestSystem
     {
         public EQuestConditionType ConditionType;
         public int TargetId;
-        public EGameplayTag TargetTag;
+        public GameplayTag TargetTag;
 
-        public QuestNotify(EQuestConditionType conditionType, int targetId = -1, EGameplayTag targetTag = EGameplayTag.None)
+        public QuestNotify(EQuestConditionType conditionType, int targetId = -1, GameplayTag targetTag = new GameplayTag())
         {
             ConditionType = conditionType;
             TargetId = targetId;
@@ -43,13 +44,13 @@ namespace QuestSystem
         [SerializeField] private string _conditionName;
         [SerializeField] private EQuestConditionType _conditionType;
         [SerializeField] private int _targetId = -1;
-        [SerializeField] private EGameplayTag _targetTag = EGameplayTag.None;
+        [SerializeField] private GameplayTag _targetTag = new GameplayTag();
         [SerializeField] private int _quota = 0;
 
         public string ConditionName => _conditionName;
         public EQuestConditionType ConditionType => _conditionType;
         public int TargetId => _targetId;
-        public EGameplayTag TargetTag => _targetTag;
+        public GameplayTag TargetTag => _targetTag;
         public int Quota => _quota;
 
         public bool CheckCondition(QuestNotify questNotify)
@@ -66,7 +67,7 @@ namespace QuestSystem
                     return true;
                 }
 
-                if (TargetTag != EGameplayTag.None && TargetTag == questNotify.TargetTag)
+                if (TargetTag.IsValid() && TargetTag == questNotify.TargetTag)
                 {
                     return true;
                 }

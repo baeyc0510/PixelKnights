@@ -51,13 +51,15 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0
   AbilityTags:
-    gameplayTags: 09000000
+    _serializedTags:
+    - _literalTag: Ability.Movement.Jump
   BlockAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
   CancelAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 1
   MaxJumpCount: 2
-  <PlayClip>k__BackingField: {fileID: 8300000, guid: 2f7576d1b287f9746a8ae28073a06f55, type: 3}

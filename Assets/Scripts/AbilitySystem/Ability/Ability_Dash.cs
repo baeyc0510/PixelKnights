@@ -37,7 +37,7 @@ namespace AbilitySystem.Ability
             base.OnActivateAbility();
             
             OwnerCharacter.PlayAnimation("Dash");
-            EndAbilityOnAnimationEnded("Dash");
+            ReserveEndWithAnimation("Dash");
 
             if (DashMaterial != null)
             {
@@ -69,7 +69,7 @@ namespace AbilitySystem.Ability
                 _velocity = direciton * DashSpeed;
             }
             
-            WaitEvent("Attack", (evt) =>
+            WaitEvent(EAnimationEvent.Attack, (evt) =>
             {
                 _didAttack = true;
             });
@@ -137,7 +137,7 @@ namespace AbilitySystem.Ability
 
         private void ReduceCoolTime()
         {
-            OwnerASC.GetActivationInfo(Spec).CoolTimeRemaining *= 0.5f;
+            OwnerASC.GetActivationInfo(SpecHandle).CoolTimeRemaining *= 0.5f;
         }
     }
 }

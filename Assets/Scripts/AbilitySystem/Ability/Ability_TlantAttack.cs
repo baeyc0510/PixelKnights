@@ -28,9 +28,9 @@ namespace AbilitySystem.Ability
         private TlantController _controller;
         private Coroutine _waitTask;
         
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             _controller = OwnerCharacter.GetController<TlantController>();
         }
         
@@ -61,7 +61,7 @@ namespace AbilitySystem.Ability
                 EndAbility();
             }));
             
-            WaitEvent("Attack",(evt =>
+            WaitEvent(EAnimationEvent.Attack,(evt =>
             {
                 _controller.FacingToTarget();
                 targetPos = _controller.FollowTarget.transform.position;

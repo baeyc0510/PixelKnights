@@ -6,6 +6,7 @@
  */
 
 using Character;
+using GameplayTagSystem;
 using System.Collections;
 using UnityEngine;
 using Utils;
@@ -89,7 +90,7 @@ namespace Controller.AI
                 return;
             }
          
-            if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(EGameplayTag.Ability_Active_Hurt))
+            if (ControlledCharacter.CurrentHealth > 0.000001f &&!CharacterASC.HasTag(GameplayTags.Ability_Active_Hurt))
             {
                 Character.PlayAnimation("Idle");
             }

@@ -8,6 +8,7 @@
 using AbilitySystem;
 using Character;
 using Character.Player;
+using GameplayTagSystem;
 using TMPro;
 using Inputs;
 using Interaction;
@@ -103,27 +104,42 @@ namespace Controller
 
         private void BindAbilityInputs()
         {
-            if (Ability_InputConfig != null)
+            if (Ability_InputConfig == null)
             {
-                foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
-                {
-                    EGameplayTag abilityTag = abilityInputInfo.AbilityTag;
+                return;
+            }
+
+            foreach (AbilityInputInfo abilityInputInfo in Ability_InputConfig.AbilityInputInfos)
+            {
+                GameplayTag abilityTag = abilityInputInfo.AbilityTag;
                     
-                    Managers.InputManager.BindActionPerformed("Gameplay",abilityInputInfo.InputAction, (context) =>
+                Managers.InputManager.BindActionPerformed("Gameplay",abilityInputInfo.InputAction, (context) =>
+                {
+                    if (CharacterASC == null)
                     {
-                        if (CharacterASC != null)
-                        {
-                            CharacterASC.AbilityInputTagPressed(abilityTag,context);
-                        }
-                    });
-                    Managers.InputManager.BindActionCanceled("Gameplay",abilityInputInfo.InputAction, (context) =>
+                        return;
+                    }
+
+                    CharacterASC.TryActivateAbilityByTag(abilityTag);
+                    
+                    foreach (AbilitySpecHandle specHandle in CharacterASC.GetSpecHandlesByTag(abilityTag))
                     {
-                        if (CharacterASC != null)
-                        {
-                            CharacterASC.AbilityInputTagReleased(abilityTag, context);
-                        }
-                    });
-                }
+                        CharacterASC.AbilityInputPerformed(specHandle,context);
+                    }
+                });
+                
+                Managers.InputManager.BindActionCanceled("Gameplay",abilityInputInfo.InputAction, (context) =>
+                {
+                    if (CharacterASC == null)
+                    {
+                        return;
+                    }
+
+                    foreach (AbilitySpecHandle specHandle in CharacterASC.GetSpecHandlesByTag(abilityTag))
+                    {
+                        CharacterASC.AbilityInputCanceled(specHandle,context);
+                    }
+                });
             }
         }
 
@@ -194,11 +210,18 @@ namespace Controller
             
             if (skillHUD != null)
             {
+                AbilitySpecHandle handle1 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Dash);
+                AbilitySpecHandle handle2 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Guard);
+                AbilitySpecHandle handle3 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Attack_Ultimate);
+                var info1 = CharacterASC.GetActivationInfo(handle1);
+                var info2 = CharacterASC.GetActivationInfo(handle2);
+                var info3 = CharacterASC.GetActivationInfo(handle3);
+                
                 List<AbilityActivationInfo> skills = new List<AbilityActivationInfo>
                 {
-                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Dash)),
-                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Guard)),
-                    CharacterASC.GetActivationInfo(CharacterASC.GetFirstSpecByTag(EGameplayTag.Ability_Active_Attack_Ultimate))
+                    info1,
+                    info2,
+                    info3
                 };
                 
                 skillHUD.Init(skills);

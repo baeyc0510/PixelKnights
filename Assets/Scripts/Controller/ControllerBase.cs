@@ -9,6 +9,8 @@ using System;
 using Character;
 using Character.Player;
 using CustomEvents;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
 using Sound;
 using UnityEngine;
 
@@ -29,19 +31,29 @@ namespace Controller
             Character.SetController(this);
             return true;
         }
-
-        protected override void Start()
+        
+        /// <summary>
+        /// AnimationEvent를 게임오브젝트에 전달. AnimationEvent의 stringParameter는 EventTag의 이름
+        /// </summary>
+        public virtual void RouteAnimEvent(AnimationEvent animEvent)
         {
-            base.Start();
+            GameplayEvent gameplayEvent =
+                new GameplayEvent(new GameplayTag(animEvent.stringParameter), null, null, animEvent);
+            GameplayEventManager.SendGameplayEvent(gameObject, gameplayEvent);
         }
 
-        public void TriggerAnimEvent(CustomEvent customEvent)
+        public virtual void SendAnimEvent(EAnimationEvent animEvent)
+        {
+            GameplayEvent gameplayEvent = new GameplayEvent(new GameplayTag(animEvent.ToString()));
+            GameplayEventManager.SendGameplayEvent(gameObject, gameplayEvent);
+        }
+
+        public virtual void TriggerCustomEvent(CustomEvent customEvent)
         {
             if (customEvent != null)
             {
                 customEvent.TriggerEvent();
             }
         }
-        
     }
 }

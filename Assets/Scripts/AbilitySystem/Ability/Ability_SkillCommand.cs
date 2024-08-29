@@ -6,13 +6,12 @@
  */
 
 using CustomEvents;
+using GameplayTagSystem;
 using Inputs;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Utils;
-using Utils.GameplayTags;
 
 namespace AbilitySystem.Ability
 {
@@ -31,7 +30,7 @@ namespace AbilitySystem.Ability
         public ECommandBufferPolicy BufferPolicy;
         // BufferPolicy가 OnAbilityActivate 혹은 OnAbilityEnd인 경우
         [Tooltip("BufferPolicy가 OnAbilityActivate 혹은 OnAbilityEnd인 경우, 어떤 어빌리티의 이벤트를 수신할지 선택")]
-        public EGameplayTag AbilityTag;
+        public GameplayTag AbilityTag;
         // BufferPolicy가 KeyPressed 혹은 KeyReleased인 경우
         [Tooltip("BufferPolicy가 KeyPressed 혹은 KeyReleased인 경우, 어떤 입력 이벤트를 수신할지 선택")]
         public EInputAction InputAction;
@@ -97,6 +96,7 @@ namespace AbilitySystem.Ability
         // 커맨드를 입력했을 때 활성화할 어빌리티
         [Tooltip("커맨드를 입력했을 때 활성화할 어빌리티")]
         public AbilitySpec SkillSpec;
+        public AbilitySpecHandle SpecHandle { get; set; }
         // 스킬 커맨드의 정의
         [Tooltip("스킬 커맨드의 정의")]
         public List<CommandDef> CommandSequence = new List<CommandDef>();
@@ -179,21 +179,23 @@ namespace AbilitySystem.Ability
         private float _bufferTimer;
         [Tooltip("커맨드 입력에 성공한 스킬 활성화 설정")]
         public CommandActivationConfig ActivationConfig;
-        private AbilitySpec _waitingAbilitySpec;
+        private AbilitySpecHandle _waitingAbilitySpec;
         private float _waitActivationTimer;
         private HashSet<CommandDef> _defs = new HashSet<CommandDef>();
 
         private Dictionary<CommandDef, Action<InputAction.CallbackContext>> _handles =
             new Dictionary<CommandDef, Action<InputAction.CallbackContext>>();
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
+            
             AbilityType = EAbilityActivationType.Passive;
             
             foreach (var skillCommand in SkillCommands)
             {
                 skillCommand.Init();
-                OwnerASC.GiveAbility(skillCommand.SkillSpec);
+                skillCommand.SpecHandle = OwnerASC.GiveAbility(skillCommand.SkillSpec);
 
                 foreach (var commandDef in skillCommand.CommandsToCapture)
                 {
@@ -218,11 +220,11 @@ namespace AbilitySystem.Ability
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityActivate)
                 {
-                    WaitEvent(EEventNames.OnActivateAbility, (evt) =>
+                    WaitEvent(EAbilityEventType.OnActivate, (evt) =>
                     {
-                        if (evt is AbilityEvent abilityEvent)
+                        if (evt.Instigator is AbilityBase ability)
                         {
-                            if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
+                            if (ability.AbilityTags.HasTagExact(commandDef.AbilityTag))
                             {
                                 InvokeCommand(commandDef);
                             }
@@ -231,11 +233,11 @@ namespace AbilitySystem.Ability
                 }
                 else if (commandDef.BufferPolicy == ECommandBufferPolicy.OnAbilityEnd)
                 {
-                    WaitEvent(EEventNames.OnEndAbility, (evt) =>
+                    WaitEvent(EAbilityEventType.OnEnd, (evt) =>
                     {
-                        if (evt is AbilityEvent abilityEvent)
+                        if (evt.Instigator is AbilityBase ability)
                         {
-                            if (abilityEvent.AbilityTags.MatchesExact(commandDef.AbilityTag))
+                            if (ability.AbilityTags.HasTagExact(commandDef.AbilityTag))
                             {
                                 InvokeCommand(commandDef);
                             }
@@ -284,7 +286,7 @@ namespace AbilitySystem.Ability
             {
                 if (skillCommand.DoesComplete())
                 {
-                    var spec = OwnerASC.GetActivationInfo(skillCommand.SkillSpec);
+                    var spec = OwnerASC.GetActivationInfo(skillCommand.SpecHandle);
                     if (spec == null)
                     {
                         Debug.Log("Invalid Skill Spec");
@@ -296,14 +298,14 @@ namespace AbilitySystem.Ability
                         skillCommand.Reset();
                         continue;
                     }
-                    if(OwnerASC.IsActivatable(skillCommand.SkillSpec))
+                    if(OwnerASC.IsActivatable(skillCommand.SpecHandle))
                     {
                         OwnerASC.CancelAbilityByTag(ActivationConfig.AbilityTagsToCancel);
-                        OwnerASC.TryActivateAbility(skillCommand.SkillSpec);
+                        OwnerASC.TryActivateAbility(skillCommand.SpecHandle);
                     }
                     else
                     {
-                        _waitingAbilitySpec = skillCommand.SkillSpec;
+                        _waitingAbilitySpec = skillCommand.SpecHandle;
                         _waitActivationTimer = 0.0f;
                     }
 
@@ -324,26 +326,22 @@ namespace AbilitySystem.Ability
         // WaitingAbility의 활성을 시도
         private bool TryActivateWaitingAbility()
         {
-            if (_waitingAbilitySpec.IsValid())
+            _waitActivationTimer += Time.deltaTime;
+
+            if (_waitActivationTimer <= ActivationConfig.MaxWaitTime)
             {
-                _waitActivationTimer += Time.deltaTime;
-
-                if (_waitActivationTimer <= ActivationConfig.MaxWaitTime)
+                if(OwnerASC.IsActivatable(_waitingAbilitySpec))
                 {
-                    if(OwnerASC.IsActivatable(_waitingAbilitySpec))
-                    {
-                        OwnerASC.CancelAbilityByTag(ActivationConfig.AbilityTagsToCancel);
-                        OwnerASC.TryActivateAbility(_waitingAbilitySpec);
+                    OwnerASC.CancelAbilityByTag(ActivationConfig.AbilityTagsToCancel);
+                    OwnerASC.TryActivateAbility(_waitingAbilitySpec);
 
-                        return true;
-                    }
+                    return true;
                 }
-                else
-                {
-                    _waitingAbilitySpec = new AbilitySpec();
-                    _waitActivationTimer = 0.0f;
-                }
-                
+            }
+            else
+            {
+                _waitingAbilitySpec = new AbilitySpecHandle();
+                _waitActivationTimer = 0.0f;
             }
 
             return false;

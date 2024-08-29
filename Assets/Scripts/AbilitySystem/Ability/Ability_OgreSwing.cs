@@ -15,9 +15,9 @@ namespace AbilitySystem.Ability
     {
         [SerializeField] private float _swingForce = 5.0f;
         
-        protected override DamageResult Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1)
+        protected override DamageResult Attack()
         {
-            var result = base.Attack(attackPower, attackRange, attackOffset, knockbackForce);
+            var result = base.Attack();
 
             foreach (var damagedObject in result.DamagedObjects)
             {

@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4356294032819209959}
   - component: {fileID: 4945088114768144177}
-  - component: {fileID: 5067447829523398858}
   m_Layer: 0
   m_Name: Ability_Die
   m_TagString: Ability
@@ -52,13 +51,20 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0
   AbilityTags:
-    gameplayTags: 07000000
+    _serializedTags:
+    - _literalTag: Ability.Die
   BlockAbilityTags:
-    gameplayTags: 0800000002000000
+    _serializedTags:
+    - _literalTag: Ability.Active
+    - _literalTag: Ability.Interaction
+    - _literalTag: Ability.Movement
   CancelAbilityTags:
-    gameplayTags: 0200000008000000
+    _serializedTags:
+    - _literalTag: Ability.Active
+    - _literalTag: Ability.Interaction
+    - _literalTag: Ability.Movement
   RestrictAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
@@ -66,31 +72,3 @@ MonoBehaviour:
   ShouldShowOutline: 1
   OutlineColor: {r: 1, g: 1, b: 1, a: 1}
   PixelOutlineWidth: 2
---- !u!114 &5067447829523398858
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2404885897559625048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b082b9ee989540f1aae5c2230c368f80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _abilitySounds:
-  - AbilityTag: 3
-    SoundNameToPlay: 0
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0
-  - AbilityTag: 7
-    SoundNameToPlay: 0
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0
-  - AbilityTag: 6
-    SoundNameToPlay: 0
-    PlayOnActivation: 1
-    PlayOnEnd: 0
-    PlayOnCancel: 0

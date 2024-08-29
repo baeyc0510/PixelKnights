@@ -10,6 +10,8 @@ using Character.NPC;
 using Character.Player;
 using CustomEvents;
 using DialogueSystem;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
 using Interaction;
 using QuestSystem;
 using System;
@@ -18,6 +20,7 @@ using UI;
 using UI.Quest;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQuestSourceInterface
 {
@@ -320,7 +323,7 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
     {
         if (_interactionTarget is CharacterBase targetCharacter)
         {
-            targetCharacter.GetAbilitySystemComponent().NotifyEvent(EEventNames.EndInteraction);
+            GameplayLibrary.EndInteraction(targetCharacter);
         }
 
         _interactionTarget = null;

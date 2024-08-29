@@ -34,12 +34,12 @@ namespace Character
         [SerializeField] private int _characterID; // 캐릭터 고유 ID
         [SerializeField] private string _characterName; // 캐릭터 이름
         [SerializeField] private Sprite _profileImage; // 캐릭터 프로필 이미지
-        [SerializeField] private EffectData _defaultAttributes; // 기본 스탯
-        [SerializeField] private AbilitySet _defaultAbilities;
+        [SerializeField] private EffectData _defaultAttributes = new EffectData(); // 기본 스탯
+        [SerializeField] private AbilitySet _defaultAbilities = new AbilitySet();
         [SerializeField] private int _enemyDropGold;
         [SerializeField] private List<int> _dropTableIDs = new List<int>();
-        [SerializeField] private List<NPCQuest> _npcQuests;
-        [SerializeField] private List<NPCChat> _npcChats;
+        [SerializeField] private List<NPCQuest> _npcQuests = new List<NPCQuest>();
+        [SerializeField] private List<NPCChat> _npcChats = new List<NPCChat>();
         
         public ECharacterType CharacterType => _characterType;
         public int CharacterID => _characterID;

@@ -8,44 +8,61 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AbilitySystem.Ability;
-using AbilitySystem.Effect;
-using CustomEvents;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Utils;
-using Utils.GameplayTags;
 
 namespace AbilitySystem
 {
     public class AbilitySystemComponent : MonoBehaviour
     {
-        // 부여된 어빌리티 스펙 목록
-        private readonly Dictionary<AbilitySpec, AbilityActivationInfo> _grantedAbilities = new Dictionary<AbilitySpec, AbilityActivationInfo>();
-        // 어빌리티 인스턴스 집합
-        private readonly Dictionary<AbilitySpec, HashSet<AbilityBase>> _activatedAbilities = new Dictionary<AbilitySpec, HashSet<AbilityBase>>();
-        // ASC에 부여된 태그 스택
-        private readonly Dictionary<EGameplayTag, int> _grantedTagStacks = new Dictionary<EGameplayTag, int>();
-        // 차단된 어빌리티 태그 스택
-        private readonly Dictionary<EGameplayTag, int> _blockedAbilityStacks = new Dictionary<EGameplayTag, int>();
-        // CustomEvent를 기다리는 콜백의 Dictionary
-        private readonly Dictionary<string, Action<CustomEvent>> _customEventHandles = new Dictionary<string, Action<CustomEvent>>();
-        // Owner캐릭터의 AttributeSet
-        private AttributeSet _attributeSet;
-        
+        // 부여된 어빌리티 스펙
+        private readonly Dictionary<AbilitySpecHandle, AbilitySpec> _grantedAbilities = new Dictionary<AbilitySpecHandle, AbilitySpec>();
+        // 부여된 어빌리티 활성 정보
+        private readonly Dictionary<AbilitySpecHandle, AbilityActivationInfo> _activationInfos = new Dictionary<AbilitySpecHandle, AbilityActivationInfo>();
+        // 어빌리티 인스턴스 목록
+        private readonly Dictionary<AbilitySpecHandle, HashSet<AbilityBase>> _activatedAbilities = new Dictionary<AbilitySpecHandle, HashSet<AbilityBase>>();
         // 현재 적용되어 있는 이펙트 목록
         private readonly Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
         // EffectHandle 생성용 카운터
         private int _effectCounter;
+        // ASC에 부여된 태그 스택
+        private readonly GameplayTagStack _grantedTagStacks = new GameplayTagStack();
+        // 차단된 어빌리티 태그 스택
+        private readonly GameplayTagStack _blockedAbilityStacks = new GameplayTagStack();
+        // 컴포넌트 소유 Owner
+        private IAbilitySystemInterface _owner;
+        // Owner의 AttributeSet
+        private AttributeSetComponent _attributeSet;
         
-        public IAbilitySystemInterface Owner { get; private set; }
-        public AttributeSet Attributes
+        // Effects
+        private List<EffectHandle> _effectsToRemove = new List<EffectHandle>();
+        private Coroutine _effectCoroutine;
+        private float _minInterval = 0.0f;
+        private bool _hasPeriodic = false;
+        
+        
+        public IAbilitySystemInterface Owner
+        {
+            get
+            {
+                if (_owner == null)
+                {
+                    _owner = gameObject.GetComponent<IAbilitySystemInterface>();
+                }
+                return _owner;
+            }
+        }
+        
+        public AttributeSetComponent AttributeSet
         {
             get
             {
                 if (_attributeSet == null)
                 {
-                    _attributeSet = gameObject.AddOrGetComponent<AttributeSet>();
+                    _attributeSet = Owner?.GetAttributeSet();
                 }
 
                 return _attributeSet;
@@ -53,232 +70,189 @@ namespace AbilitySystem
         }
         
         // 어빌리티들의 Root, 게임오브젝트 파괴 시 함께 파괴
-        public GameObject AbilityRoot
+        protected Transform AbilityRoot
         {
             get
             {
-                GameObject root = gameObject.transform.Find($"{gameObject.name}_Abilities")?.gameObject;
+                Transform root = gameObject.transform.Find($"{gameObject.name}_Abilities");
+                
                 if (root == null)
                 {
-                    GameObject go = gameObject;
-                    root = new GameObject { name =$"{go.name}_Abilities"};
-                    root.transform.SetParent(go.transform);
+                    GameObject newGameObject = new GameObject { name =$"{gameObject.name}_Abilities"};
+                    root = newGameObject.transform;
+                    root.SetParent(gameObject.transform);
                 }
                 return root;
             }
         }
 
-        public AttributeSet GetAttributeSet()
+        /** MonoBehaviour Interface **/
+        #region MonoBehaviour
+        protected void Awake()
         {
-            return Attributes;
+            _owner = gameObject.GetComponent<IAbilitySystemInterface>();
+            _attributeSet = _owner?.GetAttributeSet();
         }
 
-
-        /** MonoBehaviour Interface */
-        private void Awake()
+        protected virtual void Start()
         {
-            Owner = gameObject.GetComponent<IAbilitySystemInterface>();
+            Debug.Assert(Owner != null, $"AbilitySystemComponent's owner must have IAbilitySystemInterface. GameObject : {gameObject.name}");
+            Debug.Assert(AttributeSet != null, $"There's no valid AttributeSet. GameObject : {gameObject.name}");
         }
 
         protected virtual void Update()
         {
-            UpdateEffects();
+            UpdateEffectCoroutine();
         }
+        #endregion
         
-        /// <summary>
-        ///  CustomEvent를 기다리는 콜백 등록
-        /// </summary>
-        public Action RegisterWaitEvent(string eventName, Action<CustomEvent> callback)
-        {
-            if (!_customEventHandles.ContainsKey(eventName))
-            {
-                _customEventHandles.Add(eventName,callback);
-            }
-            else
-            {
-                _customEventHandles[eventName] += callback;
-            }
-
-            return () => { UnregisterCallback(eventName,callback); };
-        }
+        /** ASC Intefaces **/
         
-        public Action RegisterWaitEvent(EEventNames eventName, Action<CustomEvent> callback)
-        {
-            return RegisterWaitEvent(eventName.ToString(), callback);
-        }
-
-        private void UnregisterCallback(string eventName, Action<CustomEvent> callback)
-        {
-            if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> existingCallback) && existingCallback != null)
-            {
-                existingCallback -= callback;
-                if (existingCallback == null)
-                {
-                    _customEventHandles.Remove(eventName);
-                }
-                else
-                {
-                    _customEventHandles[eventName] = existingCallback;
-                }
-            }
-        }
-
-        
-
-        /// <summary>
-        /// Notify된 이벤트를 Broadcast
-        /// </summary>
-        public void NotifyEvent(string eventName, CustomEvent customEvent = null)
-        {
-            if (_customEventHandles.TryGetValue(eventName,out Action<CustomEvent> value) && value != null)
-            {
-                value.Invoke(customEvent);
-            }
-        }
-        
-        /// <summary>
-        /// EventName을 기다리는 콜백에 CustomEvent를 Broadcast
-        /// </summary>
-        public void NotifyEvent(EEventNames eventName, CustomEvent customEvent = null)
-        {
-            NotifyEvent(eventName.ToString(),customEvent);
-        }
-        
-        /// <summary>
-        /// CustomEvent의 eventName에 해당하는 이벤트를 Broadcast
-        /// </summary>
-        public void NotifyEvent(CustomEvent customEvent)
-        {
-            if (customEvent == null || string.IsNullOrEmpty(customEvent.EventName))
-            {
-                return;
-            }
-            NotifyEvent(customEvent.EventName,customEvent);
-        }
-
-        
+        /* Ability */
+        #region Ability
         /// <summary>
         /// 어빌리티를 부여함. 부여할 AbilitySpec을 목록에 추가
         /// </summary>
-        public void GiveAbility(AbilitySpec abilitySpec, EAbilityGrantPolicy abilityGrantPolicy = EAbilityGrantPolicy.GiveAbility)
+        public AbilitySpecHandle GiveAbility(AbilitySpec abilitySpec,  EAbilityGrantPolicy abilityGrantPolicy = EAbilityGrantPolicy.GiveAbility, InputAction inputAction = null)
         {
-            if (string.IsNullOrEmpty(abilitySpec.AbilityName))
+            if (!abilitySpec.IsValid())
             {
-                return;
+                return new AbilitySpecHandle();
             }
             
-            if (_grantedAbilities.ContainsKey(abilitySpec))
+            AbilitySpecHandle specHandle = abilitySpec.MakeHandle();
+            if (_grantedAbilities.ContainsKey(specHandle))
             {
-                return;
-            }
-
-            AbilityActivationInfo activationInfo = new AbilityActivationInfo();
-            if (!activationInfo.Init(this, abilitySpec))
-            {
-                return;
+                return specHandle;
             }
             
-            _grantedAbilities.Add(abilitySpec,activationInfo);
+            AbilityBase abilityInstance = CreateAbilityInstance(abilitySpec);
+            AbilityActivationInfo activationInfo = new AbilityActivationInfo(this,specHandle,abilityInstance,inputAction);
             
-            AbilityBase ability = activationInfo.Ability;
-            ability.OnGrantedAbility(this, abilitySpec,activationInfo);
+            AddAbility(specHandle,abilitySpec,activationInfo);
+            abilityInstance.OnGrantedAbility(activationInfo);
 
-            // GiveAndActivateOnce면 한 번 활성화한 후 granted 목록에서 삭제
-            if (abilityGrantPolicy == EAbilityGrantPolicy.GiveAndActivateOnce)
-            {
-                TryActivateAbility(abilitySpec);
-                _grantedAbilities.Remove(abilitySpec);
-            }
-        }
-        
-        /// <summary>
-        /// Spec에 해당하는 부여된 ActivationInfo를 반환
-        /// </summary>
-        public AbilityActivationInfo GetActivationInfo(AbilitySpec spec)
-        {
-            if (_grantedAbilities.TryGetValue(spec, out AbilityActivationInfo activationInfo))
-            {
-                return activationInfo;
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// 어빌리티의 활성 시간을 갱신, Passive어빌리티의 경우 명시적으로 호출 필요
-        /// </summary>
-        public void UpdateActivateTime(AbilitySpec spec)
-        {
-            if (_grantedAbilities.TryGetValue(spec, out AbilityActivationInfo activationInfo))
+            // Passive는 자동 활성화되므로 활성 시간 갱신
+            if (abilityInstance.AbilityType == EAbilityActivationType.Passive)
             {
                 activationInfo.UpdateActivateTime();
             }
+            
+            // GiveAndActivateOnce면 한 번 활성화한 후 granted 목록에서 삭제
+            if (abilityGrantPolicy == EAbilityGrantPolicy.GiveAndActivateOnce)
+            {
+                TryActivateAbility(specHandle);
+                _grantedAbilities.Remove(specHandle);
+                return new AbilitySpecHandle();
+            }
+
+            return specHandle;
+        }
+
+        /// <summary>
+        /// 부여된 AbilitySpec 반환
+        /// </summary>
+        public AbilitySpec GetSpecFromHandle(AbilitySpecHandle handle)
+        {
+            return _grantedAbilities.GetValueOrDefault(handle, null);
+        }
+
+        public List<AbilitySpecHandle> GetSpecHandlesByTag(GameplayTag abilityTag)
+        {
+            List<AbilitySpecHandle> handles = new List<AbilitySpecHandle>();
+            var infos = _activationInfos.Values.Where((info => info.AbilityTags.HasTag(abilityTag)));
+            foreach (var info in infos)
+            {
+                handles.Add(info.SpecHandle);
+            }
+
+            return handles;
+        }
+        
+        /// <summary>
+        /// 부여된 ActivationInfo를 반환
+        /// </summary>
+        public AbilityActivationInfo GetActivationInfo(AbilitySpecHandle handle)
+        {
+            return _activationInfos.GetValueOrDefault(handle, null);
+        }
+        
+        private AbilityBase CreateAbilityInstance(AbilitySpec specToCreate, InputAction inputAction = null)
+        {
+            GameObject go = Instantiate(specToCreate.AbilityPrefab, AbilityRoot);
+            AbilityBase instance = go.GetComponent<AbilityBase>();
+            
+            if (instance == null)
+            {
+                Destroy(go);
+                return null;
+                
+            }
+            
+            return instance;
+        }
+        
+        private void AddAbility(AbilitySpecHandle handle, AbilitySpec spec,AbilityActivationInfo activationInfo)
+        {
+            _grantedAbilities.Add(handle,spec);
+            _activationInfos.Add(handle,activationInfo);
+        }
+        
+        // 어빌리티의 활성 시간을 갱신
+        private void UpdateActivateTime(AbilitySpecHandle specHandle)
+        {
+            if (!_activationInfos.TryGetValue(specHandle, out AbilityActivationInfo activationInfo))
+            {
+                return;
+            }
+            activationInfo.UpdateActivateTime();
         }
         
         /// <summary>
         /// 어빌리티를 활성화하를 시도하고 성공 여부 반환
         /// </summary>
-        public bool TryActivateAbility(AbilitySpec abilitySpec)
+        public bool TryActivateAbility(AbilitySpecHandle specHandle)
         {
-            if (!IsActivatable(abilitySpec))
+            if (!IsActivatable(specHandle))
             {
                 return false;
             }
             
-            AbilityBase abilityToActive = _grantedAbilities[abilitySpec].Ability;
+            AbilityBase abilityToActive = _activationInfos[specHandle].Ability;
+            
             if (abilityToActive.AbilityType == EAbilityActivationType.Active)
             {
-                UpdateActivateTime(abilitySpec);
+                UpdateActivateTime(specHandle);
             }
             
-            if (!_activatedAbilities.ContainsKey(abilitySpec))
+            if (!_activatedAbilities.ContainsKey(specHandle))
             {
-                _activatedAbilities.Add(abilitySpec,new HashSet<AbilityBase>());
+                _activatedAbilities.Add(specHandle,new HashSet<AbilityBase>());
             }
             
-            if (abilityToActive.InstancingPolicy == EAbilityInstancingPolicy.InstancePerCharacter)
+            if (abilityToActive.InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
             {
-                if (_activatedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
-                {
-                    outSet.Add(abilityToActive);
-                    // 어빌리티 활성화
-                    return abilityToActive.ActivateAbility();
-                }
-            }
-            else if (abilityToActive.InstancingPolicy == EAbilityInstancingPolicy.InstancePerActivation)
-            {
-                // 어빌리티 게임오브젝트 복제
-                GameObject go = Instantiate(abilityToActive.gameObject, AbilityRoot.transform, true);
-                AbilityBase newInstance = go.GetComponent<AbilityBase>();
+                // 새로운 어빌리티 게임오브젝트 생성 
+                AbilityBase newInstance = CreateAbilityInstance(abilityToActive.Spec);
+                newInstance.Init(GetActivationInfo(specHandle));
 
-                if (newInstance == null)
-                {
-                    return false;
-                }
-
-                newInstance.Init(this,abilitySpec);
-                
-                if (_activatedAbilities.TryGetValue(abilitySpec, out HashSet<AbilityBase> outSet))
-                {
-                    // 새로운 어빌리티 인스턴스 등록
-                    outSet.Add(newInstance);
-                    // 어빌리티 활성화
-                    return newInstance.ActivateAbility();
-                }
+                abilityToActive = newInstance;
             }
 
-            return true;
+            _activatedAbilities[specHandle].Add(abilityToActive);
+            return abilityToActive.ActivateAbility();
         }
 
         /// <summary>
         /// Tag를 통해 어빌리티를 활성화
         /// </summary>
-        public bool TryActivateAbilityByTag(EGameplayTag gameplayTag)
+        public bool TryActivateAbilityByTag(GameplayTag gameplayTag)
         {
-            foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
+            foreach ((AbilitySpecHandle specHandle, AbilityActivationInfo activationInfo) in _activationInfos)
             {
-                if (activationInfo.AbilityTags.MatchesExact(gameplayTag))
+                if (activationInfo.AbilityTags.HasTagExact(gameplayTag))
                 {
-                    return TryActivateAbility(spec);
+                    return TryActivateAbility(specHandle);
                 }
             }
             return false;
@@ -287,16 +261,18 @@ namespace AbilitySystem
         /// <summary>
         /// 어빌리티의 활성을 취소
         /// </summary>
-        public void CancelAbility(AbilitySpec abilitySpec, MonoBehaviour instigator = null)
+        public void CancelAbility(AbilitySpecHandle specHandleToCancel, MonoBehaviour instigator = null)
         {
-            if (_activatedAbilities.TryGetValue(abilitySpec,out HashSet<AbilityBase> outSet))
+            if (!_activatedAbilities.TryGetValue(specHandleToCancel, out HashSet<AbilityBase> abilities))
             {
-                List<AbilityBase> abilitiesToCancel = new List<AbilityBase>(outSet);
+                return;
+            }
+
+            List<AbilityBase> abilitiesToCancel = new List<AbilityBase>(abilities);
                 
-                for (int i = abilitiesToCancel.Count - 1; i >= 0; i--)
-                {
-                    abilitiesToCancel[i].CancelAbility(instigator);
-                }
+            for (int i = abilitiesToCancel.Count - 1; i >= 0; i--)
+            {
+                abilitiesToCancel[i].CancelAbility(instigator);
             }
         }
         
@@ -305,92 +281,54 @@ namespace AbilitySystem
         /// </summary>
         public void CancelAbilityByTag(GameplayTagContainer tags, MonoBehaviour instigator = null)
         {
-            List<AbilitySpec> specsToCancel = new List<AbilitySpec>();
+            List<AbilitySpecHandle> handlesToCancel = new List<AbilitySpecHandle>();
             
-            foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
+            foreach ((AbilitySpecHandle specHandle, AbilityActivationInfo activationInfo) in _activationInfos)
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags != null && abilityTags.OverlapsAny(tags))
+                if (tags.OverlapsAny(abilityTags))
                 {
-                    specsToCancel.Add(spec);
+                    handlesToCancel.Add(specHandle);
                 }
             }
 
-            foreach (AbilitySpec spec in specsToCancel)
+            foreach (AbilitySpecHandle handle in handlesToCancel)
             {
-                CancelAbility(spec,instigator);
+                CancelAbility(handle,instigator);
             }
         }
         
         /// <summary>
         /// Tag를 통해 어빌리티의 활성을 취소
         /// </summary>
-        public void CancelAbilityByTag(EGameplayTag abilityTagToCancel, MonoBehaviour instigator = null)
+        public void CancelAbilityByTag(GameplayTag abilityTagToCancel, MonoBehaviour instigator = null)
         {
-            List<AbilitySpec> specsToCancel = new List<AbilitySpec>();
+            List<AbilitySpecHandle> handlesToCancel = new List<AbilitySpecHandle>();
             
-            foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
+            foreach ((AbilitySpecHandle specHandle, AbilityActivationInfo activationInfo) in _activationInfos)
             {
                 GameplayTagContainer abilityTags = activationInfo.AbilityTags;
                 
-                if (abilityTags != null && abilityTags.MatchesAny(abilityTagToCancel))
+                if (abilityTags != null && abilityTags.HasTag(abilityTagToCancel))
                 {
-                    specsToCancel.Add(spec);
+                    handlesToCancel.Add(specHandle);
                 }
             }
 
-            foreach (AbilitySpec spec in specsToCancel)
+            foreach (AbilitySpecHandle handle in handlesToCancel)
             {
-                CancelAbility(spec,instigator);
+                CancelAbility(handle,instigator);
             }
         }
 
-        /// <summary>
-        /// Tag에 해당하는 어빌리티를 활성화하고 InputPerformed의 CallbackContext를 전달
-        /// </summary>
-        public void AbilityInputTagPressed(EGameplayTag abilityTag, InputAction.CallbackContext context)
-        {
-            foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
-            {
-                if (!activationInfo.AbilityTags.MatchesExact(abilityTag))
-                {
-                    continue;
-                }
-
-                if (TryActivateAbility(spec))
-                {
-                    AbilityInputPerformed(spec,context); 
-                }
-            }
-        }
-        
-        
-        /// <summary>
-        /// Tag에 해당하는 어빌리티를 활성화하고 InputCanceled CallbackContext를 전달
-        /// </summary>
-        public void AbilityInputTagReleased(EGameplayTag abilityTag, InputAction.CallbackContext context)
-        {
-            foreach ((AbilitySpec spec, AbilityActivationInfo activationInfo) in _grantedAbilities)
-            {
-                if (!activationInfo.AbilityTags.MatchesExact(abilityTag))
-                {
-                    continue;
-                }
-
-                if (activationInfo.Ability.IsActived)
-                {
-                    AbilityInputCanceled(spec,context);    
-                }
-            }
-        }
         
         /// <summary>
         /// 어빌리티의 OnAbilityInputPerformed 델리게이트에 InputAction CallbackContext를 broadcast
         /// </summary>
-        public void AbilityInputPerformed(AbilitySpec spec, InputAction.CallbackContext context)
+        public void AbilityInputPerformed(AbilitySpecHandle specHandle, InputAction.CallbackContext context)
         {
-            if (!_activatedAbilities.TryGetValue(spec, out HashSet<AbilityBase> abilities))
+            if (!_activatedAbilities.TryGetValue(specHandle, out HashSet<AbilityBase> abilities))
             {
                 return;
             }
@@ -405,9 +343,9 @@ namespace AbilitySystem
         /// <summary>
         /// 어빌리티의 OnAbilityInputCanceled 델리게이트에 InputAction CallbackContext를 broadcast
         /// </summary>
-        public void AbilityInputCanceled(AbilitySpec spec, InputAction.CallbackContext context)
+        public void AbilityInputCanceled(AbilitySpecHandle specHandle, InputAction.CallbackContext context)
         {
-            if (!_activatedAbilities.TryGetValue(spec, out HashSet<AbilityBase> abilities))
+            if (!_activatedAbilities.TryGetValue(specHandle, out HashSet<AbilityBase> abilities))
             {
                 return;
             }
@@ -423,16 +361,22 @@ namespace AbilitySystem
         /// <summary>
         /// // 어빌리티 태그를 통해 grantedAbilities의 첫 번째로 발견되는 spec을 반환
         /// </summary>
-        public AbilitySpec GetFirstSpecByTag(EGameplayTag gameplayTag)
+        public AbilitySpec GetFirstSpecByTag(GameplayTag gameplayTag)
         {
-            KeyValuePair<AbilitySpec, AbilityActivationInfo> found = _grantedAbilities.FirstOrDefault((ability => ability.Value.AbilityTags.MatchesExact(gameplayTag)));
-            return !found.Equals(default(KeyValuePair<AbilitySpec,AbilityActivationInfo>)) ? found.Key : new AbilitySpec();
+            return GetSpecFromHandle(GetFirstSpecHandleByTag(gameplayTag));
+        }
+
+        public AbilitySpecHandle GetFirstSpecHandleByTag(GameplayTag gameplayTag)
+        {
+            KeyValuePair<AbilitySpecHandle, AbilityActivationInfo> found = 
+                _activationInfos.FirstOrDefault((kvp => kvp.Value.AbilityTags.HasTagExact(gameplayTag)));
+            return found.Key;
         }
 
         /// <summary>
         /// 어빌리티 스펙이 부여되어 있는지 확인하여 반환
         /// </summary>
-        public bool HasAbility(AbilitySpec spec)
+        public bool HasAbility(AbilitySpecHandle spec)
         {
             return _grantedAbilities.ContainsKey(spec);
         }
@@ -440,95 +384,85 @@ namespace AbilitySystem
         /// <summary>
         /// AbilitySpec에 해당하는 어빌리티가 활성 가능한 상태인지 확인
         /// </summary>
-        public bool IsActivatable(AbilitySpec abilitySpec)
+        public bool IsActivatable(AbilitySpecHandle specHandle)
         {
-            if (!HasAbility(abilitySpec))
-            {
-                return false;
-            }
-
-            AbilityActivationInfo activationInfo = _grantedAbilities[abilitySpec];
-            GameplayTagContainer abilityTags = activationInfo.AbilityTags;
-            
-            foreach (EGameplayTag abilityTag in abilityTags.FamilyTags)
-            {
-                if (_blockedAbilityStacks.ContainsKey(abilityTag) && _blockedAbilityStacks[abilityTag] > 0)
-                {
-                    return false;
-                }
-            }
-
-            if (activationInfo.CoolTimeRemaining > 0.000001f)
+            if (!HasAbility(specHandle))
             {
                 return false;
             }
             
-            return true;
+            if (IsAbilityBlocked(specHandle))
+            {
+                return false;
+            }
+            
+            AbilityActivationInfo activationInfo = _activationInfos[specHandle];
+            return !activationInfo.IsInCoolTime;
         }
-        
+
+        public bool IsAbilityBlocked(AbilitySpecHandle specHandle)
+        {
+            if (!_activationInfos.TryGetValue(specHandle, out var activationInfo))
+            {
+                return false;
+            }
+
+            return _blockedAbilityStacks.OverlapsAny(activationInfo.AbilityTags);
+        }
         
         /// <summary>
         /// 어빌리티 객체를 활성 목록에서 제거
         /// </summary>
         public void RemoveFromActivatedAbilities(AbilityBase abilityToRemove)
         {
-            if (_activatedAbilities.TryGetValue(abilityToRemove.Spec,out HashSet<AbilityBase> outSet))
+            if (!_activatedAbilities.TryGetValue(abilityToRemove.ActivationInfo.SpecHandle, out HashSet<AbilityBase> abilities))
             {
-                outSet.Remove(abilityToRemove);
+                return;
             }
+
+            abilities.Remove(abilityToRemove);
         }
-        
+        #endregion
+        /* GameplayTags */
+        #region GameplayTags 
         /// <summary>
         /// ASC에 특정태그가 부여되어 있는지 확인하여 반환
         /// </summary>
-        public bool HasTag(EGameplayTag gameplayTag)
+        public bool HasTag(GameplayTag gameplayTag)
         {
-            if (_grantedTagStacks.TryGetValue(gameplayTag, out int stack) && stack > 0)
-            {
-                return true;
-            }
-            
-            var tagClass = GameplayTags.FromEnum(gameplayTag);
-            
-            bool hasTag = false;
-            foreach (var child in tagClass.Childs)
-            {
-                if (_grantedTagStacks.TryGetValue(child, out int tagStack) && tagStack > 0)
-                {
-                    hasTag = true;
-                    break;
-                }
-            }
-            
-            return hasTag;
+            return _grantedTagStacks.HasTag(gameplayTag);
         }
         
         /// <summary>
         /// Block할 어빌리티 태그 스택을 증가, 해당 태그를 가진 어빌리티는 활성 불가능
         /// </summary>
-        public void BlockAbilityTag(EGameplayTag gameplayTag)
+        public void BlockAbilityTag(GameplayTag gameplayTag)
         {
-            IncreaseTagStack(_blockedAbilityStacks,gameplayTag);
+            _blockedAbilityStacks.AddTag(gameplayTag);
         }
+        
         /// <summary>
         /// Container에 있는 태그들의 Block 스택을 증가, 해당 태그를 가진 어빌리티는 활성 불가능
         /// </summary>
         public void BlockAbilityTag(GameplayTagContainer container)
         {
-            if (container != null)
+            if (container == null)
             {
-                foreach (EGameplayTag gameplayTag in container.Tags)
-                {
-                    BlockAbilityTag(gameplayTag);
-                }
+                return;
+            }
+            
+            foreach (GameplayTag gameplayTag in container.Tags)
+            {
+                BlockAbilityTag(gameplayTag);
             }
         }
+        
         /// <summary>
         /// Block된 어빌리티 태그 스택을 감소, 스택이 0이 될 경우 Block 해제
         /// </summary>
-        public void EnableAbilityTag(EGameplayTag gameplayTag)
+        public void EnableAbilityTag(GameplayTag gameplayTag)
         {
-            DecreaseTagStack(_blockedAbilityStacks,gameplayTag);
+            _blockedAbilityStacks.RemoveTag(gameplayTag);
         }
         
         /// <summary>
@@ -536,21 +470,23 @@ namespace AbilitySystem
         /// </summary>
         public void EnableAbilityTag(GameplayTagContainer container)
         {
-            if (container != null)
+            if (container == null)
             {
-                foreach (EGameplayTag gameplayTag in container.Tags)
-                {
-                    EnableAbilityTag(gameplayTag);
-                }
+                return;
+            }
+            
+            foreach (GameplayTag gameplayTag in container.Tags)
+            {
+                EnableAbilityTag(gameplayTag);
             }
         }
 
         /// <summary>
         /// ASC에 태그 부여 및 스택 증가
         /// </summary>
-        public void GrantTag(EGameplayTag gameplayTag)
+        public void GrantTag(GameplayTag gameplayTag)
         {
-            IncreaseTagStack(_grantedTagStacks,gameplayTag);
+            _grantedTagStacks.AddTag(gameplayTag);
         }
         
         /// <summary>
@@ -558,27 +494,23 @@ namespace AbilitySystem
         /// </summary>
         public void GrantTag(GameplayTagContainer container)
         {
-            if (container != null)
+            if (container == null)
             {
-                foreach (EGameplayTag gameplayTag in container.Tags)
-                {
-                    GrantTag(gameplayTag);
-                }
+                return;
+            }
+            
+            foreach (GameplayTag gameplayTag in container.Tags)
+            {
+                GrantTag(gameplayTag);
             }
         }
         
         /// <summary>
         /// Granted 태그 스택 감소
         /// </summary>
-        public void RemoveGrantedTag(EGameplayTag gameplayTag)
+        public void RemoveGrantedTag(GameplayTag gameplayTag)
         {
-            DecreaseTagStack(_grantedTagStacks,gameplayTag);
-            
-            GameplayTag classType = GameplayTags.FromEnum(gameplayTag);
-            foreach (EGameplayTag childTag in classType.Childs)
-            {
-                DecreaseTagStack(_grantedTagStacks,childTag);
-            }
+            _grantedTagStacks.RemoveTag(gameplayTag);
         }
 
         /// <summary>
@@ -586,41 +518,20 @@ namespace AbilitySystem
         /// </summary>
         public void RemoveGrantedTag(GameplayTagContainer container)
         {
-            if (container != null)
+            if (container == null)
             {
-                foreach (EGameplayTag gameplayTag in container.Tags)
-                {
-                    RemoveGrantedTag(gameplayTag);
-                }
+                return;
+            }
+            
+            foreach (GameplayTag gameplayTag in container.Tags)
+            {
+                RemoveGrantedTag(gameplayTag);
             }
         }
         
-        // Tag스택 증가
-        private void IncreaseTagStack(Dictionary<EGameplayTag, int> stacks, EGameplayTag gameplayTag)
-        {
-            if (stacks.ContainsKey(gameplayTag))
-            {
-                stacks[gameplayTag]++;
-            }
-            else
-            {
-                stacks.Add(gameplayTag,1);
-            }
-        } 
-        
-        //Tag스택 감소
-        private void DecreaseTagStack(Dictionary<EGameplayTag, int> stacks, EGameplayTag gameplayTag)
-        {
-            if (stacks.ContainsKey(gameplayTag))
-            {
-                stacks[gameplayTag]--;
-                if (stacks[gameplayTag] == 0)
-                {
-                    stacks.Remove(gameplayTag);
-                }
-            }
-        }
-        
+        #endregion
+        /* Effects */
+        #region Effects 
         /// <summary>
         /// ASC의 OwnerCharacter에게 이펙트를 적용한다.
         /// </summary>
@@ -643,7 +554,7 @@ namespace AbilitySystem
             EffectHandle handle = new EffectHandle(++_effectCounter);
             _appliedEffects.Add(handle,executionInfo);
             
-            foreach (EGameplayTag tagToGrant in effect.TagsToGrant)
+            foreach (GameplayTag tagToGrant in effect.TagsToGrant.Tags)
             {
                 GrantTag(tagToGrant);
             }
@@ -651,7 +562,7 @@ namespace AbilitySystem
             UpdateEffects();
             return handle;
         }
-
+        
         /// <summary>
         /// EffectHandle을 통해 적용된 이펙트 목록에서 이펙트를 제거한다. 
         /// </summary>
@@ -659,7 +570,7 @@ namespace AbilitySystem
         {
             if (_appliedEffects.TryGetValue(handle, out EffectExecutionInfo effect))
             {
-                foreach (EGameplayTag tagToRelease in effect.Data.TagsToGrant)
+                foreach (GameplayTag tagToRelease in effect.Data.TagsToGrant.Tags)
                 {
                     RemoveGrantedTag(tagToRelease);
                 }
@@ -678,164 +589,153 @@ namespace AbilitySystem
             }
         }
         
-        // Instant타입 이펙트의 효과를 적용
-        private void ExecuteInstantEffect(EffectData effectData)
+        // 이펙트 적용 주기에 따라 이펙트 갱신 코루틴을 실행하거나 중지
+        private void UpdateEffectCoroutine()
         {
-            foreach (EffectModifier modifier in effectData.Modifiers)
+            if (_hasPeriodic && _effectCoroutine == null)
             {
-                Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
-                ApplyModifier(modifier,true,true);
+                _effectCoroutine = StartCoroutine(CoUpdateEffects());
             }
-            Attributes.UpdateAttributeCurrentValue();
+            else if (!_hasPeriodic && _effectCoroutine != null)
+            {
+                StopCoroutine(_effectCoroutine);
+                _effectCoroutine = null;
+            }
         }
         
-        // HasDuration과 Infinite타입 이펙트를 적용시킴
-        private void ExecuteEffect(EffectExecutionInfo executionInfo,EffectHandle handle)
+        // 이펙트 갱신 코루틴
+        private IEnumerator CoUpdateEffects()
         {
-            // Periodic타입일 때 아직 주기가 안 되었으면 return
-            if (executionInfo.IsPeriodic && executionInfo.LastExecutionTime + executionInfo.Period > Time.time)
+            while (_hasPeriodic)
             {
-                Debug.Log("Periodic");
-                if (!executionInfo.ExecutePeriodicOnApplication ||
-                    executionInfo.FirstExecutionTime != executionInfo.LastExecutionTime)
-                {
-                    return;
-                }
+                yield return new WaitForSeconds(_minInterval);
+                UpdateEffects();
             }
-
-            bool toBase = executionInfo.IsPeriodic;
-            bool toCurrent = !executionInfo.IsPeriodic;
-
-            foreach (var modifier in executionInfo.AddModifiers)
-            {
-                ApplyModifier(modifier, toBase, toCurrent);
-            }
-            foreach (var modifier in executionInfo.MultiplyModifiers)
-            {
-                ApplyModifier(modifier, toBase, toCurrent);
-            }
-            foreach (var modifier in executionInfo.OverrideModifiers)
-            {
-                ApplyModifier(modifier,toBase,toCurrent);
-            }
-            
-            executionInfo.OnExecute();
         }
         
-        private void ApplyModifier(EffectModifier modifier,bool toBase, bool toCurrent)
+        // 등록되어 있는 이펙트 효과를 적용하고 적용 시간 갱신
+        private void UpdateEffects()
         {
-            Attribute attribute = Attributes.GetAttribute(modifier.AttributeDef);
-            float magnitude = modifier.GetMagnitude(Attributes);
-
-            Func<float, float, float> operation = null;
-            
-            switch (modifier.ModifierOp)
-            {
-                case EModifierOp.Add:
-                    operation = (current, target) => current + target;
-                    break;
-                case EModifierOp.Multiply:
-                    operation = (current, target) => current * target;
-                    break;
-                case EModifierOp.Override:
-                    operation = (_, target) => target;
-                    break;
-            }
-            
-            if (toBase)
-            {
-                attribute.BaseValue = operation(attribute.BaseValue, magnitude);
-            }
-            if (toCurrent)
-            {
-                attribute.CurrentValue = operation(attribute.CurrentValue, magnitude);
-            }
+            AttributeSet.InitAttributeCurrentValue();
+            ProcessEffects();
+            AttributeSet.UpdateAttributeValue();
         }
-
-        private List<EffectHandle> _effectsToRemove = new List<EffectHandle>();
+        
         // 이펙트를 적용하고 적용시간을 갱신
         private void ProcessEffects()
         {
             _effectsToRemove.Clear();
+            _minInterval = float.MaxValue;
+            _hasPeriodic = false;
             
             foreach ((EffectHandle handle, EffectExecutionInfo executionInfo) in _appliedEffects)
             {
                 executionInfo.UpdateExecutionTime();
-                // HasDuration 타입일 때 지속시간이 지났으면 이펙트를 제거
-                if (executionInfo.DurationPolicy != EEffectDurationPolicy.HasDuration)
+                
+                // HasDuration 타입일 때 지속시간이 지났으면 이펙트를 제거목록에 추가
+                if (executionInfo.DurationPolicy == EEffectDurationPolicy.HasDuration)
                 {
-                    continue;
-                }
-                if (!(executionInfo.FirstExecutionTime + executionInfo.Duration <= Time.time))
-                {
-                    continue;
+                    if (executionInfo.FirstExecutionTime + executionInfo.Duration <= Time.time)
+                    {
+                        _effectsToRemove.Add(handle);
+                        continue;
+                    }
                 }
 
-                _effectsToRemove.Add(handle);
+                if (!executionInfo.IsPeriodic)
+                {
+                    continue;
+                }
+                
+                // Periodic일 경우 _minInterval을 갱신
+                _hasPeriodic = true;
+                
+                if (executionInfo.Period < _minInterval )
+                {
+                    _minInterval = executionInfo.Period;
+                }
             }
 
+            // 종료된 이펙트 제거
             foreach (EffectHandle handle in _effectsToRemove)
             {
                 RemoveEffect(handle);
             }
             
+            // 남아있는 이펙트 적용
             foreach ((EffectHandle handle, EffectExecutionInfo executionInfo) in _appliedEffects)
             {
                 ExecuteEffect(executionInfo,handle);
             }
         }
         
-        // 매 프레임 등록되어 있는 이펙트 효과를 적용하고 적용 시간 갱신
-        private void UpdateEffects()
+        // Instant타입 이펙트의 효과를 적용
+        private void ExecuteInstantEffect(EffectData effectData)
         {
-            Attributes.InitAttributeCurrentValue();
-            ProcessEffects();
-            Attributes.UpdateAttributeCurrentValue();
+            ApplyModifier(effectData.Modifiers,true,true);
+            AttributeSet.UpdateAttributeValue();
         }
+        
+        // HasDuration과 Infinite타입 이펙트를 적용시킴
+        private void ExecuteEffect(EffectExecutionInfo executionInfo,EffectHandle handle)
+        {
+            bool toBase = executionInfo.IsPeriodic;
+            bool toCurrent = !executionInfo.IsPeriodic;
+            
+            // 덧셈, 곱셈, 덮어쓰기 순으로 적용
+            ApplyModifier(executionInfo.AddModifiers, toBase, toCurrent);
+            ApplyModifier(executionInfo.MultiplyModifiers, toBase, toCurrent);
+            ApplyModifier(executionInfo.OverrideModifiers,toBase,toCurrent);
+            
+            executionInfo.OnExecute();
+        }
+        
+        private void ApplyModifier(List<EffectModifier>  modifiers,bool toBase, bool toCurrent)
+        {
+            foreach (var modifier in modifiers)
+            {
+                Attribute attribute = AttributeSet.GetAttribute(modifier.AttributeDef);
+                float magnitude = modifier.GetMagnitude(AttributeSet);
 
-        /// <summary>
-        /// AbilityTag에 해당하는 어빌리티 활성화시 callback을 실행
-        /// </summary>
-        /// <returns>콜백 제거 Action</returns>
-        public Action WaitOnActivateAbility(EGameplayTag abilityTag, Action callback)
-        {
-            return RegisterWaitEvent(EEventNames.OnActivateAbility, (evt) =>
-            {
-                InvokeAbilityEventCallback(evt, abilityTag, callback);
-            });
-        }
-        
-        /// <summary>
-        /// AbilityTag에 해당하는 어빌리티 종료시 callback을 실행
-        /// </summary>
-        /// <returns>콜백 제거 Action</returns>
-        public Action WaitOnEndAbility(EGameplayTag abilityTag, Action callback)
-        {
-            return RegisterWaitEvent(EEventNames.OnEndAbility, (evt) =>
-            {
-                InvokeAbilityEventCallback(evt, abilityTag, callback);
-            });
-        }
-        /// <summary>
-        /// AbilityTag에 해당하는 어빌리티 취소시 callback을 실행
-        /// </summary>
-        /// <returns>콜백 제거 Action</returns>
-        public Action WaitOnCancelAbility(EGameplayTag abilityTag, Action callback)
-        {
-            return RegisterWaitEvent(EEventNames.OnCancelAbility, (evt) =>
-            {
-                InvokeAbilityEventCallback(evt, abilityTag, callback);
-            });
-        }
-        
-        private void InvokeAbilityEventCallback(CustomEvent evt, EGameplayTag abilityTag, Action callback)
-        {
-            if (evt is AbilityEvent abilityEvent)
-            {
-                if (abilityEvent.AbilityTags.MatchesExact(abilityTag))
+                Func<float, float, float> operation = modifier.ModifierOp switch
                 {
-                    callback?.Invoke();
+                    EModifierOp.Add => (current, target) => current + target,
+                    EModifierOp.Multiply => (current, target) => current * target,
+                    EModifierOp.Override => (_, target) => target,
+                    _ => null
+                };
+                
+                if (toBase)
+                {
+                    attribute.BaseValue = operation(attribute.BaseValue, magnitude);
                 }
+                if (toCurrent)
+                {
+                    attribute.CurrentValue = operation(attribute.CurrentValue, magnitude);
+                }
+            }
+        }
+        
+        #endregion
+        
+        // 이벤트 유틸
+        public UnregisterEventHandle WaitAbilityEvent(EAbilityEventType eventType,GameplayTag abilityTag,Action callback)
+        {
+            return GameplayEventManager.WaitGameplayEvent(gameObject, new GameplayTag(eventType.ToString()), (evt) =>
+            {
+                InvokeIfMatchesTag(evt,abilityTag,callback);
+            });
+        }
+        private void InvokeIfMatchesTag(GameplayEvent evt, GameplayTag abilityTag, Action callback)
+        {
+            AbilityBase ability = evt.Instigator as AbilityBase;
+            if (ability == null)
+            {
+                return;
+            }
+            if (ability.AbilityTags.HasTag(abilityTag))
+            {
+                callback?.Invoke();
             }
         }
     }

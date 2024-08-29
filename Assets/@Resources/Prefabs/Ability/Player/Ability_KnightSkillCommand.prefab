@@ -51,11 +51,13 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0
   AbilityTags:
-    gameplayTags: 
+    _serializedTags: []
   BlockAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
   CancelAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
@@ -63,5 +65,5 @@ MonoBehaviour:
   BufferTime: 0.5
   ActivationConfig:
     AbilityTagsToCancel:
-      gameplayTags: 
+      _serializedTags: []
     MaxWaitTime: 0.5

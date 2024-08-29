@@ -51,11 +51,15 @@ MonoBehaviour:
   ShouldGrantAbilityTags: 1
   CoolDownDuration: 0
   AbilityTags:
-    gameplayTags: 03000000
+    _serializedTags:
+    - _literalTag: Ability.Active.Attack
   BlockAbilityTags:
-    gameplayTags: 08000000
+    _serializedTags:
+    - _literalTag: Ability.Movement.Move
   CancelAbilityTags:
-    gameplayTags: 
+    _serializedTags: []
+  RestrictAbilityTags:
+    _serializedTags: []
   InstancingPolicy: 0
   ShouldNotifyActivation: 1
   ShouldNotifyEnd: 0
@@ -64,5 +68,7 @@ MonoBehaviour:
   AttackKnockbackForce: 2
   AttackRange: 1
   AttackOffset: {x: 0.2, y: 0, z: 0}
+  ProjectilePrefab: {fileID: 0}
+  ProjectileSpeed: 1
   CameraShake: {fileID: 0}
   ShowAttackRange: 1

@@ -6,6 +6,7 @@
  */
 
 using Character;
+using GameplayTagSystem;
 using UnityEngine;
 
 namespace Controller.AI
@@ -27,12 +28,12 @@ namespace Controller.AI
 
         protected override void DoAttack()
         {
-            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack))
+            if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack))
             {
                 return;
             }
 
-            if (CharacterASC.HasTag(EGameplayTag.Ability_Active_Attack_Strong))
+            if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack_Strong))
             {
                 Debug.Log("Something wrong");
             }
@@ -40,7 +41,7 @@ namespace Controller.AI
             if (ControlledCharacter.CurrentHealth <= _nextSwingThreshold)
             {
                 // Swing
-                if (CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Ultimate))
+                if (CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Active_Attack_Ultimate))
                 {
                     _nextSwingThreshold -= (ControlledCharacter.MaxHealth * _swingPeriodPercent / 100.0f);
                     return;
@@ -50,7 +51,7 @@ namespace Controller.AI
             if (ControlledCharacter.CurrentHealth <= _nextSlamThreshold)
             {
                 // Slam
-                if (CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Strong))
+                if (CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Active_Attack_Strong))
                 {
                     _nextSlamThreshold -= (ControlledCharacter.MaxHealth * _slamPeriodPercent / 100.0f);
                     return;
@@ -58,7 +59,7 @@ namespace Controller.AI
             }
             
             // 기본 공격
-            if (!CharacterASC.TryActivateAbilityByTag(EGameplayTag.Ability_Active_Attack_Weak))
+            if (!CharacterASC.TryActivateAbilityByTag(GameplayTags.Ability_Active_Attack_Weak))
             {
                 CharacterState = ECharacterState.Idle;
             }

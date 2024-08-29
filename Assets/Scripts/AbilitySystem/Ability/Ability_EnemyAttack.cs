@@ -16,9 +16,10 @@ namespace AbilitySystem.Ability
     {
         private Coroutine _waitTask;
         private AIController _controller;
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             _controller = OwnerCharacter.GetController<AIController>();
         }
 

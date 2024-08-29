@@ -163,7 +163,7 @@ namespace UI.Inventory
                 GameObject go = Instantiate(_attributeTextPrefab,_attributes.transform);
                 if (go.TryGetComponent<TMP_Text>(out var tmpText))
                 {
-                    AbilitySystem.Attribute attribute = _asc.GetAttributeSet().GetAttribute(attributeDef);
+                    AbilitySystem.Attribute attribute = _asc.AttributeSet.GetAttribute(attributeDef);
                     string shortName = attributeDef switch
                     {
                         EAttributeDef.Armor => "Armor",

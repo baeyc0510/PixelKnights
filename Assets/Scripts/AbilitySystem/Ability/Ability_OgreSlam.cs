@@ -7,6 +7,7 @@
 
 using AbilitySystem.Effect;
 using CustomEvents;
+using GameplayTagSystem;
 using UnityEngine;
 
 namespace AbilitySystem.Ability
@@ -16,18 +17,18 @@ namespace AbilitySystem.Ability
         [SerializeField] private float _stunDuration = 1.0f;
         private EffectData _stunEffect;
         
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
             _stunEffect = new EffectData();
             _stunEffect.DurationPolicy = EEffectDurationPolicy.HasDuration;
             _stunEffect.Duration = _stunDuration;
-            _stunEffect.TagsToGrant.Add(EGameplayTag.Status_Debuff_Stun);
+            _stunEffect.TagsToGrant.AddTag(GameplayTags.Status_Debuff_Stun);
         }
 
-        protected override DamageResult Attack(float attackPower, float attackRange, Vector3 attackOffset, float knockbackForce = 1)
+        protected override DamageResult Attack()
         {
-            DamageResult result = base.Attack(attackPower, attackRange, attackOffset, knockbackForce);
+            DamageResult result = base.Attack();
 
             foreach (SceneObject damagedObject in result.DamagedObjects)
             {
@@ -38,11 +39,6 @@ namespace AbilitySystem.Ability
             }
             
             return result;
-        }
-
-        protected override void OnEndAbility()
-        {
-            base.OnEndAbility();
         }
     }
 }

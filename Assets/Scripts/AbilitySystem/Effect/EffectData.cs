@@ -6,9 +6,10 @@
  */
 
 using System.Collections.Generic;
+using GameplayTagSystem;
 using UnityEngine;
 
-namespace AbilitySystem.Effect
+namespace AbilitySystem
 {
     [System.Serializable]
     public class EffectData
@@ -24,7 +25,7 @@ namespace AbilitySystem.Effect
         // 이펙트 Modifier목록, Modifier하나에 하나의 어트리뷰트 값을 수정 가능
         public List<EffectModifier> Modifiers = new List<EffectModifier>();
         // Has Duration 혹은 Infinite일 때 지속기간 동안 부여할 태그 목록
-        public List<EGameplayTag> TagsToGrant = new List<EGameplayTag>();
+        public GameplayTagContainer TagsToGrant = new GameplayTagContainer();
         
         public bool IsPeriodic
         {

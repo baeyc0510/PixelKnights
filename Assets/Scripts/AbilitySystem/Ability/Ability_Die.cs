@@ -31,10 +31,11 @@ namespace AbilitySystem.Ability
         private Coroutine _dieTask;
         private ControllerBase _controller;
         private SpriteRenderer _spriteRenderer;
-        
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
+            
             _controller = OwnerCharacter.GetController<ControllerBase>();
             _spriteRenderer = OwnerCharacter.CharacterSpriteRenderer;
         }

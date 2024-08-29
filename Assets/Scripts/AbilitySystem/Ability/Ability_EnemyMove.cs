@@ -18,10 +18,12 @@ namespace AbilitySystem.Ability
         private EnemyBase _enemyCharacter; 
         private AIController _controller;
         private float _moveDirection = 0;
-        
-        public override void Init(AbilitySystemComponent ownerASC, AbilitySpec spec)
+
+
+        public override void Init(AbilityActivationInfo activationInfo)
         {
-            base.Init(ownerASC, spec);
+            base.Init(activationInfo);
+            
             InstancingPolicy = EAbilityInstancingPolicy.InstancePerCharacter;
             _controller = OwnerCharacter.GetController<AIController>();
             _enemyCharacter = OwnerCharacter as EnemyBase;

@@ -7,6 +7,8 @@
 
 using AbilitySystem;
 using Character.Player;
+using GameplayTagSystem;
+using GameplayTagSystem.Event;
 using QuestSystem;
 using System;
 using System.Collections.Generic;
@@ -16,7 +18,7 @@ namespace Character.NPC
 {
     public class NPC_Master : NPCBase
     {
-        private List<Action> _handles = new List<Action>();
+        private List<UnregisterEventHandle> _handles = new List<UnregisterEventHandle>();
         public override void OnCompleteQuest(int questId)
         {
             base.OnCompleteQuest(questId);
@@ -28,35 +30,40 @@ namespace Character.NPC
         {
             base.Start();
 
-            WaitPlayerAbility(EGameplayTag.Ability_Active_Attack_Weak);
-            WaitPlayerAbility(EGameplayTag.Ability_Active_Attack_Strong);
-            WaitPlayerAbility(EGameplayTag.Ability_Active_Attack_Relay);
-            WaitPlayerAbility(EGameplayTag.Ability_Active_Dash);
-            WaitPlayerAbility(EGameplayTag.Ability_Active_Guard);
+            WaitPlayerAbility(GameplayTags.Ability_Active_Attack_Weak);
+            WaitPlayerAbility(GameplayTags.Ability_Active_Attack_Strong);
+            WaitPlayerAbility(GameplayTags.Ability_Active_Attack_Relay);
+            WaitPlayerAbility(GameplayTags.Ability_Active_Dash);
+            WaitPlayerAbility(GameplayTags.Ability_Active_Guard);
         }
 
-        private void WaitPlayerAbility(EGameplayTag abilityTag)
+        private void WaitPlayerAbility(GameplayTag abilityTag)
         {
             PlayerBase player = Managers.Gameplay.GetPlayer();
             if (player != null)
             {
                 AbilitySystemComponent _asc = player.GetAbilitySystemComponent();
 
-                Action handle = _asc.WaitOnActivateAbility(abilityTag, (() =>
-                {
-                    Managers.QuestManager.NotifyQuestEvent(new QuestNotify(EQuestConditionType.UseAbility,-1,abilityTag));
-                }));
+
+
+                UnregisterEventHandle handle = _asc.WaitAbilityEvent(EAbilityEventType.OnActivate, abilityTag,
+                    (() => NotifyUseAbilityEvent(abilityTag)));
                 
                 _handles.Add(handle);
             }
         }
 
+        private void NotifyUseAbilityEvent(GameplayTag abilityTag)
+        {
+            Managers.QuestManager.NotifyQuestEvent(new QuestNotify(EQuestConditionType.UseAbility,-1,abilityTag));
+        }
+        
         protected override void OnDestroy()
         {
             base.OnDestroy();
             foreach (var handle in _handles)
             {
-                handle?.Invoke();
+                handle.Invoke();
             }
         }
     }
