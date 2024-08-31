@@ -25,12 +25,15 @@ namespace GameplayTagSystem.Event
         }
     }
 
-    public struct UnregisterEventHandle
+    public class UnregisterEventHandle
     {
         public GameplayTag EventTag { get; private set; }
         private Action _unregisterAction;
-
-
+        
+        public UnregisterEventHandle()
+        {
+            EventTag = new GameplayTag();
+        }
         public UnregisterEventHandle(GameplayTag eventTag, Action unregisterAction)
         {
             EventTag = eventTag;
