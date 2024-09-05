@@ -143,48 +143,36 @@ MonoBehaviour:
     TableName: "\uC77C\uBC18\uBAAC\uC2A4\uD130 \uC544\uC774\uD15C \uB4DC\uB78D (\uC7A5\uBE44,\uD3EC\uC158)"
     IndependentTrials: 1
     ItemDropRates:
-    - ItemId: 1001
-      DropRate: 3
-      DropAmount: 1
-    - ItemId: 1002
-      DropRate: 3
-      DropAmount: 1
-    - ItemId: 1003
-      DropRate: 3
-      DropAmount: 1
-    - ItemId: 1004
-      DropRate: 3
-      DropAmount: 1
     - ItemId: 1005
-      DropRate: 2
+      DropRate: 3
       DropAmount: 1
     - ItemId: 1006
-      DropRate: 2
+      DropRate: 3
       DropAmount: 1
     - ItemId: 1007
-      DropRate: 2
+      DropRate: 3
       DropAmount: 1
     - ItemId: 1008
-      DropRate: 2
+      DropRate: 3
       DropAmount: 1
     - ItemId: 1009
-      DropRate: 1
+      DropRate: 2
       DropAmount: 1
     - ItemId: 1010
-      DropRate: 1
+      DropRate: 2
       DropAmount: 1
     - ItemId: 1011
-      DropRate: 1
+      DropRate: 2
       DropAmount: 1
     - ItemId: 1012
-      DropRate: 1
+      DropRate: 2
       DropAmount: 1
     - ItemId: 3001
-      DropRate: 5
-      DropAmount: 3
+      DropRate: 10
+      DropAmount: 10
     - ItemId: 3002
-      DropRate: 4
+      DropRate: 5
       DropAmount: 3
     - ItemId: 3003
       DropRate: 3
-      DropAmount: 3
+      DropAmount: 1

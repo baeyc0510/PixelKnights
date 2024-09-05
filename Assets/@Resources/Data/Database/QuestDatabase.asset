@@ -25,7 +25,13 @@ MonoBehaviour:
         _literalTag: 
       _quota: 1
     _rewardItems:
-    - _itemId: 10001
+    - _itemId: 1001
+      _amount: 1
+    - _itemId: 1002
+      _amount: 1
+    - _itemId: 1003
+      _amount: 1
+    - _itemId: 1004
       _amount: 1
     _rewardGold: 0
     _unlockIdsOnComplete: 66000000
@@ -101,7 +107,7 @@ MonoBehaviour:
       _targetId: 1
       _targetTag:
         _literalTag: 
-      _quota: 16
+      _quota: 28
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
       _targetId: 1012
@@ -134,7 +140,7 @@ MonoBehaviour:
       _targetId: 2
       _targetTag:
         _literalTag: 
-      _quota: 11
+      _quota: 16
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
       _targetId: 1012
