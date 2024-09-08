@@ -32,11 +32,6 @@ namespace Controller.AI
             {
                 return;
             }
-
-            if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack_Strong))
-            {
-                Debug.Log("Something wrong");
-            }
             
             if (ControlledCharacter.CurrentHealth <= _nextSwingThreshold)
             {
