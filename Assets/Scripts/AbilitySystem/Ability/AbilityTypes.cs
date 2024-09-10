@@ -165,10 +165,31 @@ namespace AbilitySystem
     
     public struct AbilitySpecHandle
     {
+        public int ID => _id;
         private int _id;
         public AbilitySpecHandle(int id = -1)
         {
             _id = id;
+        }
+        public override int GetHashCode()
+        {
+            return _id.GetHashCode();
+        }
+        public override bool Equals(object obj)
+        {
+            if (obj is AbilitySpecHandle other)
+            {
+                return _id == other._id;
+            }
+            return false;
+        }
+        public static bool operator ==(AbilitySpecHandle left, AbilitySpecHandle right)
+        {
+            return left.Equals(right);
+        }
+        public static bool operator !=(AbilitySpecHandle left, AbilitySpecHandle right)
+        {
+            return !(left == right);
         }
     }
 

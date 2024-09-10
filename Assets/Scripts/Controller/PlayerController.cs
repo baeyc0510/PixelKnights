@@ -13,6 +13,7 @@ using TMPro;
 using Inputs;
 using Interaction;
 using InventorySystem;
+using Scene;
 using Sound;
 using System.Collections.Generic;
 using UI;
@@ -58,9 +59,6 @@ namespace Controller
 
             Manager_Input inputManager = Managers.InputManager;
             inputManager.Enable("Gameplay");
-            
-            BindUIInputs();
-            BindAbilityInputs();
         }
 
         private void BindUIInputs()
@@ -152,7 +150,13 @@ namespace Controller
         protected override void Start()
         {
             base.Start();
+        }
 
+        public void OnInitASC()
+        {
+            BindUIInputs();
+            BindAbilityInputs();
+            
             _hud = Managers.UIManager.GetUI<UI_HUD>();
             BindVitalUI();
             BindSKillSlotUI();
@@ -203,16 +207,19 @@ namespace Controller
             healthBar.MaxValue = PlayerCharacter.MaxHealth;
         }
         
+        
         private void BindSKillSlotUI()
         {
 
             UI_SkillHUD skillHUD = _hud.SkillHUD;
-            
+
             if (skillHUD != null)
             {
                 AbilitySpecHandle handle1 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Dash);
                 AbilitySpecHandle handle2 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Guard);
                 AbilitySpecHandle handle3 = CharacterASC.GetFirstSpecHandleByTag(GameplayTags.Ability_Active_Attack_Ultimate);
+
+                
                 var info1 = CharacterASC.GetActivationInfo(handle1);
                 var info2 = CharacterASC.GetActivationInfo(handle2);
                 var info3 = CharacterASC.GetActivationInfo(handle3);

@@ -6,11 +6,17 @@
  */
 
 using AbilitySystem;
+using Controller;
 
 namespace Character.Player
 {
     public class KnightCharacter : PlayerBase
     {
-        
+        protected override void Start()
+        {
+            base.Start();
+            var controller = CharacterController as PlayerController;
+            controller.OnInitASC();
+        }
     }
 }

@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 3129923033890164993}
   - component: {fileID: 2357973070709972804}
   - component: {fileID: 3291141048204148448}
-  - component: {fileID: 6276358658203283827}
   - component: {fileID: 5561757070749885981}
   m_Layer: 6
   m_Name: KnightCharacter
@@ -156,6 +155,7 @@ MonoBehaviour:
   PlayerDamagePrefab: {fileID: 4384010337998221475, guid: da16d535816820143b4f81b7821ded62, type: 3}
   EnemyDamagePrefab: {fileID: 4384010337998221475, guid: e2eb18e62257d8e428b60412354b5281, type: 3}
   GoldUIPrefab: {fileID: 1210484406813426686, guid: 45904e68b35a54142a114f1c0aa378c5, type: 3}
+  _testText: {fileID: 0}
   Ability_InputConfig: {fileID: 11400000, guid: b0883fee15fd6b14d9ae6769fac9db00, type: 2}
 --- !u!114 &2357973070709972804
 MonoBehaviour:
@@ -241,18 +241,6 @@ MonoBehaviour:
     PlayOnActivation: 0
     PlayOnEnd: 1
     PlayOnCancel: 0
---- !u!114 &6276358658203283827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1085254465156067176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!61 &5561757070749885981
 BoxCollider2D:
   m_ObjectHideFlags: 0

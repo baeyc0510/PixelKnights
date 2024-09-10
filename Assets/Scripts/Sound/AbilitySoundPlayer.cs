@@ -15,20 +15,19 @@ namespace Sound
     public class AbilitySoundPlayer : InitBase
     {
         [SerializeField] private List<AbilitySFXInfo> _abilitySounds = new List<AbilitySFXInfo>();
-
-        private SFXPlayerComponent _sfxPlayer;
         private AbilitySystemComponent _asc;
 
         protected override bool Initialize()
         {
             base.Initialize();
-
-            _sfxPlayer = gameObject.GetOrAddComponent<SFXPlayerComponent>();
             _asc = gameObject.GetOrAddComponent<AbilitySystemComponent>();
-            
-            RegisterSoundEvents();
-            
             return true;
+        }
+
+        protected override void Start()
+        {
+            base.Start();
+            RegisterSoundEvents();
         }
 
         private void RegisterSoundEvents()

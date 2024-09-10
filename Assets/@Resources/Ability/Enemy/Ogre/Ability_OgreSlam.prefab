@@ -68,6 +68,7 @@ MonoBehaviour:
   AttackKnockbackForce: 1
   AttackRange: 1.5
   AttackOffset: {x: 1, y: 0.5, z: 0}
+  ProjectilePrefab: {fileID: 0}
+  ProjectileSpeed: 1
   CameraShake: {fileID: 0}
   ShowAttackRange: 1
-  _stunDuration: 1

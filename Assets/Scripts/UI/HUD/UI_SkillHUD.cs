@@ -7,7 +7,7 @@ namespace UI
 {
     public class UI_SkillHUD : UIBase
     {
-        public List<UI_SkillSlot> SkillSlots;
+        public List<UI_SkillSlot> SkillSlots = new List<UI_SkillSlot>();
 
         public void Init(List<AbilityActivationInfo> skillInfos)
         {

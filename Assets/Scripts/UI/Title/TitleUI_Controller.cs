@@ -29,9 +29,10 @@ public class TitleUI_Controller : UIElement
     /// <param name="sceneName"></param>
     public void LoadScene(string sceneName)
     {
-
-        SceneManager.LoadScene(sceneName);
-
+        Managers.PreLoad((() =>
+        {
+            SceneManager.LoadScene(sceneName);
+        }), (s => Debug.Log(s)));
     }
 
     public void ExitGame()

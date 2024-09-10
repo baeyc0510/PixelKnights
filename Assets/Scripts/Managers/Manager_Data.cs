@@ -113,12 +113,12 @@ public class Manager_Data : IDisposable
         int loadCount = 0;
         int totalCount = 6; 
         
-        LoadDatabase<ItemDatabase>(() => { loadCount++; progress.Invoke("Load Character Data", loadCount, totalCount);},"Characters");
-        LoadDatabase<ItemDatabase>(() => { loadCount++; progress.Invoke("Load Item Data", loadCount, totalCount);},"Items");
-        LoadDatabase<QuestDatabase>(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);},"Quests");
-        LoadDatabase<DialogueDatabase>(() => { loadCount++; progress.Invoke("Load Quest Data",loadCount,totalCount);},"Dialogues");
-        LoadDatabase<SoundDatabase>(() => { loadCount++; progress.Invoke("Load Sound Data",loadCount,totalCount);},"Sounds");
-        LoadDatabase<ItemDropDatabase>(() => { loadCount++; progress.Invoke("Load Table Data",loadCount,totalCount);},"ItemDrops");
+        LoadDatabase<CharacterDatabase>(() => { ++loadCount; progress.Invoke("Load Character Data", loadCount, totalCount);},"Characters");
+        LoadDatabase<ItemDatabase>(() => { ++loadCount; progress.Invoke("Load Item Data", loadCount, totalCount);},"Items");
+        LoadDatabase<QuestDatabase>(() => { ++loadCount; progress.Invoke("Load Quest Data",loadCount,totalCount);},"Quests");
+        LoadDatabase<DialogueDatabase>(() => { ++loadCount; progress.Invoke("Load Dialogue Data",loadCount,totalCount);},"Dialogues");
+        LoadDatabase<SoundDatabase>(() => { ++loadCount; progress.Invoke("Load Sound Data",loadCount,totalCount);},"Sounds");
+        LoadDatabase<ItemDropDatabase>(() => { ++loadCount; progress.Invoke("Load ItemDrop Data",loadCount,totalCount);},"ItemDrops");
     }
 
     private void LoadDatabase<T>(Action onCompleted, string label) where T : ScriptableObject

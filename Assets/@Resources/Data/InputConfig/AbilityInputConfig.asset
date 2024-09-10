@@ -40,9 +40,6 @@ MonoBehaviour:
   - InputAction: 14
     AbilityTag:
       _literalTag: Ability.Active.Attack.Relay
-  - InputAction: 990
-    AbilityTag:
-      _literalTag: Ability.Debug.Console
   - InputAction: 18
     AbilityTag:
       _literalTag: Ability.Interaction.UsePortal

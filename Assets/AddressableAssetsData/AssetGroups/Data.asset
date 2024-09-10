@@ -23,6 +23,36 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ab0abccd19b30e4c9cf4cacbe4a533e
+    m_Address: DialogueDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Dialogues
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f7be4a4ef875d924181da3887ccd308a
+    m_Address: QuestDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Quests
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aba37116e5144de4e9a7dc23e204d064
+    m_Address: SoundDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7f966b51ed865b4db5816701ab47e8d
+    m_Address: ItemDropDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - ItemDrops
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff277b38e7086a94bbe622d30bafd0d9
+    m_Address: CharacterDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Characters
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

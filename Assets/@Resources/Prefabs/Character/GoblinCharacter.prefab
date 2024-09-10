@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 2033776356032609832}
   - component: {fileID: -5657896351003945956}
   - component: {fileID: 1004317264886491032}
-  - component: {fileID: 7240538495133437530}
   - component: {fileID: 5115888704142235456}
   m_Layer: 6
   m_Name: GoblinCharacter
@@ -219,18 +218,6 @@ MonoBehaviour:
   MaxMoveRange: 2
   MinAttackRange: 0.5
   AttackDelay: 1
---- !u!114 &7240538495133437530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8562128845341786637}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &5115888704142235456
 MonoBehaviour:
   m_ObjectHideFlags: 0

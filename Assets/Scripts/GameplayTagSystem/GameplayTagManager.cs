@@ -232,6 +232,7 @@ namespace GameplayTagSystem
         
         private void GenerateDefines(List<string> tags)
         {
+#if UNITY_EDITOR
             // 파일이 존재하지 않으면 생성
             FileUtils.CreateFileIfNotExists(_defineFilePath);
 
@@ -260,6 +261,8 @@ namespace GameplayTagSystem
 
             // 파일 생성 후 에디터에서 갱신
             AssetDatabase.Refresh();
+            
+#endif
         }
     }
 }

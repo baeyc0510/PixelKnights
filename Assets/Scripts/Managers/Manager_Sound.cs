@@ -12,7 +12,6 @@ using UnityEngine.Audio;
 
 public class Manager_Sound : MonoBehaviour
 {
-
     public const float MAX_VOLUME = 0;
     public const float MIN_VOLUME = -80;
 
@@ -20,7 +19,7 @@ public class Manager_Sound : MonoBehaviour
     private Dictionary<string, GameObject> _loopSoundContainer = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
-    private AudioMixer _mainMixer;
+    [SerializeField] private AudioMixer _mainMixer;
 
     /// <summary>
     /// 실재로 사운드를 플래이하는 함수
@@ -99,16 +98,19 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     public void Init()
     {
-
-        _mainMixer = Managers.AssetManager.GetLoadedAsset<AudioMixer>("MainMixer");
+        //_mainMixer = Managers.AssetManager.GetLoadedAsset<AudioMixer>("MainMixer");
         _sfxMixer = _mainMixer.FindMatchingGroups("SFX")[0];
         _bgmMixer = _mainMixer.FindMatchingGroups("BGM")[0];
 
         var config = Managers.SaveManager.Config;
 
-        SetMainVolume(config.MainVolume);
-        SetBGMVolume(config.BGMVolume);
-        SetSFXVolume(config.SFXVolume);
+        // SetMainVolume(config.MainVolume);
+        // SetBGMVolume(config.BGMVolume);
+        // SetSFXVolume(config.SFXVolume);
+        
+        SetMainVolume(50.0f);
+        SetBGMVolume(50.0f);
+        SetSFXVolume(50.0f);
 
     }
 
@@ -118,6 +120,8 @@ public class Manager_Sound : MonoBehaviour
         {
             return;
         }
+        
+        
         SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
         if (sfxInfo == null||sfxInfo.Clips.Count == 0)
         {

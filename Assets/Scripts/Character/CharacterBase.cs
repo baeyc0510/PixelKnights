@@ -10,6 +10,7 @@ using Controller;
 using CustomEvents;
 using GameplayTagSystem;
 using GameplayTagSystem.Event;
+using Scene;
 using System.Collections.Generic;
 using UI;
 using UnityEngine;

@@ -6,10 +6,12 @@
  */
 
 using Character;
+using Character.Player;
 using System;
 using System.Collections.Generic;
 using GameplayTagSystem;
 using GameplayTagSystem.Event;
+using Scene;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utils;
@@ -400,6 +402,11 @@ namespace AbilitySystem
             GameplayEvent gameplayEvent = new GameplayEvent();
             gameplayEvent.EventTag = new GameplayTag(eventType.ToString());
             gameplayEvent.Instigator = this;
+            if (OwnerCharacter is KnightCharacter)
+            {
+                TagTest test = Managers.UIManager.GetUI<TagTest>();
+                test.TestText.text = AbilityName + eventType.ToString();
+            }
             GameplayEventManager.SendGameplayEvent(OwnerASC.gameObject,gameplayEvent);
         }
     }

@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 1107169192221219336}
   - component: {fileID: 7087492217310366608}
   - component: {fileID: 4412618730707538606}
-  - component: {fileID: 8740644329416272071}
   - component: {fileID: 8155639446596125172}
   m_Layer: 6
   m_Name: TutorialGoblin
@@ -219,18 +218,6 @@ MonoBehaviour:
   MaxMoveRange: 2
   MinAttackRange: 0.5
   AttackDelay: 1
---- !u!114 &8740644329416272071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 661762385413787880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e6d19eb3c7629848a18b6e0090df34c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &8155639446596125172
 MonoBehaviour:
   m_ObjectHideFlags: 0

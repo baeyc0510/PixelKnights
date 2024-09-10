@@ -23,50 +23,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 32a59f8d47699e549b4d2baf1815aa56
-    m_Address: Sound_Button
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5dca605529a42ed46acc9cb16f622641
     m_Address: EmptyEvent
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dcad413947b104c4c92ab587ec1c80a6
-    m_Address: Sound_Player_Relay
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 985f93980d2412142a29b4dda10e37cb
-    m_Address: Sound_Player_Dash
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bc83553dbf74b5c43934db20e937041a
-    m_Address: Sound_Quest_Receive
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 995c3fabcb2089f49a7a46e303f67e3a
-    m_Address: Sound_Inventory
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c86b6d6bccc441c44959f1e23d20c299
-    m_Address: Sound_TP
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: eb392edcc8bd18544abdac0558f8a7de
-    m_Address: Sound_Slime_Jump
     m_ReadOnly: 0
     m_SerializedLabels:
     - PreLoad
@@ -77,57 +35,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 201f96d3c35dcee4090cd0bddf9f56bd
-    m_Address: OutLineObject
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - PreLoad
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 29265c51f8396cb4f933c9e71e023316
-    m_Address: Quest_99
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 428593f6b46bf494db548f2ed89b8e00
-    m_Address: Assets/Scenes/QuestExample/DebugQuestData/TestQuest_2.asset
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ff277b38e7086a94bbe622d30bafd0d9
-    m_Address: CharacterDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Characters
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1c0c8b2210dc1d546aeefe17a6e9248f
     m_Address: ItemDatabase
     m_ReadOnly: 0
     m_SerializedLabels:
     - Items
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9ab0abccd19b30e4c9cf4cacbe4a533e
-    m_Address: DialogueDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Dialogues
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f7be4a4ef875d924181da3887ccd308a
-    m_Address: QuestDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Quests
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: aba37116e5144de4e9a7dc23e204d064
-    m_Address: SoundDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Sounds
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d7f966b51ed865b4db5816701ab47e8d
-    m_Address: ItemDropDatabase
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - ItemDrops
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}

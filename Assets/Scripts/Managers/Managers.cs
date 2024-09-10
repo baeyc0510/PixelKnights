@@ -7,6 +7,7 @@
 
 using System;
 using UnityEngine;
+using Utils;
 
 public class Managers : MonoBehaviour
 {
@@ -101,12 +102,11 @@ public class Managers : MonoBehaviour
             
             if (go == null)
             {
-
                 go = new GameObject { name = "@Managers" };
-                _instance = go.AddComponent<Managers>();
-               _instance._soundManager = go.AddComponent<Manager_Sound>();
-
             }
+            
+            _instance = go.AddOrGetComponent<Managers>();
+            _instance._soundManager = go.AddOrGetComponent<Manager_Sound>();
 
             DontDestroyOnLoad(go);
             

@@ -24,25 +24,18 @@ using UnityEngine;
         {
             Init();
         }
-
-        protected virtual void OnEnable()
+        protected virtual void OnDisable()
         {
-            if (!_initialized)
-            {
-                Init();
-            }
+            
         }
 
-        protected virtual void OnDisable()
+        protected virtual void OnEnable()
         {
             
         }
 
         protected virtual void Start()
         {
-            if (!_initialized)
-            {
-                Init();
-            }
+            
         }
     }

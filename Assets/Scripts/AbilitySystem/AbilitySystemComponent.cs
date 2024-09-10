@@ -5,11 +5,13 @@
  * Description: 캐릭터의 어빌리티 시스템을 관리
  */
 
+using Character.Player;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using GameplayTagSystem;
 using GameplayTagSystem.Event;
+using Scene;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,19 +21,19 @@ namespace AbilitySystem
     public class AbilitySystemComponent : MonoBehaviour
     {
         // 부여된 어빌리티 스펙
-        private readonly Dictionary<AbilitySpecHandle, AbilitySpec> _grantedAbilities = new Dictionary<AbilitySpecHandle, AbilitySpec>();
+        private Dictionary<AbilitySpecHandle, AbilitySpec> _grantedAbilities = new Dictionary<AbilitySpecHandle, AbilitySpec>();
         // 부여된 어빌리티 활성 정보
-        private readonly Dictionary<AbilitySpecHandle, AbilityActivationInfo> _activationInfos = new Dictionary<AbilitySpecHandle, AbilityActivationInfo>();
+        private Dictionary<AbilitySpecHandle, AbilityActivationInfo> _activationInfos = new Dictionary<AbilitySpecHandle, AbilityActivationInfo>();
         // 어빌리티 인스턴스 목록
-        private readonly Dictionary<AbilitySpecHandle, HashSet<AbilityBase>> _activatedAbilities = new Dictionary<AbilitySpecHandle, HashSet<AbilityBase>>();
+        private Dictionary<AbilitySpecHandle, HashSet<AbilityBase>> _activatedAbilities = new Dictionary<AbilitySpecHandle, HashSet<AbilityBase>>();
         // 현재 적용되어 있는 이펙트 목록
-        private readonly Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
+        private Dictionary<EffectHandle, EffectExecutionInfo> _appliedEffects = new Dictionary<EffectHandle, EffectExecutionInfo>();
         // EffectHandle 생성용 카운터
         private int _effectCounter;
         // ASC에 부여된 태그 스택
-        private readonly GameplayTagStack _grantedTagStacks = new GameplayTagStack();
+        private GameplayTagStack _grantedTagStacks = new GameplayTagStack();
         // 차단된 어빌리티 태그 스택
-        private readonly GameplayTagStack _blockedAbilityStacks = new GameplayTagStack();
+        private GameplayTagStack _blockedAbilityStacks = new GameplayTagStack();
         // 컴포넌트 소유 Owner
         private IAbilitySystemInterface _owner;
         // Owner의 AttributeSet
@@ -42,7 +44,6 @@ namespace AbilitySystem
         private Coroutine _effectCoroutine;
         private float _minInterval = 0.0f;
         private bool _hasPeriodic = false;
-        
         
         public IAbilitySystemInterface Owner
         {
@@ -121,6 +122,7 @@ namespace AbilitySystem
             }
             
             AbilitySpecHandle specHandle = abilitySpec.MakeHandle();
+            
             if (_grantedAbilities.ContainsKey(specHandle))
             {
                 return specHandle;
@@ -368,9 +370,14 @@ namespace AbilitySystem
 
         public AbilitySpecHandle GetFirstSpecHandleByTag(GameplayTag gameplayTag)
         {
-            KeyValuePair<AbilitySpecHandle, AbilityActivationInfo> found = 
-                _activationInfos.FirstOrDefault((kvp => kvp.Value.AbilityTags.HasTagExact(gameplayTag)));
-            return found.Key;
+            foreach (var activationInfo in _activationInfos.Values)
+            {
+                
+                if (activationInfo.AbilityTags.HasTagExact(gameplayTag))
+                    return activationInfo.SpecHandle;
+            }
+
+            return new AbilitySpecHandle(-444);
         }
 
         /// <summary>
