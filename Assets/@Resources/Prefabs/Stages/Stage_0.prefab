@@ -235,7 +235,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 20
-  m_Sprite: {fileID: 21300000, guid: 91a30c2465234924d990abf098ba7046, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 54e208b8e0f6e405295485d05b953059, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -378,7 +378,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a4747b9826546dfae8466443340a927, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <StageId>k__BackingField: -1
+  StageName: 
   CameraConfinerShape: {fileID: 5380410945494261317}
+  _stageBGM: {fileID: 0}
   _triggerArea: {fileID: 0}
 --- !u!1 &8099444027018759304
 GameObject:
