@@ -53,6 +53,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Characters
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c0c8b2210dc1d546aeefe17a6e9248f
+    m_Address: ItemDatabase
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Items
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}
   m_SchemaSet:

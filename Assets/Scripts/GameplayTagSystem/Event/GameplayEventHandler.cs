@@ -13,7 +13,7 @@ namespace GameplayTagSystem.Event
 {
     public class GameplayEventHandler : MonoBehaviour
     {
-        private readonly Dictionary<GameplayTag, Action<GameplayEvent>> _eventCallbacks = new Dictionary<GameplayTag, Action<GameplayEvent>>();
+        private Dictionary<GameplayTag, Action<GameplayEvent>> _eventCallbacks = new Dictionary<GameplayTag, Action<GameplayEvent>>();
         
         /// <summary>
         /// EventTag에 해당하는 이벤트를 기다리는 콜백을 등록하고, 등록을 해제하는 핸들 반환

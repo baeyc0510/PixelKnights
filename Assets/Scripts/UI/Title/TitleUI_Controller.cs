@@ -7,6 +7,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
 
 public class TitleUI_Controller : UIElement
@@ -31,7 +32,7 @@ public class TitleUI_Controller : UIElement
     {
         Managers.PreLoad((() =>
         {
-            SceneManager.LoadScene(sceneName);
+            Addressables.LoadSceneAsync(sceneName);
         }), (s => Debug.Log(s)));
     }
 

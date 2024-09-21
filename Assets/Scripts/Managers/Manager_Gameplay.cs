@@ -283,8 +283,15 @@ public class Manager_Gameplay
     {
         if (_director != null)
         {
-            _director.Play(timelineAsset);
+            _director.playableAsset = timelineAsset;
+            foreach (var track in timelineAsset.GetOutputTracks())
+            {
+                var binding = _director.GetGenericBinding(track);
+                _director.SetGenericBinding(track, binding);
+            }
+            _director.Play();
         }
     }
+    
 
 }

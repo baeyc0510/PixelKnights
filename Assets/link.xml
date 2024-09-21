@@ -1,0 +1,12 @@
+<linker>
+    <type fullname="UnityEngine.AnimationClip" preserve="all" />
+    <type fullname="UnityEngine.Avatar" preserve="all" />
+    <type fullname="UnityEngine.AnimatorController" preserve="all" />
+    <type fullname="UnityEngine.RuntimeAnimatorController" preserve="all" />
+    <type fullname="UnityEngine.Animator" preserve="all" />
+    <type fullname="UnityEngine.AnimatorOverrideController" preserve="all" />
+    <assembly fullname="UnityEngine.Timeline" preserve="all"/>
+    <assembly fullname="UnityEngine">
+      <namespace fullname="UnityEngine.Playables" preserve="all"/>
+    </assembly>
+</linker>

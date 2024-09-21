@@ -1,6 +1,6 @@
 {
     "DialogueUIPrefab": {
-        "instanceID": 47522
+        "instanceID": 44322
     },
     "_dialogues": [
         {
@@ -163,7 +163,7 @@
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": [
                         {
-                            "instanceID": 31320
+                            "instanceID": 31330
                         }
                     ]
                 }
@@ -189,7 +189,7 @@
                     "_onStartDialogueEvents": [],
                     "_onEndDialogueEvents": [
                         {
-                            "instanceID": 31796
+                            "instanceID": 31818
                         }
                     ]
                 }
@@ -288,7 +288,7 @@
                         {
                             "ChoiceId": 0,
                             "Text": "도와준다",
-                            "NextDialogueId": 162
+                            "NextDialogueId": 0
                         },
                         {
                             "ChoiceId": 1,

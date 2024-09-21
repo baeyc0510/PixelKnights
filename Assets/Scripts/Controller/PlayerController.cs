@@ -9,17 +9,13 @@ using AbilitySystem;
 using Character;
 using Character.Player;
 using GameplayTagSystem;
-using TMPro;
 using Inputs;
-using Interaction;
 using InventorySystem;
-using Scene;
 using Sound;
 using System.Collections.Generic;
 using UI;
 using UI.Inventory;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Controller
 {
@@ -113,29 +109,16 @@ namespace Controller
                     
                 Managers.InputManager.BindActionPerformed("Gameplay",abilityInputInfo.InputAction, (context) =>
                 {
-                    if (CharacterASC == null)
+                    if (CharacterASC != null)
                     {
-                        return;
-                    }
-
-                    CharacterASC.TryActivateAbilityByTag(abilityTag);
-                    
-                    foreach (AbilitySpecHandle specHandle in CharacterASC.GetSpecHandlesByTag(abilityTag))
-                    {
-                        CharacterASC.AbilityInputPerformed(specHandle,context);
+                        CharacterASC.AbilityInputTagPressed(abilityTag,context);
                     }
                 });
-                
                 Managers.InputManager.BindActionCanceled("Gameplay",abilityInputInfo.InputAction, (context) =>
                 {
-                    if (CharacterASC == null)
+                    if (CharacterASC != null)
                     {
-                        return;
-                    }
-
-                    foreach (AbilitySpecHandle specHandle in CharacterASC.GetSpecHandlesByTag(abilityTag))
-                    {
-                        CharacterASC.AbilityInputCanceled(specHandle,context);
+                        CharacterASC.AbilityInputTagReleased(abilityTag, context);
                     }
                 });
             }

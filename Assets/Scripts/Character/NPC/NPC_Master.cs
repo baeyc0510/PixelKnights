@@ -66,5 +66,10 @@ namespace Character.NPC
                 handle.Invoke();
             }
         }
+
+        public override void EndDialogue(int dialogueId, int choiceId, bool hasNextDialogue)
+        {
+            base.EndDialogue(dialogueId, choiceId, hasNextDialogue);
+        }
     }
 }

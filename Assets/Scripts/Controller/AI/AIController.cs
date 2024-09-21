@@ -92,18 +92,12 @@ namespace Controller.AI
         private GameObject _target;
         private Coroutine _updateAICoroutine;
         private bool _canTick;
-        private bool _controllerInitialized = false;
         
         // State
         private ECharacterState _characterState = ECharacterState.None;
 
         protected virtual void Init()
         {
-            if (_controllerInitialized)
-            {
-                return;
-            }
-            
             _target = GameObject.FindGameObjectWithTag("Player");
             CanTick = true;
             CharacterState = ECharacterState.Idle;
@@ -157,6 +151,12 @@ namespace Controller.AI
                         DestX = _initX;
                         CharacterState = ECharacterState.Walk;
                     }
+                }
+                
+                if (CharacterASC == null)
+                {
+                    yield return null;
+                    continue;
                 }
                 
                 switch (CharacterState)
@@ -254,6 +254,10 @@ namespace Controller.AI
         
         protected virtual void DoIdle()
         {
+            if (CharacterASC == null)
+            {
+                return;
+            }
             if (CharacterASC.HasTag(GameplayTags.Ability_Active_Attack))
             {
                 return;

@@ -27,3 +27,5 @@ MonoBehaviour:
         Coefficient: 0
         PreMultiplyAdditive: 0
         PostMultiplyAdditive: 0
+    TagsToGrant:
+      _serializedTags: []

@@ -6,6 +6,7 @@
 */
 
 using AbilitySystem;
+using Scene;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;

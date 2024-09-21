@@ -5,6 +5,7 @@
  * Description: 음향 관리 매니저
  */
 
+using Scene;
 using Sound;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,7 +20,7 @@ public class Manager_Sound : MonoBehaviour
     private Dictionary<string, GameObject> _loopSoundContainer = new Dictionary<string, GameObject>();
     private AudioMixerGroup _sfxMixer;
     private AudioMixerGroup _bgmMixer;
-    [SerializeField] private AudioMixer _mainMixer;
+    private AudioMixer _mainMixer;
 
     /// <summary>
     /// 실재로 사운드를 플래이하는 함수
@@ -98,7 +99,7 @@ public class Manager_Sound : MonoBehaviour
     /// </summary>
     public void Init()
     {
-        //_mainMixer = Managers.AssetManager.GetLoadedAsset<AudioMixer>("MainMixer");
+        _mainMixer = Managers.AssetManager.GetLoadedAsset<AudioMixer>("MainMixer");
         _sfxMixer = _mainMixer.FindMatchingGroups("SFX")[0];
         _bgmMixer = _mainMixer.FindMatchingGroups("BGM")[0];
 
@@ -107,11 +108,9 @@ public class Manager_Sound : MonoBehaviour
         // SetMainVolume(config.MainVolume);
         // SetBGMVolume(config.BGMVolume);
         // SetSFXVolume(config.SFXVolume);
-        
-        SetMainVolume(50.0f);
-        SetBGMVolume(50.0f);
-        SetSFXVolume(50.0f);
-
+        SetMainVolume(1.0f);
+        SetBGMVolume(1.0f);
+        SetSFXVolume(1.0f);
     }
 
     public void PlaySound(ESoundName soundName, GameObject instigator=null)
@@ -120,7 +119,6 @@ public class Manager_Sound : MonoBehaviour
         {
             return;
         }
-        
         
         SFXInfo sfxInfo = Managers.DataManager.GetSoundData(soundName);
         if (sfxInfo == null||sfxInfo.Clips.Count == 0)

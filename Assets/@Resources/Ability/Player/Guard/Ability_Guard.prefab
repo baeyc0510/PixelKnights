@@ -56,6 +56,7 @@ MonoBehaviour:
   BlockAbilityTags:
     _serializedTags:
     - _literalTag: Ability.Active.Attack
+    - _literalTag: Ability.Active.Hurt
     - _literalTag: Ability.Movement
   CancelAbilityTags:
     _serializedTags:

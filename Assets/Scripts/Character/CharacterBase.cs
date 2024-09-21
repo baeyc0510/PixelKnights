@@ -382,6 +382,7 @@ namespace Character
             }
 
             GameplayEvent hitEvent = new GameplayEvent(GameplayTags.Event_Hit, sourceObject, this);
+            hitEvent.OptionalObject = sourceObject;
             GameplayEventManager.SendGameplayEvent(gameObject,hitEvent);
             
             // 방어력의 60% 만큼 데미지 감소

@@ -730,19 +730,47 @@ namespace AbilitySystem
         {
             return GameplayEventManager.WaitGameplayEvent(gameObject, new GameplayTag(eventType.ToString()), (evt) =>
             {
-                InvokeIfMatchesTag(evt,abilityTag,callback);
+                AbilityBase ability = evt.Instigator as AbilityBase;
+                if (ability == null)
+                {
+                    return;
+                }
+                if (ability.AbilityTags.HasTagExact(abilityTag))
+                {
+                    callback?.Invoke();
+                }
             });
         }
-        private void InvokeIfMatchesTag(GameplayEvent evt, GameplayTag abilityTag, Action callback)
+        /// <summary>
+        /// Tag에 해당하는 어빌리티를 활성화하고 InputPerformed의 CallbackContext를 전달
+        /// </summary>
+        /// <param name="abilityTag">어빌리티 태그</param>
+        /// <param name="context">InputCallbackContext</param>
+        public void AbilityInputTagPressed(GameplayTag abilityTag, InputAction.CallbackContext context)
         {
-            AbilityBase ability = evt.Instigator as AbilityBase;
-            if (ability == null)
+            foreach ((AbilitySpecHandle specHandle, AbilityActivationInfo activationInfo) in _activationInfos)
             {
-                return;
+                if (activationInfo.AbilityTags.HasTagExact(abilityTag))
+                {
+                    TryActivateAbility(specHandle);
+                    AbilityInputPerformed(specHandle,context);
+                }
             }
-            if (ability.AbilityTags.HasTag(abilityTag))
+        }
+        
+        /// <summary>
+        /// Tag에 해당하는 어빌리티를 활성화하고 InputCanceled CallbackContext를 전달
+        /// </summary>
+        /// <param name="abilityTag">어빌리티 태그</param>
+        /// <param name="context">InputCallbackContext</param>
+        public void AbilityInputTagReleased(GameplayTag abilityTag, InputAction.CallbackContext context)
+        {
+            foreach ((AbilitySpecHandle specHandle, AbilityActivationInfo activationInfo) in _activationInfos)
             {
-                callback?.Invoke();
+                if (activationInfo.AbilityTags.HasTagExact(abilityTag))
+                {
+                    AbilityInputCanceled(specHandle,context);
+                }
             }
         }
     }

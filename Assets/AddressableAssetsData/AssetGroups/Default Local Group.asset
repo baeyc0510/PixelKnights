@@ -35,11 +35,33 @@ MonoBehaviour:
     m_SerializedLabels:
     - PreLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1c0c8b2210dc1d546aeefe17a6e9248f
-    m_Address: ItemDatabase
+  - m_GUID: f4ffe80f65afdb2468d50ed7cc0a49b9
+    m_Address: Assets/@Resources/Timeline/Stage0/TL_ST0_MasterRun.playable
     m_ReadOnly: 0
     m_SerializedLabels:
-    - Items
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b36105d8c6e006f48a7040a396defe6b
+    m_Address: Assets/@Resources/Timeline/Stage0/TL_ST0_Help.playable
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 08b1a830fbe616845a9ad0d3364a124f
+    m_Address: Assets/@Resources/Prefabs/Stages/Stage.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PreLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c9cfa26abfee488c85f1582747f6a02
+    m_Address: PlayScene
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34457eaadca2c774e9bd3eb9afeaa724
+    m_Address: SettingScene
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: da8bd44542198f24cb705814c163ac27, type: 2}

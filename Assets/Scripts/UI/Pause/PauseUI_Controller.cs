@@ -73,9 +73,7 @@ public class PauseUI_Controller : UIElement
 
     public void Exit()
     {
-
-        SceneManager.LoadScene("IntroScene");
-
+        SceneManager.LoadScene("MainScene");
     }
 
     private void OnDestroy()

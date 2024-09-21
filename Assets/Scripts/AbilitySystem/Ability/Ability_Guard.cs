@@ -45,6 +45,7 @@ namespace AbilitySystem.Ability
             
             WaitEvent(GameplayTags.Event_Hit, (evt) =>
             {
+                Debug.Log("Guard");
                 if (evt.OptionalObject is not EnemyBase enemy)
                 {
                     EndAbility();
