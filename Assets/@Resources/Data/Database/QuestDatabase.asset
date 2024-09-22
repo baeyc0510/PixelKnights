@@ -153,9 +153,15 @@ MonoBehaviour:
       _targetTag:
         _literalTag: 
       _quota: 1
-    - _conditionName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC \uAD6C\uD558\uAE30"
+    - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
       _targetId: 1014
+      _targetTag:
+        _literalTag: 
+      _quota: 1
+    - _conditionName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC \uAD6C\uD558\uAE30"
+      _conditionType: 6
+      _targetId: 1015
       _targetTag:
         _literalTag: 
       _quota: 1
