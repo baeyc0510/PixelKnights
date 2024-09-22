@@ -894,3 +894,21 @@ MonoBehaviour:
     _dropTableIDs: 
     _npcQuests: []
     _npcChats: []
+  - _characterType: 20
+    _characterID: 1015
+    _characterName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC"
+    _profileImage: {fileID: 21300000, guid: 5a1ed6897d267a74aa595f684e7f153e, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+      TagsToGrant:
+        _serializedTags: []
+    _defaultAbilities:
+      Abilities: []
+    _enemyDropGold: 0
+    _dropTableIDs: 
+    _npcQuests: []
+    _npcChats: []
