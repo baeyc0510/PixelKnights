@@ -107,7 +107,7 @@ MonoBehaviour:
       _targetId: 1
       _targetTag:
         _literalTag: 
-      _quota: 28
+      _quota: 26
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
       _targetId: 1012
@@ -140,7 +140,7 @@ MonoBehaviour:
       _targetId: 2
       _targetTag:
         _literalTag: 
-      _quota: 16
+      _quota: 15
     - _conditionName: "\uB9C8\uC744 \uC8FC\uBBFC \uAD6C\uCD9C\uD558\uAE30"
       _conditionType: 6
       _targetId: 1012

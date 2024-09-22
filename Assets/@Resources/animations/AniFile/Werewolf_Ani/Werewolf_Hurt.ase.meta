@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: Werewolf_Hurt_Clip
-    second: {fileID: 7400000, guid: b5c15aa19e645d040be05c35b10bb05e, type: 2}
+    second: {fileID: 7400000, guid: c51374adfe70a2b48a6a94c62b7c9fc1, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -79,7 +79,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -92,7 +92,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -102,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638580051940745585
+  platformSettingsDirtyTick: 638626230750649104
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Werewolf_Hurt_Frame_1
     originalName: 
-    pivot: {x: 0.46491227, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 240}
   - name: Werewolf_Hurt_Frame_2
     originalName: 
-    pivot: {x: 0.4827586, y: -0.0877193}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 4}
   - name: Werewolf_Hurt_Frame_3
     originalName: 
-    pivot: {x: 0.46956518, y: -0.09174313}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 244, y: 4}
   - name: Werewolf_Hurt_Frame_0
     originalName: 
-    pivot: {x: 0.47747746, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2

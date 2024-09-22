@@ -315,28 +315,29 @@ MonoBehaviour:
   _frames:
   - CutsceneImage: {fileID: 21300000, guid: 74e83be15c38ca648a20080ba8fe9f3d, type: 3}
     CutsceneText: "\uACFC\uAC70 \uC601\uC6C5\uC774\uB77C \uBD88\uB9AC\uC5C8\uB358
-      5\uBA85\uC758 \uAE30\uC0AC\uB2E8\uC740\\n\uB9C8\uC655\uC744 \uBD09\uC778\uC2DC\uCF30\uC73C\uB098 "
-    Duration: 2.5
+      5\uBA85\uC758 \uAE30\uC0AC\uB2E8\uC740<br>\uB9C8\uC655\uC744 \uBD09\uC778\uC2DC\uCF30\uC73C\uB098 "
+    Duration: 3.5
   - CutsceneImage: {fileID: 21300000, guid: 1857280aaff37a446b29d31e3ec20451, type: 3}
     CutsceneText: "\uADF8\uC758 \uBD80\uD65C\uC744 \uC608\uACAC\uD558\uC5EC \uC601\uC6C5\uC758
       \uD798\uC744 \uBBF8\uB798\uB85C \uB118\uACBC\uB2E4."
-    Duration: 2.5
+    Duration: 3
   - CutsceneImage: {fileID: 21300000, guid: 5350ae90494a43c409988a915dad1fb5, type: 3}
     CutsceneText: 
-    Duration: 1.5
+    Duration: 3
   - CutsceneImage: {fileID: 21300000, guid: 8ecaeac84a631024ab4bd4a3dfdc531b, type: 3}
     CutsceneText: "\uADF8\uB807\uAC8C \uC608\uC5B8\uC11C\uC5D0 \uC801\uD78C \uB9C8\uC655\uC758
-      \uBD80\uD65C\uC774 \uAC00\uAE4C\uC6CC\uC9C4 \uC5B4\uB290 \uB0A0."
-    Duration: 2.5
+      \uBD80\uD65C\uC774 \uAC00\uAE4C\uC6CC\uC9C4<br>\uC5B4\uB290 \uB0A0."
+    Duration: 3.5
   - CutsceneImage: {fileID: 21300000, guid: c74ab08e4a9aaa642a1541e4f02e84e3, type: 3}
     CutsceneText: "\uBAAC\uC2A4\uD130\uC758 \uCD9C\uD604\uC774 \uC7A6\uC544\uC9C0\uC790
-      \uC0AC\uB78C\uB4E4\uC740 \uB2E4\uC2DC \uD55C \uBC88\\n'\uAE30\uC0AC\uB2E8'\uC744
+      \uC0AC\uB78C\uB4E4\uC740 \uB2E4\uC2DC \uD55C \uBC88<br>'\uAE30\uC0AC\uB2E8'\uC744
       \uC124\uB9BD\uD558\uC5EC \uC601\uC6C5\uC744 \uCC3E\uC558\uACE0"
-    Duration: 2.5
+    Duration: 3.5
   - CutsceneImage: {fileID: 21300000, guid: c74ab08e4a9aaa642a1541e4f02e84e3, type: 3}
     CutsceneText: "\uC774\uC73D\uACE0 \uC601\uC6C5\uC758 \uD798\uC744 \uAC00\uC9C4
       \uD55C \uBAA8\uD5D8\uAC00\uB97C \uC601\uC785\uD558\uAC8C \uB41C\uB2E4."
-    Duration: 2.5
+    Duration: 3
+  _cutsceneBGM: {fileID: 8300000, guid: 4891de55e9fad9345bffae1b6cbd6a86, type: 3}
   _nextSceneName: PlayScene
 --- !u!1 &413564498
 GameObject:

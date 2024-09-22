@@ -132,5 +132,17 @@ namespace Sound
         TlantHit = 431,
         TlantAttack = 432,
         TlantDie = 433,
+        
+        SkeletonHit = 441,
+        SkeletonAttack = 442,
+        SkeletonDie = 443,
+        
+        OgreHit = 451,
+        OgreAttack = 452,
+        OgreDie = 453,
+        
+        WerewolfHit = 461,
+        WerewolfAttack = 462,
+        WerewolfDie = 463,
     }
 }

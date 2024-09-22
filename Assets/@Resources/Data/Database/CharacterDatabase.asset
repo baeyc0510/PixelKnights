@@ -44,7 +44,7 @@ MonoBehaviour:
       - AttributeDef: 3
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 10
+        FloatMagnitude: 15
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -544,7 +544,7 @@ MonoBehaviour:
       - AttributeDef: 2
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 1000
+        FloatMagnitude: 300
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -553,7 +553,7 @@ MonoBehaviour:
       - AttributeDef: 1
         ModifierOp: 2
         EffectCalcType: 0
-        FloatMagnitude: 1000
+        FloatMagnitude: 300
         AttributeBasedMagnitude:
           BaseAttribute: 0
           Coefficient: 0
@@ -812,6 +812,84 @@ MonoBehaviour:
         _serializedTags: []
     _defaultAbilities:
       Abilities: []
+    _enemyDropGold: 0
+    _dropTableIDs: 
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 20
+    _characterID: 1100
+    _characterName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC"
+    _profileImage: {fileID: 21300000, guid: 5a1ed6897d267a74aa595f684e7f153e, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers: []
+      TagsToGrant:
+        _serializedTags: []
+    _defaultAbilities:
+      Abilities: []
+    _enemyDropGold: 0
+    _dropTableIDs: 
+    _npcQuests: []
+    _npcChats: []
+  - _characterType: 10
+    _characterID: 302
+    _characterName: "\uB77C\uC774\uCE78"
+    _profileImage: {fileID: -1757858594910516294, guid: d1f563f964732974fbc44e4a67e7728b, type: 3}
+    _defaultAttributes:
+      DurationPolicy: 0
+      Duration: 0
+      Period: 0
+      ExecutePeriodicOnApplication: 0
+      Modifiers:
+      - AttributeDef: 1
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 300
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 2
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 300
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 3
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      - AttributeDef: 4
+        ModifierOp: 2
+        EffectCalcType: 0
+        FloatMagnitude: 10
+        AttributeBasedMagnitude:
+          BaseAttribute: 0
+          Coefficient: 0
+          PreMultiplyAdditive: 0
+          PostMultiplyAdditive: 0
+      TagsToGrant:
+        _serializedTags: []
+    _defaultAbilities:
+      Abilities:
+      - _abilityPrefab: {fileID: 6103158486936597249, guid: cb76f0edf51f22c4e9fdbbb396fe1ad8, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 1720062692231493622, guid: 8adf7c7b199063a4f9ac02e5aa4566a4, type: 3}
+        AbilityLevel: 0
+      - _abilityPrefab: {fileID: 2404885897559625048, guid: 2bf9573183dafa548ace3cd9be4f78f9, type: 3}
+        AbilityLevel: 0
     _enemyDropGold: 0
     _dropTableIDs: 
     _npcQuests: []

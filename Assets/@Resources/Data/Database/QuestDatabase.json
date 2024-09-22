@@ -17,7 +17,19 @@
             ],
             "_rewardItems": [
                 {
-                    "_itemId": 10001,
+                    "_itemId": 1001,
+                    "_amount": 1
+                },
+                {
+                    "_itemId": 1002,
+                    "_amount": 1
+                },
+                {
+                    "_itemId": 1003,
+                    "_amount": 1
+                },
+                {
+                    "_itemId": 1004,
                     "_amount": 1
                 }
             ],
@@ -130,7 +142,7 @@
                     "_targetTag": {
                         "_literalTag": ""
                     },
-                    "_quota": 16
+                    "_quota": 26
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",
@@ -177,7 +189,7 @@
                     "_targetTag": {
                         "_literalTag": ""
                     },
-                    "_quota": 11
+                    "_quota": 15
                 },
                 {
                     "_conditionName": "마을 주민 구출하기",

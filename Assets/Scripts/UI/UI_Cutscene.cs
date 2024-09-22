@@ -5,6 +5,7 @@
  * Description: (Write DESCRIPTION)
  */
 
+using Sound;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -28,6 +29,7 @@ namespace UI
         [SerializeField] private Image _image;
         [SerializeField] private TMP_Text _text;
         [SerializeField] private List<CutsceneFrame> _frames = new List<CutsceneFrame>();
+        [SerializeField] private AudioClip _cutsceneBGM;
         [SerializeField] private string _nextSceneName;
 
         private Coroutine _fadeCoroutine;
@@ -40,6 +42,10 @@ namespace UI
         public void StartCutscene()
         {
             StartCoroutine(CoPlayCutscene());
+            if (_cutsceneBGM != null)
+            {
+                Managers.SoundManager?.PlaySound(_cutsceneBGM,ESoundType.BGM,String.Empty,true);
+            }
         }
 
         IEnumerator CoPlayCutscene()
@@ -71,12 +77,12 @@ namespace UI
             _image.color = newColor;
             _text.color = newColor;
             
-            // 0.3초 동안 알파 값을 0에서 1로 부드럽게 변경
-            while (currentTime < 0.3f)
+            // 알파 값을 0에서 1로 부드럽게 변경
+            while (currentTime < 0.5f)
             {
                 // 경과 시간 비율 계산
                 currentTime += Time.deltaTime;
-                float alpha = Mathf.Clamp01(currentTime / 0.3f);
+                float alpha = Mathf.Clamp01(currentTime / 0.5f);
 
                 // 알파 값을 적용
                 newColor.a = alpha;

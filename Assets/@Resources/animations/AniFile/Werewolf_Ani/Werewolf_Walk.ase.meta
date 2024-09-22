@@ -7,7 +7,7 @@ ScriptedImporter:
       type: UnityEngine:AnimationClip
       assembly: UnityEngine.AnimationModule
       name: Werewolf_Walk_Clip
-    second: {fileID: 7400000, guid: 53244558621b35344912af55432e8ddf, type: 2}
+    second: {fileID: 7400000, guid: 31bafa0a65c211d4389610f74f5750e4, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -79,7 +79,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -92,7 +92,7 @@ ScriptedImporter:
     fileImportMode: 1
     importHiddenLayers: 0
     layerImportMode: 1
-    defaultPivotSpace: 0
+    defaultPivotSpace: 1
     defaultPivotAlignment: 7
     customPivotPosition: {x: 0.5, y: 0.5}
     mosaicPadding: 4
@@ -102,7 +102,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 638580053599218339
+  platformSettingsDirtyTick: 638626231678222559
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -128,8 +128,8 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Werewolf_Walk_Frame_0
     originalName: 
-    pivot: {x: 0.49999997, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -148,8 +148,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 230}
   - name: Werewolf_Walk_Frame_1
     originalName: 
-    pivot: {x: 0.5416666, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -168,8 +168,8 @@ ScriptedImporter:
     uvTransform: {x: 224, y: 230}
   - name: Werewolf_Walk_Frame_2
     originalName: 
-    pivot: {x: 0.5952381, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -188,8 +188,8 @@ ScriptedImporter:
     uvTransform: {x: 606, y: 230}
   - name: Werewolf_Walk_Frame_3
     originalName: 
-    pivot: {x: 0.625, y: -0.10091743}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -208,8 +208,8 @@ ScriptedImporter:
     uvTransform: {x: 432, y: 4}
   - name: Werewolf_Walk_Frame_4
     originalName: 
-    pivot: {x: 0.6486487, y: -0.10091743}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -228,8 +228,8 @@ ScriptedImporter:
     uvTransform: {x: 600, y: 4}
   - name: Werewolf_Walk_Frame_5
     originalName: 
-    pivot: {x: 0.64935064, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -248,8 +248,8 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 458}
   - name: Werewolf_Walk_Frame_6
     originalName: 
-    pivot: {x: 0.62650603, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -268,8 +268,8 @@ ScriptedImporter:
     uvTransform: {x: 782, y: 230}
   - name: Werewolf_Walk_Frame_7
     originalName: 
-    pivot: {x: 0.60919535, y: -0.09090909}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -288,8 +288,8 @@ ScriptedImporter:
     uvTransform: {x: 424, y: 230}
   - name: Werewolf_Walk_Frame_8
     originalName: 
-    pivot: {x: 0.54639167, y: -0.10091743}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2
@@ -308,8 +308,8 @@ ScriptedImporter:
     uvTransform: {x: 230, y: 4}
   - name: Werewolf_Walk_Frame_9
     originalName: 
-    pivot: {x: 0.4862385, y: -0.10091743}
-    alignment: 9
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 7
     border: {x: 0, y: 0, z: 0, w: 0}
     rect:
       serializedVersion: 2

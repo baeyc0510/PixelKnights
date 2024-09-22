@@ -40,11 +40,12 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
             return _saveData;
         }
     }
-    private SceneObject _interactionTarget = null;
+    
     [SerializeField] private int _defaultDialogueId = -1;
     private List<NPCQuest> _questList = new List<NPCQuest>();
     private UI_ChatBox _chatBox;
     private Image _questNotification;
+    protected SceneObject InteractionTarget = null;
     public int CharacterId => _characterId;
 
     [SerializeField] private int _startupChatId = -1;
@@ -180,7 +181,7 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
         
         _chatBox.SetNpcChatAndPlay(null);
         
-        _interactionTarget = target;
+        InteractionTarget = target;
         
         Managers.QuestManager.NotifyQuestEvent(new QuestNotify(EQuestConditionType.TalkNPC,_characterId));
         
@@ -321,12 +322,12 @@ public class NPCBase : SceneObject, IInteractable, IDialogueSystemInterface, IQu
 
     public virtual void EndInteraction()
     {
-        if (_interactionTarget is CharacterBase targetCharacter)
+        if (InteractionTarget is CharacterBase targetCharacter)
         {
             GameplayLibrary.EndInteraction(targetCharacter);
         }
 
-        _interactionTarget = null;
+        InteractionTarget = null;
     }
 
     public virtual void OnCompleteQuest(int questId)

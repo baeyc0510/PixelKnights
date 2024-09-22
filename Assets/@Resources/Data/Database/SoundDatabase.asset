@@ -245,3 +245,48 @@ MonoBehaviour:
     Clips:
     - {fileID: 8300000, guid: 282d173241955624f9dd28079eeeae44, type: 3}
     SelectRandom: 0
+  - _soundName: 441
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 442
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 443
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 451
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 452
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 453
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 461
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 462
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
+  - _soundName: 463
+    SoundType: 0
+    PlayType: 0
+    Clips: []
+    SelectRandom: 0
