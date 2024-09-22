@@ -277,7 +277,7 @@ MonoBehaviour:
   - _dialogueName: "Q7_\uAE30\uC0AC\uB2E8\uC7A5\uC758 \uBD80\uD0C1 2 (NPC3)"
     _dialogueId: 165
     _dialogues:
-    - _speakerId: 1014
+    - _speakerId: 1015
       _speakerPosition: 0
       _text: "\uB355\uBD84\uC5D0 \uC0B4\uC558\uB124 \uACE0\uB9D9\uB124 \uACE0\uB9C8\uC6CC!!"
       _choices: []
