@@ -887,7 +887,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e20c7f862c01ee4a924208be8211aaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mainMixer: {fileID: 24100000, guid: 3ee47fac0aacb9f42bd76162073214ff, type: 2}
 --- !u!4 &1636083021
 Transform:
   m_ObjectHideFlags: 0
@@ -1089,7 +1088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: PlayScene
+      value: IntroCutscene
       objectReference: {fileID: 0}
     - target: {fileID: 7861231022727348741, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: _clickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
