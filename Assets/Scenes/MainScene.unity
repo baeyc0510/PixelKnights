@@ -918,6 +918,10 @@ PrefabInstance:
       propertyPath: _enterEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1828706715233829613, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 269
+      objectReference: {fileID: 0}
     - target: {fileID: 2754147789118663813, guid: 8d5eca0b61215b74bb355a44404ac946, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -301
