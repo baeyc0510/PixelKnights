@@ -8230,7 +8230,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_BoundingShape2D: {fileID: 166759860821572588}
+  m_BoundingShape2D: {fileID: 1621702726}
   m_Damping: 0.5
   m_MaxWindowSize: -1
 --- !u!4 &1408934186082196212
@@ -8242,7 +8242,7 @@ Transform:
   m_GameObject: {fileID: 8072348816318497622}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 97.32933, y: -0.13764, z: -10}
+  m_LocalPosition: {x: 237.03111, y: -0.30287, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9908,7 +9908,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_NoiseProfile: {fileID: 11400000, guid: b22c4aa56151b304dbb700b13098090e, type: 2}
+  m_NoiseProfile: {fileID: 11400000, guid: 2db25d85588ae084891a017e67168045, type: 2}
   m_PivotOffset: {x: 0, y: 0, z: 0}
   m_AmplitudeGain: 0
   m_FrequencyGain: 0
@@ -12776,7 +12776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8799588035496523071, guid: f4545c51d714a9c4d943c1da927aab0d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -14920,6 +14920,10 @@ PrefabInstance:
     - target: {fileID: 6346793328667437633, guid: fb4cda7b2059cc94fb58975d61e9a055, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952989754831539643, guid: fb4cda7b2059cc94fb58975d61e9a055, type: 3}
+      propertyPath: m_Constraints
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8064011990284697033, guid: fb4cda7b2059cc94fb58975d61e9a055, type: 3}
       propertyPath: m_Name
