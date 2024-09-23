@@ -170,6 +170,7 @@ MonoBehaviour:
   _questsLayout: {fileID: 7761990718351573678}
   _textPrefab: {fileID: 4322923071147260011, guid: 95633ad7e956ddc4ea68510834a51c16, type: 3}
   _handle: {fileID: 1248001935473328209}
+  _toggle: {fileID: 0}
   _boardOpenSprite: {fileID: 789133596, guid: 685f9a501c3cef3439d2e41ac1ea9c46, type: 3}
   _boardCloseSprite: {fileID: 21300000, guid: bdc6e95edd240414d80b938f1042feed, type: 3}
 --- !u!1 &8145661992763429764
@@ -238,7 +239,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bdc6e95edd240414d80b938f1042feed, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c60fc94c72a7118439fbb6ae0c8efeee, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
