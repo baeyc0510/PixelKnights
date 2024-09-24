@@ -16,7 +16,7 @@ MonoBehaviour:
   - _characterType: 0
     _characterID: 101
     _characterName: "\uAE30\uC0AC"
-    _profileImage: {fileID: 21300000, guid: b56b9f17e4c7ca14fb8bd084b0798788, type: 3}
+    _profileImage: {fileID: 0}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -640,7 +640,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 999
     _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
-    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _profileImage: {fileID: 21300000, guid: 96ae6fd6174be4fb1bc5b31cd825b3fd, type: 3}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -699,7 +699,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1000
     _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
-    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _profileImage: {fileID: 21300000, guid: 96ae6fd6174be4fb1bc5b31cd825b3fd, type: 3}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -723,7 +723,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1001
     _characterName: "\uAE30\uC0AC\uB2E8\uC7A5"
-    _profileImage: {fileID: 21300000, guid: 68e37442202cda64ba8cf92e71af80c7, type: 3}
+    _profileImage: {fileID: 21300000, guid: 96ae6fd6174be4fb1bc5b31cd825b3fd, type: 3}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -747,7 +747,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1011
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC"
-    _profileImage: {fileID: 21300000, guid: e4edae06c79e0034595dfce3f1e3575f, type: 3}
+    _profileImage: {fileID: 0}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -765,7 +765,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1012
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 1"
-    _profileImage: {fileID: 21300000, guid: 4634f5fe5c174774685cbf797b86b5db, type: 3}
+    _profileImage: {fileID: 0}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -783,7 +783,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1013
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 2"
-    _profileImage: {fileID: 21300000, guid: 7b127a6cc0765354690bd885f5484c36, type: 3}
+    _profileImage: {fileID: 0}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -801,7 +801,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1014
     _characterName: "\uB9C8\uC744 \uC8FC\uBBFC 3"
-    _profileImage: {fileID: 21300000, guid: e4edae06c79e0034595dfce3f1e3575f, type: 3}
+    _profileImage: {fileID: 0}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -819,7 +819,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1100
     _characterName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC"
-    _profileImage: {fileID: 21300000, guid: 5a1ed6897d267a74aa595f684e7f153e, type: 3}
+    _profileImage: {fileID: 21300000, guid: 47eb83df802ca4c61bdb1c7d59f796fd, type: 3}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
@@ -897,7 +897,7 @@ MonoBehaviour:
   - _characterType: 20
     _characterID: 1015
     _characterName: "\uB300\uC7A5\uC7A5\uC774 \uBE0C\uB9AC\uB4DC"
-    _profileImage: {fileID: 21300000, guid: 5a1ed6897d267a74aa595f684e7f153e, type: 3}
+    _profileImage: {fileID: 21300000, guid: 47eb83df802ca4c61bdb1c7d59f796fd, type: 3}
     _defaultAttributes:
       DurationPolicy: 0
       Duration: 0
